@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}.wrap.td{max-width:560px;padding:0 16px 120px;position:relative;z-index:2;margin-top:-34px}
+.scene{position:relative;width:calc(100% - 32px);max-width:560px;margin:14px auto 0;min-height:clamp(230px,56vw,300px);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:26px 24px 56px;background:#0A1A11;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.scene-sky{position:absolute;inset:0;background:#0A1A11 center bottom/cover no-repeat;animation:sceneIn 1.2s ease both}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,10,.5) 0%,rgba(6,14,10,.08) 50%,rgba(6,14,10,.3) 100%);pointer-events:none}
+.scene h1,.scene-sub,.scene-hijri{position:relative;z-index:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.scene h1{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,7vw,42px);margin:2px 0}
+.scene-sub{font-size:13px;font-weight:600;letter-spacing:.05em;color:rgba(255,255,255,.85)}
+.scene-hijri{align-self:flex-start;font-size:13.5px;color:#F3DC97;font-weight:700;background:rgba(6,14,10,.55);border:1px solid rgba(243,220,151,.35);border-radius:999px;padding:4px 12px;margin-top:4px;text-shadow:none}
+[dir="rtl"] .scene-hijri{align-self:flex-end}
+[dir="rtl"] .scene{text-align:right}[dir="rtl"] .scene-sky,[dir="rtl"] .scene::after{transform:scaleX(-1)}
+@keyframes sceneIn{from{scale:1.06;opacity:.4}to{scale:1;opacity:1}}
+.tc{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);animation:tcIn .55s both}
+@keyframes tcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tc h2{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text);margin:0 0 8px}
+.tc p{font-size:14px;color:var(--text2);margin:6px 0}
+.tnote{font-size:12px!important;color:var(--text3)!important;line-height:1.6}
+.tnote.err{color:#E07A5F!important}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font:700 14px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.tbtn:active{transform:scale(.97)}
+.tbtn.gold{background:linear-gradient(135deg,#F3DC97,#C9A84C);color:#1a1408;border:none;box-shadow:0 10px 24px rgba(201,168,76,.25)}
+.tbtn.sm{min-height:38px;padding:0 14px;font-size:13px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tlink{display:inline-block;margin-top:6px;font-size:13px;color:var(--gold);text-decoration:none}
+.tc-pray{border-color:rgba(201,168,76,.3);background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.14),transparent 60%),var(--bg2)}
+#prayNoLoc{text-align:center}
+.pr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pr-now{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5FD39A;background:rgba(95,211,154,.12);border-radius:999px;padding:4px 10px}
+.pr-now i{width:7px;height:7px;border-radius:50%;background:#5FD39A}
+.pr-top b{font-size:17px;color:var(--text)}
+.pr-place{margin-inline-start:auto;font-size:12.5px;color:var(--text3);max-width:55%;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-count{font-size:46px;font-weight:300;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.1;margin-top:10px}
+[dir="rtl"] .pr-count{text-align:right}
+.pr-until{font-size:14px;color:var(--text2);margin-bottom:12px}
+.pr-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pr-p{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:14px;border:1px solid var(--border);background:var(--card);transition:all .2s}
+.pr-p span{font-size:11.5px;font-weight:600;color:var(--text2)}
+.pr-p small{font-size:12px;color:var(--text3);font-variant-numeric:tabular-nums}
+.pr-p i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(201,168,76,.5);display:grid;place-items:center;font-style:normal;font-size:12px;color:#1a1408;transition:all .25s}
+.pr-p.done i{background:linear-gradient(135deg,#F3DC97,#C9A84C);border-color:#C9A84C}
+.pr-p.done i::after{content:"✓"}
+.pr-p.next{border-color:rgba(201,168,76,.55);box-shadow:0 0 0 2px rgba(201,168,76,.12) inset}
+.tc-ask{border-color:rgba(95,211,154,.4);background:linear-gradient(160deg,rgba(95,211,154,.10),transparent 60%),var(--bg2)}
+.tc-ask.miss{border-color:rgba(224,122,95,.45);background:linear-gradient(160deg,rgba(224,122,95,.10),transparent 60%),var(--bg2)}
+.hq{border-inline-start:3px solid var(--gold);padding:6px 12px;margin:10px 0;font-size:14px;color:var(--text);font-style:italic}
+.hq cite{display:block;font-style:normal;font-size:11.5px;color:var(--gold);margin-top:4px}
+.mk-line{font-size:14.5px;color:var(--text);font-weight:600}
+.mk-line.now{color:#E07A5F}
+details.hd summary{cursor:pointer;font-size:12.5px;color:var(--gold);margin-top:8px}
+details.hd p{font-size:13.5px}
+.tc-day{border-color:rgba(201,168,76,.35)}
+.tc-day .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E8C87A;margin-bottom:4px}
+.dz-ar{font-family:'Noto Naskh Arabic',serif;font-size:24px;line-height:1.8;color:var(--gold2);text-align:center;direction:rtl;margin:6px 0}
+.dz-tr{text-align:center;font-size:13.5px!important}
+.dz-ring{all:unset;cursor:pointer;display:grid;place-items:center;width:150px;height:150px;margin:12px auto;border-radius:50%;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.dz-ring:active{transform:scale(.96)}
+.dz-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.dz-ring circle{fill:none;stroke-width:8}
+.dz-ring .bg{stroke:rgba(255,255,255,.08)}
+[data-theme="light"] .dz-ring .bg{stroke:rgba(28,46,31,.1)}
+.dz-ring .fg{stroke:url(#dzg);stroke-linecap:round;transition:stroke-dashoffset .3s}
+.dz-n{font-size:40px;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums}
+.dz-n small{display:block;font-size:12px;color:var(--text3);text-align:center}
+.dz-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qd-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.qd-c{border:1px solid var(--border);border-radius:14px;padding:8px 2px;text-align:center;background:var(--card)}
+.qd-c span{display:block;font-size:11px;color:var(--text3)}
+.qd-c b{display:block;font-size:18px;color:var(--text);margin:2px 0}
+.qd-c div{display:flex;justify-content:center;gap:4px}
+.qd-c button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:8px;border:1px solid var(--border);display:grid;place-items:center;color:var(--gold);font-weight:700}
+.qd-sum{display:flex;justify-content:space-between;font-size:13.5px;color:var(--text2)}
+.hw-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hw-in input{min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:0 12px;font:15px 'DM Sans',sans-serif;color-scheme:dark}
+[data-theme="light"] .hw-in input{color-scheme:light}
+.hw-big{font-size:28px;font-weight:300;color:var(--gold2);margin:8px 0 2px}
+.ics-list{display:grid;gap:8px;margin-top:10px}
+.ics-list .tbtn{justify-content:flex-start;width:100%}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tools a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);text-decoration:none;font:600 12px 'DM Sans',sans-serif;text-align:center}
+.tools img{width:42px;height:42px;border-radius:50%}
+.rm-bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}
+.rm-bar button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:8px;border:1px solid var(--border);font-size:11px;display:grid;place-items:center;color:var(--text3)}
+.rm-bar button.on{background:linear-gradient(135deg,#F3DC97,#C9A84C);color:#1a1408;border-color:#C9A84C}
+.rm-bar button.today{outline:2px solid #5FD39A}
+@media (prefers-reduced-motion:reduce){.tc,.scene-sky{animation:none}}
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Today — AM Network</title>
+<meta name="description" content="Your day as a Muslim: prayer times and tracker, “Have you prayed?”, disliked prayer times, dhikr of the day, Friday and Monday/Thursday reminders, make-up prayers, your Zakat year and phone-calendar reminders.">
+<link rel="canonical" href="https://amnetwork.io/today/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Today — AM Network">
+<meta property="og:description" content="Prayer tracker, dhikr of the day and gentle reminders — on this device only.">
+<meta property="og:url" content="https://amnetwork.io/today/">
+<meta property="og:image" content="https://amnetwork.io/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AM Network">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1A11">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.aladhan.com https://nominatim.openstreetmap.org; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config','G-G4GSRVJB5M');
+if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{analytics_storage:'granted'});}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G4GSRVJB5M"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+[data-theme="dark"]{
+  --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;
+  --gold:#C9A84C;--gold2:#E8C87A;
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.68);--text3:rgba(255,255,255,0.46);
+  --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
+}
+[data-theme="light"]{
+  --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;
+  --gold:#8A6D1F;--gold2:#6F5715;
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.72);--text3:rgba(28,46,31,0.55);
+  --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+[lang="ar"]{font-family:'Noto Naskh Arabic',sans-serif}
+body{font-family:'DM Sans',sans-serif;background:var(--bg1);color:var(--text);line-height:1.7;transition:background-color .3s,color .3s}
+.wrap{max-width:760px;margin:0 auto;padding:0 5vw 100px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg1);z-index:10;backdrop-filter:blur(20px);direction:ltr}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.nav-logo img{height:38px}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700}
+.nav-logo-text .am{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.back-link{font-size:13px;color:var(--text2);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:7px;transition:all .2s;white-space:nowrap}
+.back-link:hover{border-color:var(--gold);color:var(--gold)}
+.theme-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:15px;flex-shrink:0}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lang-wrap{position:relative}
+.lang-sel{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--text2);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.lang-sel:hover{border-color:var(--gold);color:var(--gold)}
+.lang-drop{position:absolute;top:calc(100% + 6px);right:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;min-width:150px;z-index:200;display:none;overflow:hidden}
+.lang-item{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--text2)}
+.lang-item:hover{background:var(--card)}
+header.page-head{padding:56px 0 32px}
+.eyebrow{font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,46px);font-weight:700;margin-bottom:12px}
+.updated{font-size:13px;color:var(--text3)}
+.lead{font-size:16px;color:var(--text2);margin-top:22px;max-width:620px}
+section{padding:34px 0;border-top:1px solid var(--border)}
+h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin-bottom:14px;color:var(--gold)}
+h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+p{color:var(--text2);font-size:15px;margin-bottom:12px}
+ul{margin:10px 0 10px 20px;color:var(--text2);font-size:15px}
+[dir="rtl"] ul{margin:10px 20px 10px 0}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right}
+th{color:var(--text);font-weight:600;background:var(--card)}
+a.inline{color:var(--gold);text-decoration:underline}
+.callout{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:14px;color:var(--text2)}
+[dir="rtl"] .callout{border-left:none;border-right:3px solid var(--gold)}
+footer.foot{border-top:1px solid var(--border);padding:32px 5vw;text-align:center;font-size:12.5px;color:var(--text3)}
+footer.foot a{color:var(--gold);text-decoration:none}
+@media (max-width:440px){nav{padding:12px 16px}.nav-logo-text{display:none}.nav-right{gap:8px}.back-link{padding:8px 10px}.lang-sel{padding:7px 9px}#langName{display:none}.wrap{padding:0 16px 80px}th,td{padding:8px 6px}}
+.stages{list-style:none;margin:14px 0;padding:0;counter-reset:s}.stages li{position:relative;padding:0 0 14px 40px;counter-increment:s}.stages li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}.stages li::after{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--border)}.stages li:last-child::after{display:none}[dir="rtl"] .stages li{padding:0 40px 14px 0}[dir="rtl"] .stages li::before{left:auto;right:0}[dir="rtl"] .stages li::after{left:auto;right:13px}.yes{border-left-color:#5FD39A}.no{border-left-color:#E07A5F}[dir="rtl"] .yes{border-right-color:#5FD39A}[dir="rtl"] .no{border-right-color:#E07A5F}td b{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">
+    <img src="/logo.webp" alt="AM Network">
+    <span class="nav-logo-text"><span class="am">AM</span> Network</span>
+  </a>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-sel" onclick="toggleLangDrop()" aria-label="Select language" data-t-aria="aria_language">
+        <img id="langFlag" src="https://flagcdn.com/gb.svg" width="18" height="13" style="border-radius:2px" alt="">
+        <span id="langName">English</span>
+      </button>
+      <div class="lang-drop" id="langDrop">
+        <div class="lang-item" onclick="selectLang('en','gb','English')"><img src="https://flagcdn.com/gb.svg" width="18" height="13" style="border-radius:2px" alt=""> English</div>
+        <div class="lang-item" onclick="selectLang('ru','ru','Русский')"><img src="https://flagcdn.com/ru.svg" width="18" height="13" style="border-radius:2px" alt=""> Русский</div>
+        <div class="lang-item" onclick="selectLang('ar','sa','العربية')"><img src="https://flagcdn.com/sa.svg" width="18" height="13" style="border-radius:2px" alt=""> العربية</div>
+        <div class="lang-item" onclick="selectLang('de','de','Deutsch')"><img src="https://flagcdn.com/de.svg" width="18" height="13" style="border-radius:2px" alt=""> Deutsch</div>
+        <div class="lang-item" onclick="selectLang('tj','tj','Тоҷикӣ')"><img src="https://flagcdn.com/tj.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Тоҷикӣ</div>
+        <div class="lang-item" onclick="selectLang('id','id','Indonesia')"><img src="https://flagcdn.com/id.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Indonesia</div>
+        <div class="lang-item" onclick="selectLang('tr','tr','Türkçe')"><img src="https://flagcdn.com/tr.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Türkçe</div>
+        <div class="lang-item" onclick="selectLang('zh','cn','中文')"><img src="https://flagcdn.com/cn.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> 中文</div>
+        <div class="lang-item" onclick="selectLang('ms','my','Melayu')"><img src="https://flagcdn.com/my.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Melayu</div>
+        <div class="lang-item" onclick="selectLang('fr','fr','Français')"><img src="https://flagcdn.com/fr.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Français</div>
+      </div>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" data-t-aria="aria_theme">🌙</button>
+    <a class="back-link" href="/" data-t="nav_back">← Main site</a>
+  </div>
+</nav>
+
+<div class="hero scene" id="tdScene">
+  <div class="scene-sky" aria-hidden="true"></div>
+  <div class="scene-sub" id="tdDate"></div>
+  <h1 data-t="salam">Assalamu alaikum</h1>
+  <div class="scene-hijri" id="tdHijri"></div>
+</div>
+
+<div class="wrap td">
+  <!-- Prayer card -->
+  <section class="tc tc-pray" id="cPray">
+    <div id="prayNoLoc">
+      <button class="tbtn gold" id="locBtn" type="button" data-t="loc_btn">Show prayer times for my place</button>
+      <p class="tnote" data-t="loc_note">Your location stays on this device only.</p>
+      <p class="tnote err" id="locErr" hidden></p>
+    </div>
+    <div id="prayLoc" hidden>
+      <div class="pr-top"><span class="pr-now"><i></i><span data-t="now">Now</span></span><b id="prNowName"></b><span class="pr-place" id="prPlace"></span></div>
+      <div class="pr-count" id="prCount" dir="ltr">--:--:--</div>
+      <div class="pr-until" id="prUntil"></div>
+      <div class="pr-row" id="prRow"></div>
+      <p class="tnote" data-t="tap_hint">Tap a prayer when you have prayed it.</p>
+      <a class="tlink" href="/prayer-times/" data-t="open_pt">All prayer times &amp; settings</a>
+    </div>
+  </section>
+
+  <!-- "Have you prayed?" / missed -->
+  <section class="tc tc-ask" id="cAsk" hidden></section>
+
+  <!-- Disliked times -->
+  <section class="tc" id="cMk" hidden>
+    <h2 data-t="mk_h">Times when prayer is disliked</h2>
+    <div class="mk-line" id="mkLine"></div>
+    <details class="hd"><summary data-t="mk_ref">Muslim 831</summary><p data-t="mk_hadith"></p><p class="tnote" data-t="mk_note"></p></details>
+  </section>
+
+  <!-- Day reminders (Mon/Thu, Friday, white days, Ramadan) -->
+  <div id="cDay"></div>
+
+  <!-- Dhikr of the day -->
+  <section class="tc tc-dz" id="cDz"></section>
+
+  <!-- Make-up prayers -->
+  <section class="tc" id="cQd"></section>
+
+  <!-- Hawl -->
+  <section class="tc" id="cHw"></section>
+
+  <!-- Calendar reminders -->
+  <section class="tc tc-ics" id="cIcs"></section>
+
+  <!-- Sadaqah -->
+  <section class="tc tc-sd" id="cSd">
+    <h2 data-t="sd_h">Sadaqah today</h2>
+    <p data-t="sd_body"></p>
+    <div class="row2"><a class="tbtn gold" href="/givers/" data-t="sd_btn">Become a giver</a><a class="tbtn" href="/demo/" data-t="sd_demo">See how it works</a></div>
+  </section>
+
+  <section class="tc" id="cTools">
+    <h2 data-t="tools_h">Tools</h2>
+    <div class="tools" id="toolsRow"></div>
+  </section>
+  <p class="tnote" data-t="hijri_note" style="text-align:center"></p>
+</div>
+
+<footer class="foot">
+  © 2026 AM Network · <a href="/privacy/" data-t="footer_privacy">Privacy Policy</a> · <a href="/terms/" data-t="footer_terms">Terms of Service</a> · <a href="mailto:contact@amnetwork.io">contact@amnetwork.io</a>
+</footer>
+
+<script>
+// <!--AMNET_TODAY_DATA_START-->
+const T = {"en": {"nav_back": "← Main site", "aria_language": "Select language", "aria_theme": "Toggle theme", "footer_privacy": "Privacy Policy", "footer_terms": "Terms of Service", "doc_title": "Today — AM Network", "h1": "Today", "salam": "Assalamu alaikum", "loc_btn": "Show prayer times for my place", "loc_note": "Your location stays on this device only.", "loc_err": "Could not get your location. Open Prayer Times to enter it by hand.", "open_pt": "All prayer times & settings", "now": "Now", "until": "until {p}", "tomorrow": "tomorrow", "p_fajr": "Fajr", "p_sunrise": "Sunrise", "p_dhuhr": "Dhuhr", "p_asr": "Asr", "p_maghrib": "Maghrib", "p_isha": "Isha", "tracker_h": "My prayers today", "tracker_done": "{n} of 5 prayed", "tap_hint": "Tap a prayer when you have prayed it.", "ask_h": "Have you prayed {p}?", "ask_body": "{p2} begins in {m} min.", "ask_yes": "Yes, I prayed", "ask_later": "Remind me later", "ask_hadith": "“The first thing a servant will be asked about on the Day of Resurrection is the prayer.”", "ask_ref": "at-Tirmidhi 413, Abu Dawud 864", "miss_h": "Missed {p}?", "miss_body": "Make it up as soon as you remember — it is not too late.", "miss_hadith": "“Whoever forgets a prayer, let him pray it when he remembers it; there is no expiation for it except that.”", "miss_ref": "al-Bukhari 597, Muslim 684", "miss_add": "Add to my make-up list", "mk_h": "Times when prayer is disliked", "mk_now": "Now: a disliked time — until {t}", "mk_next": "Next: {name} · {from}–{to}", "mk_rise": "at sunrise", "mk_zenith": "at the zenith", "mk_set": "before sunset", "mk_hadith": "ʿUqba ibn ʿĀmir: the Prophet ﷺ forbade us to pray at three times — when the sun is rising until it is high, when it stands at its height until it passes the zenith, and when it inclines to set until it sets.", "mk_ref": "Muslim 831", "mk_note": "Times shown are approximate. Scholars differ on the details and on which prayers this covers — if unsure, ask a scholar you trust.", "dz_h": "Dhikr of the day", "dz_goal": "Goal: {n}", "dz_done": "Done — may Allah accept it", "dz_tap": "Tap to count", "dz_reset": "Reset", "dz1_tr": "Glory be to Allah and praise be to Him.", "dz1_v": "“Whoever says it a hundred times a day, his sins are wiped away even if they are like the foam of the sea.”", "dz1_ref": "al-Bukhari 6405, Muslim 2691", "dz2_tr": "There is no god but Allah alone, without partner; His is the dominion and His is the praise, and He has power over all things.", "dz2_v": "Said a hundred times a day: like freeing ten slaves, a hundred good deeds written, a hundred sins erased, and protection from Shaytan until evening.", "dz2_ref": "al-Bukhari 3293, Muslim 2691", "dz3_tr": "I seek Allah’s forgiveness and repent to Him.", "dz3_v": "The Prophet ﷺ: “By Allah, I seek Allah’s forgiveness and repent to Him more than seventy times a day.”", "dz3_ref": "al-Bukhari 6307", "dz4_tr": "O Allah, send blessings upon Muhammad and the family of Muhammad.", "dz4_v": "“Whoever sends blessings upon me once, Allah sends blessings upon him tenfold.”", "dz4_ref": "Muslim 408", "wk_mon_h": "Monday: deeds are presented", "wk_thu_h": "Thursday: deeds are presented", "wk_tomorrow_mon": "Tomorrow is Monday — deeds are presented", "wk_tomorrow_thu": "Tomorrow is Thursday — deeds are presented", "wk_forgive": "“The gates of Paradise are opened on Monday and Thursday, and every servant who associates nothing with Allah is forgiven — except a man between whom and his brother there is enmity. It is said: wait for these two until they reconcile.”", "wk_forgive_ref": "Muslim 2565", "wk_forgive_do": "Is there someone you are not speaking to? Reach out today.", "wk_fast": "“Deeds are presented on Monday and Thursday, and I love that my deeds are presented while I am fasting.”", "wk_fast_ref": "at-Tirmidhi 747", "fr_h": "Jumuʿa — Friday", "fr_eve_h": "Tonight begins Friday", "fr_salawat": "“Among the best of your days is Friday… so send many blessings upon me on it, for your blessings are presented to me.”", "fr_salawat_ref": "Abu Dawud 1047", "fr_kahf": "Reading Surat al-Kahf on Friday — “light will shine for him between the two Fridays.”", "fr_kahf_ref": "al-Hakim; graded authentic by a number of scholars", "fr_kahf_btn": "Open the Quran", "fr_hour": "“There is an hour on Friday in which no Muslim asks Allah for good but He gives it to him.”", "fr_hour_ref": "al-Bukhari 935, Muslim 852", "fr_hour_ops": "Scholars hold two main views: from when the imam sits until the prayer ends (Muslim 853), or the last hour after ʿAsr (Abu Dawud 1048).", "fr_hour_now": "It is now the last hour before Maghrib — one of the views on the hour of answered duʿa. Make duʿa.", "wd_h": "The white days: 13, 14, 15", "wd_body": "Abu Dharr: “If you fast any days of the month, fast the 13th, 14th and 15th.”", "wd_ref": "at-Tirmidhi 761, an-Nasa'i 2424", "wd_today": "Today is the {d}th of the Hijri month.", "qd_h": "Make up missed prayers", "qd_note": "Only you know how many you missed. Count them honestly, set a small daily goal, and Allah sees the effort.", "qd_total": "Left to make up: {n}", "qd_today": "Made up today: {n}", "qd_goal": "Daily goal", "qd_done": "Prayed one", "hw_h": "My Zakat year (hawl)", "hw_body": "Zakat is due once a full lunar year passes over wealth above nisab. Set the day your year started and we will count it down.", "hw_set": "Start of my Zakat year", "hw_save": "Save", "hw_left": "{n} days until your Zakat is due", "hw_due": "Your Zakat year is complete — time to calculate your Zakat.", "hw_calc": "Open the Zakat calculator", "hw_lunar": "Counted in Hijri (lunar) years.", "rm_h": "Ramadan", "rm_until": "{n} days until Ramadan (expected {d})", "rm_day": "Ramadan · day {n}", "rm_suhoor": "Suhoor ends at Fajr {t}", "rm_iftar": "Iftar at Maghrib {t}", "rm_sahur_h": "“Eat suhoor, for in suhoor there is blessing.”", "rm_sahur_ref": "al-Bukhari 1923, Muslim 1095", "rm_khatm": "Read the whole Quran this month: about {n} pages a day", "rm_last10": "The last ten nights: seek Laylat al-Qadr in the odd nights (al-Bukhari 2017).", "rm_fitr": "Zakat al-Fitr is paid before the Eid prayer (al-Bukhari 1503).", "rm_fitr_btn": "Find someone to help", "rm_fast": "Fasted today", "rm_note": "Start dates follow the Umm al-Qura calendar and can differ by a day from your local moon sighting.", "ics_h": "Reminders on your phone", "ics_body": "Add reminders to your phone’s calendar — they ring even with this site closed. No account, nothing sent to us.", "ics_week": "Weekly: Friday, Monday & Thursday", "ics_pray": "Prayer times for 30 days (+ “Have you prayed?”)", "ics_hawl": "My Zakat year", "ics_need_loc": "First show prayer times for your place.", "ics_fri": "Friday: send blessings on the Prophet ﷺ, read al-Kahf, make duʿa in the last hour before Maghrib", "ics_monthu": "Deeds are presented today — reconcile with anyone you are not speaking to", "ics_time": "Time for {p}", "ics_ask": "Have you prayed {p}? {p2} begins in 1 hour", "ics_hawl_t": "My Zakat year is complete — calculate Zakat", "sd_h": "Sadaqah today", "sd_body": "People in many countries are waiting for a giver. Charities and donors check each request themselves and help directly — the money never passes through us.", "sd_btn": "Become a giver", "sd_demo": "See how it works", "tools_h": "Tools", "hijri_note": "Hijri date by the Umm al-Qura calendar."}, "ru": {"nav_back": "← На главную", "aria_language": "Выбрать язык", "aria_theme": "Сменить тему", "footer_privacy": "Политика конфиденциальности", "footer_terms": "Условия использования", "doc_title": "Сегодня — AM Network", "h1": "Сегодня", "salam": "Ассаламу алейкум", "loc_btn": "Показать время намаза для моего места", "loc_note": "Ваше местоположение остаётся только на этом устройстве.", "loc_err": "Не удалось определить место. Откройте «Время намаза», чтобы ввести его вручную.", "open_pt": "Всё время намаза и настройки", "now": "Сейчас", "until": "до {p}", "tomorrow": "завтра", "p_fajr": "Фаджр", "p_sunrise": "Восход", "p_dhuhr": "Зухр", "p_asr": "Аср", "p_maghrib": "Магриб", "p_isha": "Иша", "tracker_h": "Мои намазы сегодня", "tracker_done": "Прочитано {n} из 5", "tap_hint": "Нажмите на намаз, когда прочитаете его.", "ask_h": "Вы прочитали {p}?", "ask_body": "До {p2} осталось {m} мин.", "ask_yes": "Да, прочитал", "ask_later": "Напомнить позже", "ask_hadith": "«Первое, о чём раб будет спрошен в Судный день, — намаз».", "ask_ref": "ат-Тирмизи 413, Абу Дауд 864", "miss_h": "Пропустили {p}?", "miss_body": "Восполните его, как только вспомнили, — ещё не поздно.", "miss_hadith": "«Кто забыл намаз, пусть совершит его, когда вспомнит; нет за него иного искупления, кроме этого».", "miss_ref": "аль-Бухари 597, Муслим 684", "miss_add": "Добавить в восполнение", "mk_h": "Время, когда молиться нежелательно", "mk_now": "Сейчас нежелательное время — до {t}", "mk_next": "Дальше: {name} · {from}–{to}", "mk_rise": "при восходе", "mk_zenith": "в зените", "mk_set": "перед закатом", "mk_hadith": "Укба ибн Амир: Пророк ﷺ запрещал нам молиться в три времени — когда восходит солнце, пока оно не поднимется; когда оно в зените, пока не отклонится; и когда склоняется к закату, пока не зайдёт.", "mk_ref": "Муслим 831", "mk_note": "Время указано приблизительно. Учёные расходятся в деталях и в том, к каким намазам это относится, — если сомневаетесь, спросите учёного, которому доверяете.", "dz_h": "Зикр дня", "dz_goal": "Цель: {n}", "dz_done": "Готово — да примет Аллах", "dz_tap": "Нажимайте, чтобы считать", "dz_reset": "Сбросить", "dz1_tr": "Пречист Аллах, и хвала Ему.", "dz1_v": "«Кто скажет это сто раз за день, тому простятся грехи, даже если их столько, сколько пены на море».", "dz1_ref": "аль-Бухари 6405, Муслим 2691", "dz2_tr": "Нет божества, кроме Одного Аллаха, у Него нет сотоварища; Ему принадлежит власть и хвала, и Он над всякой вещью мощен.", "dz2_v": "Сказанное сто раз за день — как освобождение десяти рабов, записываются сто добрых дел, стираются сто грехов, и это защита от шайтана до вечера.", "dz2_ref": "аль-Бухари 3293, Муслим 2691", "dz3_tr": "Прошу прощения у Аллаха и каюсь перед Ним.", "dz3_v": "Пророк ﷺ: «Клянусь Аллахом, я прошу прощения у Аллаха и каюсь перед Ним более семидесяти раз в день».", "dz3_ref": "аль-Бухари 6307", "dz4_tr": "О Аллах, благослови Мухаммада и семью Мухаммада.", "dz4_v": "«Кто благословит меня один раз, того Аллах благословит десять раз».", "dz4_ref": "Муслим 408", "wk_mon_h": "Понедельник: дела представляются", "wk_thu_h": "Четверг: дела представляются", "wk_tomorrow_mon": "Завтра понедельник — дела представляются", "wk_tomorrow_thu": "Завтра четверг — дела представляются", "wk_forgive": "«Врата Рая открываются в понедельник и четверг, и прощается каждому рабу, который ничего не приобщает к Аллаху, — кроме человека, у которого вражда с братом. Говорится: подождите с этими двумя, пока они не помирятся».", "wk_forgive_ref": "Муслим 2565", "wk_forgive_do": "Есть человек, с которым вы не разговариваете? Сделайте шаг сегодня.", "wk_fast": "«Дела представляются в понедельник и четверг, и я люблю, чтобы мои дела представлялись, когда я пощусь».", "wk_fast_ref": "ат-Тирмизи 747", "fr_h": "Джума — пятница", "fr_eve_h": "Сегодня вечером начинается пятница", "fr_salawat": "«Один из лучших ваших дней — пятница… так благословляйте меня в этот день побольше, ведь ваши благословения представляются мне».", "fr_salawat_ref": "Абу Дауд 1047", "fr_kahf": "Чтение суры аль-Кахф в пятницу — «для него засияет свет между двумя пятницами».", "fr_kahf_ref": "аль-Хаким; ряд учёных признали достоверным", "fr_kahf_btn": "Открыть Коран", "fr_hour": "«В пятнице есть час, в который мусульманин не попросит у Аллаха блага без того, чтобы Он не дал ему».", "fr_hour_ref": "аль-Бухари 935, Муслим 852", "fr_hour_ops": "У учёных два основных мнения: с момента, когда имам садится, до конца намаза (Муслим 853), или последний час после Асра (Абу Дауд 1048).", "fr_hour_now": "Сейчас последний час перед Магрибом — по одному из мнений, это час принятия дуа. Сделайте дуа.", "wd_h": "Белые дни: 13, 14, 15", "wd_body": "Абу Зарр: «Если постишься в какие-то дни месяца, то пости 13-й, 14-й и 15-й».", "wd_ref": "ат-Тирмизи 761, ан-Насаи 2424", "wd_today": "Сегодня {d}-е число месяца по хиджре.", "qd_h": "Восполнение пропущенных намазов", "qd_note": "Сколько пропущено, знаете только вы. Посчитайте честно, поставьте небольшую цель на день — Аллах видит старание.", "qd_total": "Осталось восполнить: {n}", "qd_today": "Восполнено сегодня: {n}", "qd_goal": "Цель на день", "qd_done": "Прочитал один", "hw_h": "Мой год закята (хауль)", "hw_body": "Закят обязателен, когда над имуществом выше нисаба проходит полный лунный год. Укажите день, когда начался ваш год, — мы будем вести отсчёт.", "hw_set": "Начало моего года закята", "hw_save": "Сохранить", "hw_left": "До закята {n} дн.", "hw_due": "Ваш год закята завершён — пора посчитать закят.", "hw_calc": "Открыть калькулятор закята", "hw_lunar": "Считается по лунному году (хиджра).", "rm_h": "Рамадан", "rm_until": "До Рамадана {n} дн. (ожидается {d})", "rm_day": "Рамадан · день {n}", "rm_suhoor": "Сухур до Фаджра {t}", "rm_iftar": "Ифтар в Магриб {t}", "rm_sahur_h": "«Ешьте сухур, ведь в сухуре — благодать».", "rm_sahur_ref": "аль-Бухари 1923, Муслим 1095", "rm_khatm": "Прочитать весь Коран за месяц: примерно {n} страниц в день", "rm_last10": "Последние десять ночей: ищите Ляйлят аль-Кадр в нечётные ночи (аль-Бухари 2017).", "rm_fitr": "Закят аль-фитр выплачивают до праздничного намаза (аль-Бухари 1503).", "rm_fitr_btn": "Найти, кому помочь", "rm_fast": "Постился сегодня", "rm_note": "Даты по календарю Умм аль-Кура, могут отличаться на день от местного наблюдения луны.", "ics_h": "Напоминания на телефоне", "ics_body": "Добавьте напоминания в календарь телефона — они сработают, даже когда сайт закрыт. Без регистрации, нам ничего не отправляется.", "ics_week": "Каждую неделю: пятница, понедельник и четверг", "ics_pray": "Время намаза на 30 дней (+ «Вы прочитали?»)", "ics_hawl": "Мой год закята", "ics_need_loc": "Сначала покажите время намаза для своего места.", "ics_fri": "Пятница: салаваты Пророку ﷺ, сура аль-Кахф, дуа в последний час перед Магрибом", "ics_monthu": "Сегодня дела представляются — помиритесь с тем, с кем не разговариваете", "ics_time": "Время {p}", "ics_ask": "Вы прочитали {p}? Через час {p2}", "ics_hawl_t": "Год закята завершён — посчитайте закят", "sd_h": "Садака сегодня", "sd_body": "В разных странах люди ждут дарителя. Фонды и доноры сами проверяют каждую заявку и помогают напрямую — деньги не проходят через нас.", "sd_btn": "Стать дарителем", "sd_demo": "Как это работает", "tools_h": "Разделы", "hijri_note": "Дата по хиджре — по календарю Умм аль-Кура."}, "tj": {"nav_back": "← Сайти асосӣ", "aria_language": "Интихоби забон", "aria_theme": "Иваз кардани мавзӯъ", "footer_privacy": "Сиёсати махфият", "footer_terms": "Шартҳои истифода", "doc_title": "Имрӯз — AM Network", "h1": "Имрӯз", "salam": "Ассалому алайкум", "loc_btn": "Вақти намозро барои макони ман нишон деҳ", "loc_note": "Макони шумо танҳо дар ҳамин дастгоҳ мемонад.", "loc_err": "Маконро муайян карда натавонистем. «Вақти намоз»-ро кушоед ва онро дастӣ ворид кунед.", "open_pt": "Ҳамаи вақтҳои намоз ва танзимот", "now": "Ҳоло", "until": "то {p}", "tomorrow": "фардо", "p_fajr": "Бомдод", "p_sunrise": "Тулӯъ", "p_dhuhr": "Пешин", "p_asr": "Аср", "p_maghrib": "Шом", "p_isha": "Хуфтан", "tracker_h": "Намозҳои ман имрӯз", "tracker_done": "{n} аз 5 хонда шуд", "tap_hint": "Пас аз хондани намоз онро пахш кунед.", "ask_h": "Намози {p}-ро хондед?", "ask_body": "То {p2} {m} дақиқа монд.", "ask_yes": "Бале, хондам", "ask_later": "Баъдтар хотиррасон кун", "ask_hadith": "«Аввалин чизе, ки бандаро дар Рӯзи қиёмат аз он мепурсанд, намоз аст».", "ask_ref": "Тирмизӣ 413, Абӯдовуд 864", "miss_h": "Намози {p} қазо шуд?", "miss_body": "Ҳамин ки ба ёд овардед, қазояшро хонед — ҳанӯз дер нашудааст.", "miss_hadith": "«Касе намозеро фаромӯш кард, вақте ба ёд овард, онро бихонад; барои он каффорае ҷуз ин нест».", "miss_ref": "Бухорӣ 597, Муслим 684", "miss_add": "Ба рӯйхати қазо илова кардан", "mk_h": "Вақтҳое, ки намоз хондан макрӯҳ аст", "mk_now": "Ҳоло вақти макрӯҳ — то {t}", "mk_next": "Баъдӣ: {name} · {from}–{to}", "mk_rise": "ҳангоми тулӯъ", "mk_zenith": "ҳангоми истиво (нисфирӯзӣ)", "mk_set": "пеш аз ғуруб", "mk_hadith": "Уқба ибни Омир: Пайғамбар ﷺ моро аз намоз хондан дар се вақт манъ мекард — вақте офтоб тулӯъ мекунад, то баланд шавад; вақте дар авҷ меистад, то майл кунад; ва вақте ба ғуруб майл мекунад, то ғуруб кунад.", "mk_ref": "Муслим 831", "mk_note": "Вақтҳо тахминӣ нишон дода шудаанд. Олимон дар ҷузъиёт ва дар он ки ин ба кадом намозҳо дахл дорад, ихтилоф доранд — агар шубҳа дошта бошед, аз олиме, ки ба ӯ эътимод доред, пурсед.", "dz_h": "Зикри рӯз", "dz_goal": "Ҳадаф: {n}", "dz_done": "Тамом — Аллоҳ қабул кунад", "dz_tap": "Барои шумориш пахш кунед", "dz_reset": "Аз нав", "dz1_tr": "Аллоҳ пок аст ва ҳамд Ӯрост.", "dz1_v": "«Касе онро дар як рӯз сад бор гӯяд, гуноҳонаш бахшида мешаванд, ҳарчанд ба мисли кафки баҳр бошанд».", "dz1_ref": "Бухорӣ 6405, Муслим 2691", "dz2_tr": "Ҳеҷ маъбуде ҷуз Аллоҳи ягона нест, шарике надорад; подшоҳӣ ва ҳамд Ӯрост ва Ӯ бар ҳар чиз тавоност.", "dz2_v": "Агар дар як рӯз сад бор гуфта шавад: мисли озод кардани даҳ ғулом, сад кори нек навишта мешавад, сад гуноҳ пок мешавад ва то шом ҳимоя аз шайтон аст.", "dz2_ref": "Бухорӣ 3293, Муслим 2691", "dz3_tr": "Аз Аллоҳ омурзиш металабам ва ба сӯи Ӯ тавба мекунам.", "dz3_v": "Пайғамбар ﷺ: «Ба Аллоҳ қасам, ман дар як рӯз беш аз ҳафтод бор аз Аллоҳ омурзиш металабам ва ба сӯи Ӯ тавба мекунам».", "dz3_ref": "Бухорӣ 6307", "dz4_tr": "Эй Аллоҳ, бар Муҳаммад ва оли Муҳаммад салавот фирист.", "dz4_v": "«Касе бар ман як бор салавот фиристад, Аллоҳ бар ӯ даҳ бор салавот мефиристад».", "dz4_ref": "Муслим 408", "wk_mon_h": "Душанбе: амалҳо арза мешаванд", "wk_thu_h": "Панҷшанбе: амалҳо арза мешаванд", "wk_tomorrow_mon": "Фардо душанбе — амалҳо арза мешаванд", "wk_tomorrow_thu": "Фардо панҷшанбе — амалҳо арза мешаванд", "wk_forgive": "«Дарҳои ҷаннат рӯзи душанбе ва панҷшанбе кушода мешаванд ва ҳар бандае, ки ба Аллоҳ чизеро шарик намеорад, бахшида мешавад — ба ҷуз марде, ки байни ӯ ва бародараш адоват бошад. Гуфта мешавад: ин дуро мӯҳлат диҳед, то оштӣ кунанд».", "wk_forgive_ref": "Муслим 2565", "wk_forgive_do": "Касе ҳаст, ки бо ӯ гап намезанед? Имрӯз ба ӯ рӯ оред.", "wk_fast": "«Амалҳо рӯзи душанбе ва панҷшанбе арза мешаванд ва ман дӯст медорам, ки амалам дар ҳоле арза шавад, ки рӯзадор бошам».", "wk_fast_ref": "Тирмизӣ 747", "fr_h": "Ҷумъа", "fr_eve_h": "Имшаб ҷумъа оғоз мешавад", "fr_salawat": "«Яке аз беҳтарин рӯзҳои шумо рӯзи ҷумъа аст… пас дар он бар ман бисёр салавот фиристед, зеро салавоти шумо ба ман арза мешавад».", "fr_salawat_ref": "Абӯдовуд 1047", "fr_kahf": "Хондани сураи Каҳф дар рӯзи ҷумъа — «барои ӯ байни ду ҷумъа нур медурахшад».", "fr_kahf_ref": "Ҳоким; як қатор олимон саҳеҳ донистаанд", "fr_kahf_btn": "Қуръонро кушодан", "fr_hour": "«Дар рӯзи ҷумъа соате ҳаст, ки ҳеҷ мусулмоне дар он аз Аллоҳ хайре намехоҳад, магар ин ки Ӯ ба ӯ медиҳад».", "fr_hour_ref": "Бухорӣ 935, Муслим 852", "fr_hour_ops": "Олимон ду назари асосӣ доранд: аз вақте ки имом менишинад то анҷоми намоз (Муслим 853), ё соати охир пас аз Аср (Абӯдовуд 1048).", "fr_hour_now": "Ҳоло соати охир пеш аз Шом аст — тибқи яке аз назарҳо, соати иҷобати дуо. Дуо кунед.", "wd_h": "Рӯзҳои сафед: 13, 14, 15", "wd_body": "Абӯзар: «Агар аз моҳ рӯзе рӯза гирӣ, 13-ум, 14-ум ва 15-умро рӯза бигир».", "wd_ref": "Тирмизӣ 761, Насоӣ 2424", "wd_today": "Имрӯз {d}-уми моҳи ҳиҷрӣ аст.", "qd_h": "Қазои намозҳои фавтшуда", "qd_note": "Чанд намоз фавт шудааст, танҳо шумо медонед. Ростқавлона ҳисоб кунед, ҳадафи хурди рӯзона гузоред — Аллоҳ кӯшишро мебинад.", "qd_total": "Боқимонда барои қазо: {n}", "qd_today": "Имрӯз қазо шуд: {n}", "qd_goal": "Ҳадафи рӯзона", "qd_done": "Якто хондам", "hw_h": "Соли закоти ман (ҳавл)", "hw_body": "Закот вақте воҷиб мешавад, ки бар моли аз нисоб зиёд як соли пурраи қамарӣ гузарад. Рӯзи оғози солатонро нишон диҳед — мо ҳисоби баръаксро пеш мебарем.", "hw_set": "Оғози соли закоти ман", "hw_save": "Нигоҳ доштан", "hw_left": "То закот {n} рӯз монд", "hw_due": "Соли закоти шумо пурра шуд — вақти ҳисоб кардани закот аст.", "hw_calc": "Ҳисобкунаки закотро кушодан", "hw_lunar": "Бо соли ҳиҷрии қамарӣ ҳисоб карда мешавад.", "rm_h": "Рамазон", "rm_until": "То Рамазон {n} рӯз (интизор меравад {d})", "rm_day": "Рамазон · рӯзи {n}", "rm_suhoor": "Саҳарӣ то Бомдод {t}", "rm_iftar": "Ифтор дар Шом {t}", "rm_sahur_h": "«Саҳарӣ бихӯред, зеро дар саҳарӣ баракат аст».", "rm_sahur_ref": "Бухорӣ 1923, Муслим 1095", "rm_khatm": "Дар ин моҳ тамоми Қуръонро хатм кунед: тақрибан {n} саҳифа дар як рӯз", "rm_last10": "Даҳ шаби охир: Шаби Қадрро дар шабҳои тоқ ҷӯед (Бухорӣ 2017).", "rm_fitr": "Закоти фитр пеш аз намози ид дода мешавад (Бухорӣ 1503).", "rm_fitr_btn": "Касеро барои кӯмак ёфтан", "rm_fast": "Имрӯз рӯза доштам", "rm_note": "Санаҳои оғоз аз рӯи тақвими Уммул-Қуро мебошанд ва метавонанд аз рӯъяти маҳаллии моҳ як рӯз фарқ кунанд.", "ics_h": "Хотиррасонҳо дар телефон", "ics_body": "Хотиррасонҳоро ба тақвими телефон илова кунед — онҳо ҳатто ҳангоми баста будани сайт садо медиҳанд. Бе ҳисоб, ба мо чизе фиристода намешавад.", "ics_week": "Ҳар ҳафта: ҷумъа, душанбе ва панҷшанбе", "ics_pray": "Вақти намоз барои 30 рӯз (+ «Намозро хондед?»)", "ics_hawl": "Соли закоти ман", "ics_need_loc": "Аввал вақти намозро барои макони худ нишон диҳед.", "ics_fri": "Ҷумъа: бар Пайғамбар ﷺ салавот фиристед, сураи Каҳфро хонед, дар соати охир пеш аз Шом дуо кунед", "ics_monthu": "Имрӯз амалҳо арза мешаванд — бо касе, ки бо ӯ гап намезанед, оштӣ кунед", "ics_time": "Вақти {p}", "ics_ask": "Намози {p}-ро хондед? Пас аз 1 соат {p2}", "ics_hawl_t": "Соли закоти ман пурра шуд — закотро ҳисоб кунед", "sd_h": "Садақаи имрӯз", "sd_body": "Дар бисёр кишварҳо одамон мунтазири хайрхоҳанд. Фондҳо ва донорҳо ҳар дархостро худашон месанҷанд ва бевосита кӯмак мекунанд — пул аз мо намегузарад.", "sd_btn": "Хайрхоҳ шудан", "sd_demo": "Чӣ тавр кор мекунад", "tools_h": "Абзорҳо", "hijri_note": "Санаи ҳиҷрӣ аз рӯи тақвими Уммул-Қуро."}, "ar": {"nav_back": "← الموقع الرئيسي", "aria_language": "اختيار اللغة", "aria_theme": "تبديل المظهر", "footer_privacy": "سياسة الخصوصية", "footer_terms": "شروط الاستخدام", "doc_title": "اليوم — AM Network", "h1": "اليوم", "salam": "السلام عليكم", "loc_btn": "اعرض مواقيت الصلاة لمكاني", "loc_note": "يبقى موقعك على هذا الجهاز فقط.", "loc_err": "تعذّر تحديد موقعك. افتح «مواقيت الصلاة» لإدخاله يدويًا.", "open_pt": "كل مواقيت الصلاة والإعدادات", "now": "الآن", "until": "حتى {p}", "tomorrow": "غدًا", "p_fajr": "الفجر", "p_sunrise": "الشروق", "p_dhuhr": "الظهر", "p_asr": "العصر", "p_maghrib": "المغرب", "p_isha": "العشاء", "tracker_h": "صلواتي اليوم", "tracker_done": "صُلّيت {n} من 5", "tap_hint": "اضغط على الصلاة بعد أن تصلّيها.", "ask_h": "هل صلّيت {p}؟", "ask_body": "يبدأ وقت {p2} بعد {m} دقيقة.", "ask_yes": "نعم، صلّيت", "ask_later": "ذكّرني لاحقًا", "ask_hadith": "«أول ما يحاسب به العبد يوم القيامة الصلاة».", "ask_ref": "الترمذي 413، أبو داود 864", "miss_h": "فاتتك {p}؟", "miss_body": "اقضِها حين تتذكّرها — لم يفت الأوان.", "miss_hadith": "«من نسي صلاة فليصلّها إذا ذكرها، لا كفارة لها إلا ذلك».", "miss_ref": "البخاري 597، مسلم 684", "miss_add": "أضِفها إلى قائمة القضاء", "mk_h": "أوقات النهي عن الصلاة", "mk_now": "الآن وقت نهي — حتى {t}", "mk_next": "التالي: {name} · {from}–{to}", "mk_rise": "عند الشروق", "mk_zenith": "عند الزوال", "mk_set": "قبل الغروب", "mk_hadith": "عن عقبة بن عامر: «ثلاث ساعات كان رسول الله ﷺ ينهانا أن نصلي فيهن…: حين تطلع الشمس بازغة حتى ترتفع، وحين يقوم قائم الظهيرة حتى تميل الشمس، وحين تضيّف الشمس للغروب حتى تغرب».", "mk_ref": "مسلم 831", "mk_note": "الأوقات المعروضة تقريبية. اختلف العلماء في التفاصيل وفي الصلوات التي يشملها النهي — إن لم تكن متأكدًا فاسأل عالمًا تثق به.", "dz_h": "ذكر اليوم", "dz_goal": "الهدف: {n}", "dz_done": "تمّ — تقبّل الله", "dz_tap": "اضغط للعدّ", "dz_reset": "إعادة", "dz1_tr": "أُنزّه الله وأحمده.", "dz1_v": "«من قال: سبحان الله وبحمده، في يوم مائة مرة، حُطّت خطاياه وإن كانت مثل زبد البحر».", "dz1_ref": "البخاري 6405، مسلم 2691", "dz2_tr": "لا معبود بحق إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.", "dz2_v": "من قالها في يوم مائة مرة كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزًا من الشيطان يومه ذلك حتى يمسي.", "dz2_ref": "البخاري 3293، مسلم 2691", "dz3_tr": "أطلب من الله المغفرة وأتوب إليه.", "dz3_v": "قال النبي ﷺ: «والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة».", "dz3_ref": "البخاري 6307", "dz4_tr": "اللهم صلِّ على محمد وعلى آل محمد.", "dz4_v": "«من صلى عليّ واحدة صلى الله عليه عشرًا».", "dz4_ref": "مسلم 408", "wk_mon_h": "الاثنين: تُعرض الأعمال", "wk_thu_h": "الخميس: تُعرض الأعمال", "wk_tomorrow_mon": "غدًا الاثنين — تُعرض الأعمال", "wk_tomorrow_thu": "غدًا الخميس — تُعرض الأعمال", "wk_forgive": "«تُفتح أبواب الجنة يوم الاثنين ويوم الخميس، فيُغفر لكل عبد لا يشرك بالله شيئًا، إلا رجلًا كانت بينه وبين أخيه شحناء، فيقال: أنظروا هذين حتى يصطلحا».", "wk_forgive_ref": "مسلم 2565", "wk_forgive_do": "هل هناك من تخاصمه ولا تكلّمه؟ بادر بالتواصل معه اليوم.", "wk_fast": "«تُعرض الأعمال يوم الاثنين والخميس، فأحب أن يُعرض عملي وأنا صائم».", "wk_fast_ref": "الترمذي 747", "fr_h": "الجمعة", "fr_eve_h": "الليلة تبدأ الجمعة", "fr_salawat": "«إن من أفضل أيامكم يوم الجمعة… فأكثروا عليّ من الصلاة فيه، فإن صلاتكم معروضة عليّ».", "fr_salawat_ref": "أبو داود 1047", "fr_kahf": "قراءة سورة الكهف يوم الجمعة — «أضاء له من النور ما بين الجمعتين».", "fr_kahf_ref": "الحاكم؛ وصحّحه عدد من العلماء", "fr_kahf_btn": "افتح القرآن", "fr_hour": "«إن في الجمعة لساعة لا يوافقها عبد مسلم يسأل الله خيرًا إلا أعطاه إياه».", "fr_hour_ref": "البخاري 935، مسلم 852", "fr_hour_ops": "للعلماء قولان رئيسيان: من جلوس الإمام إلى أن تُقضى الصلاة (مسلم 853)، أو آخر ساعة بعد العصر (أبو داود 1048).", "fr_hour_now": "الآن آخر ساعة قبل المغرب — وهي أحد الأقوال في ساعة الإجابة. ادعُ الله.", "wd_h": "الأيام البيض: 13 و14 و15", "wd_body": "عن أبي ذر: «إذا صمت من الشهر ثلاثة أيام فصم ثلاث عشرة وأربع عشرة وخمس عشرة».", "wd_ref": "الترمذي 761، النسائي 2424", "wd_today": "اليوم هو {d} من الشهر الهجري.", "qd_h": "قضاء الصلوات الفائتة", "qd_note": "أنت وحدك تعلم كم فاتك. احسبها بصدق، وضع هدفًا يوميًا صغيرًا، والله يرى سعيك.", "qd_total": "المتبقي للقضاء: {n}", "qd_today": "قُضي اليوم: {n}", "qd_goal": "الهدف اليومي", "qd_done": "صلّيت واحدة", "hw_h": "حول زكاتي", "hw_body": "تجب الزكاة إذا حال حول قمري كامل على مال بلغ النصاب. حدّد يوم بداية حولك وسنعدّ لك الأيام المتبقية.", "hw_set": "بداية حول زكاتي", "hw_save": "حفظ", "hw_left": "{n} يومًا حتى موعد زكاتك", "hw_due": "اكتمل حول زكاتك — حان وقت حساب زكاتك.", "hw_calc": "افتح حاسبة الزكاة", "hw_lunar": "يُحسب بالسنة الهجرية (القمرية).", "rm_h": "رمضان", "rm_until": "{n} يومًا حتى رمضان (المتوقع {d})", "rm_day": "رمضان · اليوم {n}", "rm_suhoor": "ينتهي السحور عند الفجر {t}", "rm_iftar": "الإفطار عند المغرب {t}", "rm_sahur_h": "«تسحّروا فإن في السحور بركة».", "rm_sahur_ref": "البخاري 1923، مسلم 1095", "rm_khatm": "اختم القرآن كاملًا هذا الشهر: نحو {n} صفحة يوميًا", "rm_last10": "العشر الأواخر: التمسوا ليلة القدر في الليالي الوترية (البخاري 2017).", "rm_fitr": "تُخرج زكاة الفطر قبل صلاة العيد (البخاري 1503).", "rm_fitr_btn": "ابحث عمّن تساعده", "rm_fast": "صمت اليوم", "rm_note": "مواعيد البدء وفق تقويم أم القرى، وقد تختلف بيوم عن رؤية الهلال في بلدك.", "ics_h": "تذكيرات على هاتفك", "ics_body": "أضف التذكيرات إلى تقويم هاتفك — تعمل حتى والموقع مغلق. بلا حساب، ولا يُرسل إلينا شيء.", "ics_week": "أسبوعيًا: الجمعة والاثنين والخميس", "ics_pray": "مواقيت الصلاة لمدة 30 يومًا (+ «هل صلّيت؟»)", "ics_hawl": "حول زكاتي", "ics_need_loc": "اعرض أولًا مواقيت الصلاة لمكانك.", "ics_fri": "الجمعة: أكثِر من الصلاة على النبي ﷺ، واقرأ سورة الكهف، وادعُ في آخر ساعة قبل المغرب", "ics_monthu": "اليوم تُعرض الأعمال — صالِح من تخاصمه", "ics_time": "حان وقت {p}", "ics_ask": "هل صلّيت {p}؟ يبدأ وقت {p2} بعد ساعة", "ics_hawl_t": "اكتمل حول زكاتي — احسب الزكاة", "sd_h": "صدقة اليوم", "sd_body": "في بلدان كثيرة ينتظر الناس من يعطيهم. تتحقق الجمعيات والمتبرعون من كل طلب بأنفسهم ويساعدون مباشرة — ولا يمر المال عبرنا.", "sd_btn": "كن معطيًا", "sd_demo": "تعرّف على طريقة العمل", "tools_h": "الأدوات", "hijri_note": "التاريخ الهجري وفق تقويم أم القرى."}, "id": {"nav_back": "← Situs utama", "aria_language": "Pilih bahasa", "aria_theme": "Ganti tema", "footer_privacy": "Kebijakan Privasi", "footer_terms": "Ketentuan Layanan", "doc_title": "Hari Ini — AM Network", "h1": "Hari Ini", "salam": "Assalamu'alaikum", "loc_btn": "Tampilkan waktu salat untuk lokasi saya", "loc_note": "Lokasi Anda hanya tersimpan di perangkat ini.", "loc_err": "Lokasi Anda tidak dapat ditemukan. Buka Waktu Salat untuk memasukkannya secara manual.", "open_pt": "Semua waktu salat & pengaturan", "now": "Sekarang", "until": "sampai {p}", "tomorrow": "besok", "p_fajr": "Subuh", "p_sunrise": "Terbit", "p_dhuhr": "Zuhur", "p_asr": "Asar", "p_maghrib": "Maghrib", "p_isha": "Isya", "tracker_h": "Salat saya hari ini", "tracker_done": "{n} dari 5 sudah dikerjakan", "tap_hint": "Ketuk salat setelah Anda mengerjakannya.", "ask_h": "Sudah salat {p}?", "ask_body": "{p2} masuk dalam {m} menit.", "ask_yes": "Ya, sudah", "ask_later": "Ingatkan nanti", "ask_hadith": "“Perkara pertama yang akan dihisab dari seorang hamba pada hari Kiamat adalah salat.”", "ask_ref": "at-Tirmidzi 413, Abu Dawud 864", "miss_h": "Terlewat {p}?", "miss_body": "Qadha-lah segera setelah Anda ingat — belum terlambat.", "miss_hadith": "“Barang siapa lupa suatu salat, hendaklah ia mengerjakannya ketika ia ingat; tidak ada kafarat baginya kecuali itu.”", "miss_ref": "al-Bukhari 597, Muslim 684", "miss_add": "Tambahkan ke daftar qadha", "mk_h": "Waktu yang dilarang untuk salat", "mk_now": "Sekarang: waktu terlarang — sampai {t}", "mk_next": "Berikutnya: {name} · {from}–{to}", "mk_rise": "saat matahari terbit", "mk_zenith": "saat matahari di tengah langit", "mk_set": "menjelang terbenam", "mk_hadith": "ʿUqbah bin ʿAmir: Nabi ﷺ melarang kami salat pada tiga waktu — ketika matahari terbit hingga meninggi, ketika matahari tepat di puncaknya hingga tergelincir, dan ketika matahari condong untuk terbenam hingga terbenam.", "mk_ref": "Muslim 831", "mk_note": "Waktu yang ditampilkan adalah perkiraan. Para ulama berbeda pendapat tentang rinciannya dan salat apa saja yang tercakup — jika ragu, tanyakan kepada ulama yang Anda percayai.", "dz_h": "Zikir hari ini", "dz_goal": "Target: {n}", "dz_done": "Selesai — semoga Allah menerimanya", "dz_tap": "Ketuk untuk menghitung", "dz_reset": "Ulangi", "dz1_tr": "Mahasuci Allah dan segala puji bagi-Nya.", "dz1_v": "“Barang siapa mengucapkannya seratus kali dalam sehari, dosa-dosanya dihapus walaupun sebanyak buih di lautan.”", "dz1_ref": "al-Bukhari 6405, Muslim 2691", "dz2_tr": "Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan milik-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu.", "dz2_v": "Diucapkan seratus kali dalam sehari: seperti memerdekakan sepuluh budak, ditulis seratus kebaikan, dihapus seratus keburukan, dan menjadi pelindung dari setan hingga sore.", "dz2_ref": "al-Bukhari 3293, Muslim 2691", "dz3_tr": "Aku memohon ampun kepada Allah dan bertobat kepada-Nya.", "dz3_v": "Nabi ﷺ: “Demi Allah, sungguh aku memohon ampun kepada Allah dan bertobat kepada-Nya lebih dari tujuh puluh kali dalam sehari.”", "dz3_ref": "al-Bukhari 6307", "dz4_tr": "Ya Allah, limpahkanlah selawat kepada Muhammad dan keluarga Muhammad.", "dz4_v": "“Barang siapa berselawat kepadaku sekali, Allah berselawat kepadanya sepuluh kali.”", "dz4_ref": "Muslim 408", "wk_mon_h": "Senin: amal-amal diperlihatkan", "wk_thu_h": "Kamis: amal-amal diperlihatkan", "wk_tomorrow_mon": "Besok Senin — amal-amal diperlihatkan", "wk_tomorrow_thu": "Besok Kamis — amal-amal diperlihatkan", "wk_forgive": "“Pintu-pintu surga dibuka pada hari Senin dan Kamis, lalu diampuni setiap hamba yang tidak menyekutukan Allah dengan sesuatu pun — kecuali seseorang yang antara dia dan saudaranya ada permusuhan. Dikatakan: tangguhkan kedua orang ini sampai mereka berdamai.”", "wk_forgive_ref": "Muslim 2565", "wk_forgive_do": "Adakah seseorang yang tidak Anda ajak bicara? Hubungi dia hari ini.", "wk_fast": "“Amal-amal diperlihatkan pada hari Senin dan Kamis, dan aku suka amalku diperlihatkan ketika aku sedang berpuasa.”", "wk_fast_ref": "at-Tirmidzi 747", "fr_h": "Jumat", "fr_eve_h": "Malam ini masuk hari Jumat", "fr_salawat": "“Di antara hari-hari kalian yang paling utama adalah hari Jumat… maka perbanyaklah selawat kepadaku pada hari itu, karena selawat kalian diperlihatkan kepadaku.”", "fr_salawat_ref": "Abu Dawud 1047", "fr_kahf": "Membaca Surah al-Kahfi pada hari Jumat — “cahaya akan menyinarinya di antara dua Jumat.”", "fr_kahf_ref": "al-Hakim; dinilai sahih oleh sejumlah ulama", "fr_kahf_btn": "Buka Al-Qur'an", "fr_hour": "“Pada hari Jumat ada satu waktu yang tidaklah seorang Muslim memohon kebaikan kepada Allah di dalamnya kecuali Dia memberikannya.”", "fr_hour_ref": "al-Bukhari 935, Muslim 852", "fr_hour_ops": "Para ulama memiliki dua pendapat utama: sejak imam duduk hingga salat selesai (Muslim 853), atau satu jam terakhir setelah Asar (Abu Dawud 1048).", "fr_hour_now": "Sekarang satu jam terakhir sebelum Maghrib — salah satu pendapat tentang waktu terkabulnya doa. Berdoalah.", "wd_h": "Hari-hari putih: 13, 14, 15", "wd_body": "Abu Dzar: “Jika engkau berpuasa beberapa hari dalam sebulan, berpuasalah pada tanggal 13, 14, dan 15.”", "wd_ref": "at-Tirmidzi 761, an-Nasa'i 2424", "wd_today": "Hari ini tanggal {d} bulan Hijriah.", "qd_h": "Qadha salat yang terlewat", "qd_note": "Hanya Anda yang tahu berapa yang terlewat. Hitunglah dengan jujur, tetapkan target harian yang kecil, dan Allah melihat usaha Anda.", "qd_total": "Sisa qadha: {n}", "qd_today": "Diqadha hari ini: {n}", "qd_goal": "Target harian", "qd_done": "Satu sudah dikerjakan", "hw_h": "Tahun zakat saya (haul)", "hw_body": "Zakat wajib setelah harta yang mencapai nisab melewati satu tahun qamariah penuh. Tentukan hari awal tahun Anda dan kami akan menghitung mundur.", "hw_set": "Awal tahun zakat saya", "hw_save": "Simpan", "hw_left": "{n} hari lagi zakat Anda jatuh tempo", "hw_due": "Tahun zakat Anda telah genap — saatnya menghitung zakat.", "hw_calc": "Buka kalkulator zakat", "hw_lunar": "Dihitung dengan tahun Hijriah (qamariah).", "rm_h": "Ramadan", "rm_until": "{n} hari lagi menuju Ramadan (perkiraan {d})", "rm_day": "Ramadan · hari ke-{n}", "rm_suhoor": "Sahur berakhir saat Subuh {t}", "rm_iftar": "Berbuka saat Maghrib {t}", "rm_sahur_h": "“Bersahurlah, karena dalam sahur terdapat berkah.”", "rm_sahur_ref": "al-Bukhari 1923, Muslim 1095", "rm_khatm": "Khatamkan Al-Qur'an bulan ini: sekitar {n} halaman sehari", "rm_last10": "Sepuluh malam terakhir: carilah Lailatul Qadar pada malam-malam ganjil (al-Bukhari 2017).", "rm_fitr": "Zakat fitrah dibayarkan sebelum salat Id (al-Bukhari 1503).", "rm_fitr_btn": "Cari orang untuk dibantu", "rm_fast": "Berpuasa hari ini", "rm_note": "Tanggal awal mengikuti kalender Umm al-Qura dan bisa berbeda sehari dari rukyat hilal setempat.", "ics_h": "Pengingat di ponsel Anda", "ics_body": "Tambahkan pengingat ke kalender ponsel Anda — tetap berbunyi meski situs ini ditutup. Tanpa akun, tidak ada yang dikirim kepada kami.", "ics_week": "Mingguan: Jumat, Senin & Kamis", "ics_pray": "Waktu salat untuk 30 hari (+ “Sudah salat?”)", "ics_hawl": "Tahun zakat saya", "ics_need_loc": "Tampilkan dulu waktu salat untuk lokasi Anda.", "ics_fri": "Jumat: perbanyak selawat kepada Nabi ﷺ, baca al-Kahfi, berdoa di satu jam terakhir sebelum Maghrib", "ics_monthu": "Hari ini amal-amal diperlihatkan — berdamailah dengan orang yang tidak Anda ajak bicara", "ics_time": "Waktunya {p}", "ics_ask": "Sudah salat {p}? {p2} masuk dalam 1 jam", "ics_hawl_t": "Tahun zakat saya telah genap — hitung zakat", "sd_h": "Sedekah hari ini", "sd_body": "Orang-orang di banyak negara menunggu pemberi. Lembaga amal dan donatur memeriksa sendiri setiap permohonan dan membantu secara langsung — uang tidak pernah melewati kami.", "sd_btn": "Jadi pemberi", "sd_demo": "Lihat cara kerjanya", "tools_h": "Alat", "hijri_note": "Tanggal Hijriah menurut kalender Umm al-Qura."}, "tr": {"nav_back": "← Ana site", "aria_language": "Dil seçin", "aria_theme": "Temayı değiştir", "footer_privacy": "Gizlilik Politikası", "footer_terms": "Kullanım Koşulları", "doc_title": "Bugün — AM Network", "h1": "Bugün", "salam": "Esselâmü aleyküm", "loc_btn": "Bulunduğum yerin namaz vakitlerini göster", "loc_note": "Konumunuz yalnızca bu cihazda kalır.", "loc_err": "Konumunuz alınamadı. Elle girmek için Namaz Vakitleri sayfasını açın.", "open_pt": "Tüm namaz vakitleri ve ayarlar", "now": "Şimdi", "until": "{p} vaktine kadar", "tomorrow": "yarın", "p_fajr": "Sabah", "p_sunrise": "Güneş", "p_dhuhr": "Öğle", "p_asr": "İkindi", "p_maghrib": "Akşam", "p_isha": "Yatsı", "tracker_h": "Bugünkü namazlarım", "tracker_done": "5 vakitten {n} kılındı", "tap_hint": "Kıldığınız namaza dokunun.", "ask_h": "{p} namazını kıldınız mı?", "ask_body": "{p2} vaktine {m} dk kaldı.", "ask_yes": "Evet, kıldım", "ask_later": "Sonra hatırlat", "ask_hadith": "“Kıyamet günü kulun ilk hesaba çekileceği şey namazdır.”", "ask_ref": "Tirmizî 413, Ebû Dâvûd 864", "miss_h": "{p} namazını kaçırdınız mı?", "miss_body": "Hatırlar hatırlamaz kaza edin — geç değil.", "miss_hadith": "“Kim bir namazı unutursa, hatırladığında onu kılsın; onun bundan başka keffâreti yoktur.”", "miss_ref": "Buhârî 597, Müslim 684", "miss_add": "Kaza listeme ekle", "mk_h": "Namaz kılmanın mekruh olduğu vakitler", "mk_now": "Şimdi mekruh vakit — {t} saatine kadar", "mk_next": "Sıradaki: {name} · {from}–{to}", "mk_rise": "güneş doğarken", "mk_zenith": "güneş tepedeyken", "mk_set": "güneş batmadan önce", "mk_hadith": "Ukbe b. Âmir: Peygamber ﷺ bizi üç vakitte namaz kılmaktan nehyederdi — güneş doğarken yükselinceye kadar, tam tepede durduğunda batıya kayıncaya kadar ve batmaya yöneldiğinde batıncaya kadar.", "mk_ref": "Müslim 831", "mk_note": "Gösterilen vakitler yaklaşıktır. Âlimler ayrıntılarda ve bunun hangi namazları kapsadığında farklı görüşlere sahiptir — emin değilseniz güvendiğiniz bir âlime danışın.", "dz_h": "Günün zikri", "dz_goal": "Hedef: {n}", "dz_done": "Tamam — Allah kabul etsin", "dz_tap": "Saymak için dokunun", "dz_reset": "Sıfırla", "dz1_tr": "Allah'ı hamd ile tesbih ederim.", "dz1_v": "“Kim bunu günde yüz kere söylerse, deniz köpüğü kadar olsa bile günahları silinir.”", "dz1_ref": "Buhârî 6405, Müslim 2691", "dz2_tr": "Allah'tan başka ilah yoktur, O tektir, ortağı yoktur; mülk O'nundur, hamd O'nadır ve O her şeye kadirdir.", "dz2_v": "Günde yüz kere söylenirse: on köle azat etmek gibidir, yüz iyilik yazılır, yüz günah silinir ve akşama kadar şeytana karşı korunma olur.", "dz2_ref": "Buhârî 3293, Müslim 2691", "dz3_tr": "Allah'tan bağışlanma diler ve O'na tövbe ederim.", "dz3_v": "Peygamber ﷺ: “Allah'a yemin ederim ki ben günde yetmiş defadan fazla Allah'tan bağışlanma diler ve O'na tövbe ederim.”", "dz3_ref": "Buhârî 6307", "dz4_tr": "Allah'ım, Muhammed'e ve Muhammed'in ailesine salât et.", "dz4_v": "“Kim bana bir kere salavat getirirse, Allah da ona on kere salât eder.”", "dz4_ref": "Müslim 408", "wk_mon_h": "Pazartesi: ameller arz edilir", "wk_thu_h": "Perşembe: ameller arz edilir", "wk_tomorrow_mon": "Yarın Pazartesi — ameller arz edilir", "wk_tomorrow_thu": "Yarın Perşembe — ameller arz edilir", "wk_forgive": "“Cennetin kapıları Pazartesi ve Perşembe günleri açılır ve Allah'a hiçbir şeyi ortak koşmayan her kul bağışlanır — kardeşiyle arasında düşmanlık bulunan kişi hariç. Denir ki: bu ikisini barışıncaya kadar bekletin.”", "wk_forgive_ref": "Müslim 2565", "wk_forgive_do": "Küs olduğunuz biri var mı? Bugün ona ulaşın.", "wk_fast": "“Ameller Pazartesi ve Perşembe günleri arz edilir; ben de amelimin oruçluyken arz edilmesini severim.”", "wk_fast_ref": "Tirmizî 747", "fr_h": "Cuma", "fr_eve_h": "Bu gece Cuma başlıyor", "fr_salawat": "“Günlerinizin en faziletlilerinden biri Cuma günüdür… o gün bana çokça salavat getirin, çünkü salavatınız bana arz edilir.”", "fr_salawat_ref": "Ebû Dâvûd 1047", "fr_kahf": "Cuma günü Kehf sûresini okumak — “iki Cuma arasında onun için bir nur parlar.”", "fr_kahf_ref": "Hâkim; birçok âlim sahih kabul etmiştir", "fr_kahf_btn": "Kur'an'ı aç", "fr_hour": "“Cuma gününde bir saat vardır ki, hiçbir Müslüman kul o saatte Allah'tan bir hayır istemez ki Allah onu ona vermesin.”", "fr_hour_ref": "Buhârî 935, Müslim 852", "fr_hour_ops": "Âlimlerin iki temel görüşü vardır: imamın oturmasından namazın bitimine kadar (Müslim 853) ya da ikindiden sonraki son saat (Ebû Dâvûd 1048).", "fr_hour_now": "Şu an akşamdan önceki son saat — duaların kabul olduğu saatle ilgili görüşlerden biri. Dua edin.", "wd_h": "Eyyâm-ı bîz: 13, 14, 15", "wd_body": "Ebû Zer: “Ayın bazı günlerinde oruç tutacaksan 13, 14 ve 15'inde tut.”", "wd_ref": "Tirmizî 761, Nesâî 2424", "wd_today": "Bugün hicrî ayın {d}. günü.", "qd_h": "Kaza namazları", "qd_note": "Kaç vakit kaçırdığınızı yalnızca siz bilirsiniz. Dürüstçe sayın, küçük bir günlük hedef koyun; Allah gayreti görür.", "qd_total": "Kalan kaza: {n}", "qd_today": "Bugün kaza edilen: {n}", "qd_goal": "Günlük hedef", "qd_done": "Bir tane kıldım", "hw_h": "Zekât yılım (havl)", "hw_body": "Nisaba ulaşan mal üzerinden tam bir kamerî yıl geçince zekât farz olur. Yılınızın başladığı günü girin, geri sayımı biz yapalım.", "hw_set": "Zekât yılımın başlangıcı", "hw_save": "Kaydet", "hw_left": "Zekâtınızın vaktine {n} gün kaldı", "hw_due": "Zekât yılınız doldu — zekâtınızı hesaplama zamanı.", "hw_calc": "Zekât hesaplayıcıyı aç", "hw_lunar": "Hicrî (kamerî) yıla göre sayılır.", "rm_h": "Ramazan", "rm_until": "Ramazan'a {n} gün (beklenen {d})", "rm_day": "Ramazan · {n}. gün", "rm_suhoor": "Sahur sabah vaktinde biter {t}", "rm_iftar": "İftar akşam vaktinde {t}", "rm_sahur_h": "“Sahur yapın, çünkü sahurda bereket vardır.”", "rm_sahur_ref": "Buhârî 1923, Müslim 1095", "rm_khatm": "Bu ay Kur'an'ı hatmedin: günde yaklaşık {n} sayfa", "rm_last10": "Son on gece: Kadir Gecesi'ni tek gecelerde arayın (Buhârî 2017).", "rm_fitr": "Fıtır sadakası bayram namazından önce verilir (Buhârî 1503).", "rm_fitr_btn": "Yardım edecek birini bul", "rm_fast": "Bugün oruç tuttum", "rm_note": "Başlangıç tarihleri Ümmü'l-Kurâ takvimine göredir ve yerel hilal gözleminden bir gün farklı olabilir.", "ics_h": "Telefonunuzda hatırlatıcılar", "ics_body": "Hatırlatıcıları telefonunuzun takvimine ekleyin — site kapalıyken de çalar. Hesap yok, bize hiçbir şey gönderilmez.", "ics_week": "Haftalık: Cuma, Pazartesi ve Perşembe", "ics_pray": "30 günlük namaz vakitleri (+ “Namazı kıldınız mı?”)", "ics_hawl": "Zekât yılım", "ics_need_loc": "Önce bulunduğunuz yerin namaz vakitlerini gösterin.", "ics_fri": "Cuma: Peygamber ﷺ'e salavat getirin, Kehf sûresini okuyun, akşamdan önceki son saatte dua edin", "ics_monthu": "Bugün ameller arz edilir — küs olduğunuz kişiyle barışın", "ics_time": "{p} vakti", "ics_ask": "{p} namazını kıldınız mı? {p2} vaktine 1 saat var", "ics_hawl_t": "Zekât yılım doldu — zekâtı hesapla", "sd_h": "Bugünün sadakası", "sd_body": "Birçok ülkede insanlar bir bağışçı bekliyor. Vakıflar ve bağışçılar her başvuruyu kendileri inceler ve doğrudan yardım eder — para hiçbir zaman bizden geçmez.", "sd_btn": "Bağışçı ol", "sd_demo": "Nasıl çalıştığını gör", "tools_h": "Araçlar", "hijri_note": "Hicrî tarih Ümmü'l-Kurâ takvimine göredir."}, "zh": {"nav_back": "← 主站", "aria_language": "选择语言", "aria_theme": "切换主题", "footer_privacy": "隐私政策", "footer_terms": "服务条款", "doc_title": "今日 — AM Network", "h1": "今日", "salam": "色兰（愿你平安）", "loc_btn": "显示我所在地的礼拜时间", "loc_note": "您的位置只保存在本设备上。", "loc_err": "无法获取您的位置。请打开“礼拜时间”页面手动输入。", "open_pt": "全部礼拜时间与设置", "now": "现在", "until": "至{p}", "tomorrow": "明天", "p_fajr": "晨礼", "p_sunrise": "日出", "p_dhuhr": "晌礼", "p_asr": "晡礼", "p_maghrib": "昏礼", "p_isha": "宵礼", "tracker_h": "我今天的礼拜", "tracker_done": "已礼 {n}/5", "tap_hint": "礼完一番拜后点按它。", "ask_h": "您礼过{p}了吗？", "ask_body": "{m} 分钟后进入{p2}时间。", "ask_yes": "是的，礼过了", "ask_later": "稍后提醒我", "ask_hadith": "“复生日仆人首先被清算的是礼拜。”", "ask_ref": "提尔密济 413，艾布·达伍德 864", "miss_h": "错过了{p}？", "miss_body": "一想起来就补礼——还不算晚。", "miss_hadith": "“谁忘了一番礼拜，就让他在想起时礼它；除此之外没有别的罚赎。”", "miss_ref": "布哈里 597，穆斯林 684", "miss_add": "加入我的补礼清单", "mk_h": "不宜礼拜的时间", "mk_now": "现在：不宜礼拜的时间——至 {t}", "mk_next": "下一个：{name} · {from}–{to}", "mk_rise": "日出时", "mk_zenith": "日当正午时", "mk_set": "日落前", "mk_hadith": "欧格白·本·阿米尔说：先知ﷺ禁止我们在三个时间礼拜——太阳升起时，直到它升高；太阳正当头顶时，直到它偏西；太阳偏向落山时，直到它落下。", "mk_ref": "穆斯林 831", "mk_note": "所示时间为近似值。学者们在细节以及涉及哪些礼拜上看法不一——如不确定，请请教您信任的学者。", "dz_h": "今日记念", "dz_goal": "目标：{n}", "dz_done": "完成——愿安拉接受", "dz_tap": "点按计数", "dz_reset": "重置", "dz1_tr": "赞安拉超绝，并赞美祂。", "dz1_v": "“谁一天念它一百遍，他的罪过就被抹去，即使多如海上的泡沫。”", "dz1_ref": "布哈里 6405，穆斯林 2691", "dz2_tr": "除安拉外，绝无应受崇拜的，祂独一无偶；国权归祂，赞颂归祂，祂对万事是全能的。", "dz2_v": "一天念一百遍：如同释放十个奴隶，记下一百件善功，抹去一百件罪过，并且直到傍晚都受到保护免遭恶魔侵害。", "dz2_ref": "布哈里 3293，穆斯林 2691", "dz3_tr": "我向安拉求饶恕，并向祂悔过。", "dz3_v": "先知ﷺ说：“以安拉发誓，我每天向安拉求饶恕并向祂悔过七十多次。”", "dz3_ref": "布哈里 6307", "dz4_tr": "主啊，求祢赐福穆罕默德和穆罕默德的家属。", "dz4_v": "“谁为我祝福一次，安拉就赐福他十次。”", "dz4_ref": "穆斯林 408", "wk_mon_h": "星期一：功修被呈报", "wk_thu_h": "星期四：功修被呈报", "wk_tomorrow_mon": "明天是星期一——功修被呈报", "wk_tomorrow_thu": "明天是星期四——功修被呈报", "wk_forgive": "“乐园之门在星期一和星期四打开，凡不以任何物配安拉的仆人都会得到饶恕——除了与兄弟之间有仇怨的人。有声音说：等待这两人，直到他们和好。”", "wk_forgive_ref": "穆斯林 2565", "wk_forgive_do": "有没有您不再来往的人？今天就主动联系他吧。", "wk_fast": "“功修在星期一和星期四被呈报，我喜欢在我封斋时我的功修被呈报。”", "wk_fast_ref": "提尔密济 747", "fr_h": "主麻——星期五", "fr_eve_h": "今晚进入主麻日", "fr_salawat": "“你们最优越的日子之一是主麻日……所以在这一天多为我祝福，因为你们的祝福会呈报给我。”", "fr_salawat_ref": "艾布·达伍德 1047", "fr_kahf": "在主麻日诵读《山洞章》——“在两个主麻之间，光明将为他照耀。”", "fr_kahf_ref": "哈基姆；多位学者判定为可靠", "fr_kahf_btn": "打开《古兰经》", "fr_hour": "“主麻日有一个时辰，任何穆斯林在其中向安拉祈求善事，祂必赐予他。”", "fr_hour_ref": "布哈里 935，穆斯林 852", "fr_hour_ops": "学者们主要有两种观点：从伊玛目坐下直到礼拜结束（穆斯林 853），或晡礼之后的最后一个时辰（艾布·达伍德 1048）。", "fr_hour_now": "现在是昏礼前的最后一个时辰——关于应答祈祷时辰的观点之一。请做杜阿。", "wd_h": "白日：13、14、15日", "wd_body": "艾布·赞尔：“如果你在一个月中封几天斋，就封13日、14日和15日。”", "wd_ref": "提尔密济 761，奈萨仪 2424", "wd_today": "今天是伊斯兰历本月第 {d} 日。", "qd_h": "补礼错过的礼拜", "qd_note": "错过了多少，只有您自己知道。如实计算，定一个小小的每日目标——安拉看见您的努力。", "qd_total": "待补：{n}", "qd_today": "今天已补：{n}", "qd_goal": "每日目标", "qd_done": "补了一番", "hw_h": "我的天课年（满年）", "hw_body": "财产达到起征点并满一个完整的太阴年后，天课即成为应缴。设定您的天课年开始的日子，我们为您倒计时。", "hw_set": "我的天课年开始日", "hw_save": "保存", "hw_left": "距天课到期还有 {n} 天", "hw_due": "您的天课年已满——该计算天课了。", "hw_calc": "打开天课计算器", "hw_lunar": "按伊斯兰历（太阴）年计算。", "rm_h": "斋月", "rm_until": "距斋月还有 {n} 天（预计 {d}）", "rm_day": "斋月 · 第 {n} 天", "rm_suhoor": "封斋饭在晨礼时结束 {t}", "rm_iftar": "昏礼开斋 {t}", "rm_sahur_h": "“你们吃封斋饭吧，因为封斋饭里有吉庆。”", "rm_sahur_ref": "布哈里 1923，穆斯林 1095", "rm_khatm": "本月通读全部《古兰经》：每天约 {n} 页", "rm_last10": "最后十夜：在单数夜寻求盖德尔夜（布哈里 2017）。", "rm_fitr": "开斋捐在会礼之前交付（布哈里 1503）。", "rm_fitr_btn": "寻找需要帮助的人", "rm_fast": "今天封了斋", "rm_note": "起始日期依据乌姆古拉历，可能与当地见月相差一天。", "ics_h": "手机上的提醒", "ics_body": "把提醒添加到手机日历——即使本网站关闭也会响起。无需账号，不会向我们发送任何内容。", "ics_week": "每周：星期五、星期一和星期四", "ics_pray": "30 天礼拜时间（+“您礼过了吗？”）", "ics_hawl": "我的天课年", "ics_need_loc": "请先显示您所在地的礼拜时间。", "ics_fri": "主麻日：为先知ﷺ祝福，诵读《山洞章》，在昏礼前最后一个时辰做杜阿", "ics_monthu": "今天功修被呈报——与不再来往的人和好吧", "ics_time": "{p}时间到了", "ics_ask": "您礼过{p}了吗？1 小时后进入{p2}", "ics_hawl_t": "我的天课年已满——计算天课", "sd_h": "今日施舍", "sd_body": "许多国家的人们在等待施予者。慈善机构和捐赠者亲自核查每一份申请并直接提供帮助——钱款从不经过我们。", "sd_btn": "成为施予者", "sd_demo": "了解运作方式", "tools_h": "工具", "hijri_note": "伊斯兰历日期依据乌姆古拉历。"}, "ms": {"nav_back": "← Laman utama", "aria_language": "Pilih bahasa", "aria_theme": "Tukar tema", "footer_privacy": "Dasar Privasi", "footer_terms": "Terma Perkhidmatan", "doc_title": "Hari Ini — AM Network", "h1": "Hari Ini", "salam": "Assalamualaikum", "loc_btn": "Tunjukkan waktu solat untuk lokasi saya", "loc_note": "Lokasi anda kekal di peranti ini sahaja.", "loc_err": "Lokasi anda tidak dapat dikesan. Buka Waktu Solat untuk memasukkannya sendiri.", "open_pt": "Semua waktu solat & tetapan", "now": "Sekarang", "until": "hingga {p}", "tomorrow": "esok", "p_fajr": "Subuh", "p_sunrise": "Syuruk", "p_dhuhr": "Zohor", "p_asr": "Asar", "p_maghrib": "Maghrib", "p_isha": "Isyak", "tracker_h": "Solat saya hari ini", "tracker_done": "{n} daripada 5 telah ditunaikan", "tap_hint": "Ketik solat setelah anda menunaikannya.", "ask_h": "Sudah solat {p}?", "ask_body": "{p2} masuk dalam {m} minit.", "ask_yes": "Ya, sudah", "ask_later": "Ingatkan nanti", "ask_hadith": "“Perkara pertama yang akan dihisab daripada seorang hamba pada hari Kiamat ialah solat.”", "ask_ref": "at-Tirmizi 413, Abu Daud 864", "miss_h": "Terlepas {p}?", "miss_body": "Qada sebaik sahaja anda teringat — belum terlambat.", "miss_hadith": "“Sesiapa yang terlupa sesuatu solat, hendaklah dia menunaikannya apabila dia teringat; tiada kafarah baginya melainkan itu.”", "miss_ref": "al-Bukhari 597, Muslim 684", "miss_add": "Tambah ke senarai qada saya", "mk_h": "Waktu yang dilarang bersolat", "mk_now": "Sekarang: waktu larangan — hingga {t}", "mk_next": "Seterusnya: {name} · {from}–{to}", "mk_rise": "ketika matahari terbit", "mk_zenith": "ketika matahari tegak di atas kepala", "mk_set": "sebelum matahari terbenam", "mk_hadith": "ʿUqbah bin ʿAmir: Nabi ﷺ melarang kami bersolat pada tiga waktu — ketika matahari terbit sehingga ia meninggi, ketika ia tegak di tengah langit sehingga ia gelincir, dan ketika ia condong untuk terbenam sehingga ia terbenam.", "mk_ref": "Muslim 831", "mk_note": "Waktu yang ditunjukkan adalah anggaran. Para ulama berbeza pendapat tentang butirannya dan solat yang termasuk — jika ragu, tanyalah ulama yang anda percayai.", "dz_h": "Zikir hari ini", "dz_goal": "Sasaran: {n}", "dz_done": "Selesai — semoga Allah menerimanya", "dz_tap": "Ketik untuk mengira", "dz_reset": "Set semula", "dz1_tr": "Maha Suci Allah dan segala puji bagi-Nya.", "dz1_v": "“Sesiapa yang mengucapkannya seratus kali sehari, dosa-dosanya dihapuskan walaupun sebanyak buih di lautan.”", "dz1_ref": "al-Bukhari 6405, Muslim 2691", "dz2_tr": "Tiada tuhan melainkan Allah Yang Esa, tiada sekutu bagi-Nya; bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Berkuasa atas segala sesuatu.", "dz2_v": "Diucapkan seratus kali sehari: seperti membebaskan sepuluh hamba, ditulis seratus kebaikan, dihapuskan seratus kejahatan, dan menjadi pelindung daripada syaitan hingga petang.", "dz2_ref": "al-Bukhari 3293, Muslim 2691", "dz3_tr": "Aku memohon ampun kepada Allah dan bertaubat kepada-Nya.", "dz3_v": "Nabi ﷺ: “Demi Allah, sesungguhnya aku memohon ampun kepada Allah dan bertaubat kepada-Nya lebih daripada tujuh puluh kali sehari.”", "dz3_ref": "al-Bukhari 6307", "dz4_tr": "Ya Allah, limpahkanlah selawat ke atas Muhammad dan keluarga Muhammad.", "dz4_v": "“Sesiapa yang berselawat ke atasku sekali, Allah berselawat ke atasnya sepuluh kali.”", "dz4_ref": "Muslim 408", "wk_mon_h": "Isnin: amalan dibentangkan", "wk_thu_h": "Khamis: amalan dibentangkan", "wk_tomorrow_mon": "Esok Isnin — amalan dibentangkan", "wk_tomorrow_thu": "Esok Khamis — amalan dibentangkan", "wk_forgive": "“Pintu-pintu syurga dibuka pada hari Isnin dan Khamis, lalu diampunkan setiap hamba yang tidak menyekutukan Allah dengan sesuatu pun — kecuali seorang lelaki yang ada permusuhan antara dia dan saudaranya. Dikatakan: tangguhkan kedua-dua mereka ini sehingga mereka berdamai.”", "wk_forgive_ref": "Muslim 2565", "wk_forgive_do": "Adakah seseorang yang anda tidak bertegur sapa? Hubungi dia hari ini.", "wk_fast": "“Amalan dibentangkan pada hari Isnin dan Khamis, dan aku suka amalanku dibentangkan ketika aku sedang berpuasa.”", "wk_fast_ref": "at-Tirmizi 747", "fr_h": "Jumaat", "fr_eve_h": "Malam ini bermula hari Jumaat", "fr_salawat": "“Antara hari kamu yang paling utama ialah hari Jumaat… maka perbanyakkanlah selawat ke atasku padanya, kerana selawat kamu dibentangkan kepadaku.”", "fr_salawat_ref": "Abu Daud 1047", "fr_kahf": "Membaca Surah al-Kahfi pada hari Jumaat — “cahaya akan menyinarinya antara dua Jumaat.”", "fr_kahf_ref": "al-Hakim; dinilai sahih oleh sebilangan ulama", "fr_kahf_btn": "Buka al-Quran", "fr_hour": "“Pada hari Jumaat ada satu saat yang tidaklah seorang Muslim memohon kebaikan kepada Allah padanya melainkan Dia memberikannya kepadanya.”", "fr_hour_ref": "al-Bukhari 935, Muslim 852", "fr_hour_ops": "Para ulama mempunyai dua pandangan utama: dari imam duduk hingga solat selesai (Muslim 853), atau satu jam terakhir selepas Asar (Abu Daud 1048).", "fr_hour_now": "Sekarang satu jam terakhir sebelum Maghrib — salah satu pandangan tentang saat doa dimakbulkan. Berdoalah.", "wd_h": "Hari-hari putih: 13, 14, 15", "wd_body": "Abu Dzar: “Jika engkau berpuasa beberapa hari dalam sebulan, berpuasalah pada 13, 14 dan 15 haribulan.”", "wd_ref": "at-Tirmizi 761, an-Nasa'i 2424", "wd_today": "Hari ini {d} haribulan Hijrah.", "qd_h": "Qada solat yang tertinggal", "qd_note": "Hanya anda yang tahu berapa banyak yang tertinggal. Kiralah dengan jujur, tetapkan sasaran harian yang kecil, dan Allah melihat usaha anda.", "qd_total": "Baki qada: {n}", "qd_today": "Diqada hari ini: {n}", "qd_goal": "Sasaran harian", "qd_done": "Satu ditunaikan", "hw_h": "Tahun zakat saya (haul)", "hw_body": "Zakat wajib apabila harta yang mencapai nisab melalui satu tahun qamariah yang penuh. Tetapkan hari tahun anda bermula dan kami akan mengira detik.", "hw_set": "Permulaan tahun zakat saya", "hw_save": "Simpan", "hw_left": "{n} hari lagi sebelum zakat anda wajib", "hw_due": "Tahun zakat anda telah genap — tiba masanya mengira zakat.", "hw_calc": "Buka kalkulator zakat", "hw_lunar": "Dikira mengikut tahun Hijrah (qamariah).", "rm_h": "Ramadan", "rm_until": "{n} hari lagi menjelang Ramadan (dijangka {d})", "rm_day": "Ramadan · hari ke-{n}", "rm_suhoor": "Sahur berakhir pada Subuh {t}", "rm_iftar": "Berbuka pada Maghrib {t}", "rm_sahur_h": "“Bersahurlah, kerana pada sahur itu ada keberkatan.”", "rm_sahur_ref": "al-Bukhari 1923, Muslim 1095", "rm_khatm": "Khatam al-Quran bulan ini: kira-kira {n} halaman sehari", "rm_last10": "Sepuluh malam terakhir: carilah Lailatulqadar pada malam-malam ganjil (al-Bukhari 2017).", "rm_fitr": "Zakat fitrah ditunaikan sebelum solat Hari Raya (al-Bukhari 1503).", "rm_fitr_btn": "Cari seseorang untuk dibantu", "rm_fast": "Berpuasa hari ini", "rm_note": "Tarikh mula mengikut kalendar Umm al-Qura dan mungkin berbeza sehari daripada rukyah anak bulan tempatan.", "ics_h": "Peringatan di telefon anda", "ics_body": "Tambah peringatan ke kalendar telefon anda — ia berbunyi walaupun laman ini ditutup. Tanpa akaun, tiada apa dihantar kepada kami.", "ics_week": "Mingguan: Jumaat, Isnin & Khamis", "ics_pray": "Waktu solat untuk 30 hari (+ “Sudah solat?”)", "ics_hawl": "Tahun zakat saya", "ics_need_loc": "Tunjukkan dahulu waktu solat untuk lokasi anda.", "ics_fri": "Jumaat: berselawat ke atas Nabi ﷺ, baca al-Kahfi, berdoa pada satu jam terakhir sebelum Maghrib", "ics_monthu": "Hari ini amalan dibentangkan — berdamailah dengan sesiapa yang anda tidak bertegur sapa", "ics_time": "Masuk waktu {p}", "ics_ask": "Sudah solat {p}? {p2} masuk dalam 1 jam", "ics_hawl_t": "Tahun zakat saya telah genap — kira zakat", "sd_h": "Sedekah hari ini", "sd_body": "Orang di banyak negara sedang menunggu pemberi. Badan amal dan penderma menyemak sendiri setiap permohonan dan membantu secara terus — wang tidak pernah melalui kami.", "sd_btn": "Jadi pemberi", "sd_demo": "Lihat cara ia berfungsi", "tools_h": "Alatan", "hijri_note": "Tarikh Hijrah mengikut kalendar Umm al-Qura."}, "fr": {"nav_back": "← Site principal", "aria_language": "Choisir la langue", "aria_theme": "Changer de thème", "footer_privacy": "Politique de confidentialité", "footer_terms": "Conditions d'utilisation", "doc_title": "Aujourd'hui — AM Network", "h1": "Aujourd'hui", "salam": "As-salamu alaykum", "loc_btn": "Afficher les heures de prière pour mon lieu", "loc_note": "Votre position reste uniquement sur cet appareil.", "loc_err": "Impossible d'obtenir votre position. Ouvrez Heures de prière pour la saisir à la main.", "open_pt": "Toutes les heures de prière et réglages", "now": "Maintenant", "until": "jusqu'à {p}", "tomorrow": "demain", "p_fajr": "Fajr", "p_sunrise": "Lever du soleil", "p_dhuhr": "Dhuhr", "p_asr": "Asr", "p_maghrib": "Maghrib", "p_isha": "Isha", "tracker_h": "Mes prières aujourd'hui", "tracker_done": "{n} sur 5 accomplies", "tap_hint": "Touchez une prière une fois accomplie.", "ask_h": "Avez-vous prié {p} ?", "ask_body": "{p2} commence dans {m} min.", "ask_yes": "Oui, j'ai prié", "ask_later": "Me le rappeler plus tard", "ask_hadith": "« La première chose sur laquelle le serviteur sera interrogé le Jour de la Résurrection est la prière. »", "ask_ref": "at-Tirmidhi 413, Abu Dawud 864", "miss_h": "{p} manquée ?", "miss_body": "Rattrapez-la dès que vous vous en souvenez — il n'est pas trop tard.", "miss_hadith": "« Celui qui oublie une prière, qu'il la fasse lorsqu'il s'en souvient ; il n'y a pas d'autre expiation pour elle que cela. »", "miss_ref": "al-Bukhari 597, Muslim 684", "miss_add": "Ajouter à ma liste de rattrapage", "mk_h": "Moments où la prière est déconseillée", "mk_now": "Maintenant : moment déconseillé — jusqu'à {t}", "mk_next": "Prochain : {name} · {from}–{to}", "mk_rise": "au lever du soleil", "mk_zenith": "au zénith", "mk_set": "avant le coucher du soleil", "mk_hadith": "ʿUqba ibn ʿĀmir : le Prophète ﷺ nous interdisait de prier à trois moments — quand le soleil se lève, jusqu'à ce qu'il soit haut ; quand il est à son point culminant, jusqu'à ce qu'il passe le zénith ; et quand il s'incline pour se coucher, jusqu'à ce qu'il se couche.", "mk_ref": "Muslim 831", "mk_note": "Les horaires affichés sont approximatifs. Les savants divergent sur les détails et sur les prières concernées — en cas de doute, demandez à un savant en qui vous avez confiance.", "dz_h": "Dhikr du jour", "dz_goal": "Objectif : {n}", "dz_done": "Terminé — qu'Allah l'accepte", "dz_tap": "Touchez pour compter", "dz_reset": "Réinitialiser", "dz1_tr": "Gloire à Allah et louange à Lui.", "dz1_v": "« Celui qui le dit cent fois par jour, ses péchés sont effacés, même s'ils sont comme l'écume de la mer. »", "dz1_ref": "al-Bukhari 6405, Muslim 2691", "dz2_tr": "Il n'y a de divinité qu'Allah, Seul, sans associé ; à Lui la royauté et à Lui la louange, et Il est capable de toute chose.", "dz2_v": "Dit cent fois par jour : comme affranchir dix esclaves, cent bonnes actions inscrites, cent péchés effacés, et une protection contre Shaytan jusqu'au soir.", "dz2_ref": "al-Bukhari 3293, Muslim 2691", "dz3_tr": "Je demande pardon à Allah et je me repens à Lui.", "dz3_v": "Le Prophète ﷺ : « Par Allah, je demande pardon à Allah et je me repens à Lui plus de soixante-dix fois par jour. »", "dz3_ref": "al-Bukhari 6307", "dz4_tr": "Ô Allah, prie sur Muhammad et sur la famille de Muhammad.", "dz4_v": "« Celui qui prie sur moi une fois, Allah prie sur lui dix fois. »", "dz4_ref": "Muslim 408", "wk_mon_h": "Lundi : les actes sont présentés", "wk_thu_h": "Jeudi : les actes sont présentés", "wk_tomorrow_mon": "Demain, c'est lundi — les actes sont présentés", "wk_tomorrow_thu": "Demain, c'est jeudi — les actes sont présentés", "wk_forgive": "« Les portes du Paradis sont ouvertes le lundi et le jeudi, et tout serviteur qui n'associe rien à Allah est pardonné — sauf un homme entre lequel et son frère il y a de l'inimitié. Il est dit : attendez ces deux-là jusqu'à ce qu'ils se réconcilient. »", "wk_forgive_ref": "Muslim 2565", "wk_forgive_do": "Y a-t-il quelqu'un à qui vous ne parlez plus ? Faites le premier pas aujourd'hui.", "wk_fast": "« Les actes sont présentés le lundi et le jeudi, et j'aime que mes actes soient présentés alors que je jeûne. »", "wk_fast_ref": "at-Tirmidhi 747", "fr_h": "Jumuʿa — vendredi", "fr_eve_h": "Ce soir commence le vendredi", "fr_salawat": "« Parmi les meilleurs de vos jours est le vendredi… multipliez donc les prières sur moi ce jour-là, car vos prières me sont présentées. »", "fr_salawat_ref": "Abu Dawud 1047", "fr_kahf": "Lire la sourate al-Kahf le vendredi — « une lumière brillera pour lui entre les deux vendredis. »", "fr_kahf_ref": "al-Hakim ; jugé authentique par plusieurs savants", "fr_kahf_btn": "Ouvrir le Coran", "fr_hour": "« Il y a le vendredi une heure durant laquelle aucun musulman ne demande un bien à Allah sans qu'Il le lui accorde. »", "fr_hour_ref": "al-Bukhari 935, Muslim 852", "fr_hour_ops": "Les savants ont deux avis principaux : du moment où l'imam s'assoit jusqu'à la fin de la prière (Muslim 853), ou la dernière heure après ʿAsr (Abu Dawud 1048).", "fr_hour_now": "C'est maintenant la dernière heure avant Maghrib — l'un des avis sur l'heure où l'invocation est exaucée. Faites des duʿa.", "wd_h": "Les jours blancs : 13, 14, 15", "wd_body": "Abu Dharr : « Si tu jeûnes certains jours du mois, jeûne le 13, le 14 et le 15. »", "wd_ref": "at-Tirmidhi 761, an-Nasa'i 2424", "wd_today": "Nous sommes le {d} du mois hégirien.", "qd_h": "Rattraper les prières manquées", "qd_note": "Vous seul savez combien vous en avez manqué. Comptez-les honnêtement, fixez-vous un petit objectif quotidien, et Allah voit l'effort.", "qd_total": "Reste à rattraper : {n}", "qd_today": "Rattrapées aujourd'hui : {n}", "qd_goal": "Objectif quotidien", "qd_done": "J'en ai prié une", "hw_h": "Mon année de Zakat (hawl)", "hw_body": "La Zakat est due lorsqu'une année lunaire complète passe sur des biens dépassant le nisab. Indiquez le jour où votre année a commencé et nous ferons le décompte.", "hw_set": "Début de mon année de Zakat", "hw_save": "Enregistrer", "hw_left": "{n} jours avant l'échéance de votre Zakat", "hw_due": "Votre année de Zakat est complète — il est temps de calculer votre Zakat.", "hw_calc": "Ouvrir le calculateur de Zakat", "hw_lunar": "Compté en années hégiriennes (lunaires).", "rm_h": "Ramadan", "rm_until": "{n} jours avant le Ramadan (prévu le {d})", "rm_day": "Ramadan · jour {n}", "rm_suhoor": "Le suhur se termine à Fajr {t}", "rm_iftar": "Iftar à Maghrib {t}", "rm_sahur_h": "« Prenez le suhur, car il y a de la bénédiction dans le suhur. »", "rm_sahur_ref": "al-Bukhari 1923, Muslim 1095", "rm_khatm": "Lire tout le Coran ce mois-ci : environ {n} pages par jour", "rm_last10": "Les dix dernières nuits : cherchez Laylat al-Qadr dans les nuits impaires (al-Bukhari 2017).", "rm_fitr": "La zakat al-fitr se donne avant la prière de l'Aïd (al-Bukhari 1503).", "rm_fitr_btn": "Trouver quelqu'un à aider", "rm_fast": "J'ai jeûné aujourd'hui", "rm_note": "Les dates de début suivent le calendrier Umm al-Qura et peuvent différer d'un jour de l'observation locale de la lune.", "ics_h": "Rappels sur votre téléphone", "ics_body": "Ajoutez des rappels au calendrier de votre téléphone — ils sonnent même quand ce site est fermé. Sans compte, rien ne nous est envoyé.", "ics_week": "Chaque semaine : vendredi, lundi et jeudi", "ics_pray": "Heures de prière sur 30 jours (+ « Avez-vous prié ? »)", "ics_hawl": "Mon année de Zakat", "ics_need_loc": "Affichez d'abord les heures de prière pour votre lieu.", "ics_fri": "Vendredi : priez sur le Prophète ﷺ, lisez al-Kahf, faites des duʿa dans la dernière heure avant Maghrib", "ics_monthu": "Les actes sont présentés aujourd'hui — réconciliez-vous avec celui à qui vous ne parlez plus", "ics_time": "C'est l'heure de {p}", "ics_ask": "Avez-vous prié {p} ? {p2} commence dans 1 heure", "ics_hawl_t": "Mon année de Zakat est complète — calculer la Zakat", "sd_h": "Sadaqa aujourd'hui", "sd_body": "Dans de nombreux pays, des personnes attendent un donateur. Les associations et les donateurs vérifient eux-mêmes chaque demande et aident directement — l'argent ne passe jamais par nous.", "sd_btn": "Devenir donateur", "sd_demo": "Voir comment ça marche", "tools_h": "Outils", "hijri_note": "Date hégirienne selon le calendrier Umm al-Qura."}, "de": {"nav_back": "← Zur Hauptseite", "aria_language": "Sprache wählen", "aria_theme": "Design wechseln", "footer_privacy": "Datenschutzerklärung", "footer_terms": "Nutzungsbedingungen", "doc_title": "Heute — AM Network", "h1": "Heute", "salam": "Assalamu alaikum", "loc_btn": "Gebetszeiten für meinen Ort anzeigen", "loc_note": "Ihr Standort bleibt nur auf diesem Gerät.", "loc_err": "Ihr Standort konnte nicht ermittelt werden. Öffnen Sie die Gebetszeiten, um ihn von Hand einzugeben.", "open_pt": "Alle Gebetszeiten & Einstellungen", "now": "Jetzt", "until": "bis {p}", "tomorrow": "morgen", "p_fajr": "Fajr", "p_sunrise": "Sonnenaufgang", "p_dhuhr": "Dhuhr", "p_asr": "Asr", "p_maghrib": "Maghrib", "p_isha": "Isha", "tracker_h": "Meine Gebete heute", "tracker_done": "{n} von 5 gebetet", "tap_hint": "Tippen Sie auf ein Gebet, wenn Sie es verrichtet haben.", "ask_h": "Haben Sie {p} gebetet?", "ask_body": "{p2} beginnt in {m} Min.", "ask_yes": "Ja, gebetet", "ask_later": "Später erinnern", "ask_hadith": "„Das Erste, wonach der Diener am Tag der Auferstehung gefragt wird, ist das Gebet.“", "ask_ref": "at-Tirmidhi 413, Abu Dawud 864", "miss_h": "{p} verpasst?", "miss_body": "Holen Sie es nach, sobald Sie sich erinnern — es ist nicht zu spät.", "miss_hadith": "„Wer ein Gebet vergisst, der soll es beten, wenn er sich daran erinnert; es gibt dafür keine andere Sühne als diese.“", "miss_ref": "al-Bukhari 597, Muslim 684", "miss_add": "Zu meiner Nachhol-Liste hinzufügen", "mk_h": "Zeiten, in denen das Gebet unerwünscht ist", "mk_now": "Jetzt: unerwünschte Zeit — bis {t}", "mk_next": "Nächste: {name} · {from}–{to}", "mk_rise": "bei Sonnenaufgang", "mk_zenith": "im Zenit", "mk_set": "vor Sonnenuntergang", "mk_hadith": "ʿUqba ibn ʿĀmir: Der Prophet ﷺ verbot uns, zu drei Zeiten zu beten — wenn die Sonne aufgeht, bis sie hoch steht; wenn sie im Zenit steht, bis sie sich neigt; und wenn sie sich zum Untergang neigt, bis sie untergeht.", "mk_ref": "Muslim 831", "mk_note": "Die angezeigten Zeiten sind ungefähr. Die Gelehrten sind sich in den Einzelheiten und darin, welche Gebete betroffen sind, uneinig — fragen Sie im Zweifel einen Gelehrten, dem Sie vertrauen.", "dz_h": "Dhikr des Tages", "dz_goal": "Ziel: {n}", "dz_done": "Geschafft — möge Allah es annehmen", "dz_tap": "Zum Zählen tippen", "dz_reset": "Zurücksetzen", "dz1_tr": "Gepriesen sei Allah, und Lob sei Ihm.", "dz1_v": "„Wer es hundertmal am Tag sagt, dem werden seine Sünden getilgt, selbst wenn sie wie der Schaum des Meeres wären.“", "dz1_ref": "al-Bukhari 6405, Muslim 2691", "dz2_tr": "Es gibt keinen Gott außer Allah allein, ohne Partner; Sein ist die Herrschaft und Sein ist das Lob, und Er hat Macht über alle Dinge.", "dz2_v": "Hundertmal am Tag gesagt: wie die Befreiung von zehn Sklaven, hundert gute Taten werden aufgeschrieben, hundert Sünden getilgt, und Schutz vor Shaytan bis zum Abend.", "dz2_ref": "al-Bukhari 3293, Muslim 2691", "dz3_tr": "Ich bitte Allah um Vergebung und kehre reumütig zu Ihm um.", "dz3_v": "Der Prophet ﷺ: „Bei Allah, ich bitte Allah um Vergebung und kehre reumütig zu Ihm um, mehr als siebzigmal am Tag.“", "dz3_ref": "al-Bukhari 6307", "dz4_tr": "O Allah, segne Muhammad und die Familie Muhammads.", "dz4_v": "„Wer einmal den Segen über mich spricht, über den spricht Allah zehnfach Segen.“", "dz4_ref": "Muslim 408", "wk_mon_h": "Montag: die Taten werden vorgelegt", "wk_thu_h": "Donnerstag: die Taten werden vorgelegt", "wk_tomorrow_mon": "Morgen ist Montag — die Taten werden vorgelegt", "wk_tomorrow_thu": "Morgen ist Donnerstag — die Taten werden vorgelegt", "wk_forgive": "„Die Tore des Paradieses werden am Montag und am Donnerstag geöffnet, und jedem Diener, der Allah nichts beigesellt, wird vergeben — außer einem Mann, zwischen dem und seinem Bruder Feindschaft besteht. Es wird gesagt: Wartet mit diesen beiden, bis sie sich versöhnen.“", "wk_forgive_ref": "Muslim 2565", "wk_forgive_do": "Gibt es jemanden, mit dem Sie nicht sprechen? Gehen Sie heute auf ihn zu.", "wk_fast": "„Die Taten werden am Montag und am Donnerstag vorgelegt, und ich liebe es, dass meine Taten vorgelegt werden, während ich faste.“", "wk_fast_ref": "at-Tirmidhi 747", "fr_h": "Jumuʿa — Freitag", "fr_eve_h": "Heute Abend beginnt der Freitag", "fr_salawat": "„Zu den besten eurer Tage gehört der Freitag… so sprecht an ihm viel Segen über mich, denn euer Segen wird mir vorgelegt.“", "fr_salawat_ref": "Abu Dawud 1047", "fr_kahf": "Sure al-Kahf am Freitag lesen — „ein Licht wird ihm zwischen den beiden Freitagen leuchten.“", "fr_kahf_ref": "al-Hakim; von einer Reihe von Gelehrten als authentisch eingestuft", "fr_kahf_btn": "Den Koran öffnen", "fr_hour": "„Am Freitag gibt es eine Stunde, in der kein Muslim Allah um Gutes bittet, ohne dass Er es ihm gibt.“", "fr_hour_ref": "al-Bukhari 935, Muslim 852", "fr_hour_ops": "Die Gelehrten vertreten zwei Hauptansichten: von dem Moment, in dem sich der Imam setzt, bis zum Ende des Gebets (Muslim 853), oder die letzte Stunde nach ʿAsr (Abu Dawud 1048).", "fr_hour_now": "Jetzt ist die letzte Stunde vor Maghrib — eine der Ansichten über die Stunde der erhörten Duʿa. Machen Sie Duʿa.", "wd_h": "Die weißen Tage: 13., 14., 15.", "wd_body": "Abu Dharr: „Wenn du an einigen Tagen des Monats fastest, dann faste am 13., 14. und 15.“", "wd_ref": "at-Tirmidhi 761, an-Nasa'i 2424", "wd_today": "Heute ist der {d}. des Hidschri-Monats.", "qd_h": "Verpasste Gebete nachholen", "qd_note": "Nur Sie wissen, wie viele Sie verpasst haben. Zählen Sie ehrlich, setzen Sie sich ein kleines Tagesziel — Allah sieht die Mühe.", "qd_total": "Noch nachzuholen: {n}", "qd_today": "Heute nachgeholt: {n}", "qd_goal": "Tagesziel", "qd_done": "Eines gebetet", "hw_h": "Mein Zakat-Jahr (Hawl)", "hw_body": "Zakat wird fällig, wenn über Vermögen oberhalb des Nisab ein volles Mondjahr vergangen ist. Legen Sie den Tag fest, an dem Ihr Jahr begann, und wir zählen herunter.", "hw_set": "Beginn meines Zakat-Jahres", "hw_save": "Speichern", "hw_left": "Noch {n} Tage, bis Ihre Zakat fällig ist", "hw_due": "Ihr Zakat-Jahr ist vollendet — Zeit, Ihre Zakat zu berechnen.", "hw_calc": "Zakat-Rechner öffnen", "hw_lunar": "Gezählt in Hidschri-Jahren (Mondjahren).", "rm_h": "Ramadan", "rm_until": "Noch {n} Tage bis Ramadan (erwartet {d})", "rm_day": "Ramadan · Tag {n}", "rm_suhoor": "Suhur endet mit Fajr {t}", "rm_iftar": "Iftar zu Maghrib {t}", "rm_sahur_h": "„Nehmt den Suhur ein, denn im Suhur liegt Segen.“", "rm_sahur_ref": "al-Bukhari 1923, Muslim 1095", "rm_khatm": "Den ganzen Koran in diesem Monat lesen: etwa {n} Seiten pro Tag", "rm_last10": "Die letzten zehn Nächte: Sucht Laylat al-Qadr in den ungeraden Nächten (al-Bukhari 2017).", "rm_fitr": "Zakat al-Fitr wird vor dem Eid-Gebet entrichtet (al-Bukhari 1503).", "rm_fitr_btn": "Jemanden finden, dem man helfen kann", "rm_fast": "Heute gefastet", "rm_note": "Die Anfangsdaten folgen dem Umm-al-Qura-Kalender und können um einen Tag von der örtlichen Mondsichtung abweichen.", "ics_h": "Erinnerungen auf Ihrem Handy", "ics_body": "Fügen Sie Erinnerungen zum Kalender Ihres Handys hinzu — sie klingeln auch, wenn diese Seite geschlossen ist. Kein Konto, nichts wird an uns gesendet.", "ics_week": "Wöchentlich: Freitag, Montag & Donnerstag", "ics_pray": "Gebetszeiten für 30 Tage (+ „Haben Sie gebetet?“)", "ics_hawl": "Mein Zakat-Jahr", "ics_need_loc": "Zeigen Sie zuerst die Gebetszeiten für Ihren Ort an.", "ics_fri": "Freitag: Segen über den Propheten ﷺ sprechen, al-Kahf lesen, in der letzten Stunde vor Maghrib Duʿa machen", "ics_monthu": "Heute werden die Taten vorgelegt — versöhnen Sie sich mit jemandem, mit dem Sie nicht sprechen", "ics_time": "Zeit für {p}", "ics_ask": "Haben Sie {p} gebetet? {p2} beginnt in 1 Stunde", "ics_hawl_t": "Mein Zakat-Jahr ist vollendet — Zakat berechnen", "sd_h": "Sadaqa heute", "sd_body": "In vielen Ländern warten Menschen auf einen Gebenden. Hilfsorganisationen und Spender prüfen jede Anfrage selbst und helfen direkt — das Geld läuft nie über uns.", "sd_btn": "Gebender werden", "sd_demo": "So funktioniert es", "tools_h": "Werkzeuge", "hijri_note": "Hidschri-Datum nach dem Umm-al-Qura-Kalender."}};
+// <!--AMNET_TODAY_DATA_END-->
+
+function tx(l, key){ const t = T[l] || T.en; return (t && t[key] !== undefined) ? t[key] : (T.en[key] || ''); }
+
+function setLang(l){
+  document.querySelectorAll('[data-t-aria]').forEach(el => {
+    const k = el.getAttribute('data-t-aria');
+    const v = tx(l, k);
+    if (v != null) el.setAttribute('aria-label', v);
+  });
+  const emailLink = '<a class="inline" href="mailto:contact@amnetwork.io">contact@amnetwork.io</a>';
+  const cabinetLink = '<a class="inline" href="/cabinet/">amnetwork.io/cabinet</a>';
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k = el.getAttribute('data-t');
+    const v = tx(l, k);
+    if(!v) return;
+    if(v.indexOf('{email}') >= 0 || v.indexOf('{cabinet}') >= 0){
+      const h = v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      el.innerHTML = h.replace('{email}', emailLink).replace('{cabinet}', cabinetLink);
+    } else if (v.indexOf('<') >= 0) el.innerHTML = v; // our own trusted strings with <b>/<a>
+    else el.textContent = v;
+  });
+  document.title = tx(l, 'doc_title');
+  document.documentElement.setAttribute('lang', l);
+  document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+  localStorage.setItem('amn_lang', l);
+}
+
+function toggleLangDrop(){
+  const d = document.getElementById('langDrop');
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+function selectLang(l, flag, name){
+  document.getElementById('langFlag').src = 'https://flagcdn.com/w20/' + flag + '.png';
+  document.getElementById('langName').textContent = name;
+  document.getElementById('langDrop').style.display = 'none';
+  setLang(l);
+}
+document.addEventListener('click', function(e){
+  const wrap = document.querySelector('.lang-wrap');
+  if(wrap && !wrap.contains(e.target)){
+    document.getElementById('langDrop').style.display = 'none';
+  }
+});
+
+function toggleTheme(){
+  const th = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', th);
+  document.querySelector('.theme-btn').textContent = th === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('amn_theme', th);
+}
+(function(){
+  const savedTheme = localStorage.getItem('amn_theme');
+  if(savedTheme){
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.querySelector('.theme-btn').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+  }
+  const lm = {en:['gb','English'],ru:['ru','Русский'],ar:['sa','العربية'],de:['de','Deutsch'],tj:['tj','Тоҷикӣ'],id:['id','Indonesia'],tr:['tr','Türkçe'],zh:['cn','中文'],ms:['my','Melayu'],fr:['fr','Français']};
+  let savedLang = 'en';
+  try { const sl = localStorage.getItem('amn_lang'); if (sl && T[sl]) savedLang = sl; } catch(e) {}
+  const lv = lm[savedLang] || lm.en;
+  document.getElementById('langFlag').src = 'https://flagcdn.com/w20/' + lv[0] + '.png';
+  document.getElementById('langName').textContent = lv[1];
+  setLang(savedLang);
+})();
+
+/* ── TODAY (30 Nov 2026) — the daily home: prayer card + tracker, "Have you prayed?", disliked times,
+   day reminders (Mon/Thu, Friday, white days, Ramadan), dhikr of the day, make-up prayers, Zakat year,
+   phone-calendar reminders. Everything is stored on this device only. Hadith lines are quoted with
+   their references exactly as approved; nothing is computed "from our own authority" except clock maths. */
+const LOC_KEY = 'amn_pt_loc', SET_KEY = 'amn_pt_settings';
+const PR = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+const API = { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
+const pad2 = n => String(n).padStart(2, '0');
+const J = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let L = 'en', TIM = null, TIM_TOM = null, tick = null;
+const t = (k, v) => { let s = tx(L, k) || ''; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
+const dayKey = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const trackKey = d => 'amn_prayer_tracker_' + dayKey(d);
+const loc = () => (L === 'tj' ? 'ru' : L === 'zh' ? 'zh-CN' : L);
+const hm = d => pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+function at(hhmm, base) { const [h, m] = String(hhmm).slice(0, 5).split(':').map(Number); const d = new Date(base || Date.now()); d.setHours(h, m, 0, 0); return d; }
+function hijri(d) {
+  try {
+    const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d);
+    const g = k => parseInt((p.find(x => x.type === k) || {}).value, 10);
+    return { d: g('day'), m: g('month'), y: g('year') };
+  } catch (e) { return null; }
+}
+function hijriText(d) {
+  try { return new Intl.DateTimeFormat(loc() + '-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch (e) { return ''; }
+}
+
+/* scene: by time of day, like the prayer-times page */
+function paintScene() {
+  const now = new Date(); let p;
+  if (TIM) { const T = k => at(TIM[API[k]]); p = now < T('fajr') ? 'isha' : now < T('sunrise') ? 'fajr' : now < new Date(T('maghrib') - 40 * 60000) ? 'day' : now < T('isha') ? 'maghrib' : 'isha'; }
+  else { const h = now.getHours(); p = h < 5 ? 'isha' : h < 7 ? 'fajr' : h < 17 ? 'day' : h < 19 ? 'maghrib' : 'isha'; }
+  const w = (innerWidth * (devicePixelRatio || 1)) > 900 ? 1200 : 720;
+  document.querySelector('#tdScene .scene-sky').style.backgroundImage = 'url(/img/scenes/' + p + '-' + w + '.webp)';
+  try { document.getElementById('tdDate').textContent = new Date().toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {}
+  document.getElementById('tdHijri').textContent = hijriText(now);
+}
+
+/* prayer times (AlAdhan, same settings as /prayer-times/) */
+async function loadTimes() {
+  const lc = J.get(LOC_KEY, null); if (!lc) return false;
+  const st = J.get(SET_KEY, { method: '3', school: '0' });
+  const q = (d) => 'https://api.aladhan.com/v1/timings/' + pad2(d.getDate()) + '-' + pad2(d.getMonth() + 1) + '-' + d.getFullYear() +
+    '?latitude=' + lc.lat + '&longitude=' + lc.lng + '&method=' + (st.method || 3) + '&school=' + (st.school || 0);
+  try {
+    const today = new Date(), tom = new Date(Date.now() + 864e5);
+    const [a, b] = await Promise.all([fetch(q(today)).then(r => r.json()), fetch(q(tom)).then(r => r.json())]);
+    TIM = a.data.timings; TIM_TOM = b.data.timings;
+    J.set('amn_today_tim', { day: dayKey(today), t: TIM, tom: TIM_TOM, label: lc.label || '' });
+    return true;
+  } catch (e) {
+    const c = J.get('amn_today_tim', null); if (c && c.day === dayKey(new Date())) { TIM = c.t; TIM_TOM = c.tom; return true; }
+    return false;
+  }
+}
+function locate() {
+  const err = document.getElementById('locErr'); err.hidden = true;
+  if (!navigator.geolocation) { err.textContent = t('loc_err'); err.hidden = false; return; }
+  navigator.geolocation.getCurrentPosition(async p => {
+    J.set(LOC_KEY, { lat: p.coords.latitude, lng: p.coords.longitude, label: '' });
+    try {
+      const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language=' + loc() + '&lat=' + p.coords.latitude + '&lon=' + p.coords.longitude).then(x => x.json());
+      const a = r.address || {}; const lbl = [a.city || a.town || a.village || a.county, a.country].filter(Boolean).join(', ');
+      J.set(LOC_KEY, { lat: p.coords.latitude, lng: p.coords.longitude, label: lbl });
+    } catch (e) {}
+    if (await loadTimes()) renderAll(); else { err.textContent = t('loc_err'); err.hidden = false; }
+  }, () => { err.textContent = t('loc_err'); err.hidden = false; }, { enableHighAccuracy: true, timeout: 10000 });
+}
+
+/* where are we in the day */
+function state() {
+  const now = new Date();
+  const T = k => at(TIM[API[k]]);
+  const times = PR.map(k => ({ k, d: T(k) }));
+  let cur = null, next = null;
+  for (let i = 0; i < times.length; i++) { if (now >= times[i].d) cur = times[i]; else { next = times[i]; break; } }
+  if (!next) next = { k: 'fajr', d: at(TIM_TOM ? TIM_TOM.Fajr : TIM.Fajr, Date.now() + 864e5), tom: true };
+  if (!cur) cur = { k: 'isha', d: null, yesterday: true };
+  // Fajr's time ends at sunrise: until Dhuhr there is no obligatory prayer due.
+  if (cur.k === 'fajr' && now >= T('sunrise')) cur = { k: 'sunrise', d: T('sunrise') };
+  return { now, times, cur, next, sunrise: T('sunrise'), maghrib: T('maghrib'), dhuhr: T('dhuhr') };
+}
+
+function renderPray() {
+  const has = !!TIM;
+  document.getElementById('prayNoLoc').hidden = has; document.getElementById('prayLoc').hidden = !has;
+  if (!has) return;
+  const s = state(), tr = J.get(trackKey(new Date()), {});
+  document.getElementById('prNowName').textContent = t('p_' + s.cur.k);
+  const lc = J.get(LOC_KEY, {}); document.getElementById('prPlace').textContent = lc.label || '';
+  document.getElementById('prUntil').textContent = t('until', { p: t('p_' + s.next.k) + (s.next.tom ? ' (' + t('tomorrow') + ')' : '') }) + ' · ' + hm(s.next.d);
+  document.getElementById('prRow').innerHTML = s.times.map(x =>
+    '<button type="button" class="pr-p' + (tr[x.k] ? ' done' : '') + (x.k === s.next.k && !s.next.tom ? ' next' : '') + '" data-p="' + x.k + '"><span>' + esc(t('p_' + x.k)) + '</span><i></i><small>' + hm(x.d) + '</small></button>').join('');
+  document.querySelectorAll('.pr-p').forEach(b => b.onclick = () => {
+    const st = J.get(trackKey(new Date()), {}); st[b.dataset.p] = !st[b.dataset.p]; J.set(trackKey(new Date()), st);
+    if (navigator.vibrate) try { navigator.vibrate(st[b.dataset.p] ? 18 : 8); } catch (e) {}
+    renderPray(); renderAsk();
+  });
+  countdown();
+}
+function countdown() {
+  if (!TIM) return;
+  const s = state(), diff = Math.max(0, s.next.d - Date.now());
+  document.getElementById('prCount').textContent = pad2(Math.floor(diff / 36e5)) + ':' + pad2(Math.floor(diff % 36e5 / 6e4)) + ':' + pad2(Math.floor(diff % 6e4 / 1e3));
+  if (diff <= 0) { renderAll(); }
+}
+
+/* "Have you prayed X?" in the last hour before the next prayer; "Missed?" once the time is gone */
+function renderAsk() {
+  const el = document.getElementById('cAsk'); el.hidden = true; el.className = 'tc tc-ask';
+  if (!TIM) return;
+  const s = state(), tr = J.get(trackKey(new Date()), {}), snooze = J.get('amn_today_snooze', 0);
+  const mins = Math.round((s.next.d - s.now) / 6e4);
+  // Fajr ends at sunrise: if it is past sunrise and Fajr is not ticked, gently suggest making it up.
+  const fajrMissed = s.now >= s.sunrise && s.now < s.dhuhr && !tr.fajr;
+  if (fajrMissed && !J.get('amn_today_missack_' + dayKey(s.now), false)) {
+    el.classList.add('miss'); el.hidden = false;
+    el.innerHTML = '<h2>' + esc(t('miss_h', { p: t('p_fajr') })) + '</h2><p>' + esc(t('miss_body')) + '</p>' +
+      '<blockquote class="hq">' + esc(t('miss_hadith')) + '<cite>' + esc(t('miss_ref')) + '</cite></blockquote>' +
+      '<div class="row2"><button class="tbtn gold sm" id="askYes">' + esc(t('ask_yes')) + '</button><button class="tbtn sm" id="askQd">' + esc(t('miss_add')) + '</button></div>';
+    el.querySelector('#askYes').onclick = () => { const st = J.get(trackKey(new Date()), {}); st.fajr = true; J.set(trackKey(new Date()), st); renderAll(); };
+    el.querySelector('#askQd').onclick = () => { const q = J.get('amn_qada', { left: {}, made: {} }); q.left.fajr = (q.left.fajr || 0) + 1; J.set('amn_qada', q); J.set('amn_today_missack_' + dayKey(new Date()), true); renderAll(); };
+    return;
+  }
+  if (s.cur.yesterday || tr[s.cur.k] || mins > 60 || mins < 0 || Date.now() < snooze) return;
+  if (s.cur.k === 'fajr' || s.cur.k === 'sunrise') return; // Fajr's window ends at sunrise, handled above
+  el.hidden = false;
+  el.innerHTML = '<h2>' + esc(t('ask_h', { p: t('p_' + s.cur.k) })) + '</h2><p>' + esc(t('ask_body', { p2: t('p_' + s.next.k), m: mins })) + '</p>' +
+    '<blockquote class="hq">' + esc(t('ask_hadith')) + '<cite>' + esc(t('ask_ref')) + '</cite></blockquote>' +
+    '<div class="row2"><button class="tbtn gold sm" id="askYes">' + esc(t('ask_yes')) + '</button><button class="tbtn sm" id="askLater">' + esc(t('ask_later')) + '</button></div>';
+  el.querySelector('#askYes').onclick = () => { const st = J.get(trackKey(new Date()), {}); st[s.cur.k] = true; J.set(trackKey(new Date()), st); renderAll(); };
+  el.querySelector('#askLater').onclick = () => { J.set('amn_today_snooze', Date.now() + 20 * 6e4); renderAsk(); };
+}
+
+/* disliked times — approximate windows around sunrise, the zenith and sunset */
+function renderMk() {
+  const el = document.getElementById('cMk'); if (!TIM) { el.hidden = true; return; }
+  el.hidden = false;
+  const s = state(), M = 6e4;
+  const win = [
+    { n: 'mk_rise', a: s.sunrise, b: new Date(+s.sunrise + 15 * M) },
+    { n: 'mk_zenith', a: new Date(+s.dhuhr - 10 * M), b: s.dhuhr },
+    { n: 'mk_set', a: new Date(+s.maghrib - 15 * M), b: s.maghrib },
+  ];
+  const line = document.getElementById('mkLine');
+  const cur = win.find(w => s.now >= w.a && s.now < w.b);
+  if (cur) { line.className = 'mk-line now'; line.textContent = '⚠ ' + t('mk_now', { t: hm(cur.b) }) + ' (' + t(cur.n) + ')'; return; }
+  const nx = win.find(w => s.now < w.a);
+  line.className = 'mk-line';
+  line.textContent = nx ? t('mk_next', { name: t(nx.n), from: hm(nx.a), to: hm(nx.b) }) : t('mk_next', { name: t('mk_rise'), from: hm(at(TIM_TOM ? TIM_TOM.Sunrise : TIM.Sunrise)), to: hm(new Date(+at(TIM_TOM ? TIM_TOM.Sunrise : TIM.Sunrise) + 15 * M)) }) + ' (' + t('tomorrow') + ')';
+}
+
+/* day reminders */
+function q(k, ref) { return '<blockquote class="hq">' + esc(t(k)) + '<cite>' + esc(t(ref)) + '</cite></blockquote>'; }
+function renderDay() {
+  const now = new Date(), wd = now.getDay(), h = hijri(now), out = [];
+  const afterMaghrib = TIM ? now >= at(TIM.Maghrib) : now.getHours() >= 18;
+  const afterAsr = TIM ? now >= at(TIM.Asr) : now.getHours() >= 15;
+  // Friday (and Thursday evening, when the Islamic day of Friday begins)
+  if (wd === 5 || (wd === 4 && afterMaghrib)) {
+    let lastHour = '';
+    if (wd === 5 && TIM) { const m = at(TIM.Maghrib); if (now >= new Date(+m - 60 * 6e4) && now < m) lastHour = '<p class="mk-line" style="color:#5FD39A">✦ ' + esc(t('fr_hour_now')) + '</p>'; }
+    out.push('<section class="tc tc-day"><span class="tag">✦</span><h2>' + esc(t(wd === 5 ? 'fr_h' : 'fr_eve_h')) + '</h2>' + lastHour +
+      q('fr_salawat', 'fr_salawat_ref') + q('fr_kahf', 'fr_kahf_ref') +
+      '<a class="tbtn sm" href="/quran/#18">' + esc(t('fr_kahf_btn')) + '</a>' + q('fr_hour', 'fr_hour_ref') + '<p class="tnote">' + esc(t('fr_hour_ops')) + '</p></section>');
+  }
+  // Monday / Thursday (and the evening before)
+  const mon = wd === 1, thu = wd === 4 && !afterMaghrib, eveMon = wd === 0 && afterAsr, eveThu = wd === 3 && afterAsr;
+  if (mon || thu || eveMon || eveThu) {
+    const head = mon ? 'wk_mon_h' : thu ? 'wk_thu_h' : eveMon ? 'wk_tomorrow_mon' : 'wk_tomorrow_thu';
+    out.push('<section class="tc tc-day"><span class="tag">✦</span><h2>' + esc(t(head)) + '</h2>' + q('wk_forgive', 'wk_forgive_ref') +
+      '<p><b>' + esc(t('wk_forgive_do')) + '</b></p>' + q('wk_fast', 'wk_fast_ref') + '</section>');
+  }
+  // White days
+  if (h && h.m !== 9 && h.d >= 12 && h.d <= 15) {
+    out.push('<section class="tc tc-day"><span class="tag">✦</span><h2>' + esc(t('wd_h')) + '</h2><p>' + esc(t('wd_today', { d: h.d })) + '</p>' + q('wd_body', 'wd_ref') + '</section>');
+  }
+  // Ramadan: countdown in Sha'ban and the last days of Rajab; the full card during Ramadan
+  if (h) out.push(ramadanCard(h, now));
+  document.getElementById('cDay').innerHTML = out.join('');
+}
+function ramadanCard(h, now) {
+  if (h.m === 9) {
+    const fasted = J.get('amn_rm_' + h.y, {});
+    let bar = ''; for (let i = 1; i <= 30; i++) bar += '<button type="button" data-rd="' + i + '" class="' + (fasted[i] ? 'on' : '') + (i === h.d ? ' today' : '') + '">' + i + '</button>';
+    const s = TIM ? '<p>🌙 ' + esc(t('rm_suhoor', { t: String(TIM.Fajr).slice(0, 5) })) + ' · ' + esc(t('rm_iftar', { t: String(TIM.Maghrib).slice(0, 5) })) + '</p>' : '';
+    setTimeout(() => document.querySelectorAll('[data-rd]').forEach(b => b.onclick = () => { const f = J.get('amn_rm_' + h.y, {}); f[b.dataset.rd] = !f[b.dataset.rd]; J.set('amn_rm_' + h.y, f); renderDay(); }), 0);
+    return '<section class="tc tc-day"><span class="tag">✦ ' + esc(t('rm_h')) + '</span><h2>' + esc(t('rm_day', { n: h.d })) + '</h2>' + s +
+      q('rm_sahur_h', 'rm_sahur_ref') + '<p class="tnote">' + esc(t('rm_fast')) + '</p><div class="rm-bar">' + bar + '</div>' +
+      '<p>📖 ' + esc(t('rm_khatm', { n: 20 })) + '</p>' + (h.d >= 20 ? '<p>✦ ' + esc(t('rm_last10')) + '</p>' : '') +
+      (h.d >= 20 ? '<p>' + esc(t('rm_fitr')) + '</p><a class="tbtn gold sm" href="/givers/">' + esc(t('rm_fitr_btn')) + '</a>' : '') +
+      '<p class="tnote">' + esc(t('rm_note')) + '</p></section>';
+  }
+  if (h.m === 8 || (h.m === 7 && h.d >= 20)) {
+    // find the next 1 Ramadan by stepping forward day by day (Umm al-Qura via Intl)
+    let d = new Date(now); d.setHours(12, 0, 0, 0); let n = 0;
+    while (n < 70) { d = new Date(+d + 864e5); n++; const x = hijri(d); if (x && x.m === 9 && x.d === 1) break; }
+    let ds = ''; try { ds = d.toLocaleDateString(loc(), { day: 'numeric', month: 'long' }); } catch (e) {}
+    return '<section class="tc tc-day"><span class="tag">✦ ' + esc(t('rm_h')) + '</span><h2>' + esc(t('rm_until', { n, d: ds })) + '</h2>' +
+      '<p>📖 ' + esc(t('rm_khatm', { n: 20 })) + '</p><p class="tnote">' + esc(t('rm_note')) + '</p></section>';
+  }
+  return '';
+}
+
+/* dhikr of the day — one of four, by weekday; Friday is salawat */
+const DZ = [
+  { ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', k: 'dz1', n: 100 },
+  { ar: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', k: 'dz2', n: 100 },
+  { ar: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', k: 'dz3', n: 100 },
+  { ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ', k: 'dz4', n: 100 },
+];
+function renderDz() {
+  const now = new Date(), wd = now.getDay();
+  const d = wd === 5 ? DZ[3] : DZ[[0, 1, 2, 0, 1, 2, 0][wd]];
+  const key = 'amn_dz_' + dayKey(now) + '_' + d.k, c = J.get(key, 0), done = c >= d.n;
+  const R = 66, C = 2 * Math.PI * R, off = C * (1 - Math.min(1, c / d.n));
+  document.getElementById('cDz').innerHTML = '<h2>' + esc(t('dz_h')) + '</h2><div class="dz-ar" lang="ar">' + d.ar + '</div><p class="dz-tr">' + esc(t(d.k + '_tr')) + '</p>' +
+    '<button type="button" class="dz-ring" id="dzTap" aria-label="' + esc(t('dz_tap')) + '"><svg viewBox="0 0 150 150"><defs><linearGradient id="dzg" x1="0" x2="1"><stop offset="0" stop-color="#C9A84C"/><stop offset="1" stop-color="#F3DC97"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="' + R + '"/><circle class="fg" cx="75" cy="75" r="' + R + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
+    '<span class="dz-n">' + c + '<small>' + esc(done ? t('dz_done') : t('dz_goal', { n: d.n })) + '</small></span></button>' +
+    '<div class="dz-foot"><span class="tnote">' + esc(t('dz_tap')) + '</span><button type="button" class="tbtn sm" id="dzReset">' + esc(t('dz_reset')) + '</button></div>' +
+    q(d.k + '_v', d.k + '_ref');
+  document.getElementById('dzTap').onclick = () => { J.set(key, J.get(key, 0) + 1); if (navigator.vibrate) try { navigator.vibrate(J.get(key, 0) === d.n ? [30, 60, 30] : 8); } catch (e) {} renderDz(); };
+  document.getElementById('dzReset').onclick = () => { J.set(key, 0); renderDz(); };
+}
+
+/* make-up prayers */
+function renderQd() {
+  const qd = J.get('amn_qada', { left: {}, made: {}, goal: 1 }), today = dayKey(new Date());
+  const left = PR.reduce((a, k) => a + (qd.left[k] || 0), 0), madeToday = (qd.made && qd.made[today]) || 0;
+  document.getElementById('cQd').innerHTML = '<h2>' + esc(t('qd_h')) + '</h2><p class="tnote">' + esc(t('qd_note')) + '</p>' +
+    '<div class="qd-grid">' + PR.map(k => '<div class="qd-c"><span>' + esc(t('p_' + k)) + '</span><b>' + (qd.left[k] || 0) + '</b><div><button type="button" data-qm="' + k + '" aria-label="−">−</button><button type="button" data-qp="' + k + '" aria-label="+">+</button></div></div>').join('') + '</div>' +
+    '<div class="qd-sum"><span>' + esc(t('qd_total', { n: left })) + '</span><span>' + esc(t('qd_today', { n: madeToday })) + '</span></div>' +
+    (left ? '<div class="row2"><button type="button" class="tbtn gold sm" id="qdOne">' + esc(t('qd_done')) + '</button></div>' : '') +
+    q('miss_hadith', 'miss_ref');
+  const save = () => { J.set('amn_qada', qd); renderQd(); };
+  document.querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { qd.left[b.dataset.qp] = (qd.left[b.dataset.qp] || 0) + 1; save(); });
+  document.querySelectorAll('[data-qm]').forEach(b => b.onclick = () => { qd.left[b.dataset.qm] = Math.max(0, (qd.left[b.dataset.qm] || 0) - 1); save(); });
+  const one = document.getElementById('qdOne');
+  if (one) one.onclick = () => { const k = PR.find(x => (qd.left[x] || 0) > 0); if (!k) return; qd.left[k]--; qd.made = qd.made || {}; qd.made[today] = (qd.made[today] || 0) + 1; save(); };
+}
+
+/* Zakat year (hawl): the same Hijri date one lunar year later, via AlAdhan's conversions */
+async function hawlDue(startISO) {
+  const c = J.get('amn_hawl_due', null); if (c && c.from === startISO) return new Date(c.due);
+  const [y, m, d] = startISO.split('-').map(Number);
+  const g = await fetch('https://api.aladhan.com/v1/gToH/' + pad2(d) + '-' + pad2(m) + '-' + y).then(r => r.json());
+  const hj = g.data.hijri; let hy = parseInt(hj.year, 10) + 1, due = null;
+  for (let i = 0; i < 5; i++) {   // the next due date that is still ahead
+    const r = await fetch('https://api.aladhan.com/v1/hToG/' + pad2(hj.day) + '-' + pad2(hj.month.number) + '-' + hy).then(x => x.json());
+    const [dd, mm, yy] = r.data.gregorian.date.split('-').map(Number); due = new Date(yy, mm - 1, dd);
+    if (due >= new Date(new Date().setHours(0, 0, 0, 0))) break; hy++;
+  }
+  J.set('amn_hawl_due', { from: startISO, due: +due }); return due;
+}
+async function renderHw() {
+  const el = document.getElementById('cHw'), start = J.get('amn_hawl_start', '');
+  let status = '';
+  if (start) {
+    try {
+      const due = await hawlDue(start), n = Math.ceil((due - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5);
+      let ds = ''; try { ds = due.toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+      status = n <= 0 ? '<p class="mk-line" style="color:#5FD39A">✦ ' + esc(t('hw_due')) + '</p>' : '<div class="hw-big">' + esc(t('hw_left', { n })) + '</div><p class="tnote">' + esc(ds) + '</p>';
+    } catch (e) {}
+  }
+  el.innerHTML = '<h2>' + esc(t('hw_h')) + '</h2><p>' + esc(t('hw_body')) + '</p>' + status +
+    '<div class="hw-in"><label class="tnote" for="hwIn">' + esc(t('hw_set')) + '</label><input type="date" id="hwIn" value="' + esc(start) + '"><button type="button" class="tbtn sm" id="hwSave">' + esc(t('hw_save')) + '</button></div>' +
+    '<p class="tnote">' + esc(t('hw_lunar')) + '</p><a class="tlink" href="/zakat/">' + esc(t('hw_calc')) + ' →</a>';
+  document.getElementById('hwSave').onclick = () => { const v = document.getElementById('hwIn').value; if (v) { J.set('amn_hawl_start', v); renderHw(); renderIcs(); } };
+}
+
+/* phone-calendar reminders (.ics): ring even with the site closed */
+function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+function icsDT(d) { return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + pad2(d.getMinutes()) + '00'; }
+function icsEvent(uid, start, mins, title, rrule, alarmMin) {
+  return ['BEGIN:VEVENT', 'UID:' + uid + '@amnetwork.io', 'DTSTAMP:' + icsDT(new Date()), 'DTSTART:' + icsDT(start), 'DURATION:PT' + mins + 'M',
+    'SUMMARY:' + icsEsc(title), rrule ? 'RRULE:' + rrule : '', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'TRIGGER:-PT' + (alarmMin || 0) + 'M', 'END:VALARM', 'END:VEVENT']
+    .filter(Boolean).join('\r\n');
+}
+function download(name, events) {
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AM Network//Today//' + L.toUpperCase(), 'CALSCALE:GREGORIAN'].concat(events, ['END:VCALENDAR']).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function nextWeekday(wd, h, m) { const d = new Date(); d.setHours(h, m, 0, 0); while (d.getDay() !== wd || d < new Date()) d.setDate(d.getDate() + 1); return d; }
+async function icsPrayers() {
+  const lc = J.get(LOC_KEY, null); if (!lc) return;
+  const st = J.get(SET_KEY, { method: '3', school: '0' }), ev = [], now = new Date();
+  const months = [[now.getFullYear(), now.getMonth() + 1]]; const nx = new Date(now.getFullYear(), now.getMonth() + 1, 1); months.push([nx.getFullYear(), nx.getMonth() + 1]);
+  const days = [];
+  for (const [y, m] of months) {
+    const r = await fetch('https://api.aladhan.com/v1/calendar/' + y + '/' + m + '?latitude=' + lc.lat + '&longitude=' + lc.lng + '&method=' + (st.method || 3) + '&school=' + (st.school || 0)).then(x => x.json());
+    (r.data || []).forEach(x => days.push(x));
+  }
+  const end = new Date(+now + 30 * 864e5);
+  days.forEach(x => {
+    const [dd, mm, yy] = x.date.gregorian.date.split('-').map(Number), base = new Date(yy, mm - 1, dd);
+    if (base < new Date(now.toDateString()) || base > end) return;
+    PR.forEach((k, i) => {
+      const d = at(x.timings[API[k]], base);
+      if (d > now) ev.push(icsEvent('p-' + dayKey(base) + '-' + k, d, 10, t('ics_time', { p: t('p_' + k) }), '', 0));
+      if (i < 4) { const nxt = at(x.timings[API[PR[i + 1]]], base), ask = new Date(+nxt - 60 * 6e4); if (ask > now && ask > d) ev.push(icsEvent('a-' + dayKey(base) + '-' + k, ask, 5, t('ics_ask', { p: t('p_' + k), p2: t('p_' + PR[i + 1]) }), '', 0)); }
+    });
+  });
+  download('am-network-prayer-times.ics', ev);
+}
+function renderIcs() {
+  const lc = J.get(LOC_KEY, null), hw = J.get('amn_hawl_due', null);
+  document.getElementById('cIcs').innerHTML = '<h2>' + esc(t('ics_h')) + '</h2><p>' + esc(t('ics_body')) + '</p><div class="ics-list">' +
+    '<button type="button" class="tbtn" id="icsWeek">📅 ' + esc(t('ics_week')) + '</button>' +
+    '<button type="button" class="tbtn" id="icsPray"' + (lc ? '' : ' disabled') + '>🕌 ' + esc(t('ics_pray')) + '</button>' +
+    (hw ? '<button type="button" class="tbtn" id="icsHawl">💛 ' + esc(t('ics_hawl')) + '</button>' : '') + '</div>' +
+    (lc ? '' : '<p class="tnote">' + esc(t('ics_need_loc')) + '</p>');
+  document.getElementById('icsWeek').onclick = () => download('am-network-weekly.ics', [
+    icsEvent('fri', nextWeekday(5, 9, 0), 15, t('ics_fri'), 'FREQ=WEEKLY;BYDAY=FR', 0),
+    icsEvent('monthu', nextWeekday(1, 8, 0), 15, t('ics_monthu'), 'FREQ=WEEKLY;BYDAY=MO,TH', 0)]);
+  const p = document.getElementById('icsPray'); if (p && lc) p.onclick = () => icsPrayers().catch(() => {});
+  const h = document.getElementById('icsHawl');
+  if (h) h.onclick = () => { const d = new Date(hw.due); d.setHours(9, 0, 0, 0); download('am-network-zakat-year.ics', [icsEvent('hawl-' + dayKey(d), d, 30, t('ics_hawl_t'), '', 0)]); };
+}
+
+function renderTools() {
+  const T2 = [['/quran/', 'quran', 'Quran', 'quran'], ['/qibla/', 'qibla', 'Qibla', 'qibla'], ['/tasbeeh/', 'tasbeeh', 'Tasbeeh', 'tasbeeh'], ['/dua/', 'dua', 'Dua', 'dua'], ['/calendar/', 'calendar', 'Calendar', 'calendar'], ['/zakat/', 'zakat', 'Zakat', 'calc']];
+  const names = (window.AMN_TOOL_NAMES && window.AMN_TOOL_NAMES[L]) || {};
+  document.getElementById('toolsRow').innerHTML = T2.map(x => '<a href="' + x[0] + '"><img src="/icons/ui/' + x[1] + '.webp?v=2" alt="" width="42" height="42" loading="lazy">' + esc(names[x[3]] || x[2]) + '</a>').join('');
+}
+
+function renderAll() { paintScene(); renderPray(); renderAsk(); renderMk(); renderDay(); renderDz(); renderQd(); renderHw(); renderIcs(); renderTools(); }
+const _setLangToday = setLang;
+setLang = function (l) { _setLangToday(l); L = T[l] ? l : 'en'; renderAll(); };
+document.getElementById('locBtn').onclick = locate;
+(async () => {
+  try { L = localStorage.getItem('amn_lang') || 'en'; if (!T[L]) L = 'en'; } catch (e) {}
+  renderAll();
+  if (await loadTimes()) renderAll();
+  tick = setInterval(() => { countdown(); const m = new Date().getSeconds() === 0; if (m) { renderAsk(); renderMk(); paintScene(); } }, 1000);
+})();
+
+window.addEventListener('load', () => { try { renderTools(); } catch (e) {} });
+
+</script>
+
+<script>
+// Registered on every page, not just the homepage: someone who lands
+// directly on /prayer-times/ should get offline support and be able to
+// turn on reminders without visiting the front page first.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+<script src="/amn-site.js?v=20261130b" defer></script>
+</body>
+</html>
