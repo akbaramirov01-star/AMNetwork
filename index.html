@@ -747,6 +747,30 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 .join h2{font:700 clamp(28px,6vw,40px)/1.1 'Cormorant Garamond',serif;color:#fff;margin-bottom:10px}.join p{color:rgba(255,255,255,.75);max-width:520px;margin:0 auto 18px}
 .join .hbtn{display:inline-flex;min-width:220px;justify-content:center}
 @media(max-width:600px){.join{margin:10px 16px 34px}}
+
+/* Homepage v5 hero (30 Nov 2026): painted scene card — two lanterns joined by a river of light
+   (giver and person in need finding each other). Own Higgsfield art, no people, no text. */
+.hero-bg{display:none}
+.hero{min-height:auto;padding:84px 16px 40px;justify-content:flex-start}
+.hscene{position:relative;width:100%;max-width:1120px;border-radius:30px;overflow:hidden;min-height:clamp(400px,64vh,600px);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:30px 22px 130px;box-shadow:0 24px 60px rgba(0,0,0,.35);isolation:isolate}
+.hscene-sky{position:absolute;inset:0;z-index:-2;background:#0C322C url(/img/scenes/home-720.webp) 50% 100%/cover no-repeat;animation:hsceneIn 1.6s ease both,hsceneDrift 24s 1.6s ease-in-out infinite alternate}
+@media (min-width:760px){.hscene-sky{background-image:url(/img/scenes/home-1000.webp)}}
+@media (min-width:1200px){.hscene-sky{background-image:url(/img/scenes/home-1600.webp)}}
+.hscene::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,18,12,.55) 0%,rgba(6,18,12,.15) 45%,rgba(6,18,12,0) 70%,rgba(6,18,12,.25) 100%);pointer-events:none}
+@keyframes hsceneIn{from{scale:1.08;opacity:.3}to{scale:1;opacity:1}}
+@keyframes hsceneDrift{from{background-position:50% 100%}to{background-position:47% 100%}}
+.hscene h1{color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.45)}
+.hscene h1 .line2{background:linear-gradient(135deg,#F6E2A2,#D9B65E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+/* Phones: show the whole picture (both lanterns) under a sky that continues its own top colour. */
+@media (max-width:760px){.hscene-sky{background-size:116% auto;background-image:linear-gradient(180deg,#0B2E28 0%,#0C322C 100%),url(/img/scenes/home-720.webp);background-size:100% 40%,116% auto;background-position:0 0,50% 100%;background-repeat:no-repeat;animation:hsceneIn 1.6s ease both}}
+.hscene .hero-badge{background:rgba(10,26,17,.45);color:#E8C87A;border-color:rgba(232,200,122,.45)}
+[data-theme="light"] .hscene .hero-badge{background:rgba(10,26,17,.45);color:#E8C87A}
+.hscene + .hero-sub{position:relative;z-index:2;margin-top:-104px;max-width:560px;background:var(--bg2);color:var(--text2);border:1px solid rgba(201,168,76,.28);border-radius:22px;padding:18px 22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.30);-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+[data-theme="light"] .hscene + .hero-sub{background:#FBF7EF;color:rgba(28,46,31,.85)}
+@media (max-width:760px){.hscene{min-height:0;padding:22px 16px 64vw;border-radius:24px}.hscene + .hero-sub{margin-top:-30px;width:calc(100% - 20px)}}
+@media (prefers-reduced-motion:reduce){.hscene-sky{animation:none}}
 </style>
 <style id="home-v2">
 /* ── Homepage v2 (October 2026): 9 blocks, one visual idea per block ── */
@@ -986,12 +1010,15 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
     <img class="hero-bg-img" id="heroMosqueA" alt="">
     <img class="hero-bg-img" id="heroMosqueB" alt="">
   </div>
+  <div class="hscene">
+    <div class="hscene-sky" aria-hidden="true"></div>
   <div class="hero-badge"><div class="hero-dot"></div><span data-t="hero_badge">Open to every country · launching December 2026</span></div>
-  <div class="hero-logo-wrap">
-    <img class="hero-logo" src="/favicon.svg" alt="AM Network">
-    <div class="hero-wordmark"><span class="wm-am">AM</span> <span class="wm-network">NETWORK</span></div>
+    <div class="hero-logo-wrap">
+      <img class="hero-logo" src="/favicon.svg" alt="AM Network">
+      <div class="hero-wordmark"><span class="wm-am">AM</span> <span class="wm-network">NETWORK</span></div>
+    </div>
+    <h1><span id="heroL1" data-t="hero_l1">Where Every Dollar</span><span class="line2" id="heroL2" data-t="hero_l2">Finds Its Purpose.</span></h1>
   </div>
-  <h1><span id="heroL1" data-t="hero_l1">Where Every Dollar</span><span class="line2" id="heroL2" data-t="hero_l2">Finds Its Purpose.</span></h1>
   <p class="hero-sub" data-t="hero_sub">Anyone, in any country, describes their situation. AI suggests which Zakat category it may fall under and what to check. A charity or donor verifies it themselves and helps directly — the money never passes through us.</p>
 
   <div class="doors">
@@ -1416,6 +1443,7 @@ const HERO_MOSQUES = {
 };
 let heroMosqueFront = null;
 function setHeroMosque(l){
+  if (document.querySelector('.hscene')) return; // v5 hero uses its own painted scene
   const src = HERO_MOSQUES[l] || HERO_MOSQUES.en;
   const a = document.getElementById('heroMosqueA');
   const b = document.getElementById('heroMosqueB');
