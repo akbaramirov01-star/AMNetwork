@@ -12,7 +12,7 @@
 
 - **Website:** amnetwork.io (live, GitHub Pages)
 - **Founder:** Akbar Amirzoda — economist, diplomat (Plekhanov University Moscow)
-- **Stage:** launching as an AI-assisted matching platform, all countries, apps planned for December 2026. No "beta Q4 2026".
+- **Stage:** launching as an AI-assisted matching platform, all countries, apps planned for the first quarter of 2027 (Q1 2027; moved from December 2026 by the founder, 30 Nov 2026). No "beta Q4 2026".
 - **Email:** contact@amnetwork.io
 - **LinkedIn:** linkedin.com/company/amnetwork-io
 

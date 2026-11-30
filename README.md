@@ -23,7 +23,7 @@ Money never passes through AM Network. No fees are taken from Zakat, and there i
 
 - **Ready:** free Islamic tools (Quran, hadith, dua, prayer times, Qibla, calendar, 99 Names, tasbeeh, Zakat calculator),
   AM Academy, the request form (`/apply/`) with AI review, and accounts for applicants, givers and the admin (`/cabinet/`).
-- **Next (December 2026):** apps for the App Store and Google Play; bringing in charities and donors from different countries.
+- **Next (Q1 2027):** apps for the App Store and Google Play; bringing in charities and donors from different countries.
 - **Later, once there is income:** our own trained verifiers (always shown with who checked, when and how), review of the
   model by qualified Islamic scholars, registering the organisation.
 
