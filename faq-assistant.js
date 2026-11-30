@@ -469,20 +469,20 @@
       link:'/team/' },
     { id:'waitlist',
       kw:["waitlist","wait list","sign up","register","subscribe","early access","лист ожидания","записаться","регистрац","подписаться","рӯйхати интизорӣ","сабти ном","шомил","قائمة الانتظار","الانضمام","تسجيل","اشتراك","daftar tunggu","bergabung","mendaftar","berlangganan","bekleme listesi","katılırım","kayıt ol","abone ol","候补名单","如何加入","怎么注册","加入名单","订阅","senarai menunggu","menyertai","mendaftar","melanggan","liste d'attente","rejoindre","s'inscrire","inscription","warteliste","beitreten","anmelden","registrieren"],
-      q:{en:"How do I join the waitlist?", ru:"Как записаться в лист ожидания?", tj:"Чӣ тавр ба рӯйхати интизорӣ шомил шавам?", ar:"كيف أنضم إلى قائمة الانتظار؟", id:"Bagaimana cara bergabung dengan daftar tunggu?", tr:"Bekleme listesine nasıl katılırım?", zh:"如何加入候补名单？", ms:"Bagaimana saya menyertai senarai menunggu?", fr:"Comment rejoindre la liste d'attente ?", de:"Wie trete ich der Warteliste bei?"},
+      q:{en:"How do I sign up?", ru:"Как зарегистрироваться?", tj:"Чӣ тавр сабти ном шавам?", ar:"كيف أسجّل؟", id:"Bagaimana cara mendaftar?", tr:"Nasıl kayıt olurum?", zh:"如何注册？", ms:"Bagaimana cara mendaftar?", fr:"Comment m'inscrire ?", de:"Wie registriere ich mich?"},
       a:{
-        en:"Scroll to “Join the Waitlist” on the home page and enter your name and email. No spam — we will write to you personally with news about the platform and the apps.",
-        ru:"Прокрутите главную страницу до блока «Лист ожидания» и укажите имя и email. Без спама — мы лично напишем вам, когда будут новости о платформе и приложениях.",
-        tj:"Саҳифаи асосиро то қисми «Рӯйхати интизорӣ» поён кашед ва ному почтаи электронии худро ворид кунед. Бе спам — вақте ки дар бораи платформа ва барномаҳо хабар бошад, мо шахсан ба шумо менависем.",
-        ar:"انتقل إلى قسم «انضم إلى قائمة الانتظار» في الصفحة الرئيسية وأدخل اسمك وبريدك الإلكتروني. لا رسائل مزعجة — سنكتب إليك شخصيًّا بأخبار المنصة والتطبيقات.",
-        id:"Gulir ke “Gabung Daftar Tunggu” di beranda, lalu masukkan nama dan email Anda. Tanpa spam — kami akan menulis secara pribadi tentang kabar platform dan aplikasinya.",
-        tr:"Ana sayfada “Bekleme Listesine Katıl” bölümüne gidin ve adınızı ve e-postanızı girin. Spam yok — platform ve uygulamalarla ilgili haberleri size şahsen yazacağız.",
-        zh:"在主页滚动到“加入候补名单”，输入您的姓名和电子邮箱。绝无垃圾邮件——平台和应用有消息时我们会亲自给您写信。",
-        ms:"Tatal ke “Sertai Senarai Tunggu” di halaman utama dan masukkan nama serta e-mel anda. Tiada spam — kami akan menulis secara peribadi tentang berita platform dan aplikasi.",
-        fr:"Faites défiler jusqu'à « Rejoindre la liste d'attente » sur la page d'accueil et saisissez votre nom et votre e-mail. Pas de spam — nous vous écrirons personnellement pour vous donner des nouvelles de la plateforme et des applications.",
-        de:"Scrollen Sie auf der Startseite zu „Warteliste beitreten“ und geben Sie Namen und E-Mail ein. Kein Spam — wir schreiben Ihnen persönlich, sobald es Neuigkeiten zur Plattform und zu den Apps gibt."
+        en:"Charities and donors: sign up at amnetwork.io/cabinet, add your organisation name in Profile and ask to help — the AM Network admin approves each giver by hand. If you need help, you do not need an account: send a request at amnetwork.io/apply. It is free.",
+        ru:"Фонды и доноры: зарегистрируйтесь на amnetwork.io/cabinet, укажите название организации в Профиле и попросите доступ — администратор AM Network одобряет каждого дающего вручную. Если вам нужна помощь, аккаунт не нужен: отправьте заявку на amnetwork.io/apply. Это бесплатно.",
+        tj:"Фондҳо ва донорҳо: дар amnetwork.io/cabinet сабти ном шавед, номи ташкилотро дар Профил нависед ва дастрасӣ пурсед — маъмури AM Network ҳар диҳандаро дастӣ тасдиқ мекунад. Агар ба шумо кӯмак лозим бошад, аккаунт лозим нест: аризаро дар amnetwork.io/apply фиристед. Ин ройгон аст.",
+        ar:"للجمعيات والمتبرعين: سجّلوا على amnetwork.io/cabinet، وأضيفوا اسم المنظمة في الملف الشخصي واطلبوا المشاركة — يوافق مشرف AM Network على كل معطٍ يدويًا. إن كنت تحتاج إلى مساعدة فلا تحتاج إلى حساب: أرسل طلبًا عبر amnetwork.io/apply. الخدمة مجانية.",
+        id:"Lembaga amal dan donatur: daftar di amnetwork.io/cabinet, tulis nama organisasi di Profil, lalu minta akses — admin AM Network menyetujui setiap pemberi secara manual. Jika Anda membutuhkan bantuan, Anda tidak perlu akun: kirim permohonan di amnetwork.io/apply. Gratis.",
+        tr:"Vakıflar ve bağışçılar: amnetwork.io/cabinet adresinden kaydolun, Profil’e kuruluşunuzun adını yazın ve erişim isteyin — AM Network yöneticisi her vereni tek tek onaylar. Yardıma ihtiyacınız varsa hesap gerekmez: amnetwork.io/apply adresinden başvuru gönderin. Ücretsizdir.",
+        zh:"慈善机构和捐赠者：在 amnetwork.io/cabinet 注册，在“个人资料”中填写机构名称并申请参与——AM Network 管理员会逐一人工批准每位给予者。如果您需要帮助，则无需账户：请在 amnetwork.io/apply 提交申请。完全免费。",
+        ms:"Badan amal dan penderma: daftar di amnetwork.io/cabinet, tulis nama organisasi dalam Profil dan minta akses — pentadbir AM Network meluluskan setiap pemberi secara manual. Jika anda memerlukan bantuan, anda tidak perlu akaun: hantar permohonan di amnetwork.io/apply. Percuma.",
+        fr:"Associations et donateurs : inscrivez-vous sur amnetwork.io/cabinet, indiquez le nom de votre organisation dans le Profil et demandez l'accès — l'administrateur d'AM Network approuve chaque donateur à la main. Si vous avez besoin d'aide, aucun compte n'est nécessaire : envoyez une demande sur amnetwork.io/apply. C'est gratuit.",
+        de:"Hilfsorganisationen und Spender: Registrieren Sie sich auf amnetwork.io/cabinet, tragen Sie im Profil den Namen Ihrer Organisation ein und bitten Sie um Zugang — der Administrator von AM Network gibt jeden Gebenden einzeln frei. Wenn Sie Hilfe brauchen, ist kein Konto nötig: Stellen Sie einen Antrag auf amnetwork.io/apply. Es ist kostenlos."
       },
-      link:'/#waitlist' },
+      link:'/cabinet/' },
   ];
 
   function norm(s){

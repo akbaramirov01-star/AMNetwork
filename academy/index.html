@@ -2,6 +2,7 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM Academy — исламские финансы понятным языком</title>
 <meta name="description" content="Бесплатные уроки об исламских финансах. Одно проверенное содержание, объяснённое так, как понятно именно вам. Каждое утверждение со ссылкой на источник.">
@@ -315,7 +316,7 @@ footer a{color:var(--gold)}
           <a href="/live/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span data-tool="label_live">Live: Makkah &amp; Madinah</span></a>
           <a href="/zakat/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg><span data-tool="label_calc">Zakat Calculator</span></a>
           <a href="/apply/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span data-tool="label_apply">Apply for Assistance</span></a>
-          <a href="/#waitlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></svg><span data-tool="label_join">Join Waitlist</span></a>
+          <a href="/#waitlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></svg><span data-tool="label_join">For charities &amp; donors</span></a>
         </div>
       </div>
     </div>
@@ -608,15 +609,15 @@ const TOOLS_LABELS = {
   en:{label_home:'Main site',label_quran:'The Holy Quran',label_hadith:'Hadith Collection',label_dua:'Dua & Dhikr',
       label_prayertimes:'Prayer Times',label_qibla:'Qibla Direction',label_tasbeeh:'Count Your Dhikr',
       label_calendar:'Islamic Calendar',label_names:'99 Names of Allah',label_live:'Live: Makkah & Madinah',
-      label_calc:'Zakat Calculator',label_apply:'Apply for Assistance',label_join:'Join Waitlist'},
+      label_calc:'Zakat Calculator',label_apply:'Apply for Assistance',label_join:'For charities & donors'},
   ru:{label_home:'Главный сайт',label_quran:'Священный Коран',label_hadith:'Сборник хадисов',label_dua:'Дуа и Зикр',
       label_prayertimes:'Время намаза',label_qibla:'Направление на Киблу',label_tasbeeh:'Считайте свои зикры',
       label_calendar:'Исламский календарь',label_names:'99 имён Аллаха',label_live:'Прямой эфир: Мекка и Медина',
-      label_calc:'Калькулятор закята',label_apply:'Подать заявку на помощь',label_join:'Присоединиться'},
+      label_calc:'Калькулятор закята',label_apply:'Подать заявку на помощь',label_join:'Фондам и донорам'},
   ar:{label_home:'الموقع الرئيسي',label_quran:'القرآن الكريم',label_hadith:'مجموعة الأحاديث',label_dua:'الدعاء والذكر',
       label_prayertimes:'مواقيت الصلاة',label_qibla:'اتجاه القبلة',label_tasbeeh:'عدّ أذكارك',
       label_calendar:'التقويم الإسلامي',label_names:'أسماء الله الحسنى',label_live:'مباشر: مكة والمدينة',
-      label_calc:'حاسبة الزكاة',label_apply:'تقدم بطلب للحصول على المساعدة',label_join:'انضم لقائمة الانتظار'},
+      label_calc:'حاسبة الزكاة',label_apply:'تقدم بطلب للحصول على المساعدة',label_join:'للجمعيات والمتبرعين'},
 };
 function renderTools(){
   const l = TOOLS_LABELS[store.lang] ? store.lang : 'en';
@@ -1225,9 +1226,9 @@ $('caseBtn').onclick = async () => {
 
 initTheme(); applyLangDir(); renderLang(); paintUI(); applyScale(); renderAuds(); refreshMods();
 </script>
-<script src="/faq-assistant.js?v=20261125a"></script>
+<script src="/faq-assistant.js?v=20261130a"></script>
 <script src="/assistant-ui.js?v=20261124"></script>
-<script src="/voice-assistant.js?v=20261123" defer></script>
+<script src="/voice-assistant.js?v=20261130" defer></script>
 <div id="assistantPanel" role="dialog" aria-label="AM Network assistant">
   <div class="asst-head">
     <div class="asst-head-title"><span class="asst-head-logo"><img src="/icons/icon-192.png" alt="AM Network"></span><span class="asst-head-name" id="asstTitle">AI Assistant</span></div>
@@ -1332,6 +1333,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
-<script src="/amn-site.js?v=20261126" defer></script>
+<script src="/amn-site.js?v=20261130" defer></script>
 </body>
 </html>

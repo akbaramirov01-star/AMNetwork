@@ -2,6 +2,7 @@
 <html lang="en" data-lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +17,7 @@
 <meta property="og:image" content="https://amnetwork.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AM Network — Zakat and Sadaqah verification and transparency service">
+<meta property="og:image:alt" content="AM Network — connecting people in need with Zakat and Sadaqah givers">
 <meta property="og:url" content="https://amnetwork.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -152,8 +153,11 @@ nav{position:fixed;top:3px;left:0;right:0;z-index:100;display:flex;align-items:c
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--bg1)}
 .hero-bg-img{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.16) translate(0,0);animation:heroMosqueZoom 13s ease-in-out infinite alternate;will-change:opacity,transform}
 .hero-bg-img.is-active{opacity:1}
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,17,.78) 0%,rgba(10,26,17,.74) 45%,rgba(10,26,17,.90) 100%)}
-[data-theme="light"] .hero-bg::after{background:linear-gradient(180deg,rgba(245,240,232,.64) 0%,rgba(245,240,232,.58) 45%,rgba(245,240,232,.84) 100%)}
+.hero-bg-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.hero-bg-vid.on{opacity:1}
+
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,17,.66) 0%,rgba(10,26,17,.40) 38%,rgba(10,26,17,.55) 68%,rgba(10,26,17,.94) 100%)}
+[data-theme="light"] .hero-bg::after{background:linear-gradient(180deg,rgba(245,240,232,.58) 0%,rgba(245,240,232,.34) 38%,rgba(245,240,232,.5) 68%,rgba(245,240,232,.94) 100%)}
 /* Was a 9% zoom over 16s — too subtle to read as "animated" rather than
    "static" on a large desktop display, which is exactly what got
    reported. A visible pan-and-zoom (Ken Burns) reads as intentional
@@ -991,7 +995,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
     <img class="hero-logo" src="/favicon.svg" alt="AM Network">
     <div class="hero-wordmark"><span class="wm-am">AM</span> <span class="wm-network">NETWORK</span></div>
   </div>
-  <h1><span id="heroL1" data-t="hero_l1">Where Every Dollar</span><span class="line2" id="heroL2" data-t="hero_l2">Finds Its Purpose.</span></h1>
+  <h1><span id="heroL1" data-t="hero_l1">Zakat finds the person</span><span class="line2" id="heroL2" data-t="hero_l2">it is due to.</span></h1>
   <p class="hero-sub" data-t="hero_sub">Anyone, in any country, describes their situation. AI suggests which Zakat category it may fall under and what to check. A charity or donor verifies it themselves and helps directly — the money never passes through us.</p>
 
   <div class="doors">
@@ -1014,15 +1018,17 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 <section class="section" id="how">
   <div class="eyebrow-s" data-t="how_eyebrow">How it works</div>
   <h2 class="sec-title" data-t="how_title">Request. AI review. Direct help.</h2>
-  <p class="sec-body" data-t="how_body">Five steps — from a family's application to an open record of the payout.</p>
+  <p class="sec-body" data-t="how_body">Three steps — from asking for help to help given hand to hand.</p>
   <div class="steps steps3">
     <div class="steps-flow" aria-hidden="true"></div>
-    <div class="step reveal" style="--i:0"><span class="step-num">01</span><div class="step-icon"><img src="/icons/ui/s1.webp?v=2" alt="" width="56" height="56" loading="lazy"></div><h3 data-t="s1_h">Request</h3><p data-t="s1_p">Anyone, in any country, describes their situation in their own language.</p><span class="sbadge sm" data-t="step_badge_1">Any country, any language</span></div>
-    <div class="step reveal" style="--i:1"><span class="step-num">02</span><div class="step-icon"><img src="/icons/ui/s5.webp?v=2" alt="" width="56" height="56" loading="lazy"></div><h3 data-t="s2_h">AI review</h3><p data-t="s2_p">AI suggests which of the 8 Zakat categories (9:60) the request may fit and what to check. A hint, not a fatwa.</p><span class="sbadge se" data-t="step_badge_2">A hint, not a fatwa</span></div>
-    <div class="step reveal" style="--i:2"><span class="step-num">03</span><div class="step-icon"><img src="/icons/ui/s4.webp?v=2" alt="" width="56" height="56" loading="lazy"></div><h3 data-t="s3_h">Direct help</h3><p data-t="s3_p">A charity or donor verifies the request themselves and helps directly. The money never passes through AM Network.</p><span class="sbadge sg" data-t="step_badge_3">100% to the recipient</span></div>
+    <div class="step reveal" style="--i:0"><span class="step-num">01</span><div class="step-icon"><img src="/icons/ui/s1.webp?v=2" alt="" width="56" height="56" loading="lazy"></div><h3 data-t="s1_h">Request</h3><p data-t="s1_p">Anyone, in any country, describes their situation in their own language: family, income, debts, what happened. Name, phone and address are seen only by givers we have approved, and only with the applicant's consent.</p><span class="sbadge sm" data-t="step_badge_1">Any country, any language</span></div>
+    <div class="step reveal" style="--i:1"><span class="step-num">02</span><div class="step-icon"><img src="/icons/ui/s5.webp?v=2" alt="" width="56" height="56" loading="lazy"></div><h3 data-t="s2_h">AI review</h3><p data-t="s2_p">AI suggests which of the 8 Zakat categories (Surah At-Tawbah, 9:60) the request may fit, what is worth checking and what raises questions. It is a hint, not a fatwa — a person decides.</p><span class="sbadge se" data-t="step_badge_2">A hint, not a fatwa</span></div>
+    <div class="step reveal" style="--i:2"><span class="step-num">03</span><div class="step-icon"><img src="/icons/ui/s4.webp?v=2" alt="" width="56" height="56" loading="lazy"></div><h3 data-t="s3_h">Direct help</h3><p data-t="s3_p">A charity or donor finds the request, verifies it themselves — documents, a call, a visit — and helps directly. The money never passes through AM Network. If the giver wishes, the gift is recorded in the open report with a SHA-256 chain.</p><span class="sbadge sg" data-t="step_badge_3">100% to the recipient</span></div>
   </div>
-  <p class="how-note" data-t="how_note">Every request is labelled "Not verified by AM Network".</p>
+  <p class="how-note" data-t="how_note">Every request is labelled "Not verified by AM Network". Once we have our own verifiers, a "Recommended by the AM Network team" mark will be added.</p>
   <p class="how-note" style="margin-top:6px"><a href="/verification/" style="color:var(--gold2)" data-t="how_ver">How requests are checked</a> →</p>
+  <div data-amn-demo></div>
+  <noscript>
   <figure class="ex-rec" aria-labelledby="exT">
     <figcaption><b id="exT" data-t="ex_title">What a giver sees</b><span data-t="ex_note">Example. Name, phone and address are hidden.</span></figcaption>
     <div class="ex-card">
@@ -1035,6 +1041,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
       <p class="ex-chain" data-t="ex_foot">An AI hint, not a fatwa. The giver verifies and decides.</p>
     </div>
   </figure>
+  </noscript>
 </section>
 
 <hr class="div">
@@ -1043,7 +1050,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 <section class="section" id="products">
   <h2 class="sec-title" data-t="prod_title">Two products. One mission.</h2>
   <div class="products">
-    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/s4.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p1_title">AM Zakat</div><h3 data-t="p1_h">Verified, transparent giving</h3><p data-t="p1_p">A platform that connects people who need help with the people and charities who give Zakat and Sadaqah. AI reviews every request; the giver verifies it and helps directly.</p><ul class="pfeats"><li data-t="p1_f1">Requests from any country, in 10 languages</li><li data-t="p1_f2">Money goes from donor to family — never through us</li><li data-t="p1_f3">Open report with a SHA-256 hash chain</li><li data-t="p1_f4">No fees taken from Zakat</li></ul><a class="pdemo-btn" href="/faq/"><span data-t="p1_demo">Questions and answers</span> →</a></div>
+    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/s4.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p1_title">AM Zakat</div><h3 data-t="p1_h">Help that finds its way</h3><p data-t="p1_p">A platform that connects people who need help with the people and charities who give Zakat and Sadaqah. AI reviews every request; the giver verifies it and helps directly.</p><ul class="pfeats"><li data-t="p1_f1">Requests from any country, in 10 languages</li><li data-t="p1_f2">AI review: Zakat category and what to check</li><li data-t="p1_f3">Money goes from giver to recipient — never through us</li><li data-t="p1_f4">Nothing taken from Zakat</li></ul><a class="pdemo-btn" href="/faq/"><span data-t="p1_demo">Questions and answers</span> →</a></div>
     <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/academy.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p2_title">AM Academy</div><h3 data-t="p2_h">Financial freedom</h3><p data-t="p2_p">Sharia-compliant financial literacy in plain language, explained for four audiences. Every statement links to a source.</p><ul class="pfeats"><li data-t="p2_f1">5 free courses</li><li data-t="p2_f2">Certificate after passing at 85%</li><li data-t="p2_f3">Explained for your level — 4 audiences</li><li data-t="p2_f4">Halal investment screening</li></ul><a class="pdemo-btn" href="/academy/" target="_blank">🎓 <span data-t="p2_demo">Start learning free</span> →</a></div>
   </div>
 </section>
@@ -1062,7 +1069,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
         <li><a href="/academy/" data-t="nav_academy">AM Academy</a></li>
         <li><a href="/zakat/" data-t="nav_calc">Zakat Calculator</a></li>
         <li><a href="/apply/" data-t="nav_help">Apply for Assistance</a></li>
-        <li><a href="/cabinet/" data-t="st_i_cabinet">Cabinet for applicants and givers</a></li>
+        <li><a href="/cabinet/" data-t="st_i_cabinet">Personal accounts for applicants and givers</a></li>
         <li data-t="st_i_ai">AI review of every request</li>
       </ul>
     </div>
@@ -1112,10 +1119,10 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 <section class="section fq-sec" id="faq">
   <h2 class="sec-title" data-t="faq_title">Common Questions.</h2>
   <div class="fq-list">
-    <details><summary data-t="faq1_q">Q</summary><p data-t="faq1_a">A</p></details>
-    <details><summary data-t="faq2_q">Q</summary><p data-t="faq2_a">A</p></details>
-    <details><summary data-t="faq3_q">Q</summary><p data-t="faq3_a">A</p></details>
-    <details><summary data-t="faq4_q">Q</summary><p data-t="faq4_a">A</p></details>
+    <details><summary data-t="faq1_q">Who holds the money?</summary><p data-t="faq1_a">No one in the middle. AM Network never collects, holds or distributes Zakat. The giver helps the recipient directly — cash, a transfer or through their own charity — and 100% arrives.</p></details>
+    <details><summary data-t="faq2_q">Who verifies the requests?</summary><p data-t="faq2_a">For now, the giver: the charity or donor checks documents, calls or visits. Every request carries the label "Not verified by AM Network". AI helps by suggesting the Zakat category, what to check and what raises questions. Later we will have our own verifiers.</p></details>
+    <details><summary data-t="faq3_q">What does the AI do — does it decide who gets help?</summary><p data-t="faq3_a">No. AI reads the request and suggests which of the 8 Zakat categories (Surah At-Tawbah, 9:60) it may fit, which documents to ask for and what looks odd. It is a hint, not a fatwa. A person always decides; if in doubt, ask an imam or a scholar.</p></details>
+    <details><summary data-t="faq4_q">Who sees my data if I apply?</summary><p data-t="faq4_a">Everyone sees only the situation, without name, phone or address. Contact details are shared only with charities and donors we have approved, and only if you agree. We never sell data or use it for advertising.</p></details>
   </div>
   <a class="context-source" href="/faq/" data-t="faq_view_all">See all FAQs</a>
 </section>
@@ -1131,6 +1138,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
   <p data-t="join_sub">Sign up — once approved, you will see requests without names or contact details. Free.</p>
   <a class="hbtn hbtn-gold" href="/cabinet/" data-t="join_btn">Join</a>
   <p style="margin:14px 0 0"><a href="/givers/" style="color:#E8C87A;font-size:14px" data-t="join_rules">Rules for charities and donors</a> →</p>
+  <p style="margin:8px 0 0"><a href="/demo/" style="color:#E8C87A;font-size:14px" data-t="join_demo">See a demo of the giver cabinet</a> →</p>
 </section>
 
 <section class="cm" id="community">
@@ -1209,7 +1217,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
       <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text)" data-t="privacy_title">Privacy Policy</h3>
       <button onclick="document.getElementById('privacyModal').style.display='none'" aria-label="Close privacy policy" data-t-aria="aria_close" style="background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;line-height:1;min-width:44px;min-height:44px">×</button>
     </div>
-    <p style="font-size:13px;color:var(--text2);line-height:1.75" data-t="privacy_body">AM Network collects: your name and email (waitlist); information you provide in the assistance application (family situation, income, need category); anonymous analytics via Google Analytics — only after you accept cookies. Form submissions are processed by Web3Forms and delivered to our team by email. We NEVER sell your data. You may request deletion of your data at any time: contact@amnetwork.io</p>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75" data-t="privacy_body">AM Network collects: your name and email (when you sign up); information you provide in the assistance application (family situation, income, need category); anonymous analytics via Google Analytics — only after you accept cookies. Form submissions are processed by Web3Forms and delivered to our team by email. We NEVER sell your data. You may request deletion of your data at any time: contact@amnetwork.io</p>
     <button onclick="document.getElementById('privacyModal').style.display='none'" style="margin-top:20px;padding:10px 24px;background:var(--gold);border:none;border-radius:7px;color:#060E09;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">Close</button>
   </div>
 </div>
@@ -1217,10 +1225,10 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 
 <script>
 </script>
-<script src="/faq-assistant.js?v=20261125a"></script>
+<script src="/faq-assistant.js?v=20261130a"></script>
 <script src="/assistant-ui.js?v=20261124"></script>
 <script src="/site-motion.js?v=20261124" defer></script>
-<script src="/voice-assistant.js?v=20261123" defer></script>
+<script src="/voice-assistant.js?v=20261130" defer></script>
 <div id="assistantPanel" role="dialog" aria-label="AM Network assistant">
   <div class="asst-head">
     <div class="asst-head-title"><span class="asst-head-logo"><img src="/icons/icon-192.png" alt="AM Network"></span><span class="asst-head-name" id="asstTitle">AI Assistant</span></div>
@@ -1241,7 +1249,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 <!-- Bump ?v= whenever i18n-data.js content changes — this file is cached
      separately from the HTML on purpose, so without a version bump browsers
      silently keep serving stale translations after an update. -->
-<script src="/i18n-data.js?v=8a4b62d6d6"></script>
+<script src="/i18n-data.js?v=fca3de4f15"></script>
 <script>
 // <!--AMNET_DATA_START-->
 // (T, C, CURR now load from /i18n-data.js so this ~190KB payload is cached separately from the HTML)
@@ -1415,7 +1423,34 @@ const HERO_MOSQUES = {
   de:'/mosques/de.webp'
 };
 let heroMosqueFront = null;
+// Living hero (30 Nov 2026): the same mosque, gently animated (MAGI-2 from our own photo — the building
+// itself never changes). Played only when motion is welcome and the connection is good; the photo stays
+// underneath as the poster, so nothing is lost if the video never loads.
+function heroVideoOK(){
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    const c = navigator.connection; if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) return false;
+  } catch(e) {}
+  return true;
+}
+function setHeroVideo(l){
+  const wrap = document.querySelector('.hero-bg'); if (!wrap || !heroVideoOK()) return;
+  const m = window.innerWidth < 760 ? '-m' : '';
+  const src = '/media/hero/' + (HERO_MOSQUES[l] ? l : 'en') + m + '.mp4';
+  let v = document.getElementById('heroVid');
+  if (v && v.dataset.src === src) return;
+  if (!v) {
+    v = document.createElement('video'); v.id = 'heroVid'; v.className = 'hero-bg-vid';
+    v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(v);
+  }
+  v.classList.remove('on'); v.dataset.src = src; v.src = src;
+  v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
+}
 function setHeroMosque(l){
+  setTimeout(() => { try { setHeroVideo(l); } catch(e) {} }, 400);
   const src = HERO_MOSQUES[l] || HERO_MOSQUES.en;
   const a = document.getElementById('heroMosqueA');
   const b = document.getElementById('heroMosqueB');
@@ -1441,7 +1476,7 @@ function buildWaitlistRoles(l){
     ['donor', t.wl_role_donor||'Donor / Zakah giver', false],
     ['mosque', t.wl_role_mosque||'Mosque or Islamic Foundation', false],
     ['ngo', t.wl_role_ngo||'NGO / Charity Partner', false],
-    ['volunteer', t.wl_role_volunteer||'Volunteer verifier (Dushanbe)', false],
+    ['translator', t.wl_role_translator||'Translator / native-speaker reviewer', false],
     ['other', t.wl_role_other||'Other', false],
   ];
   const prev = sel.value;
@@ -1803,7 +1838,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       const v = id => (document.getElementById(id) || {}).value || '';
       const body = 'Name: ' + v('wl-name') + '\nEmail: ' + v('wl-email') + '\nRole: ' + v('wl-role') + '\nCountry: ' + v('wl-country') + '\nLanguage: ' + lang;
       const mail = document.getElementById('wl-err-mail');
-      mail.href = 'mailto:contact@amnetwork.io?subject=' + encodeURIComponent('AM Network waitlist') + '&body=' + encodeURIComponent(body);
+      mail.href = 'mailto:contact@amnetwork.io?subject=' + encodeURIComponent('AM Network sign-up') + '&body=' + encodeURIComponent(body);
       mail.style.display = 'block';
       // An hCaptcha token is single-use: without a reset, every retry fails too.
       try { if (window.hcaptcha) hcaptcha.reset(); } catch(_) {}
@@ -2113,6 +2148,7 @@ function calcZakat(){
   document.getElementById('hsReq').textContent=x.requests;document.getElementById('hsCty').textContent=Math.max(1,x.countries||0);
   document.getElementById('hstats').hidden=false}).catch(()=>{});}catch(e){}})();
 </script>
-<script src="/amn-site.js?v=20261126" defer></script>
+<script src="/amn-demo.js?v=20261130" defer></script>
+<script src="/amn-site.js?v=20261130" defer></script>
 </body>
 </html>

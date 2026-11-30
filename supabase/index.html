@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Настройка базы — AM Network</title>
 <meta name="robots" content="noindex,nofollow">
@@ -41,7 +42,7 @@ input{font:16px system-ui,sans-serif;min-height:48px}
 <div class="ok" id="o2"></div>
 <textarea id="adm" readonly style="height:70px"></textarea>
 <h2>Очистить тестовые данные</h2>
-<p>Удаляет все заявки, проверки, выплаты и историю. Аккаунты и роли остаются. Делать только до начала настоящего пилота — потом записи отчёта не удаляют.</p>
+<p>Удаляет все заявки, проверки, выплаты и историю. Аккаунты и роли остаются. Делать только до появления настоящих записей — потом записи отчёта не удаляют.</p>
 <button id="c3">Скопировать команду очистки</button>
 <div class="ok" id="o3"></div>
 <textarea id="rst" readonly style="height:90px">truncate public.events, public.payouts, public.verifications, public.applications restart identity;

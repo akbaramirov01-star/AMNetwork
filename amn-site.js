@@ -117,6 +117,7 @@ html,body{overflow-x:clip}
   }
   function setup() {
     logo();
+    try { tabbar(); } catch (e) {}
     // Every page: a Cabinet entry in the tools dropdown.
     document.querySelectorAll('.tool-links-menu').forEach(m => {
       if (m.querySelector('a[href="/cabinet/"]')) return;
@@ -137,6 +138,80 @@ html,body{overflow-x:clip}
       window.addEventListener('storage', paint);
       document.addEventListener('change', e => { if (e.target && e.target.id === 'langSel') setTimeout(paint, 0); });
     }
+  }
+
+  // ── Mobile tab bar (30 Nov 2026): app-like navigation on phones, on every page except the cabinet
+  // and the secure chat (they have their own bottom bars). Hides while scrolling down, returns on scroll up.
+  const TAB = {
+    en: ['Home', 'Quran', 'Apply', 'Tools', 'Cabinet'], ru: ['Главная', 'Коран', 'Заявка', 'Разделы', 'Кабинет'],
+    tj: ['Асосӣ', 'Қуръон', 'Ариза', 'Бахшҳо', 'Кабинет'], ar: ['الرئيسية', 'القرآن', 'طلب', 'الأدوات', 'حسابي'],
+    id: ['Beranda', 'Quran', 'Ajukan', 'Alat', 'Kabinet'], tr: ['Ana sayfa', 'Kur’an', 'Başvuru', 'Araçlar', 'Hesabım'],
+    zh: ['首页', '古兰经', '申请', '工具', '我的'], ms: ['Utama', 'Quran', 'Mohon', 'Alat', 'Akaun'],
+    fr: ['Accueil', 'Coran', 'Demande', 'Outils', 'Mon espace'], de: ['Start', 'Koran', 'Antrag', 'Bereiche', 'Konto'] };
+  const TAB_ICON = [
+    '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    '<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5V19"/>',
+    '<path d="M12 5v14M5 12h14"/>',
+    '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>' ];
+  const tabCss = `
+@media (max-width:760px){
+  body.amn-tabs{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .amn-tabbar{position:fixed;left:10px;right:10px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9000;padding:0;margin:0;height:62px;border-radius:22px;
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:rgba(12,30,20,.86);border:1px solid rgba(201,168,76,.28);
+    box-shadow:0 14px 40px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+    transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .35s}
+  [data-theme="light"] .amn-tabbar{background:rgba(251,247,239,.9);border-color:rgba(168,133,40,.3);box-shadow:0 14px 34px rgba(28,46,31,.18)}
+  .amn-tabbar.hide{transform:translateY(calc(100% + 20px));opacity:0}
+  .amn-tabbar a,.amn-tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;
+    font:600 10.5px/1 'DM Sans',system-ui,sans-serif;color:rgba(243,238,223,.62);-webkit-tap-highlight-color:transparent;transition:color .2s,transform .2s}
+  [data-theme="light"] .amn-tabbar a,[data-theme="light"] .amn-tabbar button{color:rgba(28,46,31,.6)}
+  .amn-tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .amn-tabbar .here{color:#E8C87A}[data-theme="light"] .amn-tabbar .here{color:#8A6D1F}
+  .amn-tabbar a:active,.amn-tabbar button:active{transform:scale(.92)}
+  .amn-tabbar .req span.ic{width:48px;height:48px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;color:#1a1408;
+    background:linear-gradient(135deg,#F6E2A2,#C9A84C);box-shadow:0 10px 24px rgba(201,168,76,.45),0 0 0 4px rgba(12,30,20,.9)}
+  [data-theme="light"] .amn-tabbar .req span.ic{box-shadow:0 10px 24px rgba(201,168,76,.45),0 0 0 4px #FBF7EF}
+  .amn-tabbar .req svg{width:24px;height:24px;stroke-width:2.4}
+  body.amn-tabs #bttBtn{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  body.amn-tabs #assistantPanel{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  body.amn-tabs .asst-nudge{bottom:calc(148px + env(safe-area-inset-bottom))!important}
+  body.amn-tabs .cookie-banner,body.amn-tabs #pwa-banner{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media (min-width:761px){.amn-tabbar{display:none}}
+@media (display-mode: standalone) and (max-width:760px){.amn-tabbar{background:rgba(12,30,20,.98)}[data-theme="light"] .amn-tabbar{background:#FBF7EF}}
+@media (prefers-reduced-motion:reduce){.amn-tabbar{transition:none}}`;
+  function tabbar() {
+    const path = location.pathname;
+    if (/^\/(cabinet|chat|supabase)\//.test(path) || document.querySelector('.amn-tabbar')) return;
+    const s2 = document.createElement('style'); s2.textContent = tabCss; document.head.appendChild(s2);
+    const lbl = () => TAB[lang()] || TAB.en;
+    const nav = document.createElement('div'); nav.className = 'amn-tabbar'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'AM Network');
+    const hrefs = ['/', '/quran/', '/apply/', null, '/cabinet/'];
+    const paint = () => {
+      const L2 = lbl();
+      nav.innerHTML = hrefs.map((h, i) => {
+        const here = h && (h === '/' ? path === '/' || path === '/index.html' : path.indexOf(h) === 0);
+        const ic = '<svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_ICON[i] + '</svg>';
+        const inner = i === 2 ? '<span class="ic">' + ic + '</span><span>' + L2[i] + '</span>' : ic + '<span>' + L2[i] + '</span>';
+        return h ? '<a href="' + h + '" class="' + (i === 2 ? 'req' : '') + (here ? ' here' : '') + '"' + (here ? ' aria-current="page"' : '') + '>' + inner + '</a>'
+                 : '<button type="button" data-tabs-tools>' + inner + '</button>';
+      }).join('');
+      const b = nav.querySelector('[data-tabs-tools]'); if (b) b.onclick = openSheet;
+    };
+    paint();
+    document.body.appendChild(nav); document.body.classList.add('amn-tabs');
+    // Language changes on this page: repaint labels.
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    let lastY = window.scrollY, ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY, dy = y - lastY;
+        if (Math.abs(dy) > 6) { nav.classList.toggle('hide', dy > 0 && y > 140); lastY = y; }
+        ticking = false;
+      });
+    }, { passive: true });
   }
   window.AMN_SITE = { openSheet, closeSheet };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();

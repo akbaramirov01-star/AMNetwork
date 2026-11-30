@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Demo: what a giver sees — AM Network</title>
+<meta name="description" content="A mock-up of the AM Network cabinet for charities and donors: made-up requests from different countries, each with an AI hint and the label Not verified by AM Network.">
+<link rel="canonical" href="https://amnetwork.io/demo/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Demo: what a giver sees — AM Network">
+<meta property="og:description" content="Demo: what a charity or donor sees in the AM Network cabinet.">
+<meta property="og:url" content="https://amnetwork.io/demo/">
+<meta property="og:image" content="https://amnetwork.io/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AM Network">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1A11">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config','G-G4GSRVJB5M');
+if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{analytics_storage:'granted'});}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G4GSRVJB5M"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+[data-theme="dark"]{
+  --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;
+  --gold:#C9A84C;--gold2:#E8C87A;
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.68);--text3:rgba(255,255,255,0.46);
+  --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
+}
+[data-theme="light"]{
+  --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;
+  --gold:#8A6D1F;--gold2:#6F5715;
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.72);--text3:rgba(28,46,31,0.55);
+  --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+[lang="ar"]{font-family:'Noto Naskh Arabic',sans-serif}
+body{font-family:'DM Sans',sans-serif;background:var(--bg1);color:var(--text);line-height:1.7;transition:background-color .3s,color .3s}
+.wrap{max-width:760px;margin:0 auto;padding:0 5vw 100px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg1);z-index:10;backdrop-filter:blur(20px);direction:ltr}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.nav-logo img{height:38px}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700}
+.nav-logo-text .am{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.back-link{font-size:13px;color:var(--text2);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:7px;transition:all .2s;white-space:nowrap}
+.back-link:hover{border-color:var(--gold);color:var(--gold)}
+.theme-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:15px;flex-shrink:0}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lang-wrap{position:relative}
+.lang-sel{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--text2);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.lang-sel:hover{border-color:var(--gold);color:var(--gold)}
+.lang-drop{position:absolute;top:calc(100% + 6px);right:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;min-width:150px;z-index:200;display:none;overflow:hidden}
+.lang-item{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--text2)}
+.lang-item:hover{background:var(--card)}
+header.page-head{padding:56px 0 32px}
+.eyebrow{font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,46px);font-weight:700;margin-bottom:12px}
+.updated{font-size:13px;color:var(--text3)}
+.lead{font-size:16px;color:var(--text2);margin-top:22px;max-width:620px}
+section{padding:34px 0;border-top:1px solid var(--border)}
+h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin-bottom:14px;color:var(--gold)}
+h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+p{color:var(--text2);font-size:15px;margin-bottom:12px}
+ul{margin:10px 0 10px 20px;color:var(--text2);font-size:15px}
+[dir="rtl"] ul{margin:10px 20px 10px 0}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right}
+th{color:var(--text);font-weight:600;background:var(--card)}
+a.inline{color:var(--gold);text-decoration:underline}
+.callout{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:14px;color:var(--text2)}
+[dir="rtl"] .callout{border-left:none;border-right:3px solid var(--gold)}
+footer.foot{border-top:1px solid var(--border);padding:32px 5vw;text-align:center;font-size:12.5px;color:var(--text3)}
+footer.foot a{color:var(--gold);text-decoration:none}
+@media (max-width:440px){nav{padding:12px 16px}.nav-logo-text{display:none}.nav-right{gap:8px}.back-link{padding:8px 10px}.lang-sel{padding:7px 9px}#langName{display:none}.wrap{padding:0 16px 80px}th,td{padding:8px 6px}}
+.stages{list-style:none;margin:14px 0;padding:0;counter-reset:s}.stages li{position:relative;padding:0 0 14px 40px;counter-increment:s}.stages li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}.stages li::after{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--border)}.stages li:last-child::after{display:none}[dir="rtl"] .stages li{padding:0 40px 14px 0}[dir="rtl"] .stages li::before{left:auto;right:0}[dir="rtl"] .stages li::after{left:auto;right:13px}.yes{border-left-color:#5FD39A}.no{border-left-color:#E07A5F}[dir="rtl"] .yes{border-right-color:#5FD39A}[dir="rtl"] .no{border-right-color:#E07A5F}td b{color:var(--text)}
+.wrap{max-width:920px}
+.mockbar{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E8C87A;border:1px dashed rgba(232,200,122,.6);border-radius:999px;padding:6px 14px;margin-top:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.chip{border:1px solid var(--border);background:var(--card);color:var(--text2);border-radius:999px;padding:8px 14px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;transition:all .2s}
+.chip.on,.chip:hover{border-color:var(--gold);color:var(--gold)}
+.feed{display:grid;gap:14px}
+.rq{position:relative;border:1px solid var(--border);background:var(--card);border-radius:22px;padding:18px;transition:transform .3s cubic-bezier(.2,.9,.3,1.1),box-shadow .3s,border-color .3s;animation:rqIn .6s both}
+.rq:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.22);border-color:rgba(201,168,76,.45)}
+@keyframes rqIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rq-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--text2)}
+.rq-top b{color:var(--text);font-size:14px}
+.rq-top .fl{font-size:20px}
+.rq-num{margin-inline-start:auto;font-size:11.5px;color:var(--text3)}
+.rq-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tag{font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--gold3,rgba(201,168,76,.12));color:var(--gold)}
+.tag.unv{background:rgba(232,160,74,.12);color:#E8A04A;border:1px solid rgba(232,160,74,.4)}
+.tag.mock{background:transparent;border:1px dashed rgba(232,200,122,.6);color:#E8C87A}
+.rq-story{font-size:14.5px;color:var(--text);line-height:1.7;margin:6px 0 12px}
+.pii{display:inline-block;border-radius:6px;padding:0 5px;background:rgba(232,200,122,.16);color:#E8C87A;font-size:12.5px;font-weight:700}
+.rq-ai{border-radius:16px;background:linear-gradient(160deg,rgba(201,168,76,.10),rgba(42,157,116,.06));border:1px solid rgba(201,168,76,.25);padding:14px}
+.rq-ai h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.rq-cat{font-weight:700;color:var(--text);font-size:14px}
+.rq-need{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text2);margin:8px 0}
+.rq-need i{flex:0 0 120px;height:7px;border-radius:7px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.rq-need i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:7px;background:linear-gradient(90deg,#E8C87A,#E07A5F)}
+.rq-ai ul{margin:6px 0 0 18px;font-size:13.5px}
+[dir="rtl"] .rq-ai ul{margin:6px 18px 0 0}
+.rq-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn-help{border:none;border-radius:14px;padding:12px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;color:#1a1408;background:linear-gradient(135deg,#F3DC97,#C9A84C);box-shadow:0 10px 24px rgba(201,168,76,.25);transition:transform .2s}
+.btn-help:active{transform:scale(.97)}
+.rq-note{font-size:12px;color:var(--text3)}
+.rq-note.on{color:#5FD39A}
+.cta{margin-top:26px;border-radius:24px;padding:24px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.16),transparent 60%),var(--card);border:1px solid rgba(201,168,76,.3)}
+.cta h2{margin-bottom:6px}
+.cta a.go{display:inline-block;margin-top:12px;text-decoration:none}
+.links{margin-top:14px;font-size:13.5px}
+.links a{color:var(--gold);margin:0 8px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">
+    <img src="/logo.webp" alt="AM Network">
+    <span class="nav-logo-text"><span class="am">AM</span> Network</span>
+  </a>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-sel" onclick="toggleLangDrop()" aria-label="Select language" data-t-aria="aria_language">
+        <img id="langFlag" src="https://flagcdn.com/gb.svg" width="18" height="13" style="border-radius:2px" alt="">
+        <span id="langName">English</span>
+      </button>
+      <div class="lang-drop" id="langDrop">
+        <div class="lang-item" onclick="selectLang('en','gb','English')"><img src="https://flagcdn.com/gb.svg" width="18" height="13" style="border-radius:2px" alt=""> English</div>
+        <div class="lang-item" onclick="selectLang('ru','ru','Русский')"><img src="https://flagcdn.com/ru.svg" width="18" height="13" style="border-radius:2px" alt=""> Русский</div>
+        <div class="lang-item" onclick="selectLang('ar','sa','العربية')"><img src="https://flagcdn.com/sa.svg" width="18" height="13" style="border-radius:2px" alt=""> العربية</div>
+        <div class="lang-item" onclick="selectLang('de','de','Deutsch')"><img src="https://flagcdn.com/de.svg" width="18" height="13" style="border-radius:2px" alt=""> Deutsch</div>
+        <div class="lang-item" onclick="selectLang('tj','tj','Тоҷикӣ')"><img src="https://flagcdn.com/tj.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Тоҷикӣ</div>
+        <div class="lang-item" onclick="selectLang('id','id','Indonesia')"><img src="https://flagcdn.com/id.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Indonesia</div>
+        <div class="lang-item" onclick="selectLang('tr','tr','Türkçe')"><img src="https://flagcdn.com/tr.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Türkçe</div>
+        <div class="lang-item" onclick="selectLang('zh','cn','中文')"><img src="https://flagcdn.com/cn.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> 中文</div>
+        <div class="lang-item" onclick="selectLang('ms','my','Melayu')"><img src="https://flagcdn.com/my.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Melayu</div>
+        <div class="lang-item" onclick="selectLang('fr','fr','Français')"><img src="https://flagcdn.com/fr.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Français</div>
+      </div>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" data-t-aria="aria_theme">🌙</button>
+    <a class="back-link" href="/" data-t="nav_back">← Main site</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow" data-t="eyebrow">Demo for charities and donors</div>
+    <h1 data-t="h1">What a giver sees in the cabinet</h1>
+    <p class="lead" data-t="lead">A mock-up with made-up requests from different countries. Real requests look exactly like this: no name, phone or address, an AI hint, and the label “Not verified by AM Network”. The giver checks the request and helps directly.</p>
+    <div class="mockbar">◇ <span data-t="mockbar">Mock-up · nothing here is a real person</span></div>
+  </header>
+  <div data-amn-demo></div>
+  <section>
+    <h2 data-t="feed_h">Requests (demo)</h2>
+    <div class="chips" id="chips"></div>
+    <div class="feed" id="feed"></div>
+    <div class="cta">
+      <h2 data-t="cta_h">Ready to help for real?</h2>
+      <p data-t="cta_p">Sign up as a charity or private donor. AM Network approves every giver by hand. It is free, and money never passes through us.</p>
+      <a class="go btn-help" href="/cabinet/" data-t="cta_btn">Join as a giver</a>
+      <div class="links"><a href="/givers/" data-t="rules">Rules for givers</a>·<a href="/verification/" data-t="how">How requests are checked</a></div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  © 2026 AM Network · <a href="/privacy/" data-t="footer_privacy">Privacy Policy</a> · <a href="/terms/" data-t="footer_terms">Terms of Service</a> · <a href="mailto:contact@amnetwork.io">contact@amnetwork.io</a>
+</footer>
+
+<script>
+// <!--AMNET_DEMO_DATA_START-->
+const T = {"en": {"nav_back": "← Main site", "aria_language": "Select language", "aria_theme": "Toggle theme", "footer_privacy": "Privacy Policy", "footer_terms": "Terms of Service", "doc_title": "Demo: what a giver sees — AM Network", "eyebrow": "Demo for charities and donors", "h1": "What a giver sees in the cabinet", "lead": "A mock-up with made-up requests from different countries. Real requests look exactly like this: no name, phone or address, an AI hint, and the label “Not verified by AM Network”. The giver checks the request and helps directly.", "mockbar": "Mock-up · nothing here is a real person", "feed_h": "Requests (demo)", "all": "All", "help_btn": "I want to help", "help_demo": "Demo: in the real cabinet this sends your offer to AM Network, and we connect you with the person if they agreed.", "ai_h": "AI hint — not a fatwa", "need": "Need", "chk_h": "What to check", "story_h": "In the applicant’s words (translated, contacts hidden)", "cta_h": "Ready to help for real?", "cta_p": "Sign up as a charity or private donor. AM Network approves every giver by hand. It is free, and money never passes through us.", "cta_btn": "Join as a giver", "rules": "Rules for givers", "how": "How requests are checked"}, "ru": {"nav_back": "← На главную", "aria_language": "Выбрать язык", "aria_theme": "Сменить тему", "footer_privacy": "Политика конфиденциальности", "footer_terms": "Условия использования", "doc_title": "Демо: что видит даритель — AM Network", "eyebrow": "Демо для фондов и доноров", "h1": "Что видит даритель в кабинете", "lead": "Макет с вымышленными заявками из разных стран. Настоящие заявки выглядят точно так же: без имени, телефона и адреса, с подсказкой ИИ и пометкой «Не проверено AM Network». Даритель сам проверяет заявку и помогает напрямую.", "mockbar": "Макет · здесь нет реальных людей", "feed_h": "Заявки (демо)", "all": "Все", "help_btn": "Хочу помочь", "help_demo": "Демо: в настоящем кабинете это отправит ваше предложение в AM Network, и мы соединим вас с человеком, если он согласен.", "ai_h": "Подсказка ИИ — не фетва", "need": "Нужда", "chk_h": "Что проверить", "story_h": "Словами заявителя (перевод, контакты скрыты)", "cta_h": "Готовы помочь по-настоящему?", "cta_p": "Зарегистрируйтесь как фонд или частный донор. AM Network одобряет каждого дарителя вручную. Это бесплатно, и деньги никогда не проходят через нас.", "cta_btn": "Стать дарителем", "rules": "Правила для дарителей", "how": "Как проверяются заявки"}, "tj": {"nav_back": "← Сайти асосӣ", "aria_language": "Интихоби забон", "aria_theme": "Иваз кардани мавзӯъ", "footer_privacy": "Сиёсати махфият", "footer_terms": "Шартҳои истифода", "doc_title": "Намоиш: хайрхоҳ чӣ мебинад — AM Network", "eyebrow": "Намоиш барои хайриявиҳо ва хайрхоҳон", "h1": "Хайрхоҳ дар кабинет чӣ мебинад", "lead": "Намунаи макетӣ бо дархостҳои сохта аз кишварҳои гуногун. Дархостҳои воқеӣ айнан ҳамин тавр менамоянд: бе ном, телефон ва суроға, бо маслиҳати AI ва нишони «Аз ҷониби AM Network тафтиш нашудааст». Хайрхоҳ дархостро худаш тафтиш мекунад ва мустақиман кумак мерасонад.", "mockbar": "Макет · ин ҷо ягон шахси воқеӣ нест", "feed_h": "Дархостҳо (намоиш)", "all": "Ҳама", "help_btn": "Мехоҳам кумак кунам", "help_demo": "Намоиш: дар кабинети воқеӣ ин пешниҳоди шуморо ба AM Network мефиристад ва мо шуморо бо он шахс пайваст мекунем, агар ӯ розӣ бошад.", "ai_h": "Маслиҳати AI — на фатво", "need": "Ниёз", "chk_h": "Чиро тафтиш кардан лозим", "story_h": "Бо суханони дархосткунанда (тарҷумашуда, тамосҳо пинҳон)", "cta_h": "Омодаед воқеан кумак кунед?", "cta_p": "Ҳамчун созмони хайриявӣ ё хайрхоҳи хусусӣ сабти ном шавед. AM Network ҳар хайрхоҳро дастӣ тасдиқ мекунад. Ин ройгон аст ва пул ҳеҷ гоҳ аз мо намегузарад.", "cta_btn": "Хайрхоҳ шудан", "rules": "Қоидаҳо барои хайрхоҳон", "how": "Дархостҳо чӣ тавр тафтиш мешаванд"}, "ar": {"nav_back": "← الموقع الرئيسي", "aria_language": "اختيار اللغة", "aria_theme": "تبديل المظهر", "footer_privacy": "سياسة الخصوصية", "footer_terms": "شروط الاستخدام", "doc_title": "عرض توضيحي: ما يراه المتبرّع — AM Network", "eyebrow": "عرض توضيحي للجمعيات الخيرية والمتبرّعين", "h1": "ما يراه المتبرّع في الحساب", "lead": "نموذج بطلبات مختلَقة من بلدان مختلفة. تبدو الطلبات الحقيقية هكذا تمامًا: بلا اسم ولا هاتف ولا عنوان، مع تلميح من الذكاء الاصطناعي وعبارة «لم تتحقق منه AM Network». يتحقق المتبرّع من الطلب بنفسه ويساعد مباشرة.", "mockbar": "نموذج توضيحي · لا يوجد هنا أي شخص حقيقي", "feed_h": "الطلبات (عرض توضيحي)", "all": "الكل", "help_btn": "أريد أن أساعد", "help_demo": "عرض توضيحي: في الحساب الحقيقي يُرسَل عرضك إلى AM Network، ونصلك بالشخص إذا وافق.", "ai_h": "تلميح من الذكاء الاصطناعي — ليس فتوى", "need": "الحاجة", "chk_h": "ما ينبغي التحقق منه", "story_h": "بكلمات مقدّم الطلب (مترجمة، وجهات الاتصال مخفية)", "cta_h": "هل أنت مستعد للمساعدة فعلًا؟", "cta_p": "سجّل كجمعية خيرية أو متبرّع فردي. توافق AM Network على كل متبرّع يدويًا. الخدمة مجانية، والمال لا يمر عبرنا أبدًا.", "cta_btn": "انضم كمتبرّع", "rules": "قواعد للمتبرّعين", "how": "كيف تُفحص الطلبات"}, "id": {"nav_back": "← Situs utama", "aria_language": "Pilih bahasa", "aria_theme": "Ganti tema", "footer_privacy": "Kebijakan Privasi", "footer_terms": "Ketentuan Layanan", "doc_title": "Demo: apa yang dilihat pemberi — AM Network", "eyebrow": "Demo untuk lembaga amal dan donatur", "h1": "Apa yang dilihat pemberi di kabinet", "lead": "Contoh tampilan dengan permohonan rekaan dari berbagai negara. Permohonan asli tampak persis seperti ini: tanpa nama, telepon, atau alamat, dengan petunjuk AI dan label “Tidak diverifikasi oleh AM Network”. Pemberi memeriksa permohonan sendiri dan membantu secara langsung.", "mockbar": "Contoh tampilan · tidak ada orang sungguhan di sini", "feed_h": "Permohonan (demo)", "all": "Semua", "help_btn": "Saya ingin membantu", "help_demo": "Demo: di kabinet asli, ini mengirim tawaran Anda ke AM Network, dan kami menghubungkan Anda dengan orang tersebut jika ia setuju.", "ai_h": "Petunjuk AI — bukan fatwa", "need": "Kebutuhan", "chk_h": "Yang perlu diperiksa", "story_h": "Dengan kata-kata pemohon (diterjemahkan, kontak disembunyikan)", "cta_h": "Siap membantu sungguhan?", "cta_p": "Daftar sebagai lembaga amal atau donatur pribadi. AM Network menyetujui setiap pemberi secara manual. Gratis, dan uang tidak pernah melewati kami.", "cta_btn": "Bergabung sebagai pemberi", "rules": "Aturan bagi pemberi", "how": "Cara permohonan diperiksa"}, "tr": {"nav_back": "← Ana site", "aria_language": "Dil seçin", "aria_theme": "Temayı değiştir", "footer_privacy": "Gizlilik Politikası", "footer_terms": "Kullanım Koşulları", "doc_title": "Demo: bağışçı ne görür — AM Network", "eyebrow": "Hayır kurumları ve bağışçılar için demo", "h1": "Bağışçı panelde ne görür", "lead": "Farklı ülkelerden uydurma taleplerle hazırlanmış bir örnek. Gerçek talepler tam olarak böyle görünür: isim, telefon veya adres yok; bir yapay zekâ ipucu ve “AM Network tarafından doğrulanmadı” etiketi var. Bağışçı talebi kendisi kontrol eder ve doğrudan yardım eder.", "mockbar": "Örnek · buradakilerin hiçbiri gerçek kişi değil", "feed_h": "Talepler (demo)", "all": "Tümü", "help_btn": "Yardım etmek istiyorum", "help_demo": "Demo: gerçek panelde bu, teklifinizi AM Network'e gönderir; kişi kabul ederse sizi onunla buluştururuz.", "ai_h": "Yapay zekâ ipucu — fetva değil", "need": "İhtiyaç", "chk_h": "Neler kontrol edilmeli", "story_h": "Başvuranın kendi sözleriyle (çevrildi, iletişim bilgileri gizli)", "cta_h": "Gerçekten yardım etmeye hazır mısınız?", "cta_p": "Hayır kurumu veya bireysel bağışçı olarak kaydolun. AM Network her bağışçıyı tek tek onaylar. Ücretsizdir ve para asla bizim üzerimizden geçmez.", "cta_btn": "Bağışçı olarak katılın", "rules": "Bağışçılar için kurallar", "how": "Talepler nasıl kontrol edilir"}, "zh": {"nav_back": "← 主站", "aria_language": "选择语言", "aria_theme": "切换主题", "footer_privacy": "隐私政策", "footer_terms": "服务条款", "doc_title": "演示：捐助者看到什么 — AM Network", "eyebrow": "面向慈善机构和捐助者的演示", "h1": "捐助者在个人中心看到什么", "lead": "这是一个示意页面，展示来自不同国家的虚构求助。真实求助看起来完全一样：没有姓名、电话或地址，附有 AI 提示和“未经 AM Network 核实”标签。捐助者自行核实求助并直接提供帮助。", "mockbar": "示意页面 · 这里没有任何真实人物", "feed_h": "求助（演示）", "all": "全部", "help_btn": "我想帮助", "help_demo": "演示：在真实的个人中心，这会把您的意向发送给 AM Network；如果对方同意，我们会为您牵线。", "ai_h": "AI 提示——并非教法裁决（法特瓦）", "need": "需求", "chk_h": "需要核实什么", "story_h": "申请人原话（已翻译，联系方式已隐藏）", "cta_h": "准备好真正伸出援手了吗？", "cta_p": "以慈善机构或个人捐助者身份注册。AM Network 人工审核每一位捐助者。完全免费，资金从不经过我们。", "cta_btn": "成为捐助者", "rules": "捐助者规则", "how": "求助如何核查"}, "ms": {"nav_back": "← Laman utama", "aria_language": "Pilih bahasa", "aria_theme": "Tukar tema", "footer_privacy": "Dasar Privasi", "footer_terms": "Terma Perkhidmatan", "doc_title": "Demo: apa yang dilihat pemberi — AM Network", "eyebrow": "Demo untuk badan amal dan penderma", "h1": "Apa yang dilihat pemberi dalam kabinet", "lead": "Contoh paparan dengan permohonan rekaan dari pelbagai negara. Permohonan sebenar kelihatan tepat seperti ini: tiada nama, telefon atau alamat, ada petunjuk AI dan label “Tidak disahkan oleh AM Network”. Pemberi menyemak permohonan sendiri dan membantu secara terus.", "mockbar": "Contoh paparan · tiada orang sebenar di sini", "feed_h": "Permohonan (demo)", "all": "Semua", "help_btn": "Saya mahu membantu", "help_demo": "Demo: dalam kabinet sebenar, ini menghantar tawaran anda kepada AM Network, dan kami menghubungkan anda dengan orang itu jika dia bersetuju.", "ai_h": "Petunjuk AI — bukan fatwa", "need": "Keperluan", "chk_h": "Perkara yang perlu disemak", "story_h": "Dengan kata-kata pemohon (diterjemah, butiran hubungan disembunyikan)", "cta_h": "Bersedia untuk membantu secara sebenar?", "cta_p": "Daftar sebagai badan amal atau penderma persendirian. AM Network meluluskan setiap pemberi secara manual. Ia percuma, dan wang tidak pernah melalui kami.", "cta_btn": "Sertai sebagai pemberi", "rules": "Peraturan untuk pemberi", "how": "Cara permohonan disemak"}, "fr": {"nav_back": "← Site principal", "aria_language": "Choisir la langue", "aria_theme": "Changer de thème", "footer_privacy": "Politique de confidentialité", "footer_terms": "Conditions d'utilisation", "doc_title": "Démo : ce que voit un donateur — AM Network", "eyebrow": "Démo pour les associations et les donateurs", "h1": "Ce que voit un donateur dans son espace", "lead": "Une maquette avec des demandes inventées venant de différents pays. Les vraies demandes se présentent exactement ainsi : ni nom, ni téléphone, ni adresse, un indice de l’IA et la mention « Non vérifié par AM Network ». Le donateur vérifie lui-même la demande et aide directement.", "mockbar": "Maquette · aucune personne réelle ici", "feed_h": "Demandes (démo)", "all": "Toutes", "help_btn": "Je veux aider", "help_demo": "Démo : dans le vrai espace, cela envoie votre proposition à AM Network, et nous vous mettons en relation avec la personne si elle est d’accord.", "ai_h": "Indice de l’IA — pas une fatwa", "need": "Besoin", "chk_h": "À vérifier", "story_h": "Avec les mots du demandeur (traduit, coordonnées masquées)", "cta_h": "Prêt à aider pour de vrai ?", "cta_p": "Inscrivez-vous comme association ou donateur particulier. AM Network valide chaque donateur à la main. C’est gratuit, et l’argent ne passe jamais par nous.", "cta_btn": "Devenir donateur", "rules": "Règles pour les donateurs", "how": "Comment les demandes sont vérifiées"}, "de": {"nav_back": "← Zur Hauptseite", "aria_language": "Sprache wählen", "aria_theme": "Design wechseln", "footer_privacy": "Datenschutzerklärung", "footer_terms": "Nutzungsbedingungen", "doc_title": "Demo: Was Gebende sehen — AM Network", "eyebrow": "Demo für Hilfsorganisationen und Spender", "h1": "Was Gebende im Nutzerbereich sehen", "lead": "Ein Muster mit erfundenen Anfragen aus verschiedenen Ländern. Echte Anfragen sehen genauso aus: kein Name, keine Telefonnummer, keine Adresse, ein KI-Hinweis und der Vermerk „Nicht von AM Network geprüft“. Wer gibt, prüft die Anfrage selbst und hilft direkt.", "mockbar": "Muster · hier ist keine echte Person", "feed_h": "Anfragen (Demo)", "all": "Alle", "help_btn": "Ich möchte helfen", "help_demo": "Demo: Im echten Nutzerbereich geht Ihr Angebot damit an AM Network, und wir bringen Sie mit der Person in Kontakt, wenn sie zugestimmt hat.", "ai_h": "KI-Hinweis — keine Fatwa", "need": "Bedarf", "chk_h": "Was zu prüfen ist", "story_h": "In den Worten der antragstellenden Person (übersetzt, Kontakte verborgen)", "cta_h": "Bereit, wirklich zu helfen?", "cta_p": "Registrieren Sie sich als Hilfsorganisation oder privater Spender. AM Network gibt jede gebende Person von Hand frei. Es ist kostenlos, und Geld läuft nie über uns.", "cta_btn": "Als Spender beitreten", "rules": "Regeln für Gebende", "how": "Wie Anfragen geprüft werden"}};
+// <!--AMNET_DEMO_DATA_END-->
+
+function tx(l, key){ const t = T[l] || T.en; return (t && t[key] !== undefined) ? t[key] : (T.en[key] || ''); }
+
+function setLang(l){
+  document.querySelectorAll('[data-t-aria]').forEach(el => {
+    const k = el.getAttribute('data-t-aria');
+    const v = tx(l, k);
+    if (v != null) el.setAttribute('aria-label', v);
+  });
+  const emailLink = '<a class="inline" href="mailto:contact@amnetwork.io">contact@amnetwork.io</a>';
+  const cabinetLink = '<a class="inline" href="/cabinet/">amnetwork.io/cabinet</a>';
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k = el.getAttribute('data-t');
+    const v = tx(l, k);
+    if(!v) return;
+    if(v.indexOf('{email}') >= 0 || v.indexOf('{cabinet}') >= 0){
+      const h = v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      el.innerHTML = h.replace('{email}', emailLink).replace('{cabinet}', cabinetLink);
+    } else if (v.indexOf('<') >= 0) el.innerHTML = v; // our own trusted strings with <b>/<a>
+    else el.textContent = v;
+  });
+  document.title = tx(l, 'doc_title');
+  document.documentElement.setAttribute('lang', l);
+  document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+  localStorage.setItem('amn_lang', l);
+}
+
+function toggleLangDrop(){
+  const d = document.getElementById('langDrop');
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+function selectLang(l, flag, name){
+  document.getElementById('langFlag').src = 'https://flagcdn.com/w20/' + flag + '.png';
+  document.getElementById('langName').textContent = name;
+  document.getElementById('langDrop').style.display = 'none';
+  setLang(l);
+}
+document.addEventListener('click', function(e){
+  const wrap = document.querySelector('.lang-wrap');
+  if(wrap && !wrap.contains(e.target)){
+    document.getElementById('langDrop').style.display = 'none';
+  }
+});
+
+
+// Demo feed: the same made-up requests as the live example (window.AMN_DEMO from /amn-demo.js).
+let FEED_CC = 'all';
+function curLang(){ try { const l = localStorage.getItem('amn_lang'); if (l && T[l]) return l; } catch(e) {} return 'en'; }
+function renderFeed(){
+  const D = window.AMN_DEMO; if (!D) return;
+  const l = curLang(), t = k => tx(l, k), U = D.L[l] || D.L.en;
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const chips = document.getElementById('chips');
+  chips.innerHTML = '<button class="chip' + (FEED_CC === 'all' ? ' on' : '') + '" data-cc="all">' + esc(t('all')) + '</button>' +
+    D.EX.map(x => '<button class="chip' + (FEED_CC === x.cc ? ' on' : '') + '" data-cc="' + x.cc + '">' + D.flag(x.cc) + ' ' + esc(D.countryName(x.cc, l)) + '</button>').join('');
+  chips.querySelectorAll('.chip').forEach(b => b.onclick = () => { FEED_CC = b.dataset.cc; renderFeed(); });
+  const list = D.EX.filter(x => FEED_CC === 'all' || x.cc === FEED_CC);
+  document.getElementById('feed').innerHTML = list.map((x, i) => {
+    const story = (D.pick(x.story, l) || []).map(p => typeof p === 'string' ? esc(p) : '<span class="pii">🔒 ' + esc(U.masked || 'hidden') + '</span>').join('');
+    const cat = (D.pick(D.CAT, l) || D.CAT.en)[x.cat], needV = (D.pick(D.NEED, l) || D.NEED.en)[x.need];
+    const chk = D.pick(x.chk, l) || [];
+    return '<article class="rq" style="animation-delay:' + (i * 70) + 'ms">' +
+      '<div class="rq-top"><span class="fl">' + D.flag(x.cc) + '</span><b>' + esc(D.pick(x.place, l)) + ', ' + esc(D.countryName(x.cc, l)) + '</b><span class="rq-num" dir="ltr">AMN-2026-' + x.id + '</span></div>' +
+      '<div class="rq-tags"><span class="tag mock">' + esc(U.mock || D.L.en.mock) + '</span><span class="tag unv">' + esc(U.unv) + '</span></div>' +
+      '<div class="rq-note" style="margin-bottom:4px">' + esc(t('story_h')) + '</div><div class="rq-story">' + story + '</div>' +
+      '<div class="rq-ai"><h4>✦ ' + esc(t('ai_h')) + '</h4><div class="rq-cat">' + esc(cat) + '</div>' +
+      '<div class="rq-need">' + esc(t('need')) + ' <i style="--w:' + (x.need === 'high' ? '82%' : '55%') + '"></i> <b>' + esc(needV) + '</b></div>' +
+      '<div class="rq-note">' + esc(t('chk_h')) + '</div><ul>' + chk.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></div>' +
+      '<div class="rq-act"><button type="button" class="btn-help" data-help>' + esc(t('help_btn')) + '</button><span class="rq-note" data-note></span></div></article>';
+  }).join('');
+  document.querySelectorAll('[data-help]').forEach(b => b.onclick = () => { const n = b.parentNode.querySelector('[data-note]'); n.textContent = '✓ ' + t('help_demo'); n.classList.add('on'); });
+}
+const _setLang = setLang;
+setLang = function(l){ _setLang(l); renderFeed(); };
+
+function toggleTheme(){
+  const th = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', th);
+  document.querySelector('.theme-btn').textContent = th === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('amn_theme', th);
+}
+(function(){
+  const savedTheme = localStorage.getItem('amn_theme');
+  if(savedTheme){
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.querySelector('.theme-btn').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+  }
+  const lm = {en:['gb','English'],ru:['ru','Русский'],ar:['sa','العربية'],de:['de','Deutsch'],tj:['tj','Тоҷикӣ'],id:['id','Indonesia'],tr:['tr','Türkçe'],zh:['cn','中文'],ms:['my','Melayu'],fr:['fr','Français']};
+  let savedLang = 'en';
+  try { const sl = localStorage.getItem('amn_lang'); if (sl && T[sl]) savedLang = sl; } catch(e) {}
+  const lv = lm[savedLang] || lm.en;
+  document.getElementById('langFlag').src = 'https://flagcdn.com/w20/' + lv[0] + '.png';
+  document.getElementById('langName').textContent = lv[1];
+  setLang(savedLang);
+})();
+</script>
+
+<script>
+// Registered on every page, not just the homepage: someone who lands
+// directly on /prayer-times/ should get offline support and be able to
+// turn on reminders without visiting the front page first.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+<script src="/amn-demo.js?v=20261130" defer></script>
+<script>window.addEventListener("load",()=>{try{renderFeed()}catch(e){}});</script>
+<script src="/amn-site.js?v=20261130" defer></script>
+</body>
+</html>

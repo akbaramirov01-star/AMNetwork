@@ -2,7 +2,7 @@
   "id": "/",
   "name": "AM Network — Zakat, Quran & Prayer",
   "short_name": "AM Network",
-  "description": "Free Islamic tools in 10 languages: the Quran with word-by-word audio, hadith, dua & dhikr, prayer times, qibla, tasbeeh, Hijri calendar, and a Zakat calculator. Plus AM Network — a verification and transparency service for Zakat and Sadaqah: families checked in person, an open report of every payout, and the money goes directly from donor to family.",
+  "description": "Free Islamic tools in 10 languages: the Quran with word-by-word audio, hadith, dua & dhikr, prayer times, qibla, tasbeeh, Hijri calendar, and a Zakat calculator. Plus AM Network — a free platform that connects people in need with charities and donors in any country, with AI. The giver checks each request and helps directly; money never passes through AM Network.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
