@@ -32,7 +32,7 @@ No partners are confirmed. AM Network is not Sharia-certified; we are seeking re
 - Static multi-page site (vanilla JS + CSS), hosted on GitHub Pages; works offline as a PWA, 10 languages.
 - `cabinet/`, `transparency/`, `supabase/schema.sql` — pilot platform on Supabase (row-level security, EU region).
 - `ai_scoring/` — Flask backend on Render (assistant, Academy, push reminders) and its tests.
-- `docs/whitepaper/` — whitepaper source; `AM_Network_Whitepaper_v1_EN.pdf` is built from it.
+- `docs/whitepaper/` — whitepaper source; `AM_Network_Whitepaper_EN.pdf` is built from it.
 - `contracts/` — archived prototype from an earlier model; not used, not deployed.
 
 Wording for any public text: `docs/messaging-2026-11.md`. Decision record: `docs/strategy-2026-11.md`.

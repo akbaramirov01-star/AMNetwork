@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AM Network">
 <title>Apply for Zakat/Sadaqah — AM Network</title>
-<meta name="description" content="Apply for Zakat or Sadaqah help. Private and dignified: a trained volunteer checks each family in person, and the donor gives directly to the family. Pilot: Dushanbe, Ramadan 2027.">
+<meta name="description" content="Ask for Zakat or Sadaqah help from any country. AI prepares a short, private summary for charities and donors; they check your request themselves and help you directly. AM Network never holds the money.">
 <link rel="canonical" href="https://amnetwork.io/apply/">
 <meta property="og:title" content="Apply for Zakat/Sadaqah Assistance — AM Network">
-<meta property="og:description" content="Apply for Zakat or Sadaqah help. Private and dignified: a trained volunteer checks each family in person, and the donor gives directly to the family.">
+<meta property="og:description" content="Ask for Zakat or Sadaqah help from any country. AI prepares a short, private summary for charities and donors; they check your request themselves and help you directly. AM Network never holds the money.">
 <meta property="og:image" content="https://amnetwork.io/og-image.jpg">
 <meta property="og:url" content="https://amnetwork.io/apply/">
 <meta property="og:type" content="website">
@@ -234,8 +234,8 @@ main{padding-top:64px;min-height:100vh}
 <div class="hero">
   <div class="eyebrow" data-t="ap_eyebrow">For Recipients</div>
   <h1 data-t="ap_title">Apply for Zakat & Sadaqah</h1>
-  <p data-t="ap_sub">Pilot in preparation: around Ramadan 2027 (February–March) we plan to help 10–20 families in Dushanbe, Tajikistan. Applying does not guarantee help. If your application fits, a trained AM Network volunteer may visit you in person, and a person decides after that visit. Any help comes directly from the donor — AM Network never holds the money and never asks you for payment. This is a safe and private space. Your information is treated with complete dignity (كرامة). No data is shared without your consent.</p>
-  <div class="dignity-badge">🤲 <span data-t="ap_badge">Pilot application · Confidential</span></div>
+  <p data-t="ap_sub">Describe your situation — from any country. AI prepares a short summary for charities and donors: which Zakat category your request may fit and what they should check. Approved charities and donors see your request without your name, phone or address, verify it themselves and help directly. Applying does not guarantee help. AM Network never holds money and will never ask you for payment.</p>
+  <div class="dignity-badge">🤲 <span data-t="ap_badge">Request for help · Confidential</span></div>
 </div>
 
 <!-- PROGRESS -->
@@ -408,7 +408,7 @@ main{padding-top:64px;min-height:100vh}
     <div class="field">
       <label for="a-desc" data-t="s3_desc">Describe your situation (required, at least 60 characters)</label>
       <textarea id="a-desc" rows="6" maxlength="3000" required style="width:100%;padding:12px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;resize:vertical" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--input-border)'"></textarea>
-      <div style="font-size:12px;color:var(--text3);margin-top:8px;line-height:1.6" data-t="s3_desc_hint">Please do not include medical diagnoses, documents, ID numbers, or other people's personal details here. A short description of your situation is enough — a trained volunteer will check the details in person.</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:8px;line-height:1.6" data-t="s3_desc_hint">Explain what happened, who is in the family, what you need and for how long. Do not write your phone number, address, ID numbers or medical documents here — we hide them anyway.</div>
       <div id="a-desc-err" role="alert" style="display:none;font-size:13px;color:#FF8A8A;margin-top:8px;line-height:1.5"></div>
     </div>
     <div class="step-footer">
@@ -421,7 +421,7 @@ main{padding-top:64px;min-height:100vh}
   <!-- STEP 4 -->
   <div class="step-card" id="step-4">
     <div class="step-title" data-t="s4_title">Needs & Verification</div>
-    <div class="step-sub" data-t="s4_sub">What kind of support do you need most? Help is approved only after a trained volunteer has visited you in person.</div>
+    <div class="step-sub" data-t="s4_sub">What kind of support do you need most? A charity or donor who wants to help will verify your request themselves.</div>
 
     <div class="field">
       <label data-t="s4_needs">What do you need most? (select all that apply)</label>
@@ -449,9 +449,9 @@ main{padding-top:64px;min-height:100vh}
       </div>
     </div>
     <div class="field">
-      <label data-t="s4_verify_consent">Do you agree that a trained AM Network volunteer may contact you and visit you in person?</label>
+      <label data-t="s4_verify_consent">Do you agree that a charity or donor approved by AM Network may contact you (through us) to verify your request?</label>
       <div class="radio-group">
-        <label class="radio-opt"><input type="radio" name="consent" value="yes" required> <span data-t="yes">Yes — I agree to an in-person visit</span></label>
+        <label class="radio-opt"><input type="radio" name="consent" value="yes" required> <span data-t="yes">Yes</span></label>
         <label class="radio-opt"><input type="radio" name="consent" value="no"> <span data-t="s4_no_consent">No — not for now (without a visit we cannot approve help)</span></label>
       </div>
     </div>
@@ -482,7 +482,7 @@ main{padding-top:64px;min-height:100vh}
       </div>
     </div>
 
-    <div class="note-box" style="margin:20px 0" data-t="s5_note">Applying does not guarantee help. The pilot (Dushanbe, around Ramadan 2027) covers only 10–20 families. Any help comes directly from the donor — AM Network will never ask you for money or a fee.</div>
+    <div class="note-box" style="margin:20px 0" data-t="s5_note">Applying does not guarantee help. Your request is labelled "Not verified by AM Network"; the giver verifies it and decides. Any help comes directly from the giver — AM Network will never ask you for money or a fee.</div>
 
     <div style="margin-bottom:20px">
       <label class="check-item" style="border-color:rgba(201,168,76,0.2)">
@@ -495,7 +495,7 @@ main{padding-top:64px;min-height:100vh}
       </label>
     </div>
 
-    <p style="font-size:11.5px;color:var(--text3);line-height:1.7;margin-bottom:18px" data-t="s5_privacy">Your application is transmitted securely via Web3Forms and delivered to the AM Network team by email. We never sell your data and share it only with the volunteer who visits you, with your consent. We never publish names, phones or addresses. You may request deletion at any time: contact@amnetwork.io</p>
+    <p style="font-size:11.5px;color:var(--text3);line-height:1.7;margin-bottom:18px" data-t="s5_privacy">Your request is stored securely by AM Network (servers in Europe) and a copy is emailed to our team. Givers see it without your name, phone, email or address, and AI reads it without them too. We never sell your data. You may request deletion at any time: contact@amnetwork.io</p>
 
     <form id="apply-form" style="display:none"></form>
 
@@ -517,7 +517,7 @@ main{padding-top:64px;min-height:100vh}
     <div class="ref-box" id="ref-num">AM-00000000</div>
     <div class="next-steps"><h3 id="nextStepsTitle">What happens next</h3><p id="nextStepsText"></p><a id="applicationContact" href="mailto:contact@amnetwork.io">Contact the team</a></div>
     <p style="font-size:13px;color:var(--text3);margin:8px 0 16px" data-t="ty_ref">Save this reference number</p>
-    <p style="font-size:12.5px;color:var(--text3);margin:0 auto 12px;max-width:520px;line-height:1.7" data-t="ty_human">Your application is read by a person. The checklist points only help us decide whom to visit first — they never refuse anyone. Help is approved only after a trained volunteer has visited you in person, and the money then goes directly from the donor to you. If you feel your situation was misjudged, reply with your reference number and ask for a human review.</p>
+    <p style="font-size:12.5px;color:var(--text3);margin:0 auto 12px;max-width:520px;line-height:1.7" data-t="ty_human">A person reads your request before charities and donors see it. AI only prepares a short summary and never refuses anyone. A charity or donor who wants to help will verify your request and help you directly. If something is wrong, reply with your reference number.</p>
     <p style="font-size:12.5px;color:var(--text3);margin:0 auto 32px;max-width:520px;line-height:1.7" data-t="ty_delete" data-t-html>Changed your mind? Write to <a class="inline" href="mailto:contact@amnetwork.io" style="color:var(--gold)">contact@amnetwork.io</a> with this reference number and we will delete your application.</p>
     <div class="ty-share">
       <h3 data-t="ty_share_h">Help us reach those who need help</h3>

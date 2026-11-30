@@ -24,7 +24,7 @@
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "/screenshots/home-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Zakat and Sadaqah, checked in person" },
+    { "src": "/screenshots/home-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Zakat and Sadaqah: request, AI review, direct help" },
     { "src": "/screenshots/quran-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "The Quran with word-by-word recitation" },
     { "src": "/screenshots/prayer-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Prayer times and a daily tracker" },
     { "src": "/screenshots/zakat-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Zakat calculator for 159 countries" },
