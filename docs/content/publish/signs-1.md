@@ -33,3 +33,7 @@ Settings: AI info — on.
 When will the Last Day come? Only Allah knows (Quran 31:34). But the Prophet ﷺ told us this sign — and it's already here (Bukhari 50). Be ready, not scared. AI-animated · Not a fatwa.
 #SignsOfTheLastDay #Islam #MuslimTikTok #IslamicReminder
 Settings: AI-generated content — on.
+
+## v2 texts (30 Nov) — use these; cover `signs-1-cover.jpg` (desert towers + "FORETOLD 1,400 YEARS AGO… and it's happening NOW")
+YouTube title: Foretold 1,400 Years Ago… and It's Happening Now | Sign of the Last Day #1 (Sahih al-Bukhari 50)
+TikTok/IG first line: The Prophet ﷺ described this 1,400 years ago… look outside today. 🏙️
