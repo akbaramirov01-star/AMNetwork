@@ -177,6 +177,21 @@ main{padding-top:64px;min-height:100vh}
 .h-act.ok{border-color:#3fae5c;color:#3fae5c}
 .h-num{display:inline-flex;align-items:center;gap:6px}
 
+
+/* Scene header (Nov 2026 redesign): own Higgsfield illustration, title painted over the sky. */
+.scene{position:relative;width:calc(100% - 32px);max-width:620px;margin:14px auto 0;min-height:clamp(220px,52vw,320px);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:26px 24px 40px;background:#0A1A11;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.scene-sky{position:absolute;inset:0;background:#0A1A11 url(/img/scenes/hadith-720.webp) right center/cover no-repeat;animation:sceneIn 1.2s ease both}
+@media (min-width:700px){.scene-sky{background-image:url(/img/scenes/hadith-1200.webp)}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,14,10,.6) 0%,rgba(6,14,10,.15) 60%);pointer-events:none}
+.scene h1,.scene .scene-sub{position:relative;z-index:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45);max-width:62%}
+.scene h1{margin:0;font-size:clamp(30px,7vw,46px);line-height:1.15}
+.scene .scene-sub{font-size:13px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.85);margin-bottom:4px}
+[dir="rtl"] .scene{text-align:right}
+@keyframes sceneIn{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.scene-sky{animation:none}}
+.hero-note{max-width:640px;margin:14px auto 0;padding:0 5vw;text-align:center}
+.hero-note p{font-size:12.5px;color:var(--text3);line-height:1.7;margin:0 auto 10px}
 </style>
 </head>
 <body>
@@ -228,11 +243,14 @@ main{padding-top:64px;min-height:100vh}
 </nav>
 
 <main>
-  <section class="hero">
-        <img class="page-ic" src="/icons/ui/hadith.webp?v=2" alt="" width="72" height="72" style="display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 1px rgba(201,168,76,.3)">
-        <h1 data-t="hero_h1">Hadith Collection</h1>
-    <p data-t="hero_p">Read the sayings of the Prophet ﷺ from the most trusted collections — Arabic text with certified translations, fetched live and shown exactly as published.</p>
+  <section class="hero scene">
+    <div class="scene-sky" aria-hidden="true"></div>
+    <div class="scene-sub" id="sceneSub"></div>
+    <h1 data-t="hero_h1">Hadith Collection</h1>
   </section>
+  <div class="hero-note">
+    <p data-t="hero_p">Read the sayings of the Prophet ﷺ from the most trusted collections — Arabic text with certified translations, fetched live and shown exactly as published.</p>
+  </div>
 
   <div class="wrap">
     <div class="book-tabs" id="bookTabs">
