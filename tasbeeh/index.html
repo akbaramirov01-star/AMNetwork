@@ -185,6 +185,22 @@ body.focus .beads .b.on{fill:#7d6a30}
 body.focus .beads .b.cur{fill:#b9a15a}
 body.focus .focus-exit{display:block;position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-end:16px;padding:10px 16px;border-radius:999px;border:1px solid #333;background:transparent;color:#777;font-size:13px;font-family:'DM Sans',sans-serif;min-height:44px}
 
+
+/* Scene header (Nov 2026 redesign): own Higgsfield illustration, title painted over the sky. */
+.scene{position:relative;width:calc(100% - 32px);max-width:620px;margin:14px auto 0;min-height:clamp(220px,52vw,320px);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:26px 24px 40px;background:#0A1A11;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.scene-sky{position:absolute;inset:0;background:#0A1A11 url(/img/scenes/tasbeeh-720.webp) right center/cover no-repeat;animation:sceneIn 1.2s ease both}
+@media (min-width:700px){.scene-sky{background-image:url(/img/scenes/tasbeeh-1200.webp)}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,14,10,.55) 0%,rgba(6,14,10,.1) 60%);pointer-events:none}
+.scene h1,.scene .scene-sub{position:relative;z-index:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45);max-width:60%}
+.scene h1{margin:0;font-size:clamp(30px,7vw,46px);line-height:1.15}
+.scene .scene-sub{font-size:13px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.85);margin-bottom:4px}
+[dir="rtl"] .scene{text-align:right}
+[dir="rtl"] .scene-sky,[dir="rtl"] .scene::after{transform:scaleX(-1)}
+@keyframes sceneIn{from{scale:1.06;opacity:.4}to{scale:1;opacity:1}}
+@media (prefers-reduced-motion:reduce){.scene-sky{animation:none}}
+.hero-note{max-width:640px;margin:14px auto 0;padding:0 5vw;text-align:center}
+.hero-note p{font-size:12.5px;color:var(--text3);line-height:1.7;margin:0 auto 10px}
 </style>
 </head>
 <body>
@@ -236,8 +252,9 @@ body.focus .focus-exit{display:block;position:absolute;top:max(16px,env(safe-are
 </nav>
 
 <main>
-  <section class="hero">
-    <img class="page-ic" src="/icons/ui/tasbeeh.webp?v=2" alt="" width="72" height="72" style="display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 1px rgba(201,168,76,.3)">
+  <section class="hero scene">
+    <div class="scene-sky" aria-hidden="true"></div>
+    <div class="scene-sub" id="sceneSub"></div>
     <h1 data-t="hero_h1">Count Your Dhikr</h1>
   </section>
 

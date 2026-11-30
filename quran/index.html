@@ -215,6 +215,42 @@ footer a{color:var(--gold);text-decoration:none}
   .verse-ar{font-size:22px;line-height:1.9}
 }
 
+
+/* Scene header (Nov 2026 redesign): own Higgsfield illustration, title painted over the sky. */
+.scene{position:relative;width:calc(100% - 32px);max-width:860px;margin:14px auto 0;min-height:clamp(220px,52vw,320px);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:26px 24px 40px;background:#F5F0E8;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.scene-sky{position:absolute;inset:0;background:#F5F0E8 url(/img/scenes/quran-720.webp) right bottom/cover no-repeat;animation:sceneIn 1.2s ease both}
+@media (min-width:700px){.scene-sky{background-image:url(/img/scenes/quran-1200.webp)}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,240,232,.85) 0%,rgba(245,240,232,.35) 55%,rgba(245,240,232,0) 75%);pointer-events:none}
+.scene h1,.scene .scene-sub{position:relative;z-index:1;color:#1C2E1F;text-shadow:none;max-width:62%}
+.scene h1{margin:0;font-size:clamp(30px,7vw,46px);line-height:1.15}
+.scene .scene-sub{font-size:13px;font-weight:600;letter-spacing:.06em;color:#8A6D1F;margin-bottom:4px}
+[dir="rtl"] .scene{text-align:right}
+[dir="rtl"] .scene-sky,[dir="rtl"] .scene::after{transform:scaleX(-1)}
+@keyframes sceneIn{from{scale:1.06;opacity:.4}to{scale:1;opacity:1}}
+@media (prefers-reduced-motion:reduce){.scene-sky{animation:none}}
+.hero-note{max-width:640px;margin:14px auto 0;padding:0 5vw;text-align:center}
+.hero-note p{font-size:12.5px;color:var(--text3);line-height:1.7;margin:0 auto 10px}
+
+/* Surah list, app style (Nov 2026): number inside an eight-pointed star, Arabic name on the right. */
+.surah-grid{gap:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--card)}
+@media(min-width:641px){.surah-grid{gap:0}.surah-card:nth-child(odd){border-right:1px solid var(--border)}}
+.surah-card{border:none;border-bottom:1px solid var(--border);border-radius:0;background:transparent;padding:14px 18px;gap:16px}
+.surah-card:hover{transform:none;background:var(--gold3)}
+.surah-num{position:relative;width:42px;height:42px;border:none;background:none;border-radius:0;font-size:12.5px}
+.surah-num::before,.surah-num::after{content:"";position:absolute;inset:7px;border:1.5px solid var(--gold);border-radius:3px;opacity:.75}
+.surah-num::after{transform:rotate(45deg)}
+.surah-num span{position:relative;z-index:1}
+.surah-name-en{font-size:15px;font-weight:600;color:var(--text);margin:0}
+.surah-tag{margin-top:3px}
+.surah-mean{font-size:12.5px;color:var(--text2);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.surah-name-ar{flex-shrink:0;font-size:22px;color:var(--gold2);margin-left:auto}
+[dir="rtl"] .surah-name-ar{margin-left:0;margin-right:auto}
+.src-note{max-width:640px;margin:14px auto 0;padding:0 5vw;text-align:center}
+.src-note summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:12px;color:var(--gold);border:1px solid rgba(201,168,76,.3);background:var(--gold3);border-radius:30px;padding:8px 16px}
+.src-note summary::-webkit-details-marker{display:none}
+.src-note summary::after{content:"ⓘ";opacity:.8}
+.src-note p{font-size:12.5px;color:var(--text3);line-height:1.7;margin:12px auto 0}
 </style>
 </head>
 <body>
@@ -267,12 +303,15 @@ footer a{color:var(--gold);text-decoration:none}
 </nav>
 
 <main>
-  <div class="hero">
-    <img class="page-ic" src="/icons/ui/quran.webp?v=2" alt="" width="72" height="72" style="display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 1px rgba(201,168,76,.3)">
+  <div class="hero scene">
+    <div class="scene-sky" aria-hidden="true"></div>
+    <div class="scene-sub" id="sceneSub"></div>
     <h1 data-t="hero_h1">The Holy Quran</h1>
-    <p data-t="hero_p">We never write, edit or translate this content ourselves. The Arabic text comes from Tanzil (the verified Uthmani script used by Quran.com and most major Quran apps), translations come from certified scholars, and recitations come from officially licensed reciters — displayed exactly as published, word for word.</p>
-    <div class="badge" data-t="page_badge">Text: Tanzil · Certified translations · Official reciters</div>
   </div>
+  <details class="src-note">
+    <summary data-t="page_badge">Text: Tanzil · Certified translations · Official reciters</summary>
+    <p data-t="hero_p">We never write, edit or translate this content ourselves. The Arabic text comes from Tanzil (the verified Uthmani script used by Quran.com and most major Quran apps), translations come from certified scholars, and recitations come from officially licensed reciters — displayed exactly as published, word for word.</p>
+  </details>
 
   <div class="wrap">
 
@@ -746,17 +785,17 @@ function renderGrid(){
   state.style.display = 'none';
   grid.innerHTML = filtered.map(c => {
     const local = localChapterName(c.id);
-    const nameLine = local
-      ? `${escapeHtml(local.name)} · ${escapeHtml(local.meaning)}`
-      : `${escapeHtml(c.name_simple || '')} · ${escapeHtml((c.translated_name && c.translated_name.name) || '')}`;
+    const nameLine = escapeHtml(local ? local.name : (c.name_simple || ''));
+    const meaning = escapeHtml(local ? local.meaning : ((c.translated_name && c.translated_name.name) || ''));
     return `
     <div class="surah-card" onclick="openSurah(${c.id})" role="button" tabindex="0">
-      <div class="surah-num">${c.id}</div>
+      <div class="surah-num"><span>${c.id}</span></div>
       <div class="surah-meta">
-        <div class="surah-name-ar">${escapeHtml(c.name_arabic || '')}</div>
         <div class="surah-name-en">${nameLine}</div>
+        <div class="surah-mean">${meaning}</div>
         <div class="surah-tag">${c.revelation_place === 'makkah' ? (t.meccan||'') : (t.medinan||'')} · ${c.verses_count} ${t.verses_word||''}</div>
       </div>
+      <div class="surah-name-ar">${escapeHtml(c.name_arabic || '')}</div>
     </div>
   `;
   }).join('');

@@ -158,6 +158,25 @@ main{padding-top:64px;min-height:100vh}
 
 /* v2 — next prayer hero, day arc, unified list */
 .hero{padding:26px 5vw 6px}
+/* Scene header (Nov 2026 redesign): a painted sky that follows the time of day, with the
+   next-prayer card floating over its lower edge. Art: own Higgsfield illustrations, no text. */
+.scene{position:relative;width:calc(100% - 32px);max-width:620px;margin:14px auto 0;min-height:clamp(270px,62vw,340px);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:26px 24px 60px;background:#0A1A11;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.scene-sky{position:absolute;inset:0;background:#0A1A11 center bottom/cover no-repeat;transition:opacity .6s;animation:sceneIn 1.2s ease both}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,10,.42) 0%,rgba(6,14,10,.08) 42%,rgba(6,14,10,0) 70%,rgba(6,14,10,.35) 100%);pointer-events:none}
+.scene h1,.scene .scene-sub{position:relative;z-index:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.scene h1{margin:0;font-size:clamp(30px,7vw,44px);color:#fff}
+.scene .scene-sub{font-size:13px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.85);margin-bottom:2px}
+[dir="rtl"] .scene{text-align:right}
+[dir="rtl"] .scene-sky,[dir="rtl"] .scene::after{transform:scaleX(-1)}
+@keyframes sceneIn{from{scale:1.06;opacity:.4}to{scale:1;opacity:1}}
+.scene + .wrap{position:relative;z-index:2;margin-top:-34px}
+.scene + .wrap > .card:first-child,.scene + .wrap > .next-card{box-shadow:0 18px 44px rgba(0,0,0,.30)}
+.scene + .wrap .start-card,.scene + .wrap .next-card{background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.14),transparent 60%),var(--bg2)}
+.scene + .wrap .start-card{padding-top:28px}
+.scene + .wrap .start-icon{display:none}
+@media (prefers-reduced-motion:reduce){.scene-sky{animation:none}}
+
 .start-card{padding:34px 24px}
 .start-icon{width:68px;height:68px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;color:var(--gold);background:var(--gold3);border:1px solid rgba(201,168,76,.3)}
 .btn-big{width:100%;max-width:320px;min-height:52px;font-size:15px;border-radius:14px}
@@ -266,8 +285,9 @@ button.prow:hover{border-color:var(--gold)}
 </nav>
 
 <main>
-  <section class="hero">
-    <img class="page-ic" src="/icons/ui/prayer.webp?v=2" alt="" width="72" height="72" style="display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 1px rgba(201,168,76,.3)">
+  <section class="hero scene" id="ptScene">
+    <div class="scene-sky" aria-hidden="true"></div>
+    <div class="scene-sub" id="sceneSub"></div>
     <h1 data-t="hero_h1">Prayer Times</h1>
   </section>
 
@@ -355,6 +375,7 @@ function t(key){
 }
 function setLang(l){
   currentLang = l;
+  setTimeout(() => { try { paintScene(); } catch(e){} }, 0);
   document.documentElement.setAttribute('data-lang', l);
   document.documentElement.setAttribute('lang', l==='tj'?'tg':l);
   document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
@@ -567,10 +588,39 @@ function renderResults(timings, dateReadable){
   document.getElementById('nextAt').textContent = t('at_time').replace('{t}', String(timings[nextKey]).slice(0, 5));
 
   renderArc(timings);
+  paintScene();
   renderTracker();
   updateCountdown();
   if (countdownTimer) clearInterval(countdownTimer);
   countdownTimer = setInterval(updateCountdown, 1000);
+}
+
+
+/* Which painted sky to show: the real prayer times when we have them, otherwise the clock. */
+function scenePeriod(){
+  const now = new Date();
+  if (lastTimings){
+    const T = k => parseTimeToday(lastTimings[k]);
+    if (now < T('Fajr')) return 'isha';
+    if (now < T('Sunrise')) return 'fajr';
+    if (now < new Date(T('Maghrib').getTime() - 40*60000)) return 'day';
+    if (now < T('Isha')) return 'maghrib';
+    return 'isha';
+  }
+  const h = now.getHours();
+  return h < 5 ? 'isha' : h < 7 ? 'fajr' : h < 17 ? 'day' : h < 19 ? 'maghrib' : 'isha';
+}
+let scenePainted = '';
+function paintScene(){
+  const sky = document.querySelector('#ptScene .scene-sky');
+  if (!sky) return;
+  const p = scenePeriod();
+  const w = (window.innerWidth * (window.devicePixelRatio || 1)) > 900 ? 1200 : 720;
+  const sub = document.getElementById('sceneSub');
+  try { if (sub) sub.textContent = new Date().toLocaleDateString(currentLang === 'tj' ? 'tg' : currentLang, { weekday: 'long', day: 'numeric', month: 'long' }); } catch(e){}
+  if (scenePainted === p) return;
+  scenePainted = p;
+  sky.style.backgroundImage = 'url(/img/scenes/' + p + '-' + w + '.webp)';
 }
 
 function updateCountdown(){
@@ -582,7 +632,7 @@ function updateCountdown(){
   const m = Math.floor((diff % 3600000) / 60000);
   const s = Math.floor((diff % 60000) / 1000);
   el.textContent = pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-  if (s === 0 && lastTimings) renderArc(lastTimings);   // move the sun once a minute
+  if (s === 0 && lastTimings) { renderArc(lastTimings); paintScene(); }   // move the sun once a minute
 }
 
 /* Day arc: Fajr on the left horizon, Isha on the right; the sun travels
@@ -708,6 +758,7 @@ function renderTracker(justToggled){
 
 
 /* ── INIT ── */
+document.addEventListener('DOMContentLoaded', () => { try { paintScene(); } catch(e){} });
 (function init(){
   const savedTheme = localStorage.getItem('amn_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
