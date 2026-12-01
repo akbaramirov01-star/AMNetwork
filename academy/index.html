@@ -271,7 +271,7 @@ html{scroll-behavior:auto}
 /* audience chip row — default is pre-selected, choosing is optional */
 .audbar{margin:20px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .audbar .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
-.audbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;padding:2px}
+.audbar .chips{flex-wrap:wrap;max-width:100%;padding:2px}
 .audbar .chips::-webkit-scrollbar{display:none}
 .chip{flex-shrink:0;min-height:36px;display:inline-flex;align-items:center;gap:6px}
 .chip.on::before{content:'✓';font-size:12px}
@@ -374,6 +374,7 @@ details.keep .progress-transfer{border:0;margin:0;padding:0 18px 18px;background
 .nbtn:hover{border-color:rgba(201,168,76,.5)}
 .nbtn:active{transform:scale(.985)}
 .node.next .nbtn{border-color:rgba(201,168,76,.6);box-shadow:0 10px 26px rgba(201,168,76,.13)}
+.nbtn>span:first-child{flex:1;min-width:0}
 .nbtn b{display:block;font-size:15.5px;font-weight:600;line-height:1.35}
 .nbtn small{display:block;margin-top:2px;font-size:12.5px;color:var(--text3)}
 .nbtn .tagn{flex-shrink:0;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--gold3);color:var(--gold)}
@@ -413,7 +414,7 @@ details.keep .progress-transfer{border:0;margin:0;padding:0 18px 18px;background
 .keypts .vfact{background:var(--card)}
 .keypts .vcol,.keypts .vitem{background:var(--bg1)}
 .ltext{white-space:normal;font-size:calc(17px * var(--fs));line-height:1.8}
-.ltext p{margin:0 0 1.05em}
+.ltext p{margin:0 0 1.05em;white-space:pre-line}
 .ltext p:first-child{font-size:1.08em;color:var(--text)}
 .ltext.loading{display:flex;align-items:center;gap:6px}
 .lpart{border-top:1px solid var(--border);margin-top:26px;padding-top:20px}
@@ -588,7 +589,7 @@ details.srcbox .in{padding:0 16px 16px}
 
 <footer>
   <div class="wrap">
-    AM Academy — <a href="/">AM Network</a> · <a href="/zakat/">Калькулятор закята</a> · <a href="/privacy/">Конфиденциальность</a><br>
+    AM Academy — <a href="/">AM Network</a> · <a href="/zakat/" id="tCalcL">Калькулятор закята</a> · <a href="/privacy/" id="tPrivL">Конфиденциальность</a><br>
     <span style="font-size:12px" id="tFoot">Учебный материал. Не является фетвой или религиозным заключением.</span>
   </div>
 </footer>
@@ -690,7 +691,7 @@ const AUD_IDS = ['teen','student','working','senior'];
 
 // ── Academy v2 chrome (Dec 2026), all 10 languages. Merged over UI above. ──
 const U2 = {
-  en:{sceneSub:'AM Academy',h1:'Learn step by step',promise:'Short, free lessons on Zakat and Islamic finance — every statement comes with a source you can check.',
+  en:{calcL:'Zakat calculator',privL:'Privacy',sceneSub:'AM Academy',h1:'Learn step by step',promise:'Short, free lessons on Zakat and Islamic finance — every statement comes with a source you can check.',
       cont:'Continue learning',start:'Start with the first lesson',forWhom:'Explained for',coursesH:'Courses',coursesP:'Everything is free and open. The order is only a suggestion.',
       soonBadge:'In preparation · will open after review by a qualified Quran teacher',soonNote:'We are preparing it carefully, so that nothing is taught incorrectly.',soonShort:'In preparation',
       doneOf:'{n} of {m} done',allCourses:'All courses',open:'Open lesson',startL:'Start',review:'Review',examNode:'Module test',examHint:'85% earns the certificate',cert:'Certificate',
@@ -701,7 +702,7 @@ const U2 = {
       c_zakat_t:'Zakat & Sadaqah',c_zakat_d:'What Zakat is, nisab, who may receive it — and the other forms of giving',
       c_money_t:'Halal money',c_money_d:'Riba, halal income, savings and investing — honestly and simply',
       c_contracts_t:'Islamic contracts',c_contracts_d:'Murabaha, ijara, mudaraba, musharaka, salam — in plain words'},
-  ru:{sceneSub:'AM Academy',h1:'Учимся шаг за шагом',promise:'Короткие бесплатные уроки о закяте и исламских финансах — у каждого утверждения есть источник, который можно проверить.',
+  ru:{calcL:'Калькулятор закята',privL:'Конфиденциальность',sceneSub:'AM Academy',h1:'Учимся шаг за шагом',promise:'Короткие бесплатные уроки о закяте и исламских финансах — у каждого утверждения есть источник, который можно проверить.',
       cont:'Продолжить обучение',start:'Начать с первого урока',forWhom:'Объяснять для',coursesH:'Курсы',coursesP:'Всё бесплатно и открыто. Порядок — лишь подсказка.',
       soonBadge:'Готовится · откроется после проверки квалифицированным учителем Корана',soonNote:'Мы готовим его бережно, чтобы ничему не научить неправильно.',soonShort:'Готовится',
       doneOf:'{n} из {m} пройдено',allCourses:'Все курсы',open:'Открыть урок',startL:'Начать',review:'Повторить',examNode:'Тест модуля',examHint:'85% — и сертификат ваш',cert:'Сертификат',
@@ -712,7 +713,7 @@ const U2 = {
       c_zakat_t:'Закят и садака',c_zakat_d:'Что такое закят, нисаб, кому он положен — и другие формы отдачи',
       c_money_t:'Халяльные деньги',c_money_d:'Риба, халяльный доход, сбережения и вложения — честно и просто',
       c_contracts_t:'Исламские договоры',c_contracts_d:'Мурабаха, иджара, мудараба, мушарака, салям — простыми словами'},
-  ar:{sceneSub:'AM Academy',h1:'نتعلّم خطوة بخطوة',promise:'دروس قصيرة مجانية عن الزكاة والتمويل الإسلامي — لكل معلومة مصدر يمكنك التحقق منه.',
+  ar:{calcL:'حاسبة الزكاة',privL:'الخصوصية',sceneSub:'AM Academy',h1:'نتعلّم خطوة بخطوة',promise:'دروس قصيرة مجانية عن الزكاة والتمويل الإسلامي — لكل معلومة مصدر يمكنك التحقق منه.',
       cont:'تابع التعلّم',start:'ابدأ بالدرس الأول',forWhom:'الشرح موجّه إلى',coursesH:'الدورات',coursesP:'كل شيء مجاني ومفتوح. الترتيب مجرد اقتراح.',
       soonBadge:'قيد الإعداد · تُفتح بعد مراجعتها من معلّم قرآن مؤهّل',soonNote:'نُعدّها بعناية حتى لا يُعلَّم شيء على نحو خاطئ.',soonShort:'قيد الإعداد',
       doneOf:'{n} من {m} مكتمل',allCourses:'كل الدورات',open:'افتح الدرس',startL:'ابدأ',review:'مراجعة',examNode:'اختبار الوحدة',examHint:'85% تمنحك الشهادة',cert:'الشهادة',
@@ -723,7 +724,7 @@ const U2 = {
       c_zakat_t:'الزكاة والصدقة',c_zakat_d:'ما الزكاة، والنصاب، ومن يستحقها — وصور العطاء الأخرى',
       c_money_t:'المال الحلال',c_money_d:'الربا، والكسب الحلال، والادخار والاستثمار — بوضوح وصدق',
       c_contracts_t:'العقود الإسلامية',c_contracts_d:'المرابحة والإجارة والمضاربة والمشاركة والسلم — بكلمات بسيطة'},
-  tj:{sceneSub:'AM Academy',h1:'Қадам ба қадам меомӯзем',promise:'Дарсҳои кӯтоҳи ройгон дар бораи закот ва молияи исломӣ — ҳар гуфта сарчашмае дорад, ки онро санҷидан мумкин аст.',
+  tj:{calcL:'Ҳисобкунаки закот',privL:'Махфият',sceneSub:'AM Academy',h1:'Қадам ба қадам меомӯзем',promise:'Дарсҳои кӯтоҳи ройгон дар бораи закот ва молияи исломӣ — ҳар гуфта сарчашмае дорад, ки онро санҷидан мумкин аст.',
       cont:'Идомаи омӯзиш',start:'Аз дарси аввал сар кунед',forWhom:'Шарҳ барои',coursesH:'Курсҳо',coursesP:'Ҳама чиз ройгон ва кушода аст. Тартиб танҳо пешниҳод аст.',
       soonBadge:'Дар ҳоли омодасозӣ · пас аз санҷиши муаллими соҳибихтисоси Қуръон кушода мешавад',soonNote:'Мо онро бо эҳтиёт омода мекунем, то ҳеҷ чиз нодуруст таълим дода нашавад.',soonShort:'Дар ҳоли омодасозӣ',
       doneOf:'{n} аз {m} анҷом ёфт',allCourses:'Ҳамаи курсҳо',open:'Кушодани дарс',startL:'Оғоз',review:'Такрор',examNode:'Санҷиши модул',examHint:'85% — ва сертификат аз они шумост',cert:'Сертификат',
@@ -734,7 +735,7 @@ const U2 = {
       c_zakat_t:'Закот ва садақа',c_zakat_d:'Закот чист, нисоб, ба кӣ дода мешавад — ва дигар шаклҳои эҳсон',
       c_money_t:'Пули ҳалол',c_money_d:'Рибо, даромади ҳалол, пасандоз ва сармоягузорӣ — ростқавлона ва содда',
       c_contracts_t:'Шартномаҳои исломӣ',c_contracts_d:'Муробаҳа, иҷора, музораба, мушорака, салам — бо забони содда'},
-  id:{sceneSub:'AM Academy',h1:'Belajar langkah demi langkah',promise:'Pelajaran singkat dan gratis tentang zakat dan keuangan Islam — setiap pernyataan disertai sumber yang bisa Anda periksa.',
+  id:{calcL:'Kalkulator zakat',privL:'Privasi',sceneSub:'AM Academy',h1:'Belajar langkah demi langkah',promise:'Pelajaran singkat dan gratis tentang zakat dan keuangan Islam — setiap pernyataan disertai sumber yang bisa Anda periksa.',
       cont:'Lanjutkan belajar',start:'Mulai dari pelajaran pertama',forWhom:'Penjelasan untuk',coursesH:'Kursus',coursesP:'Semuanya gratis dan terbuka. Urutannya hanya saran.',
       soonBadge:'Sedang disiapkan · dibuka setelah ditinjau guru Al-Qur\'an yang berkompeten',soonNote:'Kami menyiapkannya dengan hati-hati agar tidak ada yang diajarkan secara keliru.',soonShort:'Sedang disiapkan',
       doneOf:'{n} dari {m} selesai',allCourses:'Semua kursus',open:'Buka pelajaran',startL:'Mulai',review:'Ulangi',examNode:'Tes modul',examHint:'85% untuk mendapat sertifikat',cert:'Sertifikat',
@@ -745,7 +746,7 @@ const U2 = {
       c_zakat_t:'Zakat & Sedekah',c_zakat_d:'Apa itu zakat, nisab, siapa penerimanya — dan bentuk memberi lainnya',
       c_money_t:'Uang halal',c_money_d:'Riba, penghasilan halal, tabungan dan investasi — jujur dan sederhana',
       c_contracts_t:'Akad-akad Islam',c_contracts_d:'Murabahah, ijarah, mudharabah, musyarakah, salam — dengan kata sederhana'},
-  tr:{sceneSub:'AM Academy',h1:'Adım adım öğrenelim',promise:'Zekât ve İslami finans üzerine kısa, ücretsiz dersler — her ifadenin kontrol edebileceğiniz bir kaynağı var.',
+  tr:{calcL:'Zekât hesaplayıcı',privL:'Gizlilik',sceneSub:'AM Academy',h1:'Adım adım öğrenelim',promise:'Zekât ve İslami finans üzerine kısa, ücretsiz dersler — her ifadenin kontrol edebileceğiniz bir kaynağı var.',
       cont:'Öğrenmeye devam et',start:'İlk dersle başla',forWhom:'Kime göre anlatılsın',coursesH:'Kurslar',coursesP:'Her şey ücretsiz ve açık. Sıra yalnızca bir öneri.',
       soonBadge:'Hazırlanıyor · ehil bir Kur\'an hocasının incelemesinden sonra açılacak',soonNote:'Hiçbir şey yanlış öğretilmesin diye özenle hazırlıyoruz.',soonShort:'Hazırlanıyor',
       doneOf:'{m} dersten {n} tamamlandı',allCourses:'Tüm kurslar',open:'Dersi aç',startL:'Başla',review:'Tekrar et',examNode:'Modül testi',examHint:'%85 ile sertifika',cert:'Sertifika',
@@ -756,7 +757,7 @@ const U2 = {
       c_zakat_t:'Zekât ve sadaka',c_zakat_d:'Zekât nedir, nisap nedir, kimlere verilir — ve diğer infak şekilleri',
       c_money_t:'Helal para',c_money_d:'Faiz (riba), helal kazanç, birikim ve yatırım — dürüst ve sade',
       c_contracts_t:'İslami akitler',c_contracts_d:'Murabaha, icâre, mudârebe, müşâreke, selem — sade bir dille'},
-  zh:{sceneSub:'AM Academy',h1:'循序渐进地学习',promise:'关于天课与伊斯兰金融的免费短课——每一句陈述都附有可以查证的来源。',
+  zh:{calcL:'天课计算器',privL:'隐私',sceneSub:'AM Academy',h1:'循序渐进地学习',promise:'关于天课与伊斯兰金融的免费短课——每一句陈述都附有可以查证的来源。',
       cont:'继续学习',start:'从第一课开始',forWhom:'讲解对象',coursesH:'课程',coursesP:'全部免费开放。顺序仅供参考。',
       soonBadge:'筹备中 · 经合格的古兰经教师审核后开放',soonNote:'我们正在认真准备，确保不教错任何内容。',soonShort:'筹备中',
       doneOf:'已完成 {n}/{m}',allCourses:'全部课程',open:'打开本课',startL:'开始',review:'复习',examNode:'模块测试',examHint:'达到 85% 即可获得证书',cert:'证书',
@@ -767,7 +768,7 @@ const U2 = {
       c_zakat_t:'天课与施舍',c_zakat_d:'什么是天课、起征点、谁可以领取——以及其他施舍方式',
       c_money_t:'清真的钱',c_money_d:'利息（里巴）、合法收入、储蓄与投资——坦诚而简明',
       c_contracts_t:'伊斯兰合同',c_contracts_d:'穆拉巴哈、伊贾拉、穆达拉巴、穆沙拉卡、萨拉姆——通俗讲解'},
-  ms:{sceneSub:'AM Academy',h1:'Belajar langkah demi langkah',promise:'Pelajaran ringkas dan percuma tentang zakat dan kewangan Islam — setiap kenyataan disertakan sumber yang boleh anda semak.',
+  ms:{calcL:'Kalkulator zakat',privL:'Privasi',sceneSub:'AM Academy',h1:'Belajar langkah demi langkah',promise:'Pelajaran ringkas dan percuma tentang zakat dan kewangan Islam — setiap kenyataan disertakan sumber yang boleh anda semak.',
       cont:'Teruskan belajar',start:'Mula dengan pelajaran pertama',forWhom:'Penerangan untuk',coursesH:'Kursus',coursesP:'Semuanya percuma dan terbuka. Susunan hanyalah cadangan.',
       soonBadge:'Dalam persediaan · dibuka selepas disemak oleh guru al-Quran yang bertauliah',soonNote:'Kami menyediakannya dengan teliti supaya tiada apa yang diajar secara salah.',soonShort:'Dalam persediaan',
       doneOf:'{n} daripada {m} selesai',allCourses:'Semua kursus',open:'Buka pelajaran',startL:'Mula',review:'Ulang kaji',examNode:'Ujian modul',examHint:'85% untuk sijil',cert:'Sijil',
@@ -778,7 +779,7 @@ const U2 = {
       c_zakat_t:'Zakat & Sedekah',c_zakat_d:'Apa itu zakat, nisab, siapa penerimanya — dan bentuk pemberian lain',
       c_money_t:'Wang halal',c_money_d:'Riba, pendapatan halal, simpanan dan pelaburan — jujur dan mudah',
       c_contracts_t:'Akad-akad Islam',c_contracts_d:'Murabahah, ijarah, mudharabah, musyarakah, salam — dalam bahasa mudah'},
-  fr:{sceneSub:'AM Academy',h1:'Apprendre pas à pas',promise:'De courtes leçons gratuites sur la zakat et la finance islamique — chaque affirmation avec une source vérifiable.',
+  fr:{calcL:'Calculateur de zakat',privL:'Confidentialité',sceneSub:'AM Academy',h1:'Apprendre pas à pas',promise:'De courtes leçons gratuites sur la zakat et la finance islamique — chaque affirmation avec une source vérifiable.',
       cont:'Continuer à apprendre',start:'Commencer par la première leçon',forWhom:'Expliqué pour',coursesH:'Cours',coursesP:'Tout est gratuit et ouvert. L\'ordre n\'est qu\'une suggestion.',
       soonBadge:'En préparation · ouvrira après relecture par un enseignant du Coran qualifié',soonNote:'Nous le préparons avec soin, pour que rien ne soit enseigné de travers.',soonShort:'En préparation',
       doneOf:'{n} sur {m} terminées',allCourses:'Tous les cours',open:'Ouvrir la leçon',startL:'Commencer',review:'Revoir',examNode:'Test du module',examHint:'85 % pour le certificat',cert:'Certificat',
@@ -789,7 +790,7 @@ const U2 = {
       c_zakat_t:'Zakat et sadaqa',c_zakat_d:'Ce qu\'est la zakat, le nisab, qui peut la recevoir — et les autres formes de don',
       c_money_t:'L\'argent halal',c_money_d:'Riba, revenu halal, épargne et placements — honnêtement et simplement',
       c_contracts_t:'Les contrats islamiques',c_contracts_d:'Mourabaha, ijara, moudaraba, moucharaka, salam — en mots simples'},
-  de:{sceneSub:'AM Academy',h1:'Schritt für Schritt lernen',promise:'Kurze, kostenlose Lektionen über Zakat und islamische Finanzen — jede Aussage mit einer Quelle, die Sie prüfen können.',
+  de:{calcL:'Zakat-Rechner',privL:'Datenschutz',sceneSub:'AM Academy',h1:'Schritt für Schritt lernen',promise:'Kurze, kostenlose Lektionen über Zakat und islamische Finanzen — jede Aussage mit einer Quelle, die Sie prüfen können.',
       cont:'Weiterlernen',start:'Mit der ersten Lektion beginnen',forWhom:'Erklärt für',coursesH:'Kurse',coursesP:'Alles ist kostenlos und offen. Die Reihenfolge ist nur ein Vorschlag.',
       soonBadge:'In Vorbereitung · öffnet nach Prüfung durch eine qualifizierte Lehrkraft für Koranlesung',soonNote:'Wir bereiten ihn sorgfältig vor, damit nichts falsch gelehrt wird.',soonShort:'In Vorbereitung',
       doneOf:'{n} von {m} erledigt',allCourses:'Alle Kurse',open:'Lektion öffnen',startL:'Starten',review:'Wiederholen',examNode:'Modultest',examHint:'85 % für das Zertifikat',cert:'Zertifikat',
@@ -839,6 +840,7 @@ const I_ARR = '<path class="arr" d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="c
 const I_PREV = '<path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
 const I_HOUR = '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 
+const ARW = () => store.lang === 'ar' ? '←' : '→';
 const courseById = id => COURSES.find(c => c.id === id);
 const courseOfMod = mid => COURSES.find(c => c.mods && c.mods.includes(mid));
 const LESSON_LANGS = ['en','ru','ar'];   // lesson prose exists only in these
@@ -928,6 +930,7 @@ function paintUI(){
   $('certName').placeholder = t.namePh; $('certDl').textContent = t.dl;
   $('tCertWarn').textContent = t.certWarn;
   $('tFoot').textContent = t.foot;
+  $('tCalcL').textContent = t.calcL; $('tPrivL').textContent = t.privL;
 }
 
 // ── language picker ──
@@ -1014,7 +1017,9 @@ async function loadBundle(lang, name){
 
 // The language's own bundle, else English (never Russian: that is the source text).
 async function loadBundleOrEn(lang, name){
-  const own = await loadBundle(lang, name);
+  // Only languages with committed bundles are fetched (no 404 probing); add a
+  // language to LESSON_LANGS once its content/<lang>/ files are committed.
+  const own = (LESSON_LANGS.includes(lang) || ACADEMY_LIVE_AI) ? await loadBundle(lang, name) : null;
   if (own || ACADEMY_LIVE_AI || lang === 'en' || lang === 'ru') return own;
   return loadBundle('en', name);
 }
@@ -1303,7 +1308,7 @@ function renderPath(c, chrome){
           ${isDone ? `<span class="tagn">✓ ${esc(t.doneL)}</span>` : ''}<span class="chev">${SVG(I_CHEV,18)}</span></button>
         <div class="nmore"><div><div class="nmore-in">
           ${previewChips((ch && ch.visual) || l.visual)}
-          <div class="btnrow"><button class="btn btn-p" data-go="#l/${mid}/${l.id}">${esc(isDone ? t.review : (isNext && (d[mid]||[]).length ? t.cont : t.open))} →</button></div>
+          <div class="btnrow"><button class="btn btn-p" data-go="#l/${mid}/${l.id}">${esc(isDone ? t.review : (isNext && (d[mid]||[]).length ? t.cont : t.open))} ${ARW()}</button></div>
         </div></div></div></div>`;
     });
     const pr = p[mid];
@@ -1314,7 +1319,7 @@ function renderPath(c, chrome){
         <small>${pr ? esc(t.done)+' · '+pr.score+'%' : esc(t.examHint)}</small></span>
         ${pr ? `<span class="tagn">${esc(t.cert)}</span>` : ''}<span class="chev">${SVG(I_CHEV,18)}</span></button>
       <div class="nmore"><div><div class="nmore-in"><div class="btnrow">
-        <button class="btn ${pr ? '' : 'btn-p'}" data-go="#e/${mid}">${esc(pr ? t.examAgain : t.examStart)} →</button>
+        <button class="btn ${pr ? '' : 'btn-p'}" data-go="#e/${mid}">${esc(pr ? t.examAgain : t.examStart)} ${ARW()}</button>
         ${pr ? `<button class="btn btn-p" data-go="#cert/${mid}">${esc(t.getCert)}</button>` : ''}
       </div></div></div></div></div>`;
   });

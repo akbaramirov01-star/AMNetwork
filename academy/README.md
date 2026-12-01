@@ -65,3 +65,26 @@ Changing a lesson's `core` does **not** invalidate the generated prose
 automatically. Delete the affected entries, or run with `--force` for the
 lessons you touched. Changing a `title`, `visual`, `check` or `exam` means the
 `chrome.json` files are stale in the same way.
+
+## The page (redesign, December 2026)
+
+`index.html` is one phone-first page with hash routes: `#c/<course>` (lesson
+path), `#l/<module>/<lesson>`, `#e/<module>` (module test), `#cert/<module>`
+(only after passing). Courses group the five modules — **Zakat & Sadaqah**
+(zakat-basics, zakat-sadaqah-waqf), **Halal money** (riba, halal-income),
+**Islamic contracts** (contracts). Tests and certificates stay per module.
+
+**Learn to read the Quran** (18 lessons, from the alphabet) is announced only:
+it has no lesson content and stays "in preparation" until a qualified Quran
+teacher has reviewed it. Do not add lessons to it before that.
+
+The catalogue is painted from the small `MODS` manifest in `index.html`;
+`curriculum.js` loads only when a course, lesson or test opens (and on idle).
+Keep `MODS` lesson ids in step with `curriculum.js` — the page warns in the
+console if they drift. Lesson bundles are fetched only for `LESSON_LANGS`
+(en/ru/ar); every other language reads English with an honest note. Add a
+language there once its `content/<lang>/` files are committed.
+
+Progress keys are unchanged (`amn_academy_done`, `amn_academy_passed`,
+`amn_academy_aud`); `amn_academy_last` remembers the last lesson for the
+"Continue learning" button.
