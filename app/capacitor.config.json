@@ -1,0 +1,63 @@
+{
+  "appId": "io.amnetwork.app",
+  "appName": "AM Network",
+  "webDir": "www",
+  "backgroundColor": "#0A1A11",
+  "appendUserAgent": "AMNetworkApp/1",
+  "server": {
+    "url": "https://amnetwork.io",
+    "androidScheme": "https",
+    "cleartext": false,
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "amnetwork.io",
+      "www.amnetwork.io",
+      "amnetwork.onrender.com",
+      "pziakammdazyytxubtrj.supabase.co",
+      "hcaptcha.com",
+      "*.hcaptcha.com",
+      "www.youtube-nocookie.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "limitsNavigationsToAppBoundDomains": true,
+    "scrollEnabled": true
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 3000,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 200,
+      "backgroundColor": "#0A1A11",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_INSIDE",
+      "splashFullScreen": false,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0A1A11",
+      "overlaysWebView": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_amn",
+      "iconColor": "#C9A84C",
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "banner",
+        "list"
+      ]
+    }
+  }
+}

@@ -1,18 +1,18 @@
 {
   "id": "/",
-  "name": "AM Network — Zakat, Quran & Prayer",
+  "name": "AM Network — Quran, Prayer & Zakat",
   "short_name": "AM Network",
-  "description": "Free Islamic tools in 10 languages: the Quran with word-by-word audio, hadith, dua & dhikr, prayer times, qibla, tasbeeh, Hijri calendar, and a Zakat calculator. Plus AM Network — a free platform that connects people in need with charities and donors in any country, with AI. The giver checks each request and helps directly; money never passes through AM Network.",
+  "description": "Free Islamic tools in 10 languages: the Quran with word-by-word audio, hadith, dua & dhikr, prayer times with a daily tracker, qibla, tasbeeh, Hijri calendar and a Zakat calculator. Plus a free platform that connects people in need with charities and donors in any country, with AI: the giver checks each request and helps directly; money never passes through AM Network. No ads.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
-  "orientation": "portrait-primary",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#0A1A11",
-  "theme_color": "#C9A84C",
+  "theme_color": "#0A1A11",
   "lang": "en",
   "dir": "auto",
-  "categories": ["finance", "education", "lifestyle"],
+  "categories": ["lifestyle", "books", "education"],
   "prefer_related_applications": false,
   "icons": [
     { "src": "/icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
@@ -21,39 +21,49 @@
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/monochrome-192.png", "sizes": "192x192", "type": "image/png", "purpose": "monochrome" },
+    { "src": "/icons/monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
   ],
   "screenshots": [
-    { "src": "/screenshots/home-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Zakat and Sadaqah: request, AI review, direct help" },
-    { "src": "/screenshots/quran-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "The Quran with word-by-word recitation" },
-    { "src": "/screenshots/prayer-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Prayer times and a daily tracker" },
-    { "src": "/screenshots/zakat-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Zakat calculator for 159 countries" },
-    { "src": "/screenshots/home-wide.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "AM Network on desktop" }
+    { "src": "/screenshots/today-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Today: next prayer, a daily prayer tracker and the Hijri date" },
+    { "src": "/screenshots/quran-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "The Quran: 114 surahs with certified translations and recitations" },
+    { "src": "/screenshots/prayer-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Prayer times for your place" },
+    { "src": "/screenshots/qibla-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Qibla direction, also without internet" },
+    { "src": "/screenshots/home-mobile.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Zakat finds the person it is due to: request, AI review, direct help" },
+    { "src": "/screenshots/home-wide.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "AM Network on a computer" }
   ],
   "shortcuts": [
     {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "Next prayer, prayer tracker and today's reminders",
+      "url": "/today/?source=shortcut",
+      "icons": [{ "src": "/icons/shortcuts/today-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "The Holy Quran",
       "short_name": "Quran",
-      "url": "/quran/",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "url": "/quran/?source=shortcut",
+      "icons": [{ "src": "/icons/shortcuts/quran-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Prayer Times",
       "short_name": "Prayer",
-      "url": "/prayer-times/",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "url": "/prayer-times/?source=shortcut",
+      "icons": [{ "src": "/icons/shortcuts/prayer-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Qibla Direction",
       "short_name": "Qibla",
-      "url": "/qibla/",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "url": "/qibla/?source=shortcut",
+      "icons": [{ "src": "/icons/shortcuts/qibla-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Zakat Calculator",
-      "short_name": "Zakat",
-      "url": "/zakat/",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "name": "Ask for help (Zakat request)",
+      "short_name": "Apply",
+      "url": "/apply/?source=shortcut",
+      "icons": [{ "src": "/icons/shortcuts/apply-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
