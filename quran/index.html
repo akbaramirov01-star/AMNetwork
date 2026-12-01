@@ -283,6 +283,64 @@ footer a{color:var(--gold);text-decoration:none}
 .src-note summary::-webkit-details-marker{display:none}
 .src-note summary::after{content:"ⓘ";opacity:.8}
 .src-note p{font-size:12.5px;color:var(--text3);line-height:1.7;margin:12px auto 0}
+/* ── Prayer strip, translation picker, bookmarks, share, auto-scroll ── */
+.prayer-strip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 14px;border-radius:999px;background:var(--gold3);border:1px solid rgba(201,168,76,.3);color:var(--text);font-size:13px;line-height:1.35;text-decoration:none}
+.prayer-strip svg{flex:0 0 auto;color:var(--gold)}
+.prayer-strip:hover,.prayer-strip:focus-visible{border-color:var(--gold)}
+.tr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
+.tr-row label{font-size:12px;color:var(--text2)}
+.tr-pick-btn{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);border-radius:8px;padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;text-align:start}
+.tr-pick-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tr-pick-btn svg{flex:0 0 auto;color:var(--gold)}
+.q-sheet{position:fixed;inset:0;z-index:9500;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}
+.q-sheet.open{display:flex}
+.q-sheet-card{width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:620px){.q-sheet{align-items:center}.q-sheet-card{border-radius:18px}}
+.q-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.q-sheet-head h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold2)}
+.q-sheet-close{border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:999px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
+.tr-search{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;margin-bottom:10px}
+.tr-list{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:120px}
+.tr-group-h{position:sticky;top:0;background:var(--bg2);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);padding:10px 4px 6px;z-index:1}
+.tr-item{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);padding:11px 6px;text-align:start;cursor:pointer;font-family:'DM Sans',sans-serif}
+.tr-item:hover,.tr-item:focus-visible{background:var(--gold3)}
+.tr-item .tr-main{flex:1 1 auto;min-width:0}
+.tr-item .tr-name{display:block;font-size:14px}
+.tr-item .tr-sub{display:block;font-size:12px;color:var(--text3);margin-top:2px}
+.tr-item .tr-badge{font-size:10px;border:1px solid rgba(201,168,76,.4);color:var(--gold);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tr-item .tr-check{width:18px;flex:0 0 18px;color:var(--gold);font-weight:700}
+.tr-empty{padding:18px 6px;color:var(--text3);font-size:13px}
+.verse-acts{display:flex;gap:6px;margin-inline-start:auto}
+.verse-act{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text3);cursor:pointer;padding:0;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.verse-act:hover,.verse-act:focus-visible{background:var(--gold3);color:var(--gold)}
+.verse-act.on{color:var(--gold);border-color:var(--gold)}
+.verse-act.on svg{fill:currentColor}
+.bm-box{margin-bottom:16px;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:4px 14px}
+.bm-box summary{cursor:pointer;padding:10px 0;font-size:14px;font-weight:600;color:var(--gold2);list-style:none;display:flex;align-items:center;gap:8px}
+.bm-box summary::-webkit-details-marker{display:none}
+.bm-box summary .bm-count{font-size:11px;color:var(--text3);font-weight:500}
+.bm-list{display:flex;flex-direction:column;padding-bottom:8px}
+.bm-item{display:flex;align-items:center;gap:8px;border-top:1px solid var(--border)}
+.bm-open{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--text);text-align:start;padding:10px 0;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer}
+.bm-open .bm-ref{color:var(--gold);font-weight:600;margin-inline-start:6px}
+.bm-del{border:0;background:transparent;color:var(--text3);font-size:18px;width:34px;height:34px;cursor:pointer;border-radius:50%}
+.bm-del:hover,.bm-del:focus-visible{color:var(--text);background:var(--gold3)}
+.share-opts{display:flex;flex-direction:column;gap:10px}
+.share-opts button{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:14px;font-family:'DM Sans',sans-serif;font-size:15px;cursor:pointer;text-align:start}
+.share-opts button:hover,.share-opts button:focus-visible{border-color:var(--gold)}
+.share-opts svg{color:var(--gold);flex:0 0 auto}
+.as-bar{position:fixed;right:12px;bottom:24px;z-index:70;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:var(--nav-bg,var(--bg2));border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+[dir="rtl"] .as-bar{right:auto;left:12px}
+.as-bar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;border-radius:999px;border:0;background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;padding:0 10px}
+.as-bar button:hover,.as-bar button:focus-visible{background:var(--gold3);color:var(--gold)}
+.as-bar .as-main.on{background:var(--gold);color:#1a1a1a}
+.as-bar .as-step{display:none;width:36px;padding:0;font-size:18px}
+.as-bar.on .as-step{display:inline-flex}
+.as-bar .as-speed{display:none;font-size:12px;color:var(--gold);min-width:22px;text-align:center}
+.as-bar.on .as-speed{display:inline-block}
+@media(max-width:760px){.as-bar{bottom:calc(84px + env(safe-area-inset-bottom))}.as-bar .as-label{display:none}}
+.q-toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);z-index:9600;background:var(--bg3);color:var(--text);border:1px solid rgba(201,168,76,.35);border-radius:999px;padding:10px 18px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:calc(100vw - 32px);text-align:center}
+.q-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -350,6 +408,7 @@ footer a{color:var(--gold);text-decoration:none}
     <!-- LIST VIEW -->
     <div id="listView">
       <div id="resumeBanner" class="resume-banner" style="display:none"></div>
+      <details id="bookmarksBox" class="bm-box" style="display:none" open></details>
       <div class="search-row">
         <input type="text" class="search-input" id="surahSearch" data-t-ph="search_ph" placeholder="Search a surah by name or number…" oninput="filterSurahs()">
       </div>
@@ -361,11 +420,16 @@ footer a{color:var(--gold);text-decoration:none}
     <div id="readerView" class="reader">
       <div class="reader-top">
         <button class="back-btn" onclick="closeSurah()" data-t="back_to_list">← All Surahs</button>
+        <a id="prayerStrip" class="prayer-strip" href="/today/" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="prayerStripText"></span></a>
       </div>
       <div id="surahHeader" class="surah-header"></div>
       <div class="audio-bar">
         <label data-t="reciter_label">Reciter</label>
         <select id="reciterSelect" onchange="onReciterChange()"></select>
+        <div class="tr-row">
+          <label for="trPickBtn" data-t="translation_label">Translation</label>
+          <button type="button" id="trPickBtn" class="tr-pick-btn" onclick="openTrPicker()" aria-haspopup="dialog"><span id="trPickName">…</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
         <audio id="audioPlayer" controls preload="none"></audio>
         <button type="button" id="offlineBtn" class="offline-btn" onclick="toggleOfflineSurah()"></button>
         <span id="audioStatus" class="audio-status" style="display:none"></span>
@@ -450,12 +514,42 @@ footer a{color:var(--gold);text-decoration:none}
         </button>
       </div>
       <div id="readerState" class="state-msg" style="display:none"></div>
+      <div id="asBar" class="as-bar">
+        <button type="button" class="as-step" onclick="stepAutoScroll(-1)" aria-label="Slower" data-t-aria="as_slower" data-t-title="as_slower" title="Slower">−</button>
+        <span class="as-speed" id="asSpeed" aria-live="polite"></span>
+        <button type="button" class="as-step" onclick="stepAutoScroll(1)" aria-label="Faster" data-t-aria="as_faster" data-t-title="as_faster" title="Faster">+</button>
+        <button type="button" id="asMain" class="as-main" onclick="toggleAutoScroll()" aria-pressed="false" data-t-title="as_toggle" title="Auto-scroll"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></svg><span class="as-label" data-t="as_toggle">Auto-scroll</span></button>
+      </div>
       <p class="disclaimer-note" data-t="disclaimer">This is a reading and listening tool, not a fatwa. For religious rulings, consult a qualified scholar.</p>
       <p class="source-note" data-t="source_note">Arabic text: Tanzil Project (Uthmani script). Translations and audio: Quran Foundation, via the public Quran.com API. AM Network does not host, edit or modify this content.</p>
     </div>
 
   </div>
 </main>
+
+<div id="trSheet" class="q-sheet" onclick="if(event.target===this)closeTrPicker()">
+  <div class="q-sheet-card" role="dialog" aria-modal="true" aria-labelledby="trSheetTitle">
+    <div class="q-sheet-head">
+      <h2 id="trSheetTitle" data-t="tr_pick_title">Choose a translation</h2>
+      <button type="button" class="q-sheet-close" onclick="closeTrPicker()" aria-label="Close" data-t-aria="tr_close">×</button>
+    </div>
+    <input type="search" id="trSearch" class="tr-search" data-t-ph="tr_search_ph" placeholder="Search by language or translator…" oninput="renderTrList()">
+    <div id="trList" class="tr-list"></div>
+  </div>
+</div>
+<div id="shareSheet" class="q-sheet" onclick="if(event.target===this)closeShareMenu()">
+  <div class="q-sheet-card" role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle">
+    <div class="q-sheet-head">
+      <h2 id="shareSheetTitle"><span data-t="share_btn">Share ayah</span> <span id="shareRef"></span></h2>
+      <button type="button" class="q-sheet-close" onclick="closeShareMenu()" aria-label="Close" data-t-aria="tr_close">×</button>
+    </div>
+    <div class="share-opts">
+      <button type="button" onclick="shareAyahText()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-t="share_text">Share text</span></button>
+      <button type="button" onclick="shareAyahImage()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span data-t="share_image">Share as image</span></button>
+    </div>
+  </div>
+</div>
+<div id="qToast" class="q-toast" role="status" aria-live="polite"></div>
 
 <footer>
   <p>&copy; 2026 AM Network · <a href="/" data-t="nav_back">← Main site</a></p>
@@ -466,7 +560,7 @@ footer a{color:var(--gold);text-decoration:none}
    I18N (page chrome only — Quran text/translations/audio
    come live from the Quran.com API, never typed by us)
 ═══════════════════════════════════════════════════════ */
-const T = {"en": {"nav_back": "← Main site", "page_badge": "Text: Tanzil · Certified translations · Official reciters", "hero_eyebrow": "AM Academy", "hero_h1": "The Holy Quran", "hero_p": "We never write, edit or translate this content ourselves. The Arabic text comes from Tanzil (the verified Uthmani script used by Quran.com and most major Quran apps), translations come from certified scholars, and recitations come from officially licensed reciters — displayed exactly as published, word for word.", "search_ph": "Search a surah by name or number…", "meccan": "Meccan", "medinan": "Medinan", "verses_word": "verses", "loading_chapters": "Loading the surahs…", "loading_verses": "Loading the verses…", "error_generic": "Could not load this content right now. Please try again in a moment, or read it directly on Quran.com.", "error_link": "Open on Quran.com →", "reciter_label": "Reciter", "translation_label": "Translation", "translation_fallback": "No certified translation is available yet in this language — showing English.", "back_to_list": "← All Surahs", "source_note": "Arabic text: Tanzil Project (Uthmani script). Translations: Quran Foundation, via the public Quran.com API. Recitation audio: EveryAyah.com, an open Quran-recitation archive. Word-by-word highlight timing: quran-align (CC BY 4.0). AM Network does not host, edit or modify this content.", "disclaimer": "This is a reading and listening tool, not a fatwa. For religious rulings, consult a qualified scholar.", "no_results": "No surah matches your search.", "play_audio": "Play recitation", "pause_audio": "Pause", "audio_unavailable": "Recitation audio is temporarily unavailable.", "khatm_label": "Continue to next surah automatically", "mode_free": "Free reading", "mode_khatm": "Khatm", "repeat_none": "No repeat", "repeat_once": "Repeat once", "repeat_inf": "Repeat forever", "resume_prefix": "Last time you stopped at", "resume_continue": "Continue", "resume_dismiss": "Dismiss", "ayah_label": "ayah", "timestamps_note": "Ayah-by-ayah highlighting and single-ayah playback aren't available for this reciter yet.", "label_home": "Main site", "label_prayertimes": "Prayer Times", "label_qibla": "Qibla Direction", "label_tasbeeh": "Count Your Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat Calculator", "label_apply": "Apply for Assistance", "label_join": "For charities & donors", "label_calendar": "Islamic Calendar", "view_list": "List", "view_mushaf": "Mushaf", "label_hadith": "Hadith Collection", "label_dua": "Dua & Dhikr", "label_live": "Live: Makkah & Madinah", "label_names": "99 Names of Allah", "mode_group_reading": "Reading", "mode_group_view": "View", "aria_theme": "Toggle theme", "aria_reading_mode": "Reading", "aria_language": "Select language", "aria_view": "View", "aria_repeat": "Repeat", "aria_tools": "Other tools", "offline_save": "Save offline", "offline_saved": "Saved offline", "offline_remove": "Remove offline copy", "offline_saving": "Saving offline…", "offline_error": "Couldn't save for offline. Please try again.", "tajweed_group": "Tajweed", "tajweed_off": "Plain text", "tajweed_on": "Tajweed colours", "tajweed_hint": "With colours on, each ayah is shown as one line and tapping a word for its translation is off. Switch to plain text to use it again.", "tajweed_legend": "Colour legend", "tajweed_note": "Colours from Quran.com (Quran Foundation). They mark where a tajweed rule applies; they do not teach the rule. Learn tajweed with a qualified teacher.", "tajweed_attr": "Tajweed text: Quran.com", "tajweed_error": "Tajweed colours could not be loaded right now — showing the normal text.", "tajweed_mushaf": "Tajweed colours are shown in list view only.", "aria_tajweed": "Tajweed colours"}, "ar": {"nav_back": "← الموقع الرئيسي", "page_badge": "النص: تنزيل · ترجمات موثّقة · قرّاء رسميون", "hero_eyebrow": "AM Academy", "hero_h1": "القرآن الكريم", "hero_p": "نحن لا نكتب هذا المحتوى أو نحرّره أو نترجمه بأنفسنا أبداً. النص العربي مأخوذ من مشروع تنزيل (الرسم العثماني الموثّق الذي يعتمده Quran.com وأغلب تطبيقات القرآن الكبرى)، والترجمات من علماء معتمدين، والتلاوات من قرّاء مرخّصين رسمياً — تُعرض هنا كما نُشرت تماماً، كلمة بكلمة.", "search_ph": "ابحث عن سورة بالاسم أو الرقم…", "meccan": "مكية", "medinan": "مدنية", "verses_word": "آيات", "loading_chapters": "جارٍ تحميل السور…", "loading_verses": "جارٍ تحميل الآيات…", "error_generic": "تعذّر تحميل هذا المحتوى الآن. حاول مرة أخرى بعد قليل، أو اقرأه مباشرة على Quran.com.", "error_link": "افتح على Quran.com ←", "reciter_label": "القارئ", "translation_label": "الترجمة", "translation_fallback": "لا توجد حالياً ترجمة موثّقة بهذه اللغة — يُعرض النص بالإنجليزية.", "back_to_list": "← جميع السور", "source_note": "النص العربي: مشروع تنزيل (الرسم العثماني). الترجمات: Quran Foundation عبر واجهة Quran.com العامة. التلاوات الصوتية: EveryAyah.com، أرشيف مفتوح للتلاوات القرآنية. توقيت تمييز الكلمات: quran-align (CC BY 4.0). لا تستضيف AM Network هذا المحتوى ولا تحرّره أو تعدّله.", "disclaimer": "هذه أداة قراءة واستماع، وليست فتوى. للأحكام الشرعية، استشر عالماً مؤهلاً.", "no_results": "لا توجد سورة مطابقة لبحثك.", "play_audio": "تشغيل التلاوة", "pause_audio": "إيقاف مؤقت", "audio_unavailable": "تلاوة الصوت غير متوفرة مؤقتاً.", "khatm_label": "الانتقال تلقائيًا إلى السورة التالية", "mode_free": "قراءة حرة", "mode_khatm": "الختم", "repeat_none": "بدون تكرار", "repeat_once": "تكرار مرة", "repeat_inf": "تكرار بلا نهاية", "resume_prefix": "توقفت آخر مرة عند", "resume_continue": "استمرار", "resume_dismiss": "إغلاق", "ayah_label": "آية", "timestamps_note": "التمييز آية بآية والاستماع لآية واحدة غير متوفرين لهذا القارئ حالياً.", "label_home": "الموقع الرئيسي", "label_prayertimes": "مواقيت الصلاة", "label_qibla": "اتجاه القبلة", "label_tasbeeh": "عدّ أذكارك", "label_academy": "AM Academy", "label_calc": "حاسبة الزكاة", "label_apply": "تقدم بطلب للحصول على المساعدة", "label_join": "للجمعيات والمتبرعين", "label_calendar": "التقويم الإسلامي", "view_list": "قائمة", "view_mushaf": "المصحف", "label_hadith": "مجموعة الأحاديث", "label_dua": "الدعاء والذكر", "label_live": "مباشر: مكة والمدينة", "label_names": "أسماء الله الحسنى", "mode_group_reading": "القراءة", "mode_group_view": "العرض", "aria_theme": "تبديل المظهر", "aria_reading_mode": "القراءة", "aria_language": "اختر اللغة", "aria_view": "العرض", "aria_repeat": "تكرار", "aria_tools": "أدوات أخرى", "offline_save": "حفظ للعمل بلا إنترنت", "offline_saved": "محفوظ للعمل بلا إنترنت", "offline_remove": "إزالة النسخة غير المتصلة", "offline_saving": "جارٍ الحفظ للعمل بلا إنترنت…", "offline_error": "تعذّر الحفظ للعمل بلا إنترنت. حاول مرة أخرى.", "tajweed_group": "التجويد", "tajweed_off": "نص عادي", "tajweed_on": "ألوان التجويد", "tajweed_hint": "عند تفعيل الألوان تُعرض كل آية في سطر واحد، ويتوقف عرض ترجمة الكلمة عند النقر عليها. انتقل إلى النص العادي لاستخدامها مجددًا.", "tajweed_legend": "دليل الألوان", "tajweed_note": "الألوان من موقع Quran.com (مؤسسة القرآن). وهي تشير إلى مواضع تطبيق أحكام التجويد، ولا تُعلّم الحكم نفسه. تعلّم التجويد على يد معلّم مؤهَّل.", "tajweed_attr": "نص التجويد: Quran.com", "tajweed_error": "تعذّر تحميل ألوان التجويد الآن — يُعرض النص العادي.", "tajweed_mushaf": "تظهر ألوان التجويد في عرض القائمة فقط.", "aria_tajweed": "ألوان التجويد"}, "ru": {"nav_back": "← Главный сайт", "page_badge": "Текст: Tanzil · Проверенные переводы · Официальные чтецы", "hero_eyebrow": "AM Academy", "hero_h1": "Священный Коран", "hero_p": "Мы никогда сами не пишем, не редактируем и не переводим этот текст. Арабский текст взят из проекта Tanzil (проверенное усмановское написание, на которое опирается Quran.com и большинство крупных приложений с Кораном), переводы — от сертифицированных учёных, чтения — от официально лицензированных чтецов. Всё отображается точно так, как опубликовано, слово в слово.", "search_ph": "Найти суру по названию или номеру…", "meccan": "Мекканская", "medinan": "Мединская", "verses_word": "аятов", "loading_chapters": "Загрузка сур…", "loading_verses": "Загрузка аятов…", "error_generic": "Не удалось загрузить этот раздел. Попробуйте ещё раз через минуту или прочитайте на Quran.com.", "error_link": "Открыть на Quran.com →", "reciter_label": "Чтец", "translation_label": "Перевод", "translation_fallback": "Проверенного перевода на этот язык пока нет — показан английский.", "back_to_list": "← Все суры", "source_note": "Арабский текст: проект Tanzil (усмановское написание). Переводы: Quran Foundation через открытый API Quran.com. Аудио чтения: EveryAyah.com, открытый архив коранических чтений. Тайминг подсветки слов: quran-align (CC BY 4.0). AM Network не хранит, не редактирует и не изменяет этот контент.", "disclaimer": "Это инструмент для чтения и прослушивания, а не фетва. По религиозным вопросам обращайтесь к квалифицированному учёному.", "no_results": "Сура по вашему запросу не найдена.", "play_audio": "Слушать чтение", "pause_audio": "Пауза", "audio_unavailable": "Аудио чтение временно недоступно.", "khatm_label": "Автоматически переходить к следующей суре", "mode_free": "Свободное чтение", "mode_khatm": "Хатм", "repeat_none": "Без повтора", "repeat_once": "Повтор 1 раз", "repeat_inf": "Повтор без ограничений", "resume_prefix": "В прошлый раз вы остановились на", "resume_continue": "Продолжить", "resume_dismiss": "Скрыть", "ayah_label": "аят", "timestamps_note": "Подсветка по аятам и прослушивание отдельного аята пока недоступны для этого чтеца.", "label_home": "Главный сайт", "label_prayertimes": "Время намаза", "label_qibla": "Направление на Киблу", "label_tasbeeh": "Считайте свои зикры", "label_academy": "AM Academy", "label_calc": "Калькулятор закята", "label_apply": "Подать заявку на помощь", "label_join": "Фондам и донорам", "label_calendar": "Исламский календарь", "view_list": "Список", "view_mushaf": "Мусхаф", "label_hadith": "Сборник хадисов", "label_dua": "Дуа и Зикр", "label_live": "Прямой эфир: Мекка и Медина", "label_names": "99 имён Аллаха", "mode_group_reading": "Чтение", "mode_group_view": "Вид", "aria_theme": "Сменить тему", "aria_reading_mode": "Чтение", "aria_language": "Выбрать язык", "aria_view": "Вид", "aria_repeat": "Повтор", "aria_tools": "Другие разделы", "offline_save": "Сохранить офлайн", "offline_saved": "Сохранено офлайн", "offline_remove": "Удалить офлайн-копию", "offline_saving": "Сохранение офлайн…", "offline_error": "Не удалось сохранить офлайн. Попробуйте ещё раз.", "tajweed_group": "Таджвид", "tajweed_off": "Обычный текст", "tajweed_on": "Цвета таджвида", "tajweed_hint": "Когда цвета включены, каждый аят показан одной строкой, а перевод слова по нажатию отключён. Переключитесь на обычный текст, чтобы снова им пользоваться.", "tajweed_legend": "Легенда цветов", "tajweed_note": "Цвета взяты с Quran.com (Quran Foundation). Они отмечают, где применяется правило таджвида, но не обучают ему. Изучайте таджвид с квалифицированным учителем.", "tajweed_attr": "Текст с таджвидом: Quran.com", "tajweed_error": "Сейчас не удалось загрузить цвета таджвида — показан обычный текст.", "tajweed_mushaf": "Цвета таджвида показываются только в режиме списка.", "aria_tajweed": "Цвета таджвида"}, "tj": {"nav_back": "← Сайти асосӣ", "page_badge": "Матн: Tanzil · Тарҷумаҳои тасдиқшуда · Қориёни расмӣ", "hero_eyebrow": "AM Academy", "hero_h1": "Қуръони Карим", "hero_p": "Мо ин мазмунро худамон ҳаргиз намедиҳем, таҳрир намекунем ва тарҷума намекунем. Матни арабӣ аз лоиҳаи Tanzil гирифта шудааст (хатти усмонии тасдиқшуда, ки Quran.com ва аксари барномаҳои бузурги Қуръон ба он такя мекунанд), тарҷумаҳо аз олимони тасдиқшуда ва қироатҳо аз қориёни расмӣ иҷозатдодашуда — маҳз тавре ки нашр шудаанд, калима ба калима нишон дода мешаванд.", "search_ph": "Сураро бо ном ё рақам ёбед…", "meccan": "Дар Макка нозил шудааст", "medinan": "Дар Мадина нозил шудааст", "verses_word": "оят", "loading_chapters": "Боркунии сураҳо…", "loading_verses": "Боркунии оятҳо…", "error_generic": "Ин мазмун ҳозир бор нашуд. Лутфан баъди чанде дубора кӯшиш кунед ё онро мустақим дар Quran.com хонед.", "error_link": "Дар Quran.com кушоед →", "reciter_label": "Қорӣ", "translation_label": "Тарҷума", "translation_fallback": "Ба ин забон ҳанӯз тарҷумаи тасдиқшуда нест — матни англисӣ нишон дода мешавад.", "back_to_list": "← Ҳамаи сураҳо", "source_note": "Матни арабӣ: лоиҳаи Tanzil (хатти усмонӣ). Тарҷумаҳо: Quran Foundation тавассути API-и кушоди Quran.com. Аудиои қироат: EveryAyah.com, бойгонии кушоди қироатҳои Қуръон. Вақти равшаннамоии калимаҳо: quran-align (CC BY 4.0). AM Network ин мазмунро намеҳобад, таҳрир намекунад ва тағйир намедиҳад.", "disclaimer": "Ин абзори хондан ва шунидан аст, на фатво. Барои масъалаҳои шариат ба олими соҳибтахассус муроҷиат кунед.", "no_results": "Сурае мувофиқи ҷустуҷӯи шумо ёфт нашуд.", "play_audio": "Пахши қироат", "pause_audio": "Таваққуф", "audio_unavailable": "Аудиои қироат мувақкатан дастнорас аст.", "khatm_label": "Ба сураи навбатӣ худкор гузаштан", "mode_free": "Хониши озод", "mode_khatm": "Хатм", "repeat_none": "Бе такрор", "repeat_once": "Такрори 1 бор", "repeat_inf": "Такрори беохир", "resume_prefix": "Дафъаи охир шумо дар ин ҷо бозмонда будед:", "resume_continue": "Идома", "resume_dismiss": "Пушидан", "ayah_label": "оят", "translation_src_tj": "Тарҷумаи маъно: устод Абдулмуҳаммад Оятӣ, тавассути лоиҳаи Tanzil.net", "timestamps_note": "Равшаннамоии оят ба оят ва пахши як оят барои ин қорӣ ҳанӯз дастнорас аст.", "label_home": "Сайти асосӣ", "label_prayertimes": "Вақти намоз", "label_qibla": "Самти Қибла", "label_tasbeeh": "Зикрҳои худро шуморед", "label_academy": "AM Academy", "label_calc": "Ҳисобкунаки закот", "label_apply": "Барои кӯмак аризадиҳӣ", "label_join": "Барои фондҳо ва донорҳо", "label_calendar": "Тақвими исломӣ", "view_list": "Рӯйхат", "view_mushaf": "Мусҳаф", "label_hadith": "Маҷмӯаи ҳадисҳо", "label_dua": "Дуо ва Зикр", "label_live": "Пахши Зинда: Макка ва Мадина", "label_names": "99 номи Аллоҳ", "mode_group_reading": "Хониш", "mode_group_view": "Намоиш", "aria_theme": "Иваз кардани мавзӯъ", "aria_reading_mode": "Хониш", "aria_language": "Интихоби забон", "aria_view": "Намоиш", "aria_repeat": "Такрор", "aria_tools": "Бахшҳои дигар", "offline_save": "Захира барои офлайн", "offline_saved": "Офлайн захира шуд", "offline_remove": "Нусхаи офлайнро хориҷ кунед", "offline_saving": "Захиракунии офлайн…", "offline_error": "Захира кардан ба офлайн муяссар нашуд. Бори дигар кӯшиш кунед.", "tajweed_group": "Таҷвид", "tajweed_off": "Матни оддӣ", "tajweed_on": "Рангҳои таҷвид", "tajweed_hint": "Вақте рангҳо фаъоланд, ҳар оят дар як сатр нишон дода мешавад ва тарҷумаи калима бо пахш хомӯш аст. Барои истифодаи он ба матни оддӣ гузаред.", "tajweed_legend": "Шарҳи рангҳо", "tajweed_note": "Рангҳо аз Quran.com (Quran Foundation) гирифта шудаанд. Онҳо ҷоеро нишон медиҳанд, ки қоидаи таҷвид татбиқ мешавад, вале худи қоидаро намеомӯзонанд. Таҷвидро назди муаллими соҳибсалоҳият омӯзед.", "tajweed_attr": "Матн бо таҷвид: Quran.com", "tajweed_error": "Ҳоло рангҳои таҷвид бор нашуданд — матни оддӣ нишон дода мешавад.", "tajweed_mushaf": "Рангҳои таҷвид танҳо дар намуди рӯйхат нишон дода мешаванд.", "aria_tajweed": "Рангҳои таҷвид"}, "id": {"nav_back": "← Situs utama", "page_badge": "Teks: Tanzil · Terjemahan bersertifikat · Qari resmi", "hero_eyebrow": "AM Academy", "hero_h1": "Al-Qur'an Al-Karim", "hero_p": "Kami tidak pernah menulis, menyunting, atau menerjemahkan konten ini sendiri. Teks Arab berasal dari proyek Tanzil (naskah Utsmani terverifikasi yang digunakan Quran.com dan sebagian besar aplikasi Al-Qur'an besar), terjemahan berasal dari ulama bersertifikat, dan bacaan berasal dari qari berlisensi resmi — ditampilkan persis seperti yang dipublikasikan, kata demi kata.", "search_ph": "Cari surah berdasarkan nama atau nomor…", "meccan": "Makkiyah", "medinan": "Madaniyah", "verses_word": "ayat", "loading_chapters": "Memuat daftar surah…", "loading_verses": "Memuat ayat…", "error_generic": "Konten ini tidak dapat dimuat saat ini. Coba lagi sebentar, atau baca langsung di Quran.com.", "error_link": "Buka di Quran.com →", "reciter_label": "Qari", "translation_label": "Terjemahan", "translation_fallback": "Belum ada terjemahan bersertifikat dalam bahasa ini — menampilkan bahasa Inggris.", "back_to_list": "← Semua Surah", "source_note": "Teks Arab: Tanzil Project (naskah Utsmani). Terjemahan: Quran Foundation, melalui API publik Quran.com. Audio bacaan: EveryAyah.com, arsip bacaan Al-Qur'an yang terbuka. Waktu sorotan kata: quran-align (CC BY 4.0). AM Network tidak menyimpan, menyunting, atau mengubah konten ini.", "disclaimer": "Ini adalah alat membaca dan mendengarkan, bukan fatwa. Untuk hukum keagamaan, konsultasikan dengan ulama yang berkompeten.", "no_results": "Tidak ada surah yang cocok dengan pencarian Anda.", "play_audio": "Putar bacaan", "pause_audio": "Jeda", "audio_unavailable": "Audio bacaan sementara tidak tersedia.", "khatm_label": "Lanjut otomatis ke surah berikutnya", "mode_free": "Bebas", "mode_khatm": "Khatam", "repeat_none": "Tanpa Ulang", "repeat_once": "Ulang 1x", "repeat_inf": "Ulang Tanpa Batas", "resume_prefix": "Terakhir kali Anda berhenti di", "resume_continue": "Lanjutkan", "resume_dismiss": "Tutup", "ayah_label": "ayat", "timestamps_note": "Sorotan per ayat dan pemutaran satu ayat belum tersedia untuk qari ini.", "label_home": "Situs utama", "label_prayertimes": "Waktu Sholat", "label_qibla": "Arah Kiblat", "label_tasbeeh": "Hitung Dzikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Ajukan Bantuan", "label_join": "Untuk lembaga amal & donatur", "label_calendar": "Kalender Islam", "view_list": "Daftar", "view_mushaf": "Mushaf", "label_hadith": "Koleksi Hadits", "label_dua": "Doa & Dzikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "mode_group_reading": "Membaca", "mode_group_view": "Tampilan", "aria_theme": "Ganti tema", "aria_reading_mode": "Membaca", "aria_language": "Pilih bahasa", "aria_view": "Tampilan", "aria_repeat": "Ulangi", "aria_tools": "Alat lainnya", "offline_save": "Simpan offline", "offline_saved": "Tersimpan offline", "offline_remove": "Hapus salinan offline", "offline_saving": "Menyimpan offline…", "offline_error": "Gagal menyimpan offline. Silakan coba lagi.", "tajweed_group": "Tajwid", "tajweed_off": "Teks biasa", "tajweed_on": "Warna tajwid", "tajweed_hint": "Saat warna aktif, setiap ayat ditampilkan dalam satu baris dan ketuk kata untuk terjemahannya tidak berfungsi. Beralih ke teks biasa untuk menggunakannya lagi.", "tajweed_legend": "Keterangan warna", "tajweed_note": "Warna dari Quran.com (Quran Foundation). Warna menandai tempat berlakunya hukum tajwid; warna tidak mengajarkan hukumnya. Pelajari tajwid bersama guru yang berkompeten.", "tajweed_attr": "Teks tajwid: Quran.com", "tajweed_error": "Warna tajwid tidak dapat dimuat saat ini — menampilkan teks biasa.", "tajweed_mushaf": "Warna tajwid hanya ditampilkan dalam tampilan daftar.", "aria_tajweed": "Warna tajwid"}, "tr": {"nav_back": "← Ana site", "page_badge": "Metin: Tanzil · Onaylı çeviriler · Resmî hafızlar", "hero_eyebrow": "AM Academy", "hero_h1": "Kur'an-ı Kerim", "hero_p": "Bu içeriği asla kendimiz yazmıyor, düzenlemiyor veya çevirmiyoruz. Arapça metin, Quran.com ve başlıca Kur'an uygulamalarının dayandığı doğrulanmış Osmanlı hattını sunan Tanzil projesinden alınmıştır; çeviriler onaylı âlimlerden, tilavetler ise resmî lisanslı hafızlardan gelir — tam olarak yayınlandığı gibi, kelimesi kelimesine gösterilir.", "search_ph": "Sure ismi veya numarasıyla ara…", "meccan": "Mekkî", "medinan": "Medenî", "verses_word": "ayet", "loading_chapters": "Sureler yükleniyor…", "loading_verses": "Ayetler yükleniyor…", "error_generic": "Bu içerik şu anda yüklenemedi. Lütfen biraz sonra tekrar deneyin veya doğrudan Quran.com üzerinden okuyun.", "error_link": "Quran.com'da aç →", "reciter_label": "Hafız", "translation_label": "Çeviri", "translation_fallback": "Bu dilde henüz onaylı bir çeviri yok — İngilizce gösteriliyor.", "back_to_list": "← Tüm Sureler", "source_note": "Arapça metin: Tanzil Projesi (Osmanlı hattı). Çeviriler: Quran Foundation, Quran.com'un genel API'si üzerinden. Tilavet sesi: açık bir Kur'an tilavet arşivi olan EveryAyah.com. Kelime vurgu zamanlaması: quran-align (CC BY 4.0). AM Network bu içeriği barındırmaz, düzenlemez veya değiştirmez.", "disclaimer": "Bu bir okuma ve dinleme aracıdır, fetva değildir. Dinî hükümler için yetkin bir âlime danışın.", "no_results": "Aramanıza uyan bir sure bulunamadı.", "play_audio": "Tilaveti dinle", "pause_audio": "Duraklat", "audio_unavailable": "Tilavet sesi geçici olarak kullanılamıyor.", "khatm_label": "Otomatik olarak sonraki sureye geç", "mode_free": "Serbest okuma", "mode_khatm": "Hatim", "repeat_none": "Tekrar Yok", "repeat_once": "1 Kez Tekrarla", "repeat_inf": "Sürekli Tekrarla", "resume_prefix": "Son kez şurada kaldınız:", "resume_continue": "Devam et", "resume_dismiss": "Kapat", "ayah_label": "ayet", "timestamps_note": "Bu hafız için ayet ayet vurgulama ve tek ayet dinleme henüz kullanılamıyor.", "label_home": "Ana site", "label_prayertimes": "Namaz Vakitleri", "label_qibla": "Kıble Yönü", "label_tasbeeh": "Zikrinizi Sayın", "label_academy": "AM Academy", "label_calc": "Zekât Hesaplayıcı", "label_apply": "Yardım Başvurusu Yapın", "label_join": "Vakıflar ve bağışçılar için", "label_calendar": "İslami Takvim", "view_list": "Liste", "view_mushaf": "Mushaf", "label_hadith": "Hadis Koleksiyonu", "label_dua": "Dua & Zikir", "label_live": "Canlı: Mekke ve Medine", "label_names": "Allah'ın 99 İsmi", "mode_group_reading": "Okuma", "mode_group_view": "Görünüm", "aria_theme": "Temayı değiştir", "aria_reading_mode": "Okuma", "aria_language": "Dil seçin", "aria_view": "Görünüm", "aria_repeat": "Tekrarla", "aria_tools": "Diğer araçlar", "offline_save": "Çevrimdışı kaydet", "offline_saved": "Çevrimdışı kaydedildi", "offline_remove": "Çevrimdışı kopyayı kaldır", "offline_saving": "Çevrimdışı kaydediliyor…", "offline_error": "Çevrimdışı kaydedilemedi. Lütfen tekrar deneyin.", "tajweed_group": "Tecvid", "tajweed_off": "Düz metin", "tajweed_on": "Tecvid renkleri", "tajweed_hint": "Renkler açıkken her ayet tek satır olarak gösterilir ve kelimeye dokunarak çeviri kapalıdır. Yeniden kullanmak için düz metne geçin.", "tajweed_legend": "Renk açıklaması", "tajweed_note": "Renkler Quran.com'dan (Quran Foundation) alınmıştır. Bir tecvid kuralının uygulandığı yeri gösterir; kuralı öğretmez. Tecvidi yetkin bir hocadan öğrenin.", "tajweed_attr": "Tecvidli metin: Quran.com", "tajweed_error": "Tecvid renkleri şu anda yüklenemedi — normal metin gösteriliyor.", "tajweed_mushaf": "Tecvid renkleri yalnızca liste görünümünde gösterilir.", "aria_tajweed": "Tecvid renkleri"}, "zh": {"nav_back": "← 主站", "page_badge": "文本：Tanzil · 认证译本 · 官方诵读者", "hero_eyebrow": "AM Academy", "hero_h1": "尊贵的古兰经", "hero_p": "我们从不自行撰写、编辑或翻译此内容。阿拉伯文文本来自 Tanzil 项目（Quran.com 及大多数主流古兰经应用所采用的经过核实的奥斯曼字体版本），译文来自认证学者，诵读来自officially持证的诵读者——完全按照原始发布内容逐字呈现。", "search_ph": "按名称或编号搜索章节…", "meccan": "麦加章", "medinan": "麦地那章", "verses_word": "节经文", "loading_chapters": "正在加载章节…", "loading_verses": "正在加载经文…", "error_generic": "目前无法加载此内容。请稍后再试，或直接在 Quran.com 上阅读。", "error_link": "在 Quran.com 打开 →", "reciter_label": "诵读者", "translation_label": "译本", "translation_fallback": "此语言暂无认证译本 — 显示英文译本。", "back_to_list": "← 所有章节", "source_note": "阿拉伯文文本：Tanzil 项目（奥斯曼字体）。译文：Quran Foundation，通过 Quran.com 公共 API 提供。诵读音频：EveryAyah.com，一个开放的古兰经诵读档案库。逐词高亮时间数据：quran-align（CC BY 4.0）。AM Network 不托管、编辑或修改此内容。", "disclaimer": "这是一个阅读和聆听工具，不是教法裁决。宗教裁决请咨询合格学者。", "no_results": "没有找到符合搜索条件的章节。", "play_audio": "播放诵读", "pause_audio": "暂停", "audio_unavailable": "诵读音频暂时无法使用。", "khatm_label": "自动继续到下一章", "mode_free": "自由阅读", "mode_khatm": "通读", "repeat_none": "不重复", "repeat_once": "重复一次", "repeat_inf": "无限重复", "resume_prefix": "上次停在", "resume_continue": "继续", "resume_dismiss": "关闭", "ayah_label": "节", "timestamps_note": "该诵读者暂不支持逐节高亮显示和单节播放。", "label_home": "主站", "label_prayertimes": "礼拜时间", "label_qibla": "朝拜方向", "label_tasbeeh": "记录您的赞念", "label_academy": "AM Academy", "label_calc": "天课计算器", "label_apply": "申请援助", "label_join": "慈善机构与捐赠者", "label_calendar": "伊斯兰历法", "view_list": "列表", "view_mushaf": "古兰经页面", "label_hadith": "圣训集", "label_dua": "祈祷与赞念", "label_live": "直播：麦加与麦地那", "label_names": "安拉的99个尊名", "mode_group_reading": "阅读", "mode_group_view": "视图", "aria_theme": "切换主题", "aria_reading_mode": "阅读", "aria_language": "选择语言", "aria_view": "视图", "aria_repeat": "重复", "aria_tools": "其他工具", "offline_save": "保存离线版本", "offline_saved": "已保存离线版本", "offline_remove": "删除离线副本", "offline_saving": "正在保存离线版本…", "offline_error": "离线保存失败，请重试。", "tajweed_group": "诵读规则", "tajweed_off": "普通文本", "tajweed_on": "诵读规则着色", "tajweed_hint": "开启着色后，每节经文显示为一行，点击单词查看译文的功能将关闭。切换回普通文本即可再次使用。", "tajweed_legend": "颜色图例", "tajweed_note": "颜色来自 Quran.com（Quran Foundation）。颜色标出诵读规则（泰吉威德）适用的位置，但并不讲授规则本身。请跟随合格的老师学习诵读规则。", "tajweed_attr": "诵读规则文本：Quran.com", "tajweed_error": "暂时无法加载诵读规则着色——显示普通文本。", "tajweed_mushaf": "诵读规则着色仅在列表视图中显示。", "aria_tajweed": "诵读规则着色"}, "ms": {"nav_back": "← Laman utama", "page_badge": "Teks: Tanzil · Terjemahan bertauliah · Qari rasmi", "hero_eyebrow": "AM Academy", "hero_h1": "Al-Quran Al-Karim", "hero_p": "Kami tidak pernah menulis, menyunting atau menterjemah kandungan ini sendiri. Teks Arab diambil daripada projek Tanzil (naskhah Uthmani yang disahkan dan digunakan oleh Quran.com serta kebanyakan aplikasi Al-Quran utama), terjemahan daripada ulama bertauliah, dan bacaan daripada qari berlesen rasmi — dipaparkan tepat seperti yang diterbitkan, perkataan demi perkataan.", "search_ph": "Cari surah mengikut nama atau nombor…", "meccan": "Makkiyah", "medinan": "Madaniyah", "verses_word": "ayat", "loading_chapters": "Memuatkan senarai surah…", "loading_verses": "Memuatkan ayat…", "error_generic": "Kandungan ini tidak dapat dimuatkan sekarang. Sila cuba sebentar lagi, atau baca terus di Quran.com.", "error_link": "Buka di Quran.com →", "reciter_label": "Qari", "translation_label": "Terjemahan", "translation_fallback": "Belum ada terjemahan bertauliah dalam bahasa ini — memaparkan Bahasa Inggeris.", "back_to_list": "← Semua Surah", "source_note": "Teks Arab: Projek Tanzil (naskhah Uthmani). Terjemahan: Quran Foundation, melalui API awam Quran.com. Audio bacaan: EveryAyah.com, arkib bacaan Al-Quran yang terbuka. Masa sorotan perkataan: quran-align (CC BY 4.0). AM Network tidak menyimpan, menyunting atau mengubah kandungan ini.", "disclaimer": "Ini adalah alat membaca dan mendengar, bukan fatwa. Untuk hukum agama, rujuk kepada ulama yang bertauliah.", "no_results": "Tiada surah yang sepadan dengan carian anda.", "play_audio": "Mainkan bacaan", "pause_audio": "Jeda", "audio_unavailable": "Audio bacaan buat masa ini tidak tersedia.", "khatm_label": "Terus secara automatik ke surah seterusnya", "mode_free": "Bacaan bebas", "mode_khatm": "Khatam", "repeat_none": "Tanpa Ulang", "repeat_once": "Ulang 1x", "repeat_inf": "Ulang Tanpa Had", "resume_prefix": "Kali terakhir anda berhenti di", "resume_continue": "Teruskan", "resume_dismiss": "Tutup", "ayah_label": "ayat", "timestamps_note": "Sorotan ayat demi ayat dan main balik ayat tunggal belum tersedia untuk qari ini.", "label_home": "Laman utama", "label_prayertimes": "Waktu Solat", "label_qibla": "Arah Kiblat", "label_tasbeeh": "Kira Zikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Mohon Bantuan", "label_join": "Untuk badan amal & penderma", "label_calendar": "Kalendar Islam", "view_list": "Senarai", "view_mushaf": "Mushaf", "label_hadith": "Koleksi Hadis", "label_dua": "Doa & Zikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "mode_group_reading": "Bacaan", "mode_group_view": "Paparan", "aria_theme": "Tukar tema", "aria_reading_mode": "Bacaan", "aria_language": "Pilih bahasa", "aria_view": "Paparan", "aria_repeat": "Ulang", "aria_tools": "Alat lain", "offline_save": "Simpan luar talian", "offline_saved": "Disimpan luar talian", "offline_remove": "Buang salinan luar talian", "offline_saving": "Menyimpan luar talian…", "offline_error": "Gagal menyimpan luar talian. Sila cuba lagi.", "tajweed_group": "Tajwid", "tajweed_off": "Teks biasa", "tajweed_on": "Warna tajwid", "tajweed_hint": "Apabila warna dihidupkan, setiap ayat dipaparkan dalam satu baris dan ketik perkataan untuk terjemahan dimatikan. Tukar ke teks biasa untuk menggunakannya semula.", "tajweed_legend": "Petunjuk warna", "tajweed_note": "Warna daripada Quran.com (Quran Foundation). Warna menandakan tempat hukum tajwid berlaku; ia tidak mengajar hukum itu. Belajar tajwid dengan guru yang bertauliah.", "tajweed_attr": "Teks tajwid: Quran.com", "tajweed_error": "Warna tajwid tidak dapat dimuatkan sekarang — memaparkan teks biasa.", "tajweed_mushaf": "Warna tajwid hanya dipaparkan dalam paparan senarai.", "aria_tajweed": "Warna tajwid"}, "fr": {"nav_back": "← Site principal", "page_badge": "Texte : Tanzil · Traductions certifiées · Récitateurs officiels", "hero_eyebrow": "AM Academy", "hero_h1": "Le Noble Coran", "hero_p": "Nous n'écrivons, ne modifions ni ne traduisons jamais ce contenu nous-mêmes. Le texte arabe provient du projet Tanzil (l'écriture ottomane vérifiée sur laquelle s'appuient Quran.com et la plupart des grandes applications du Coran), les traductions proviennent d'érudits certifiés, et les récitations proviennent de récitateurs officiellement agréés — affichés exactement comme publiés, mot pour mot.", "search_ph": "Rechercher une sourate par nom ou numéro…", "meccan": "Mecquoise", "medinan": "Médinoise", "verses_word": "versets", "loading_chapters": "Chargement des sourates…", "loading_verses": "Chargement des versets…", "error_generic": "Impossible de charger ce contenu pour le moment. Veuillez réessayer dans un instant, ou le lire directement sur Quran.com.", "error_link": "Ouvrir sur Quran.com →", "reciter_label": "Récitateur", "translation_label": "Traduction", "translation_fallback": "Aucune traduction certifiée n'existe encore dans cette langue — affichage en anglais.", "back_to_list": "← Toutes les sourates", "source_note": "Texte arabe : projet Tanzil (écriture ottomane). Traductions : Quran Foundation, via l'API publique de Quran.com. Audio de récitation : EveryAyah.com, une archive ouverte de récitations du Coran. Minutage du surlignage des mots : quran-align (CC BY 4.0). AM Network n'héberge, ne modifie ni n'édite ce contenu.", "disclaimer": "Ceci est un outil de lecture et d'écoute, pas une fatwa. Pour les questions religieuses, consultez un érudit qualifié.", "no_results": "Aucune sourate ne correspond à votre recherche.", "play_audio": "Écouter la récitation", "pause_audio": "Pause", "audio_unavailable": "L'audio de récitation est temporairement indisponible.", "khatm_label": "Continuer automatiquement à la sourate suivante", "mode_free": "Lecture libre", "mode_khatm": "Khatm", "repeat_none": "Sans répétition", "repeat_once": "Répéter 1 fois", "repeat_inf": "Répéter en boucle", "resume_prefix": "La dernière fois, vous vous étiez arrêté à", "resume_continue": "Continuer", "resume_dismiss": "Ignorer", "ayah_label": "verset", "timestamps_note": "Le surlignage verset par verset et la lecture d'un seul verset ne sont pas encore disponibles pour ce récitateur.", "label_home": "Site principal", "label_prayertimes": "Heures de prière", "label_qibla": "Direction de la Qibla", "label_tasbeeh": "Comptez votre dhikr", "label_academy": "AM Academy", "label_calc": "Calculateur de Zakat", "label_apply": "Demander une aide", "label_join": "Associations et donateurs", "label_calendar": "Calendrier islamique", "view_list": "Liste", "view_mushaf": "Mushaf", "label_hadith": "Recueil de Hadiths", "label_dua": "Dua & Dhikr", "label_live": "Direct : La Mecque et Médine", "label_names": "Les 99 Noms d'Allah", "mode_group_reading": "Lecture", "mode_group_view": "Affichage", "aria_theme": "Changer de thème", "aria_reading_mode": "Lecture", "aria_language": "Choisir la langue", "aria_view": "Affichage", "aria_repeat": "Répéter", "aria_tools": "Autres outils", "offline_save": "Enregistrer hors ligne", "offline_saved": "Enregistré hors ligne", "offline_remove": "Supprimer la copie hors ligne", "offline_saving": "Enregistrement hors ligne…", "offline_error": "Impossible d'enregistrer hors ligne. Veuillez réessayer.", "tajweed_group": "Tajwid", "tajweed_off": "Texte simple", "tajweed_on": "Couleurs du tajwid", "tajweed_hint": "Quand les couleurs sont activées, chaque verset s'affiche sur une ligne et la traduction d'un mot au toucher est désactivée. Repassez au texte simple pour l'utiliser.", "tajweed_legend": "Légende des couleurs", "tajweed_note": "Couleurs issues de Quran.com (Quran Foundation). Elles indiquent où s'applique une règle de tajwid ; elles n'enseignent pas la règle. Apprenez le tajwid auprès d'un enseignant qualifié.", "tajweed_attr": "Texte avec tajwid : Quran.com", "tajweed_error": "Impossible de charger les couleurs du tajwid pour le moment — affichage du texte normal.", "tajweed_mushaf": "Les couleurs du tajwid ne s'affichent qu'en vue liste.", "aria_tajweed": "Couleurs du tajwid"}, "de": {"nav_back": "← Hauptseite", "page_badge": "Text: Tanzil · Zertifizierte Übersetzungen · Offizielle Rezitatoren", "hero_eyebrow": "AM Academy", "hero_h1": "Der Edle Koran", "hero_p": "Wir schreiben, bearbeiten oder übersetzen diesen Inhalt niemals selbst. Der arabische Text stammt aus dem Tanzil-Projekt (die verifizierte osmanische Schrift, auf die sich Quran.com und die meisten großen Koran-Apps stützen), Übersetzungen stammen von zertifizierten Gelehrten, und Rezitationen stammen von offiziell lizenzierten Rezitatoren — genau so angezeigt, wie sie veröffentlicht wurden, Wort für Wort.", "search_ph": "Sure nach Name oder Nummer suchen…", "meccan": "Mekkanisch", "medinan": "Medinensisch", "verses_word": "Verse", "loading_chapters": "Suren werden geladen…", "loading_verses": "Verse werden geladen…", "error_generic": "Dieser Inhalt konnte gerade nicht geladen werden. Bitte versuchen Sie es in Kürze erneut oder lesen Sie ihn direkt auf Quran.com.", "error_link": "Auf Quran.com öffnen →", "reciter_label": "Rezitator", "translation_label": "Übersetzung", "translation_fallback": "In dieser Sprache liegt noch keine zertifizierte Übersetzung vor — Englisch wird angezeigt.", "back_to_list": "← Alle Suren", "source_note": "Arabischer Text: Tanzil-Projekt (osmanische Schrift). Übersetzungen: Quran Foundation, über die öffentliche API von Quran.com. Rezitations-Audio: EveryAyah.com, ein offenes Archiv für Koranrezitationen. Zeitdaten für die Wort-Hervorhebung: quran-align (CC BY 4.0). AM Network hostet, bearbeitet oder verändert diesen Inhalt nicht.", "disclaimer": "Dies ist ein Lese- und Hörwerkzeug, keine Fatwa. Für religiöse Urteile konsultieren Sie einen qualifizierten Gelehrten.", "no_results": "Keine Sure entspricht Ihrer Suche.", "play_audio": "Rezitation abspielen", "pause_audio": "Pause", "audio_unavailable": "Rezitations-Audio ist vorübergehend nicht verfügbar.", "khatm_label": "Automatisch zur nächsten Sure fortfahren", "mode_free": "Freies Lesen", "mode_khatm": "Khatm", "repeat_none": "Keine Wiederholung", "repeat_once": "Einmal wiederholen", "repeat_inf": "Endlos wiederholen", "resume_prefix": "Zuletzt haben Sie aufgehört bei", "resume_continue": "Fortfahren", "resume_dismiss": "Schließen", "ayah_label": "Vers", "timestamps_note": "Vers-für-Vers-Hervorhebung und das Abspielen einzelner Verse sind für diesen Rezitator noch nicht verfügbar.", "label_home": "Hauptseite", "label_prayertimes": "Gebetszeiten", "label_qibla": "Qibla-Richtung", "label_tasbeeh": "Zählen Sie Ihr Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat-Rechner", "label_apply": "Unterstützung beantragen", "label_join": "Für Organisationen & Spender", "label_calendar": "Islamischer Kalender", "view_list": "Liste", "view_mushaf": "Mushaf", "label_hadith": "Hadith-Sammlung", "label_dua": "Dua & Dhikr", "label_live": "Live: Mekka & Medina", "label_names": "Die 99 Namen Allahs", "mode_group_reading": "Lesen", "mode_group_view": "Ansicht", "aria_theme": "Design wechseln", "aria_reading_mode": "Lesen", "aria_language": "Sprache wählen", "aria_view": "Ansicht", "aria_repeat": "Wiederholen", "aria_tools": "Weitere Tools", "offline_save": "Offline speichern", "offline_saved": "Offline gespeichert", "offline_remove": "Offline-Kopie entfernen", "offline_saving": "Wird offline gespeichert…", "offline_error": "Offline-Speicherung fehlgeschlagen. Bitte erneut versuchen.", "tajweed_group": "Tadschwid", "tajweed_off": "Normaler Text", "tajweed_on": "Tadschwid-Farben", "tajweed_hint": "Mit Farben wird jeder Vers als eine Zeile angezeigt und die Wortübersetzung per Antippen ist aus. Wechseln Sie zum normalen Text, um sie wieder zu nutzen.", "tajweed_legend": "Farblegende", "tajweed_note": "Farben von Quran.com (Quran Foundation). Sie markieren, wo eine Tadschwid-Regel gilt; sie lehren die Regel nicht. Lernen Sie Tadschwid bei einer qualifizierten Lehrkraft.", "tajweed_attr": "Tadschwid-Text: Quran.com", "tajweed_error": "Die Tadschwid-Farben konnten gerade nicht geladen werden — der normale Text wird angezeigt.", "tajweed_mushaf": "Tadschwid-Farben werden nur in der Listenansicht angezeigt.", "aria_tajweed": "Tadschwid-Farben"}};
+const T = {"en": {"nav_back": "← Main site", "page_badge": "Text: Tanzil · Certified translations · Official reciters", "hero_eyebrow": "AM Academy", "hero_h1": "The Holy Quran", "hero_p": "We never write, edit or translate this content ourselves. The Arabic text comes from Tanzil (the verified Uthmani script used by Quran.com and most major Quran apps), translations come from certified scholars, and recitations come from officially licensed reciters — displayed exactly as published, word for word.", "search_ph": "Search a surah by name or number…", "meccan": "Meccan", "medinan": "Medinan", "verses_word": "verses", "loading_chapters": "Loading the surahs…", "loading_verses": "Loading the verses…", "error_generic": "Could not load this content right now. Please try again in a moment, or read it directly on Quran.com.", "error_link": "Open on Quran.com →", "reciter_label": "Reciter", "translation_label": "Translation", "translation_fallback": "No certified translation is available yet in this language — showing English.", "back_to_list": "← All Surahs", "source_note": "Arabic text: Tanzil Project (Uthmani script). Translations: Quran Foundation, via the public Quran.com API. Recitation audio: EveryAyah.com, an open Quran-recitation archive. Word-by-word highlight timing: quran-align (CC BY 4.0). AM Network does not host, edit or modify this content.", "disclaimer": "This is a reading and listening tool, not a fatwa. For religious rulings, consult a qualified scholar.", "no_results": "No surah matches your search.", "play_audio": "Play recitation", "pause_audio": "Pause", "audio_unavailable": "Recitation audio is temporarily unavailable.", "khatm_label": "Continue to next surah automatically", "mode_free": "Free reading", "mode_khatm": "Khatm", "repeat_none": "No repeat", "repeat_once": "Repeat once", "repeat_inf": "Repeat forever", "resume_prefix": "Last time you stopped at", "resume_continue": "Continue", "resume_dismiss": "Dismiss", "ayah_label": "ayah", "timestamps_note": "Ayah-by-ayah highlighting and single-ayah playback aren't available for this reciter yet.", "label_home": "Main site", "label_prayertimes": "Prayer Times", "label_qibla": "Qibla Direction", "label_tasbeeh": "Count Your Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat Calculator", "label_apply": "Apply for Assistance", "label_join": "For charities & donors", "label_calendar": "Islamic Calendar", "view_list": "List", "view_mushaf": "Mushaf", "label_hadith": "Hadith Collection", "label_dua": "Dua & Dhikr", "label_live": "Live: Makkah & Madinah", "label_names": "99 Names of Allah", "mode_group_reading": "Reading", "mode_group_view": "View", "aria_theme": "Toggle theme", "aria_reading_mode": "Reading", "aria_language": "Select language", "aria_view": "View", "aria_repeat": "Repeat", "aria_tools": "Other tools", "offline_save": "Save offline", "offline_saved": "Saved offline", "offline_remove": "Remove offline copy", "offline_saving": "Saving offline…", "offline_error": "Couldn't save for offline. Please try again.", "tajweed_group": "Tajweed", "tajweed_off": "Plain text", "tajweed_on": "Tajweed colours", "tajweed_hint": "With colours on, each ayah is shown as one line and tapping a word for its translation is off. Switch to plain text to use it again.", "tajweed_legend": "Colour legend", "tajweed_note": "Colours from Quran.com (Quran Foundation). They mark where a tajweed rule applies; they do not teach the rule. Learn tajweed with a qualified teacher.", "tajweed_attr": "Tajweed text: Quran.com", "tajweed_error": "Tajweed colours could not be loaded right now — showing the normal text.", "tajweed_mushaf": "Tajweed colours are shown in list view only.", "aria_tajweed": "Tajweed colours", "tr_pick_title": "Choose a translation", "tr_search_ph": "Search by language or translator…", "tr_none": "No translation (Arabic only)", "tr_default": "default", "tr_loading": "Loading the list of translations…", "tr_hosted": "copy hosted on our site, unchanged", "tr_close": "Close", "tr_no_match": "No translation matches your search.", "strip_now": "{p} time", "strip_next": "{p} in {d} · {t}", "dur_h": "h", "dur_m": "min", "bm_add": "Bookmark this ayah", "bm_remove": "Remove bookmark", "bm_title": "My bookmarks", "bm_added": "Ayah bookmarked", "bm_removed": "Bookmark removed", "share_btn": "Share ayah", "share_text": "Share text", "share_image": "Share as image", "share_copied": "Copied to clipboard", "share_failed": "Could not share — please try again.", "share_quran": "Quran", "share_making": "Preparing the image…", "share_saved": "Image saved", "as_toggle": "Auto-scroll", "as_slower": "Slower", "as_faster": "Faster", "continue_label": "Continue:", "pr_fajr": "Fajr", "pr_sunrise": "Sunrise", "pr_dhuhr": "Dhuhr", "pr_asr": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha"}, "ar": {"nav_back": "← الموقع الرئيسي", "page_badge": "النص: تنزيل · ترجمات موثّقة · قرّاء رسميون", "hero_eyebrow": "AM Academy", "hero_h1": "القرآن الكريم", "hero_p": "نحن لا نكتب هذا المحتوى أو نحرّره أو نترجمه بأنفسنا أبداً. النص العربي مأخوذ من مشروع تنزيل (الرسم العثماني الموثّق الذي يعتمده Quran.com وأغلب تطبيقات القرآن الكبرى)، والترجمات من علماء معتمدين، والتلاوات من قرّاء مرخّصين رسمياً — تُعرض هنا كما نُشرت تماماً، كلمة بكلمة.", "search_ph": "ابحث عن سورة بالاسم أو الرقم…", "meccan": "مكية", "medinan": "مدنية", "verses_word": "آيات", "loading_chapters": "جارٍ تحميل السور…", "loading_verses": "جارٍ تحميل الآيات…", "error_generic": "تعذّر تحميل هذا المحتوى الآن. حاول مرة أخرى بعد قليل، أو اقرأه مباشرة على Quran.com.", "error_link": "افتح على Quran.com ←", "reciter_label": "القارئ", "translation_label": "الترجمة", "translation_fallback": "لا توجد حالياً ترجمة موثّقة بهذه اللغة — يُعرض النص بالإنجليزية.", "back_to_list": "← جميع السور", "source_note": "النص العربي: مشروع تنزيل (الرسم العثماني). الترجمات: Quran Foundation عبر واجهة Quran.com العامة. التلاوات الصوتية: EveryAyah.com، أرشيف مفتوح للتلاوات القرآنية. توقيت تمييز الكلمات: quran-align (CC BY 4.0). لا تستضيف AM Network هذا المحتوى ولا تحرّره أو تعدّله.", "disclaimer": "هذه أداة قراءة واستماع، وليست فتوى. للأحكام الشرعية، استشر عالماً مؤهلاً.", "no_results": "لا توجد سورة مطابقة لبحثك.", "play_audio": "تشغيل التلاوة", "pause_audio": "إيقاف مؤقت", "audio_unavailable": "تلاوة الصوت غير متوفرة مؤقتاً.", "khatm_label": "الانتقال تلقائيًا إلى السورة التالية", "mode_free": "قراءة حرة", "mode_khatm": "الختم", "repeat_none": "بدون تكرار", "repeat_once": "تكرار مرة", "repeat_inf": "تكرار بلا نهاية", "resume_prefix": "توقفت آخر مرة عند", "resume_continue": "استمرار", "resume_dismiss": "إغلاق", "ayah_label": "آية", "timestamps_note": "التمييز آية بآية والاستماع لآية واحدة غير متوفرين لهذا القارئ حالياً.", "label_home": "الموقع الرئيسي", "label_prayertimes": "مواقيت الصلاة", "label_qibla": "اتجاه القبلة", "label_tasbeeh": "عدّ أذكارك", "label_academy": "AM Academy", "label_calc": "حاسبة الزكاة", "label_apply": "تقدم بطلب للحصول على المساعدة", "label_join": "للجمعيات والمتبرعين", "label_calendar": "التقويم الإسلامي", "view_list": "قائمة", "view_mushaf": "المصحف", "label_hadith": "مجموعة الأحاديث", "label_dua": "الدعاء والذكر", "label_live": "مباشر: مكة والمدينة", "label_names": "أسماء الله الحسنى", "mode_group_reading": "القراءة", "mode_group_view": "العرض", "aria_theme": "تبديل المظهر", "aria_reading_mode": "القراءة", "aria_language": "اختر اللغة", "aria_view": "العرض", "aria_repeat": "تكرار", "aria_tools": "أدوات أخرى", "offline_save": "حفظ للعمل بلا إنترنت", "offline_saved": "محفوظ للعمل بلا إنترنت", "offline_remove": "إزالة النسخة غير المتصلة", "offline_saving": "جارٍ الحفظ للعمل بلا إنترنت…", "offline_error": "تعذّر الحفظ للعمل بلا إنترنت. حاول مرة أخرى.", "tajweed_group": "التجويد", "tajweed_off": "نص عادي", "tajweed_on": "ألوان التجويد", "tajweed_hint": "عند تفعيل الألوان تُعرض كل آية في سطر واحد، ويتوقف عرض ترجمة الكلمة عند النقر عليها. انتقل إلى النص العادي لاستخدامها مجددًا.", "tajweed_legend": "دليل الألوان", "tajweed_note": "الألوان من موقع Quran.com (مؤسسة القرآن). وهي تشير إلى مواضع تطبيق أحكام التجويد، ولا تُعلّم الحكم نفسه. تعلّم التجويد على يد معلّم مؤهَّل.", "tajweed_attr": "نص التجويد: Quran.com", "tajweed_error": "تعذّر تحميل ألوان التجويد الآن — يُعرض النص العادي.", "tajweed_mushaf": "تظهر ألوان التجويد في عرض القائمة فقط.", "aria_tajweed": "ألوان التجويد", "tr_pick_title": "اختر ترجمة", "tr_search_ph": "ابحث باللغة أو باسم المترجم…", "tr_none": "بدون ترجمة (العربية فقط)", "tr_default": "الافتراضية", "tr_loading": "جارٍ تحميل قائمة الترجمات…", "tr_hosted": "نسخة مستضافة على موقعنا دون تغيير", "tr_close": "إغلاق", "tr_no_match": "لا توجد ترجمة تطابق بحثك.", "strip_now": "وقت {p}", "strip_next": "{p} بعد {d} · {t}", "dur_h": "س", "dur_m": "د", "bm_add": "أضف الآية إلى العلامات", "bm_remove": "أزل العلامة", "bm_title": "علاماتي", "bm_added": "أُضيفت الآية إلى العلامات", "bm_removed": "أُزيلت العلامة", "share_btn": "شارك الآية", "share_text": "مشاركة النص", "share_image": "مشاركة كصورة", "share_copied": "نُسخ إلى الحافظة", "share_failed": "تعذّرت المشاركة — حاول مرة أخرى.", "share_quran": "القرآن", "share_making": "جارٍ تجهيز الصورة…", "share_saved": "حُفظت الصورة", "as_toggle": "التمرير التلقائي", "as_slower": "أبطأ", "as_faster": "أسرع", "continue_label": "تابع:", "pr_fajr": "الفجر", "pr_sunrise": "الشروق", "pr_dhuhr": "الظهر", "pr_asr": "العصر", "pr_maghrib": "المغرب", "pr_isha": "العشاء"}, "ru": {"nav_back": "← Главный сайт", "page_badge": "Текст: Tanzil · Проверенные переводы · Официальные чтецы", "hero_eyebrow": "AM Academy", "hero_h1": "Священный Коран", "hero_p": "Мы никогда сами не пишем, не редактируем и не переводим этот текст. Арабский текст взят из проекта Tanzil (проверенное усмановское написание, на которое опирается Quran.com и большинство крупных приложений с Кораном), переводы — от сертифицированных учёных, чтения — от официально лицензированных чтецов. Всё отображается точно так, как опубликовано, слово в слово.", "search_ph": "Найти суру по названию или номеру…", "meccan": "Мекканская", "medinan": "Мединская", "verses_word": "аятов", "loading_chapters": "Загрузка сур…", "loading_verses": "Загрузка аятов…", "error_generic": "Не удалось загрузить этот раздел. Попробуйте ещё раз через минуту или прочитайте на Quran.com.", "error_link": "Открыть на Quran.com →", "reciter_label": "Чтец", "translation_label": "Перевод", "translation_fallback": "Проверенного перевода на этот язык пока нет — показан английский.", "back_to_list": "← Все суры", "source_note": "Арабский текст: проект Tanzil (усмановское написание). Переводы: Quran Foundation через открытый API Quran.com. Аудио чтения: EveryAyah.com, открытый архив коранических чтений. Тайминг подсветки слов: quran-align (CC BY 4.0). AM Network не хранит, не редактирует и не изменяет этот контент.", "disclaimer": "Это инструмент для чтения и прослушивания, а не фетва. По религиозным вопросам обращайтесь к квалифицированному учёному.", "no_results": "Сура по вашему запросу не найдена.", "play_audio": "Слушать чтение", "pause_audio": "Пауза", "audio_unavailable": "Аудио чтение временно недоступно.", "khatm_label": "Автоматически переходить к следующей суре", "mode_free": "Свободное чтение", "mode_khatm": "Хатм", "repeat_none": "Без повтора", "repeat_once": "Повтор 1 раз", "repeat_inf": "Повтор без ограничений", "resume_prefix": "В прошлый раз вы остановились на", "resume_continue": "Продолжить", "resume_dismiss": "Скрыть", "ayah_label": "аят", "timestamps_note": "Подсветка по аятам и прослушивание отдельного аята пока недоступны для этого чтеца.", "label_home": "Главный сайт", "label_prayertimes": "Время намаза", "label_qibla": "Направление на Киблу", "label_tasbeeh": "Считайте свои зикры", "label_academy": "AM Academy", "label_calc": "Калькулятор закята", "label_apply": "Подать заявку на помощь", "label_join": "Фондам и донорам", "label_calendar": "Исламский календарь", "view_list": "Список", "view_mushaf": "Мусхаф", "label_hadith": "Сборник хадисов", "label_dua": "Дуа и Зикр", "label_live": "Прямой эфир: Мекка и Медина", "label_names": "99 имён Аллаха", "mode_group_reading": "Чтение", "mode_group_view": "Вид", "aria_theme": "Сменить тему", "aria_reading_mode": "Чтение", "aria_language": "Выбрать язык", "aria_view": "Вид", "aria_repeat": "Повтор", "aria_tools": "Другие разделы", "offline_save": "Сохранить офлайн", "offline_saved": "Сохранено офлайн", "offline_remove": "Удалить офлайн-копию", "offline_saving": "Сохранение офлайн…", "offline_error": "Не удалось сохранить офлайн. Попробуйте ещё раз.", "tajweed_group": "Таджвид", "tajweed_off": "Обычный текст", "tajweed_on": "Цвета таджвида", "tajweed_hint": "Когда цвета включены, каждый аят показан одной строкой, а перевод слова по нажатию отключён. Переключитесь на обычный текст, чтобы снова им пользоваться.", "tajweed_legend": "Легенда цветов", "tajweed_note": "Цвета взяты с Quran.com (Quran Foundation). Они отмечают, где применяется правило таджвида, но не обучают ему. Изучайте таджвид с квалифицированным учителем.", "tajweed_attr": "Текст с таджвидом: Quran.com", "tajweed_error": "Сейчас не удалось загрузить цвета таджвида — показан обычный текст.", "tajweed_mushaf": "Цвета таджвида показываются только в режиме списка.", "aria_tajweed": "Цвета таджвида", "tr_pick_title": "Выберите перевод", "tr_search_ph": "Поиск по языку или переводчику…", "tr_none": "Без перевода (только арабский)", "tr_default": "по умолчанию", "tr_loading": "Загружаем список переводов…", "tr_hosted": "копия на нашем сайте, без изменений", "tr_close": "Закрыть", "tr_no_match": "Нет переводов по вашему запросу.", "strip_now": "Время намаза {p}", "strip_next": "{p} через {d} · {t}", "dur_h": "ч", "dur_m": "мин", "bm_add": "Добавить аят в закладки", "bm_remove": "Убрать закладку", "bm_title": "Мои закладки", "bm_added": "Аят добавлен в закладки", "bm_removed": "Закладка удалена", "share_btn": "Поделиться аятом", "share_text": "Поделиться текстом", "share_image": "Поделиться картинкой", "share_copied": "Скопировано в буфер обмена", "share_failed": "Не удалось поделиться — попробуйте ещё раз.", "share_quran": "Коран", "share_making": "Готовим картинку…", "share_saved": "Картинка сохранена", "as_toggle": "Автопрокрутка", "as_slower": "Медленнее", "as_faster": "Быстрее", "continue_label": "Продолжить:", "pr_fajr": "Фаджр", "pr_sunrise": "Восход", "pr_dhuhr": "Зухр", "pr_asr": "Аср", "pr_maghrib": "Магриб", "pr_isha": "Иша"}, "tj": {"nav_back": "← Сайти асосӣ", "page_badge": "Матн: Tanzil · Тарҷумаҳои тасдиқшуда · Қориёни расмӣ", "hero_eyebrow": "AM Academy", "hero_h1": "Қуръони Карим", "hero_p": "Мо ин мазмунро худамон ҳаргиз намедиҳем, таҳрир намекунем ва тарҷума намекунем. Матни арабӣ аз лоиҳаи Tanzil гирифта шудааст (хатти усмонии тасдиқшуда, ки Quran.com ва аксари барномаҳои бузурги Қуръон ба он такя мекунанд), тарҷумаҳо аз олимони тасдиқшуда ва қироатҳо аз қориёни расмӣ иҷозатдодашуда — маҳз тавре ки нашр шудаанд, калима ба калима нишон дода мешаванд.", "search_ph": "Сураро бо ном ё рақам ёбед…", "meccan": "Дар Макка нозил шудааст", "medinan": "Дар Мадина нозил шудааст", "verses_word": "оят", "loading_chapters": "Боркунии сураҳо…", "loading_verses": "Боркунии оятҳо…", "error_generic": "Ин мазмун ҳозир бор нашуд. Лутфан баъди чанде дубора кӯшиш кунед ё онро мустақим дар Quran.com хонед.", "error_link": "Дар Quran.com кушоед →", "reciter_label": "Қорӣ", "translation_label": "Тарҷума", "translation_fallback": "Ба ин забон ҳанӯз тарҷумаи тасдиқшуда нест — матни англисӣ нишон дода мешавад.", "back_to_list": "← Ҳамаи сураҳо", "source_note": "Матни арабӣ: лоиҳаи Tanzil (хатти усмонӣ). Тарҷумаҳо: Quran Foundation тавассути API-и кушоди Quran.com. Аудиои қироат: EveryAyah.com, бойгонии кушоди қироатҳои Қуръон. Вақти равшаннамоии калимаҳо: quran-align (CC BY 4.0). AM Network ин мазмунро намеҳобад, таҳрир намекунад ва тағйир намедиҳад.", "disclaimer": "Ин абзори хондан ва шунидан аст, на фатво. Барои масъалаҳои шариат ба олими соҳибтахассус муроҷиат кунед.", "no_results": "Сурае мувофиқи ҷустуҷӯи шумо ёфт нашуд.", "play_audio": "Пахши қироат", "pause_audio": "Таваққуф", "audio_unavailable": "Аудиои қироат мувақкатан дастнорас аст.", "khatm_label": "Ба сураи навбатӣ худкор гузаштан", "mode_free": "Хониши озод", "mode_khatm": "Хатм", "repeat_none": "Бе такрор", "repeat_once": "Такрори 1 бор", "repeat_inf": "Такрори беохир", "resume_prefix": "Дафъаи охир шумо дар ин ҷо бозмонда будед:", "resume_continue": "Идома", "resume_dismiss": "Пушидан", "ayah_label": "оят", "translation_src_tj": "Тарҷумаи маъно: устод Абдулмуҳаммад Оятӣ, тавассути лоиҳаи Tanzil.net", "timestamps_note": "Равшаннамоии оят ба оят ва пахши як оят барои ин қорӣ ҳанӯз дастнорас аст.", "label_home": "Сайти асосӣ", "label_prayertimes": "Вақти намоз", "label_qibla": "Самти Қибла", "label_tasbeeh": "Зикрҳои худро шуморед", "label_academy": "AM Academy", "label_calc": "Ҳисобкунаки закот", "label_apply": "Барои кӯмак аризадиҳӣ", "label_join": "Барои фондҳо ва донорҳо", "label_calendar": "Тақвими исломӣ", "view_list": "Рӯйхат", "view_mushaf": "Мусҳаф", "label_hadith": "Маҷмӯаи ҳадисҳо", "label_dua": "Дуо ва Зикр", "label_live": "Пахши Зинда: Макка ва Мадина", "label_names": "99 номи Аллоҳ", "mode_group_reading": "Хониш", "mode_group_view": "Намоиш", "aria_theme": "Иваз кардани мавзӯъ", "aria_reading_mode": "Хониш", "aria_language": "Интихоби забон", "aria_view": "Намоиш", "aria_repeat": "Такрор", "aria_tools": "Бахшҳои дигар", "offline_save": "Захира барои офлайн", "offline_saved": "Офлайн захира шуд", "offline_remove": "Нусхаи офлайнро хориҷ кунед", "offline_saving": "Захиракунии офлайн…", "offline_error": "Захира кардан ба офлайн муяссар нашуд. Бори дигар кӯшиш кунед.", "tajweed_group": "Таҷвид", "tajweed_off": "Матни оддӣ", "tajweed_on": "Рангҳои таҷвид", "tajweed_hint": "Вақте рангҳо фаъоланд, ҳар оят дар як сатр нишон дода мешавад ва тарҷумаи калима бо пахш хомӯш аст. Барои истифодаи он ба матни оддӣ гузаред.", "tajweed_legend": "Шарҳи рангҳо", "tajweed_note": "Рангҳо аз Quran.com (Quran Foundation) гирифта шудаанд. Онҳо ҷоеро нишон медиҳанд, ки қоидаи таҷвид татбиқ мешавад, вале худи қоидаро намеомӯзонанд. Таҷвидро назди муаллими соҳибсалоҳият омӯзед.", "tajweed_attr": "Матн бо таҷвид: Quran.com", "tajweed_error": "Ҳоло рангҳои таҷвид бор нашуданд — матни оддӣ нишон дода мешавад.", "tajweed_mushaf": "Рангҳои таҷвид танҳо дар намуди рӯйхат нишон дода мешаванд.", "aria_tajweed": "Рангҳои таҷвид", "tr_pick_title": "Тарҷумаро интихоб кунед", "tr_search_ph": "Ҷустуҷӯ аз рӯи забон ё тарҷумон…", "tr_none": "Бе тарҷума (танҳо арабӣ)", "tr_default": "пешфарз", "tr_loading": "Рӯйхати тарҷумаҳо бор мешавад…", "tr_hosted": "нусха дар сайти мо, бе тағйир", "tr_close": "Пӯшидан", "tr_no_match": "Аз рӯи ҷустуҷӯи шумо тарҷума ёфт нашуд.", "strip_now": "Вақти намози {p}", "strip_next": "{p} баъди {d} · {t}", "dur_h": "соат", "dur_m": "дақ", "bm_add": "Оятро ба хатчӯбҳо илова кунед", "bm_remove": "Хатчӯбро нест кунед", "bm_title": "Хатчӯбҳои ман", "bm_added": "Оят ба хатчӯбҳо илова шуд", "bm_removed": "Хатчӯб нест карда шуд", "share_btn": "Мубодилаи оят", "share_text": "Мубодилаи матн", "share_image": "Мубодила ҳамчун расм", "share_copied": "Ба буфер нусхабардорӣ шуд", "share_failed": "Мубодила нашуд — бори дигар кӯшиш кунед.", "share_quran": "Қуръон", "share_making": "Расм омода мешавад…", "share_saved": "Расм захира шуд", "as_toggle": "Ҳаракати худкор", "as_slower": "Сусттар", "as_faster": "Тезтар", "continue_label": "Идома:", "pr_fajr": "Бомдод", "pr_sunrise": "Тулӯъ", "pr_dhuhr": "Пешин", "pr_asr": "Аср", "pr_maghrib": "Шом", "pr_isha": "Хуфтан"}, "id": {"nav_back": "← Situs utama", "page_badge": "Teks: Tanzil · Terjemahan bersertifikat · Qari resmi", "hero_eyebrow": "AM Academy", "hero_h1": "Al-Qur'an Al-Karim", "hero_p": "Kami tidak pernah menulis, menyunting, atau menerjemahkan konten ini sendiri. Teks Arab berasal dari proyek Tanzil (naskah Utsmani terverifikasi yang digunakan Quran.com dan sebagian besar aplikasi Al-Qur'an besar), terjemahan berasal dari ulama bersertifikat, dan bacaan berasal dari qari berlisensi resmi — ditampilkan persis seperti yang dipublikasikan, kata demi kata.", "search_ph": "Cari surah berdasarkan nama atau nomor…", "meccan": "Makkiyah", "medinan": "Madaniyah", "verses_word": "ayat", "loading_chapters": "Memuat daftar surah…", "loading_verses": "Memuat ayat…", "error_generic": "Konten ini tidak dapat dimuat saat ini. Coba lagi sebentar, atau baca langsung di Quran.com.", "error_link": "Buka di Quran.com →", "reciter_label": "Qari", "translation_label": "Terjemahan", "translation_fallback": "Belum ada terjemahan bersertifikat dalam bahasa ini — menampilkan bahasa Inggris.", "back_to_list": "← Semua Surah", "source_note": "Teks Arab: Tanzil Project (naskah Utsmani). Terjemahan: Quran Foundation, melalui API publik Quran.com. Audio bacaan: EveryAyah.com, arsip bacaan Al-Qur'an yang terbuka. Waktu sorotan kata: quran-align (CC BY 4.0). AM Network tidak menyimpan, menyunting, atau mengubah konten ini.", "disclaimer": "Ini adalah alat membaca dan mendengarkan, bukan fatwa. Untuk hukum keagamaan, konsultasikan dengan ulama yang berkompeten.", "no_results": "Tidak ada surah yang cocok dengan pencarian Anda.", "play_audio": "Putar bacaan", "pause_audio": "Jeda", "audio_unavailable": "Audio bacaan sementara tidak tersedia.", "khatm_label": "Lanjut otomatis ke surah berikutnya", "mode_free": "Bebas", "mode_khatm": "Khatam", "repeat_none": "Tanpa Ulang", "repeat_once": "Ulang 1x", "repeat_inf": "Ulang Tanpa Batas", "resume_prefix": "Terakhir kali Anda berhenti di", "resume_continue": "Lanjutkan", "resume_dismiss": "Tutup", "ayah_label": "ayat", "timestamps_note": "Sorotan per ayat dan pemutaran satu ayat belum tersedia untuk qari ini.", "label_home": "Situs utama", "label_prayertimes": "Waktu Sholat", "label_qibla": "Arah Kiblat", "label_tasbeeh": "Hitung Dzikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Ajukan Bantuan", "label_join": "Untuk lembaga amal & donatur", "label_calendar": "Kalender Islam", "view_list": "Daftar", "view_mushaf": "Mushaf", "label_hadith": "Koleksi Hadits", "label_dua": "Doa & Dzikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "mode_group_reading": "Membaca", "mode_group_view": "Tampilan", "aria_theme": "Ganti tema", "aria_reading_mode": "Membaca", "aria_language": "Pilih bahasa", "aria_view": "Tampilan", "aria_repeat": "Ulangi", "aria_tools": "Alat lainnya", "offline_save": "Simpan offline", "offline_saved": "Tersimpan offline", "offline_remove": "Hapus salinan offline", "offline_saving": "Menyimpan offline…", "offline_error": "Gagal menyimpan offline. Silakan coba lagi.", "tajweed_group": "Tajwid", "tajweed_off": "Teks biasa", "tajweed_on": "Warna tajwid", "tajweed_hint": "Saat warna aktif, setiap ayat ditampilkan dalam satu baris dan ketuk kata untuk terjemahannya tidak berfungsi. Beralih ke teks biasa untuk menggunakannya lagi.", "tajweed_legend": "Keterangan warna", "tajweed_note": "Warna dari Quran.com (Quran Foundation). Warna menandai tempat berlakunya hukum tajwid; warna tidak mengajarkan hukumnya. Pelajari tajwid bersama guru yang berkompeten.", "tajweed_attr": "Teks tajwid: Quran.com", "tajweed_error": "Warna tajwid tidak dapat dimuat saat ini — menampilkan teks biasa.", "tajweed_mushaf": "Warna tajwid hanya ditampilkan dalam tampilan daftar.", "aria_tajweed": "Warna tajwid", "tr_pick_title": "Pilih terjemahan", "tr_search_ph": "Cari menurut bahasa atau penerjemah…", "tr_none": "Tanpa terjemahan (hanya Arab)", "tr_default": "bawaan", "tr_loading": "Memuat daftar terjemahan…", "tr_hosted": "salinan di situs kami, tanpa perubahan", "tr_close": "Tutup", "tr_no_match": "Tidak ada terjemahan yang cocok.", "strip_now": "Waktu {p}", "strip_next": "{p} dalam {d} · {t}", "dur_h": "j", "dur_m": "mnt", "bm_add": "Tandai ayat ini", "bm_remove": "Hapus penanda", "bm_title": "Penanda saya", "bm_added": "Ayat ditandai", "bm_removed": "Penanda dihapus", "share_btn": "Bagikan ayat", "share_text": "Bagikan teks", "share_image": "Bagikan sebagai gambar", "share_copied": "Disalin ke papan klip", "share_failed": "Gagal membagikan — silakan coba lagi.", "share_quran": "Al-Qur’an", "share_making": "Menyiapkan gambar…", "share_saved": "Gambar disimpan", "as_toggle": "Gulir otomatis", "as_slower": "Lebih lambat", "as_faster": "Lebih cepat", "continue_label": "Lanjutkan:", "pr_fajr": "Subuh", "pr_sunrise": "Terbit", "pr_dhuhr": "Zuhur", "pr_asr": "Asar", "pr_maghrib": "Maghrib", "pr_isha": "Isya"}, "tr": {"nav_back": "← Ana site", "page_badge": "Metin: Tanzil · Onaylı çeviriler · Resmî hafızlar", "hero_eyebrow": "AM Academy", "hero_h1": "Kur'an-ı Kerim", "hero_p": "Bu içeriği asla kendimiz yazmıyor, düzenlemiyor veya çevirmiyoruz. Arapça metin, Quran.com ve başlıca Kur'an uygulamalarının dayandığı doğrulanmış Osmanlı hattını sunan Tanzil projesinden alınmıştır; çeviriler onaylı âlimlerden, tilavetler ise resmî lisanslı hafızlardan gelir — tam olarak yayınlandığı gibi, kelimesi kelimesine gösterilir.", "search_ph": "Sure ismi veya numarasıyla ara…", "meccan": "Mekkî", "medinan": "Medenî", "verses_word": "ayet", "loading_chapters": "Sureler yükleniyor…", "loading_verses": "Ayetler yükleniyor…", "error_generic": "Bu içerik şu anda yüklenemedi. Lütfen biraz sonra tekrar deneyin veya doğrudan Quran.com üzerinden okuyun.", "error_link": "Quran.com'da aç →", "reciter_label": "Hafız", "translation_label": "Çeviri", "translation_fallback": "Bu dilde henüz onaylı bir çeviri yok — İngilizce gösteriliyor.", "back_to_list": "← Tüm Sureler", "source_note": "Arapça metin: Tanzil Projesi (Osmanlı hattı). Çeviriler: Quran Foundation, Quran.com'un genel API'si üzerinden. Tilavet sesi: açık bir Kur'an tilavet arşivi olan EveryAyah.com. Kelime vurgu zamanlaması: quran-align (CC BY 4.0). AM Network bu içeriği barındırmaz, düzenlemez veya değiştirmez.", "disclaimer": "Bu bir okuma ve dinleme aracıdır, fetva değildir. Dinî hükümler için yetkin bir âlime danışın.", "no_results": "Aramanıza uyan bir sure bulunamadı.", "play_audio": "Tilaveti dinle", "pause_audio": "Duraklat", "audio_unavailable": "Tilavet sesi geçici olarak kullanılamıyor.", "khatm_label": "Otomatik olarak sonraki sureye geç", "mode_free": "Serbest okuma", "mode_khatm": "Hatim", "repeat_none": "Tekrar Yok", "repeat_once": "1 Kez Tekrarla", "repeat_inf": "Sürekli Tekrarla", "resume_prefix": "Son kez şurada kaldınız:", "resume_continue": "Devam et", "resume_dismiss": "Kapat", "ayah_label": "ayet", "timestamps_note": "Bu hafız için ayet ayet vurgulama ve tek ayet dinleme henüz kullanılamıyor.", "label_home": "Ana site", "label_prayertimes": "Namaz Vakitleri", "label_qibla": "Kıble Yönü", "label_tasbeeh": "Zikrinizi Sayın", "label_academy": "AM Academy", "label_calc": "Zekât Hesaplayıcı", "label_apply": "Yardım Başvurusu Yapın", "label_join": "Vakıflar ve bağışçılar için", "label_calendar": "İslami Takvim", "view_list": "Liste", "view_mushaf": "Mushaf", "label_hadith": "Hadis Koleksiyonu", "label_dua": "Dua & Zikir", "label_live": "Canlı: Mekke ve Medine", "label_names": "Allah'ın 99 İsmi", "mode_group_reading": "Okuma", "mode_group_view": "Görünüm", "aria_theme": "Temayı değiştir", "aria_reading_mode": "Okuma", "aria_language": "Dil seçin", "aria_view": "Görünüm", "aria_repeat": "Tekrarla", "aria_tools": "Diğer araçlar", "offline_save": "Çevrimdışı kaydet", "offline_saved": "Çevrimdışı kaydedildi", "offline_remove": "Çevrimdışı kopyayı kaldır", "offline_saving": "Çevrimdışı kaydediliyor…", "offline_error": "Çevrimdışı kaydedilemedi. Lütfen tekrar deneyin.", "tajweed_group": "Tecvid", "tajweed_off": "Düz metin", "tajweed_on": "Tecvid renkleri", "tajweed_hint": "Renkler açıkken her ayet tek satır olarak gösterilir ve kelimeye dokunarak çeviri kapalıdır. Yeniden kullanmak için düz metne geçin.", "tajweed_legend": "Renk açıklaması", "tajweed_note": "Renkler Quran.com'dan (Quran Foundation) alınmıştır. Bir tecvid kuralının uygulandığı yeri gösterir; kuralı öğretmez. Tecvidi yetkin bir hocadan öğrenin.", "tajweed_attr": "Tecvidli metin: Quran.com", "tajweed_error": "Tecvid renkleri şu anda yüklenemedi — normal metin gösteriliyor.", "tajweed_mushaf": "Tecvid renkleri yalnızca liste görünümünde gösterilir.", "aria_tajweed": "Tecvid renkleri", "tr_pick_title": "Bir meal seçin", "tr_search_ph": "Dile veya mütercime göre arayın…", "tr_none": "Meal yok (yalnızca Arapça)", "tr_default": "varsayılan", "tr_loading": "Meal listesi yükleniyor…", "tr_hosted": "sitemizde barındırılan kopya, değiştirilmeden", "tr_close": "Kapat", "tr_no_match": "Aramanızla eşleşen meal yok.", "strip_now": "{p} vakti", "strip_next": "{p} {d} sonra · {t}", "dur_h": "sa", "dur_m": "dk", "bm_add": "Bu ayeti yer imlerine ekle", "bm_remove": "Yer imini kaldır", "bm_title": "Yer imlerim", "bm_added": "Ayet yer imlerine eklendi", "bm_removed": "Yer imi kaldırıldı", "share_btn": "Ayeti paylaş", "share_text": "Metni paylaş", "share_image": "Görsel olarak paylaş", "share_copied": "Panoya kopyalandı", "share_failed": "Paylaşılamadı — lütfen tekrar deneyin.", "share_quran": "Kur’an", "share_making": "Görsel hazırlanıyor…", "share_saved": "Görsel kaydedildi", "as_toggle": "Otomatik kaydırma", "as_slower": "Daha yavaş", "as_faster": "Daha hızlı", "continue_label": "Devam et:", "pr_fajr": "Sabah", "pr_sunrise": "Güneş", "pr_dhuhr": "Öğle", "pr_asr": "İkindi", "pr_maghrib": "Akşam", "pr_isha": "Yatsı"}, "zh": {"nav_back": "← 主站", "page_badge": "文本：Tanzil · 认证译本 · 官方诵读者", "hero_eyebrow": "AM Academy", "hero_h1": "尊贵的古兰经", "hero_p": "我们从不自行撰写、编辑或翻译此内容。阿拉伯文文本来自 Tanzil 项目（Quran.com 及大多数主流古兰经应用所采用的经过核实的奥斯曼字体版本），译文来自认证学者，诵读来自officially持证的诵读者——完全按照原始发布内容逐字呈现。", "search_ph": "按名称或编号搜索章节…", "meccan": "麦加章", "medinan": "麦地那章", "verses_word": "节经文", "loading_chapters": "正在加载章节…", "loading_verses": "正在加载经文…", "error_generic": "目前无法加载此内容。请稍后再试，或直接在 Quran.com 上阅读。", "error_link": "在 Quran.com 打开 →", "reciter_label": "诵读者", "translation_label": "译本", "translation_fallback": "此语言暂无认证译本 — 显示英文译本。", "back_to_list": "← 所有章节", "source_note": "阿拉伯文文本：Tanzil 项目（奥斯曼字体）。译文：Quran Foundation，通过 Quran.com 公共 API 提供。诵读音频：EveryAyah.com，一个开放的古兰经诵读档案库。逐词高亮时间数据：quran-align（CC BY 4.0）。AM Network 不托管、编辑或修改此内容。", "disclaimer": "这是一个阅读和聆听工具，不是教法裁决。宗教裁决请咨询合格学者。", "no_results": "没有找到符合搜索条件的章节。", "play_audio": "播放诵读", "pause_audio": "暂停", "audio_unavailable": "诵读音频暂时无法使用。", "khatm_label": "自动继续到下一章", "mode_free": "自由阅读", "mode_khatm": "通读", "repeat_none": "不重复", "repeat_once": "重复一次", "repeat_inf": "无限重复", "resume_prefix": "上次停在", "resume_continue": "继续", "resume_dismiss": "关闭", "ayah_label": "节", "timestamps_note": "该诵读者暂不支持逐节高亮显示和单节播放。", "label_home": "主站", "label_prayertimes": "礼拜时间", "label_qibla": "朝拜方向", "label_tasbeeh": "记录您的赞念", "label_academy": "AM Academy", "label_calc": "天课计算器", "label_apply": "申请援助", "label_join": "慈善机构与捐赠者", "label_calendar": "伊斯兰历法", "view_list": "列表", "view_mushaf": "古兰经页面", "label_hadith": "圣训集", "label_dua": "祈祷与赞念", "label_live": "直播：麦加与麦地那", "label_names": "安拉的99个尊名", "mode_group_reading": "阅读", "mode_group_view": "视图", "aria_theme": "切换主题", "aria_reading_mode": "阅读", "aria_language": "选择语言", "aria_view": "视图", "aria_repeat": "重复", "aria_tools": "其他工具", "offline_save": "保存离线版本", "offline_saved": "已保存离线版本", "offline_remove": "删除离线副本", "offline_saving": "正在保存离线版本…", "offline_error": "离线保存失败，请重试。", "tajweed_group": "诵读规则", "tajweed_off": "普通文本", "tajweed_on": "诵读规则着色", "tajweed_hint": "开启着色后，每节经文显示为一行，点击单词查看译文的功能将关闭。切换回普通文本即可再次使用。", "tajweed_legend": "颜色图例", "tajweed_note": "颜色来自 Quran.com（Quran Foundation）。颜色标出诵读规则（泰吉威德）适用的位置，但并不讲授规则本身。请跟随合格的老师学习诵读规则。", "tajweed_attr": "诵读规则文本：Quran.com", "tajweed_error": "暂时无法加载诵读规则着色——显示普通文本。", "tajweed_mushaf": "诵读规则着色仅在列表视图中显示。", "aria_tajweed": "诵读规则着色", "tr_pick_title": "选择译本", "tr_search_ph": "按语言或译者搜索…", "tr_none": "不显示译文（仅阿拉伯文）", "tr_default": "默认", "tr_loading": "正在加载译本列表…", "tr_hosted": "本站托管的副本，未作任何改动", "tr_close": "关闭", "tr_no_match": "没有符合搜索的译本。", "strip_now": "{p}时间", "strip_next": "{d}后{p} · {t}", "dur_h": "小时", "dur_m": "分钟", "bm_add": "收藏此节经文", "bm_remove": "取消收藏", "bm_title": "我的收藏", "bm_added": "已收藏此节经文", "bm_removed": "已取消收藏", "share_btn": "分享经文", "share_text": "分享文字", "share_image": "分享为图片", "share_copied": "已复制到剪贴板", "share_failed": "分享失败——请重试。", "share_quran": "古兰经", "share_making": "正在生成图片…", "share_saved": "图片已保存", "as_toggle": "自动滚动", "as_slower": "更慢", "as_faster": "更快", "continue_label": "继续：", "pr_fajr": "晨礼", "pr_sunrise": "日出", "pr_dhuhr": "晌礼", "pr_asr": "晡礼", "pr_maghrib": "昏礼", "pr_isha": "宵礼"}, "ms": {"nav_back": "← Laman utama", "page_badge": "Teks: Tanzil · Terjemahan bertauliah · Qari rasmi", "hero_eyebrow": "AM Academy", "hero_h1": "Al-Quran Al-Karim", "hero_p": "Kami tidak pernah menulis, menyunting atau menterjemah kandungan ini sendiri. Teks Arab diambil daripada projek Tanzil (naskhah Uthmani yang disahkan dan digunakan oleh Quran.com serta kebanyakan aplikasi Al-Quran utama), terjemahan daripada ulama bertauliah, dan bacaan daripada qari berlesen rasmi — dipaparkan tepat seperti yang diterbitkan, perkataan demi perkataan.", "search_ph": "Cari surah mengikut nama atau nombor…", "meccan": "Makkiyah", "medinan": "Madaniyah", "verses_word": "ayat", "loading_chapters": "Memuatkan senarai surah…", "loading_verses": "Memuatkan ayat…", "error_generic": "Kandungan ini tidak dapat dimuatkan sekarang. Sila cuba sebentar lagi, atau baca terus di Quran.com.", "error_link": "Buka di Quran.com →", "reciter_label": "Qari", "translation_label": "Terjemahan", "translation_fallback": "Belum ada terjemahan bertauliah dalam bahasa ini — memaparkan Bahasa Inggeris.", "back_to_list": "← Semua Surah", "source_note": "Teks Arab: Projek Tanzil (naskhah Uthmani). Terjemahan: Quran Foundation, melalui API awam Quran.com. Audio bacaan: EveryAyah.com, arkib bacaan Al-Quran yang terbuka. Masa sorotan perkataan: quran-align (CC BY 4.0). AM Network tidak menyimpan, menyunting atau mengubah kandungan ini.", "disclaimer": "Ini adalah alat membaca dan mendengar, bukan fatwa. Untuk hukum agama, rujuk kepada ulama yang bertauliah.", "no_results": "Tiada surah yang sepadan dengan carian anda.", "play_audio": "Mainkan bacaan", "pause_audio": "Jeda", "audio_unavailable": "Audio bacaan buat masa ini tidak tersedia.", "khatm_label": "Terus secara automatik ke surah seterusnya", "mode_free": "Bacaan bebas", "mode_khatm": "Khatam", "repeat_none": "Tanpa Ulang", "repeat_once": "Ulang 1x", "repeat_inf": "Ulang Tanpa Had", "resume_prefix": "Kali terakhir anda berhenti di", "resume_continue": "Teruskan", "resume_dismiss": "Tutup", "ayah_label": "ayat", "timestamps_note": "Sorotan ayat demi ayat dan main balik ayat tunggal belum tersedia untuk qari ini.", "label_home": "Laman utama", "label_prayertimes": "Waktu Solat", "label_qibla": "Arah Kiblat", "label_tasbeeh": "Kira Zikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Mohon Bantuan", "label_join": "Untuk badan amal & penderma", "label_calendar": "Kalendar Islam", "view_list": "Senarai", "view_mushaf": "Mushaf", "label_hadith": "Koleksi Hadis", "label_dua": "Doa & Zikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "mode_group_reading": "Bacaan", "mode_group_view": "Paparan", "aria_theme": "Tukar tema", "aria_reading_mode": "Bacaan", "aria_language": "Pilih bahasa", "aria_view": "Paparan", "aria_repeat": "Ulang", "aria_tools": "Alat lain", "offline_save": "Simpan luar talian", "offline_saved": "Disimpan luar talian", "offline_remove": "Buang salinan luar talian", "offline_saving": "Menyimpan luar talian…", "offline_error": "Gagal menyimpan luar talian. Sila cuba lagi.", "tajweed_group": "Tajwid", "tajweed_off": "Teks biasa", "tajweed_on": "Warna tajwid", "tajweed_hint": "Apabila warna dihidupkan, setiap ayat dipaparkan dalam satu baris dan ketik perkataan untuk terjemahan dimatikan. Tukar ke teks biasa untuk menggunakannya semula.", "tajweed_legend": "Petunjuk warna", "tajweed_note": "Warna daripada Quran.com (Quran Foundation). Warna menandakan tempat hukum tajwid berlaku; ia tidak mengajar hukum itu. Belajar tajwid dengan guru yang bertauliah.", "tajweed_attr": "Teks tajwid: Quran.com", "tajweed_error": "Warna tajwid tidak dapat dimuatkan sekarang — memaparkan teks biasa.", "tajweed_mushaf": "Warna tajwid hanya dipaparkan dalam paparan senarai.", "aria_tajweed": "Warna tajwid", "tr_pick_title": "Pilih terjemahan", "tr_search_ph": "Cari mengikut bahasa atau penterjemah…", "tr_none": "Tanpa terjemahan (Arab sahaja)", "tr_default": "lalai", "tr_loading": "Memuatkan senarai terjemahan…", "tr_hosted": "salinan di laman kami, tanpa perubahan", "tr_close": "Tutup", "tr_no_match": "Tiada terjemahan yang sepadan.", "strip_now": "Waktu {p}", "strip_next": "{p} dalam {d} · {t}", "dur_h": "j", "dur_m": "min", "bm_add": "Tandakan ayat ini", "bm_remove": "Buang penanda", "bm_title": "Penanda saya", "bm_added": "Ayat ditandakan", "bm_removed": "Penanda dibuang", "share_btn": "Kongsi ayat", "share_text": "Kongsi teks", "share_image": "Kongsi sebagai imej", "share_copied": "Disalin ke papan keratan", "share_failed": "Tidak dapat berkongsi — sila cuba lagi.", "share_quran": "Al-Quran", "share_making": "Menyediakan imej…", "share_saved": "Imej disimpan", "as_toggle": "Tatal automatik", "as_slower": "Lebih perlahan", "as_faster": "Lebih laju", "continue_label": "Sambung:", "pr_fajr": "Subuh", "pr_sunrise": "Syuruk", "pr_dhuhr": "Zohor", "pr_asr": "Asar", "pr_maghrib": "Maghrib", "pr_isha": "Isyak"}, "fr": {"nav_back": "← Site principal", "page_badge": "Texte : Tanzil · Traductions certifiées · Récitateurs officiels", "hero_eyebrow": "AM Academy", "hero_h1": "Le Noble Coran", "hero_p": "Nous n'écrivons, ne modifions ni ne traduisons jamais ce contenu nous-mêmes. Le texte arabe provient du projet Tanzil (l'écriture ottomane vérifiée sur laquelle s'appuient Quran.com et la plupart des grandes applications du Coran), les traductions proviennent d'érudits certifiés, et les récitations proviennent de récitateurs officiellement agréés — affichés exactement comme publiés, mot pour mot.", "search_ph": "Rechercher une sourate par nom ou numéro…", "meccan": "Mecquoise", "medinan": "Médinoise", "verses_word": "versets", "loading_chapters": "Chargement des sourates…", "loading_verses": "Chargement des versets…", "error_generic": "Impossible de charger ce contenu pour le moment. Veuillez réessayer dans un instant, ou le lire directement sur Quran.com.", "error_link": "Ouvrir sur Quran.com →", "reciter_label": "Récitateur", "translation_label": "Traduction", "translation_fallback": "Aucune traduction certifiée n'existe encore dans cette langue — affichage en anglais.", "back_to_list": "← Toutes les sourates", "source_note": "Texte arabe : projet Tanzil (écriture ottomane). Traductions : Quran Foundation, via l'API publique de Quran.com. Audio de récitation : EveryAyah.com, une archive ouverte de récitations du Coran. Minutage du surlignage des mots : quran-align (CC BY 4.0). AM Network n'héberge, ne modifie ni n'édite ce contenu.", "disclaimer": "Ceci est un outil de lecture et d'écoute, pas une fatwa. Pour les questions religieuses, consultez un érudit qualifié.", "no_results": "Aucune sourate ne correspond à votre recherche.", "play_audio": "Écouter la récitation", "pause_audio": "Pause", "audio_unavailable": "L'audio de récitation est temporairement indisponible.", "khatm_label": "Continuer automatiquement à la sourate suivante", "mode_free": "Lecture libre", "mode_khatm": "Khatm", "repeat_none": "Sans répétition", "repeat_once": "Répéter 1 fois", "repeat_inf": "Répéter en boucle", "resume_prefix": "La dernière fois, vous vous étiez arrêté à", "resume_continue": "Continuer", "resume_dismiss": "Ignorer", "ayah_label": "verset", "timestamps_note": "Le surlignage verset par verset et la lecture d'un seul verset ne sont pas encore disponibles pour ce récitateur.", "label_home": "Site principal", "label_prayertimes": "Heures de prière", "label_qibla": "Direction de la Qibla", "label_tasbeeh": "Comptez votre dhikr", "label_academy": "AM Academy", "label_calc": "Calculateur de Zakat", "label_apply": "Demander une aide", "label_join": "Associations et donateurs", "label_calendar": "Calendrier islamique", "view_list": "Liste", "view_mushaf": "Mushaf", "label_hadith": "Recueil de Hadiths", "label_dua": "Dua & Dhikr", "label_live": "Direct : La Mecque et Médine", "label_names": "Les 99 Noms d'Allah", "mode_group_reading": "Lecture", "mode_group_view": "Affichage", "aria_theme": "Changer de thème", "aria_reading_mode": "Lecture", "aria_language": "Choisir la langue", "aria_view": "Affichage", "aria_repeat": "Répéter", "aria_tools": "Autres outils", "offline_save": "Enregistrer hors ligne", "offline_saved": "Enregistré hors ligne", "offline_remove": "Supprimer la copie hors ligne", "offline_saving": "Enregistrement hors ligne…", "offline_error": "Impossible d'enregistrer hors ligne. Veuillez réessayer.", "tajweed_group": "Tajwid", "tajweed_off": "Texte simple", "tajweed_on": "Couleurs du tajwid", "tajweed_hint": "Quand les couleurs sont activées, chaque verset s'affiche sur une ligne et la traduction d'un mot au toucher est désactivée. Repassez au texte simple pour l'utiliser.", "tajweed_legend": "Légende des couleurs", "tajweed_note": "Couleurs issues de Quran.com (Quran Foundation). Elles indiquent où s'applique une règle de tajwid ; elles n'enseignent pas la règle. Apprenez le tajwid auprès d'un enseignant qualifié.", "tajweed_attr": "Texte avec tajwid : Quran.com", "tajweed_error": "Impossible de charger les couleurs du tajwid pour le moment — affichage du texte normal.", "tajweed_mushaf": "Les couleurs du tajwid ne s'affichent qu'en vue liste.", "aria_tajweed": "Couleurs du tajwid", "tr_pick_title": "Choisir une traduction", "tr_search_ph": "Rechercher par langue ou traducteur…", "tr_none": "Sans traduction (arabe seul)", "tr_default": "par défaut", "tr_loading": "Chargement de la liste des traductions…", "tr_hosted": "copie hébergée sur notre site, sans modification", "tr_close": "Fermer", "tr_no_match": "Aucune traduction ne correspond.", "strip_now": "Heure de {p}", "strip_next": "{p} dans {d} · {t}", "dur_h": "h", "dur_m": "min", "bm_add": "Ajouter ce verset aux favoris", "bm_remove": "Retirer des favoris", "bm_title": "Mes favoris", "bm_added": "Verset ajouté aux favoris", "bm_removed": "Favori retiré", "share_btn": "Partager le verset", "share_text": "Partager le texte", "share_image": "Partager en image", "share_copied": "Copié dans le presse-papiers", "share_failed": "Partage impossible — veuillez réessayer.", "share_quran": "Coran", "share_making": "Préparation de l’image…", "share_saved": "Image enregistrée", "as_toggle": "Défilement auto", "as_slower": "Plus lent", "as_faster": "Plus rapide", "continue_label": "Reprendre :", "pr_fajr": "Fajr", "pr_sunrise": "Lever du soleil", "pr_dhuhr": "Dhuhr", "pr_asr": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha"}, "de": {"nav_back": "← Hauptseite", "page_badge": "Text: Tanzil · Zertifizierte Übersetzungen · Offizielle Rezitatoren", "hero_eyebrow": "AM Academy", "hero_h1": "Der Edle Koran", "hero_p": "Wir schreiben, bearbeiten oder übersetzen diesen Inhalt niemals selbst. Der arabische Text stammt aus dem Tanzil-Projekt (die verifizierte osmanische Schrift, auf die sich Quran.com und die meisten großen Koran-Apps stützen), Übersetzungen stammen von zertifizierten Gelehrten, und Rezitationen stammen von offiziell lizenzierten Rezitatoren — genau so angezeigt, wie sie veröffentlicht wurden, Wort für Wort.", "search_ph": "Sure nach Name oder Nummer suchen…", "meccan": "Mekkanisch", "medinan": "Medinensisch", "verses_word": "Verse", "loading_chapters": "Suren werden geladen…", "loading_verses": "Verse werden geladen…", "error_generic": "Dieser Inhalt konnte gerade nicht geladen werden. Bitte versuchen Sie es in Kürze erneut oder lesen Sie ihn direkt auf Quran.com.", "error_link": "Auf Quran.com öffnen →", "reciter_label": "Rezitator", "translation_label": "Übersetzung", "translation_fallback": "In dieser Sprache liegt noch keine zertifizierte Übersetzung vor — Englisch wird angezeigt.", "back_to_list": "← Alle Suren", "source_note": "Arabischer Text: Tanzil-Projekt (osmanische Schrift). Übersetzungen: Quran Foundation, über die öffentliche API von Quran.com. Rezitations-Audio: EveryAyah.com, ein offenes Archiv für Koranrezitationen. Zeitdaten für die Wort-Hervorhebung: quran-align (CC BY 4.0). AM Network hostet, bearbeitet oder verändert diesen Inhalt nicht.", "disclaimer": "Dies ist ein Lese- und Hörwerkzeug, keine Fatwa. Für religiöse Urteile konsultieren Sie einen qualifizierten Gelehrten.", "no_results": "Keine Sure entspricht Ihrer Suche.", "play_audio": "Rezitation abspielen", "pause_audio": "Pause", "audio_unavailable": "Rezitations-Audio ist vorübergehend nicht verfügbar.", "khatm_label": "Automatisch zur nächsten Sure fortfahren", "mode_free": "Freies Lesen", "mode_khatm": "Khatm", "repeat_none": "Keine Wiederholung", "repeat_once": "Einmal wiederholen", "repeat_inf": "Endlos wiederholen", "resume_prefix": "Zuletzt haben Sie aufgehört bei", "resume_continue": "Fortfahren", "resume_dismiss": "Schließen", "ayah_label": "Vers", "timestamps_note": "Vers-für-Vers-Hervorhebung und das Abspielen einzelner Verse sind für diesen Rezitator noch nicht verfügbar.", "label_home": "Hauptseite", "label_prayertimes": "Gebetszeiten", "label_qibla": "Qibla-Richtung", "label_tasbeeh": "Zählen Sie Ihr Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat-Rechner", "label_apply": "Unterstützung beantragen", "label_join": "Für Organisationen & Spender", "label_calendar": "Islamischer Kalender", "view_list": "Liste", "view_mushaf": "Mushaf", "label_hadith": "Hadith-Sammlung", "label_dua": "Dua & Dhikr", "label_live": "Live: Mekka & Medina", "label_names": "Die 99 Namen Allahs", "mode_group_reading": "Lesen", "mode_group_view": "Ansicht", "aria_theme": "Design wechseln", "aria_reading_mode": "Lesen", "aria_language": "Sprache wählen", "aria_view": "Ansicht", "aria_repeat": "Wiederholen", "aria_tools": "Weitere Tools", "offline_save": "Offline speichern", "offline_saved": "Offline gespeichert", "offline_remove": "Offline-Kopie entfernen", "offline_saving": "Wird offline gespeichert…", "offline_error": "Offline-Speicherung fehlgeschlagen. Bitte erneut versuchen.", "tajweed_group": "Tadschwid", "tajweed_off": "Normaler Text", "tajweed_on": "Tadschwid-Farben", "tajweed_hint": "Mit Farben wird jeder Vers als eine Zeile angezeigt und die Wortübersetzung per Antippen ist aus. Wechseln Sie zum normalen Text, um sie wieder zu nutzen.", "tajweed_legend": "Farblegende", "tajweed_note": "Farben von Quran.com (Quran Foundation). Sie markieren, wo eine Tadschwid-Regel gilt; sie lehren die Regel nicht. Lernen Sie Tadschwid bei einer qualifizierten Lehrkraft.", "tajweed_attr": "Tadschwid-Text: Quran.com", "tajweed_error": "Die Tadschwid-Farben konnten gerade nicht geladen werden — der normale Text wird angezeigt.", "tajweed_mushaf": "Tadschwid-Farben werden nur in der Listenansicht angezeigt.", "aria_tajweed": "Tadschwid-Farben", "tr_pick_title": "Übersetzung wählen", "tr_search_ph": "Nach Sprache oder Übersetzer suchen…", "tr_none": "Ohne Übersetzung (nur Arabisch)", "tr_default": "Standard", "tr_loading": "Liste der Übersetzungen wird geladen…", "tr_hosted": "Kopie auf unserer Website, unverändert", "tr_close": "Schließen", "tr_no_match": "Keine Übersetzung passt zur Suche.", "strip_now": "Zeit für {p}", "strip_next": "{p} in {d} · {t}", "dur_h": "Std.", "dur_m": "Min.", "bm_add": "Diesen Vers merken", "bm_remove": "Lesezeichen entfernen", "bm_title": "Meine Lesezeichen", "bm_added": "Vers gemerkt", "bm_removed": "Lesezeichen entfernt", "share_btn": "Vers teilen", "share_text": "Text teilen", "share_image": "Als Bild teilen", "share_copied": "In die Zwischenablage kopiert", "share_failed": "Teilen fehlgeschlagen — bitte erneut versuchen.", "share_quran": "Koran", "share_making": "Bild wird erstellt…", "share_saved": "Bild gespeichert", "as_toggle": "Automatisch scrollen", "as_slower": "Langsamer", "as_faster": "Schneller", "continue_label": "Weiterlesen:", "pr_fajr": "Fajr", "pr_sunrise": "Sonnenaufgang", "pr_dhuhr": "Dhuhr", "pr_asr": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha"}};
 
 // Chapter names ("The Opener", "The Cow"...) are localized too — Quran.com's
 // /chapters endpoint takes a short language code, which isn't always the
@@ -513,6 +607,9 @@ async function setLang(l){
     refreshOpenSurahLang();
   }
   updateOfflineButton();
+  renderPrayerStrip();
+  renderBookmarks();
+  updateAutoScrollBar();
 }
 function toggleLangDrop(){
   const d = document.getElementById('langDrop');
@@ -834,6 +931,7 @@ async function loadChapters(){
     chaptersLang = qLang;
     renderGrid();
     renderResumeBanner();
+    renderBookmarks();
   } catch (e) {
     state.style.display = 'block';
     state.innerHTML = (T[lang].error_generic || '') +
@@ -895,7 +993,7 @@ function renderResumeBanner(){
   const t = T[lang];
   const name = chapterNameFor(progress.chapterId);
   banner.innerHTML = `
-    <span>${escapeHtml(t.resume_prefix || '')} <strong>${escapeHtml(name)}</strong> — ${progress.verseNumber} ${escapeHtml(t.ayah_label || '')}</span>
+    <span>${escapeHtml(t.continue_label || '')} <strong>${escapeHtml(name)} ${progress.chapterId}:${progress.verseNumber}</strong></span>
     <div class="rb-actions">
       <button class="rb-continue" onclick="continueReading()">${escapeHtml(t.resume_continue || '')}</button>
       <button onclick="dismissResumeBanner()">${escapeHtml(t.resume_dismiss || '')}</button>
@@ -994,7 +1092,35 @@ async function ensureLocalTranslation(key){
   return data;
 }
 
+// The reader's own pick from the translation picker (per UI language), or
+// the default below when there is none: 'none', 'local:tj' or 'qc:<id>'.
+const TR_CHOICE_KEY = 'amn_quran_tr_';
+function getTrChoice(){
+  try { return localStorage.getItem(TR_CHOICE_KEY + lang) || ''; } catch (e) { return ''; }
+}
+function setTrChoice(v){
+  try {
+    if (v) localStorage.setItem(TR_CHOICE_KEY + lang, v);
+    else localStorage.removeItem(TR_CHOICE_KEY + lang);
+  } catch (e) {}
+}
 async function resolveTranslation(){
+  const choice = getTrChoice();
+  if (choice === 'none') return { id: null, usedFallback: false, unsupported: true, none: true };
+  if (choice.startsWith('local:') && LOCAL_TRANSLATIONS[choice.slice(6)]) {
+    return { id: null, local: choice.slice(6), usedFallback: false, unsupported: false };
+  }
+  if (choice.startsWith('qc:')) {
+    const id = Number(choice.slice(3));
+    if (id > 0) {
+      let list = null;
+      try { list = await ensureTranslations(); } catch (e) { /* offline: trust the saved id (a saved surah is cached under it) */ }
+      if (!list || list.some(tr => tr.id === id)) return { id, usedFallback: false, unsupported: false };
+    }
+  }
+  return resolveDefaultTranslation();
+}
+async function resolveDefaultTranslation(){
   // Arabic is the original text — no separate translation panel is meaningful.
   if (lang === 'ar') return { id: null, usedFallback: false, unsupported: true };
   if (LOCAL_TRANSLATIONS[lang]) return { id: null, local: lang, usedFallback: false, unsupported: false };
@@ -1061,6 +1187,7 @@ async function openSurah(chapterId, startVerseNumber, keepCurrentAudio){
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
 
   renderSurahHeader();
+  renderPrayerStrip();
 
   try {
     setupReciterSelect();
@@ -1108,11 +1235,14 @@ async function loadSurahText(chapterId){
   state.textContent = t.loading_verses || '';
 
   const resolved = await resolveTranslation();
+  currentTrName = translationDisplayName(resolved);
+  updateTrPickButton(resolved);
+  verseShareData = {};
   let localVerses = null;
   if (resolved.local) {
     localVerses = await ensureLocalTranslation(resolved.local);
-    note.style.display = 'block';
     note.textContent = t[LOCAL_TRANSLATIONS[resolved.local].src] || '';
+    note.style.display = note.textContent ? 'block' : 'none';
   } else if (resolved.usedFallback) {
     note.style.display = 'block';
     note.textContent = t.translation_fallback || '';
@@ -1164,12 +1294,19 @@ async function loadSurahText(chapterId){
         <span class="verse-repeat-badge"></span>
       </button>`;
     const arabicHtml = tajweedNodes ? '' : renderArabicWords(v);
+    verseShareData[chapterId + ':' + v.verse_number] = { ar: String(v.text_uthmani || ''), tr: trText, trName: trText ? currentTrName : '' };
+    const bmOn = isBookmarked(chapterId, v.verse_number);
+    const actsHtml = `<div class="verse-acts">
+          <button type="button" class="verse-act bm-btn${bmOn ? ' on' : ''}" data-bm="${chapterId}:${v.verse_number}" onclick="toggleBookmark(${chapterId},${v.verse_number})" aria-pressed="${bmOn}" aria-label="${escapeHtml(bmOn ? (t.bm_remove || '') : (t.bm_add || ''))}" title="${escapeHtml(bmOn ? (t.bm_remove || '') : (t.bm_add || ''))}">${STAR_SVG}</button>
+          <button type="button" class="verse-act" onclick="openShareMenu('${chapterId}:${v.verse_number}')" aria-label="${escapeHtml(t.share_btn || '')}" title="${escapeHtml(t.share_btn || '')}">${SHARE_SVG}</button>
+        </div>`;
     return `
       <div class="verse" data-verse-key="${chapterId}:${v.verse_number}">
         <div class="verse-head">
           <div class="verse-num">${v.verse_number}</div>
           ${playBtn}
           ${repeatBtn}
+          ${actsHtml}
         </div>
         <div class="verse-ar${tajweedNodes ? ' tajweed-line' : ''}"${tajweedNodes ? ` lang="ar" dir="rtl" data-tj-key="${v.verse_key}"` : ''}>${arabicHtml}</div>
         ${trText ? `<div class="verse-tr">${escapeHtml(trText)}</div>` : ''}
@@ -1580,7 +1717,10 @@ function closeSurah(){
   currentWordTiming = null;
   clearVersePlaying();
   hideWordPopup();
+  stopAutoScroll();
+  closeShareMenu();
   renderResumeBanner();
+  renderBookmarks();
 }
 
 function showAudioStatus(msg){
@@ -1977,6 +2117,460 @@ function playVerse(chapterId, verseNumber){
 }
 
 
+/* ═══════════════════════════════════════════════════════
+   READER EXTRAS — translation picker, prayer strip, bookmarks,
+   share, auto-scroll. None of these ever changes Quran content:
+   the picker only chooses WHICH published Quran.com translation is
+   fetched, and sharing copies the Arabic text and the translation
+   exactly as the API returned them (full ayah, never shortened).
+═══════════════════════════════════════════════════════ */
+const STAR_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+const SHARE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const SHARE_URL = 'https://amnetwork.io/quran/';
+let verseShareData = {};   // 'c:v' -> {ar, tr, trName} exactly as rendered from the API
+let currentTrName = '';
+
+function qToast(msg){
+  const el = document.getElementById('qToast');
+  if (!el || !msg) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(qToast._t);
+  qToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ── TRANSLATION PICKER ── */
+const LOCAL_TR_META = { tj: { author: 'AbdolMohammad Ayati', source: 'Tanzil.net', group: 'tajik' } };
+// Quran.com's language_name (English) -> ISO code, only to show the group
+// heading in the reader's own language via Intl.DisplayNames.
+const QLANG_ISO = {english:'en',russian:'ru',tajik:'tg',arabic:'ar',indonesian:'id',turkish:'tr',chinese:'zh',malay:'ms',french:'fr',german:'de',
+  urdu:'ur',bengali:'bn',uzbek:'uz',persian:'fa',spanish:'es',kazakh:'kk',azeri:'az',bosnian:'bs',albanian:'sq',italian:'it',japanese:'ja',
+  korean:'ko',portuguese:'pt',swahili:'sw',thai:'th',vietnamese:'vi',hausa:'ha',tamil:'ta',malayalam:'ml',kurdish:'ku',dutch:'nl',
+  ukrainian:'uk',hindi:'hi',pashto:'ps',swedish:'sv',polish:'pl',romanian:'ro',czech:'cs',finnish:'fi',norwegian:'no',bulgarian:'bg',
+  hebrew:'he',tatar:'tt',chechen:'ce',somali:'so',yoruba:'yo',amharic:'am',tagalog:'fil',telugu:'te',marathi:'mr',gujarati:'gu',
+  kannada:'kn',nepali:'ne',sindhi:'sd',assamese:'as',kinyarwanda:'rw',oromo:'om',ganda:'lg','central khmer':'km',bambara:'bm',
+  'uighur, uyghur':'ug','sinhala, sinhalese':'si',divehi:'dv','divehi, dhivehi, maldivian':'dv'};
+const TJ_LANG_NAMES = { tajik: 'Тоҷикӣ', russian: 'Русӣ', english: 'Англисӣ', arabic: 'Арабӣ', persian: 'Форсӣ', uzbek: 'Ӯзбекӣ' };
+function qLangLabel(name){
+  const key = String(name || '').toLowerCase();
+  if (lang === 'tj' && TJ_LANG_NAMES[key]) return TJ_LANG_NAMES[key];
+  const iso = QLANG_ISO[key];
+  if (iso && typeof Intl !== 'undefined' && Intl.DisplayNames) {
+    try {
+      const dn = new Intl.DisplayNames([lang === 'tj' ? 'ru' : lang], { type: 'language' });
+      const out = dn.of(iso);
+      if (out && out.toLowerCase() !== iso.toLowerCase()) return out.charAt(0).toLocaleUpperCase() + out.slice(1);
+    } catch (e) {}
+  }
+  return key.charAt(0).toUpperCase() + key.slice(1);
+}
+function translationDisplayName(resolved){
+  if (!resolved) return '';
+  if (resolved.local && LOCAL_TR_META[resolved.local]) {
+    const m = LOCAL_TR_META[resolved.local];
+    return m.author + ' (' + m.source + ')';
+  }
+  if (resolved.id) {
+    const tr = (translationsList || []).find(x => x.id === resolved.id);
+    return tr ? (tr.author_name || tr.name || '') : '';
+  }
+  return '';
+}
+function updateTrPickButton(resolved){
+  const el = document.getElementById('trPickName');
+  if (!el) return;
+  const name = translationDisplayName(resolved);
+  el.textContent = name || (T[lang].tr_none || '');
+}
+let trPickerState = null;   // {items, defKey, curKey}
+function trKeyOf(resolved){
+  if (!resolved) return 'none';
+  if (resolved.local) return 'local:' + resolved.local;
+  if (resolved.id) return 'qc:' + resolved.id;
+  return 'none';
+}
+async function openTrPicker(){
+  const t = T[lang];
+  const sheet = document.getElementById('trSheet');
+  const listEl = document.getElementById('trList');
+  document.getElementById('trSearch').value = '';
+  listEl.innerHTML = '<div class="tr-empty">' + escapeHtml(t.tr_loading || '') + '</div>';
+  sheet.classList.add('open');
+  let list = [];
+  try { list = await ensureTranslations(); }
+  catch (e) {
+    listEl.innerHTML = '<div class="tr-empty">' + escapeHtml(t.error_generic || '') + '</div>';
+    return;
+  }
+  let defKey = 'none';
+  try { defKey = trKeyOf(await resolveDefaultTranslation()); } catch (e) {}
+  let curKey = defKey;
+  try { curKey = trKeyOf(await resolveTranslation()); } catch (e) {}
+  const items = list.map(tr => ({
+    key: 'qc:' + tr.id,
+    group: String(tr.language_name || '').toLowerCase(),
+    name: tr.author_name || tr.name || '',
+    sub: (tr.name && tr.name !== tr.author_name) ? tr.name : '',
+  }));
+  Object.keys(LOCAL_TRANSLATIONS).forEach(k => {
+    const m = LOCAL_TR_META[k];
+    if (m) items.push({ key: 'local:' + k, group: m.group, name: m.author, sub: m.source + ' · ' + (t.tr_hosted || '') });
+  });
+  trPickerState = { items, defKey, curKey };
+  renderTrList();
+  setTimeout(() => { const c = listEl.querySelector('.tr-item.cur'); if (c) c.scrollIntoView({ block: 'center' }); }, 0);
+}
+function renderTrList(){
+  if (!trPickerState) return;
+  const t = T[lang];
+  const { items, defKey, curKey } = trPickerState;
+  const q = (document.getElementById('trSearch').value || '').trim().toLowerCase();
+  const own = lang === 'tj' ? 'tajik' : (LANG_TO_QURAN[lang] || (lang === 'ar' ? 'arabic' : 'english'));
+  const groups = {};
+  items.forEach(it => {
+    const label = qLangLabel(it.group);
+    if (q && !(label.toLowerCase().includes(q) || it.group.includes(q) || it.name.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q))) return;
+    (groups[it.group] = groups[it.group] || { label, items: [] }).items.push(it);
+  });
+  const order = Object.keys(groups).sort((a, b) => {
+    const rank = g => g === own ? 0 : (g === 'english' ? 1 : 2);
+    return rank(a) - rank(b) || groups[a].label.localeCompare(groups[b].label);
+  });
+  const row = (key, name, sub) => {
+    const cur = key === curKey;
+    return `<button type="button" class="tr-item${cur ? ' cur' : ''}" onclick="pickTranslation('${escapeHtml(key)}')" aria-pressed="${cur}">
+      <span class="tr-check">${cur ? '✓' : ''}</span>
+      <span class="tr-main"><span class="tr-name">${escapeHtml(name)}</span>${sub ? `<span class="tr-sub">${escapeHtml(sub)}</span>` : ''}</span>
+      ${key === defKey ? `<span class="tr-badge">${escapeHtml(t.tr_default || '')}</span>` : ''}
+    </button>`;
+  };
+  let html = '';
+  if (!q || (t.tr_none || '').toLowerCase().includes(q)) html += row('none', t.tr_none || '', '');
+  order.forEach(g => {
+    html += `<div class="tr-group-h">${escapeHtml(groups[g].label)}</div>`;
+    html += groups[g].items.map(it => row(it.key, it.name, it.sub)).join('');
+  });
+  document.getElementById('trList').innerHTML = html || `<div class="tr-empty">${escapeHtml(t.tr_no_match || '')}</div>`;
+}
+function closeTrPicker(){
+  document.getElementById('trSheet').classList.remove('open');
+}
+async function pickTranslation(key){
+  if (!/^(none|local:[a-z]+|qc:\d+)$/.test(key)) return;
+  const defKey = trPickerState ? trPickerState.defKey : '';
+  setTrChoice(key === defKey ? '' : key);
+  closeTrPicker();
+  if (!currentChapter) return;
+  try { await loadSurahText(currentChapter.id); }
+  catch (e) {
+    const t = T[lang];
+    const state = document.getElementById('readerState');
+    state.style.display = 'block';
+    state.textContent = t.error_generic || '';
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeTrPicker();
+  closeShareMenu();
+});
+
+/* ── PRAYER STRIP — reads only what /today/ already stored for today ── */
+const PRAYER_ORDER = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+function renderPrayerStrip(){
+  const el = document.getElementById('prayerStrip');
+  const txt = document.getElementById('prayerStripText');
+  if (!el || !txt) return;
+  const hide = () => { el.style.display = 'none'; };
+  let c = null;
+  try { c = JSON.parse(localStorage.getItem('amn_today_tim') || 'null'); } catch (e) { return hide(); }
+  const now = new Date();
+  const p2 = n => String(n).padStart(2, '0');
+  const today = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate());
+  if (!c || c.day !== today || !c.t) return hide();
+  const at = (times, name, plusDays) => {
+    const m = /(\d{1,2}):(\d{2})/.exec(String((times && times[name]) || ''));
+    if (!m) return null;
+    return { d: new Date(now.getFullYear(), now.getMonth(), now.getDate() + plusDays, +m[1], +m[2]), hm: p2(m[1]) + ':' + m[2] };
+  };
+  const ev = PRAYER_ORDER.map(n => Object.assign({ n }, at(c.t, n, 0) || {}));
+  if (ev.some(e => !e.d)) return hide();
+  const tomFajr = c.tom ? at(c.tom, 'Fajr', 1) : null;
+  let cur = null, next = null;
+  if (now < ev[0].d) { cur = 'Isha'; next = ev[0]; }
+  else {
+    for (let i = 0; i < ev.length; i++) {
+      if (now >= ev[i].d) { cur = ev[i].n; next = ev[i + 1] || (tomFajr ? Object.assign({ n: 'Fajr' }, tomFajr) : null); }
+    }
+  }
+  if (!next) return hide();
+  const t = T[lang];
+  const pn = n => t['pr_' + n.toLowerCase()] || n;
+  const mins = Math.max(0, Math.ceil((next.d - now) / 60000));
+  const h = Math.floor(mins / 60), m = mins % 60;
+  const dur = (h ? h + ' ' + (t.dur_h || 'h') + ' ' : '') + m + ' ' + (t.dur_m || 'min');
+  const parts = [];
+  if (cur && cur !== 'Sunrise') parts.push((t.strip_now || '{p}').replace('{p}', pn(cur)));
+  parts.push((t.strip_next || '{p} {d} {t}').replace('{p}', pn(next.n)).replace('{d}', dur).replace('{t}', next.hm));
+  txt.textContent = parts.join(' · ');
+  el.style.display = '';
+}
+
+/* ── BOOKMARKS ── */
+const BOOKMARKS_KEY = 'amn_quran_bookmarks';
+function getBookmarks(){
+  try {
+    const a = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(b => b && Number.isInteger(b.c) && b.c >= 1 && b.c <= 114 && Number.isInteger(b.v) && b.v >= 1 && b.v <= 286) : [];
+  } catch (e) { return []; }
+}
+function saveBookmarks(a){
+  try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(a)); } catch (e) {}
+}
+function isBookmarked(c, v){
+  return getBookmarks().some(b => b.c === c && b.v === v);
+}
+function toggleBookmark(c, v){
+  const t = T[lang];
+  const a = getBookmarks();
+  const i = a.findIndex(b => b.c === c && b.v === v);
+  let on;
+  if (i >= 0) { a.splice(i, 1); on = false; }
+  else { a.unshift({ c, v, ts: Date.now() }); on = true; }
+  saveBookmarks(a);
+  document.querySelectorAll('[data-bm="' + c + ':' + v + '"]').forEach(btn => {
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    const label = on ? (t.bm_remove || '') : (t.bm_add || '');
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  });
+  qToast(on ? t.bm_added : t.bm_removed);
+}
+function removeBookmark(c, v){
+  saveBookmarks(getBookmarks().filter(b => !(b.c === c && b.v === v)));
+  renderBookmarks();
+}
+function renderBookmarks(){
+  const box = document.getElementById('bookmarksBox');
+  if (!box) return;
+  const a = getBookmarks();
+  if (!a.length || !chapters.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const t = T[lang];
+  box.innerHTML = `<summary><span style="color:var(--gold)">${STAR_SVG}</span>${escapeHtml(t.bm_title || '')} <span class="bm-count">${a.length}</span></summary>
+    <div class="bm-list">${a.map(b => `<div class="bm-item">
+      <button type="button" class="bm-open" onclick="openSurah(${b.c},${b.v})">${escapeHtml(chapterNameFor(b.c))}<span class="bm-ref">${b.c}:${b.v}</span></button>
+      <button type="button" class="bm-del" onclick="removeBookmark(${b.c},${b.v})" aria-label="${escapeHtml(t.bm_remove || '')}" title="${escapeHtml(t.bm_remove || '')}">×</button>
+    </div>`).join('')}</div>`;
+  box.style.display = '';
+}
+
+/* ── SHARE AN AYAH ── */
+let shareKey = null;
+function openShareMenu(key){
+  if (!verseShareData[key]) return;
+  shareKey = key;
+  document.getElementById('shareRef').textContent = key;
+  document.getElementById('shareSheet').classList.add('open');
+}
+function closeShareMenu(){
+  const s = document.getElementById('shareSheet');
+  if (s) s.classList.remove('open');
+}
+function ayahRefLine(key){
+  return (T[lang].share_quran || 'Quran') + ' ' + key;
+}
+function ayahShareText(key){
+  const d = verseShareData[key];
+  const parts = [d.ar];
+  if (d.tr) parts.push(d.tr + (d.trName ? '\n— ' + d.trName : ''));
+  parts.push(ayahRefLine(key));
+  parts.push(SHARE_URL);
+  return parts.join('\n\n');
+}
+async function copyText(text){
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+async function shareAyahText(){
+  const key = shareKey;
+  if (!key || !verseShareData[key]) return;
+  closeShareMenu();
+  const t = T[lang];
+  const text = ayahShareText(key);
+  if (navigator.share) {
+    try { await navigator.share({ title: ayahRefLine(key), text }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  qToast((await copyText(text)) ? t.share_copied : t.share_failed);
+}
+// Line-wraps text for the canvas at word boundaries; a single token wider
+// than the line (e.g. Chinese, which has no spaces) is split per character.
+// Only where lines break changes — every character is kept, in order.
+function wrapCanvasText(ctx, text, maxW){
+  const out = [];
+  String(text).split('\n').forEach(para => {
+    let line = '';
+    para.split(/\s+/).filter(Boolean).forEach(word => {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width <= maxW) { line = test; return; }
+      if (line) out.push(line);
+      if (ctx.measureText(word).width <= maxW) { line = word; return; }
+      line = '';
+      for (const ch of word) {
+        if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; }
+        else line += ch;
+      }
+    });
+    if (line) out.push(line);
+  });
+  return out;
+}
+async function buildAyahImage(key){
+  const d = verseShareData[key];
+  const W = 1080, PAD = 90, inner = W - PAD * 2;
+  const AR_PX = 50, AR_LH = 100, TR_PX = 32, TR_LH = 50, NAME_PX = 26, REF_PX = 30;
+  const arFont = `${AR_PX}px "Noto Naskh Arabic", "Amiri", serif`;
+  const trFont = `${TR_PX}px "DM Sans", "Noto Serif TC", "Noto Naskh Arabic", sans-serif`;
+  const nameFont = `italic ${NAME_PX}px "DM Sans", sans-serif`;
+  const refFont = `600 ${REF_PX}px "DM Sans", sans-serif`;
+  try { await Promise.all([document.fonts.load(arFont, d.ar), document.fonts.load(trFont, d.tr || 'a')]); } catch (e) {}
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d');
+  ctx.font = arFont;
+  const arLines = wrapCanvasText(ctx, d.ar, inner);
+  ctx.font = trFont;
+  const trLines = d.tr ? wrapCanvasText(ctx, d.tr, inner) : [];
+  ctx.font = nameFont;
+  const nameLines = d.trName ? wrapCanvasText(ctx, '— ' + d.trName, inner) : [];
+  const H = PAD + 30 + arLines.length * AR_LH + (trLines.length ? 40 + trLines.length * TR_LH : 0) +
+    (nameLines.length ? 14 + nameLines.length * 38 : 0) + 70 + 46 + 40 + PAD;
+  c.width = W; c.height = H;
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0A1A11'); g.addColorStop(1, '#1C4532');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(201,168,76,.55)'; ctx.lineWidth = 2;
+  ctx.strokeRect(30, 30, W - 60, H - 60);
+  let y = PAD + 30;
+  ctx.fillStyle = '#FFFFFF'; ctx.font = arFont; ctx.textBaseline = 'middle';
+  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  arLines.forEach(l => { ctx.fillText(l, W - PAD, y + AR_LH / 2); y += AR_LH; });
+  const trRtl = /[֐-ࣿ]/.test((d.tr || '').slice(0, 40));
+  if (trLines.length) {
+    y += 40;
+    ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.font = trFont;
+    ctx.direction = trRtl ? 'rtl' : 'ltr'; ctx.textAlign = trRtl ? 'right' : 'left';
+    trLines.forEach(l => { ctx.fillText(l, trRtl ? W - PAD : PAD, y + TR_LH / 2); y += TR_LH; });
+  }
+  if (nameLines.length) {
+    y += 14;
+    ctx.fillStyle = 'rgba(232,200,122,.85)'; ctx.font = nameFont;
+    nameLines.forEach(l => { ctx.fillText(l, trRtl ? W - PAD : PAD, y + 19); y += 38; });
+  }
+  y += 70;
+  ctx.direction = 'ltr'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#E8C87A'; ctx.font = refFont;
+  ctx.fillText(ayahRefLine(key), W / 2, y);
+  y += 46;
+  ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.font = `22px "DM Sans", sans-serif`;
+  ctx.fillText('amnetwork.io', W / 2, y);
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('toBlob failed')), 'image/png'));
+}
+async function shareAyahImage(){
+  const key = shareKey;
+  if (!key || !verseShareData[key]) return;
+  closeShareMenu();
+  const t = T[lang];
+  qToast(t.share_making);
+  let blob;
+  try { blob = await buildAyahImage(key); }
+  catch (e) { console.error('[Quran share] image failed:', e); qToast(t.share_failed); return; }
+  const fileName = 'quran-' + key.replace(':', '-') + '.png';
+  try {
+    const file = new File([blob], fileName, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: ayahRefLine(key) });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = fileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  qToast(t.share_saved);
+}
+
+/* ── AUTO-SCROLL — slow, adjustable; any touch, wheel or key stops it ── */
+const AS_SPEEDS = [12, 20, 30, 44, 62];   // px per second
+const AS_SPEED_KEY = 'amn_quran_autoscroll_speed';
+let asOn = false, asRaf = null, asLast = 0, asAcc = 0;
+let asIdx = (() => { try { const n = parseInt(localStorage.getItem(AS_SPEED_KEY), 10); return n >= 0 && n < AS_SPEEDS.length ? n : 1; } catch (e) { return 1; } })();
+function updateAutoScrollBar(){
+  const bar = document.getElementById('asBar');
+  const main = document.getElementById('asMain');
+  if (!bar || !main) return;
+  bar.classList.toggle('on', asOn);
+  main.classList.toggle('on', asOn);
+  main.setAttribute('aria-pressed', String(asOn));
+  document.getElementById('asSpeed').textContent = (asIdx + 1) + '/' + AS_SPEEDS.length;
+}
+function asStep(now){
+  if (!asOn) return;
+  const dt = Math.min(100, now - asLast);
+  asLast = now;
+  asAcc += AS_SPEEDS[asIdx] * dt / 1000;
+  const px = Math.floor(asAcc);
+  if (px >= 1) { asAcc -= px; window.scrollBy(0, px); }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) { stopAutoScroll(); return; }
+  asRaf = requestAnimationFrame(asStep);
+}
+function startAutoScroll(){
+  if (asOn) return;
+  asOn = true; asAcc = 0; asLast = performance.now();
+  document.documentElement.style.scrollBehavior = 'auto';   // html{scroll-behavior:smooth} would fight 1px steps
+  asRaf = requestAnimationFrame(asStep);
+  updateAutoScrollBar();
+}
+function stopAutoScroll(){
+  if (!asOn) return;
+  asOn = false;
+  if (asRaf) cancelAnimationFrame(asRaf);
+  asRaf = null;
+  document.documentElement.style.scrollBehavior = '';
+  updateAutoScrollBar();
+}
+function toggleAutoScroll(){ if (asOn) stopAutoScroll(); else startAutoScroll(); }
+function stepAutoScroll(delta){
+  asIdx = Math.max(0, Math.min(AS_SPEEDS.length - 1, asIdx + delta));
+  try { localStorage.setItem(AS_SPEED_KEY, String(asIdx)); } catch (e) {}
+  updateAutoScrollBar();
+}
+function setupAutoScrollStops(){
+  const stopIfOutside = e => {
+    if (!asOn) return;
+    const bar = document.getElementById('asBar');
+    if (bar && e.target && e.target.nodeType === 1 && bar.contains(e.target)) return;
+    stopAutoScroll();
+  };
+  ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(ev => window.addEventListener(ev, stopIfOutside, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopAutoScroll(); });
+  updateAutoScrollBar();
+}
+
+
 /* ── INIT ── */
 (function init(){
   const savedTheme = localStorage.getItem('amn_theme') || 'dark';
@@ -1997,6 +2591,8 @@ function playVerse(chapterId, verseNumber){
   document.getElementById('audioPlayer').addEventListener('pause', updatePlayButtonIcons);
   document.getElementById('audioPlayer').addEventListener('timeupdate', onWordTimeUpdate);
   setupMediaSession();
+  setInterval(renderPrayerStrip, 30000);
+  setupAutoScrollStops();
 })();
 </script>
 <script>
