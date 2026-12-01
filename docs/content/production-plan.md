@@ -244,3 +244,19 @@ Next after the Higgsfield reset: What Would You Do? #3, Heart Stories #4.
   blurred 16:9 frame + text-only thumbnail + generic "Stories of the Prophets" title do not work as long-form. Long videos must be
   shot in 16:9 with an event-first thumbnail and a searchable, specific title.
 - Until then: Shorts from QUEUE.md, 1–2 per week.
+
+## Decision 1 Dec (founder): long-form after Isa, weekly Shorts per playlist, real sound in every scene
+- All 6 YouTube playlists exist (Stories of the Prophets, What Would You Do?, Signs of the Last Day, Heart Stories, Duas for
+  Every Day, After This Life, True or Myth?). Last published: Signs of the Last Day #1. Finished Shorts go in queue order.
+- After Isa #18 (series finale) is published: 1–2 long videos from episodes #8–#18 (#1–#7 already exist as one long video).
+  Then long-form becomes the main format.
+- Shorts: one per playlist per week (replaces "max 1–2 per week" from 26 Nov), plus Shorts cut from the key moments of long videos.
+- **Sound: every scene has its own sounds and voices, never music.** Modern city = cars, traffic lights, construction; home =
+  room tone, rain on the window; ancient times = wind, camels, goats, oil lamp; night = crickets, wind. The founder heard a
+  silent city scene in Signs #1: the only ambience was what Seedance generated, and under narration it was close to inaudible.
+  Fix: `tools/core/amb.py` lays a real Epidemic Sound recording (via Higgsfield search/download_sound_effect, a new
+  download for every video, SFX only, no music) under each scene. It fails if any scene has no bed or any 0.5 s before the
+  card is quieter than −42 dB. After the mix, compare Whisper transcripts before and after. Zakariya: 141/141 words, and one
+  masked word ("gentle") was fixed by lowering the village bed by 4 dB.
+- pdn.epidemicsound.com is blocked by the container proxy → import the signed URL with Higgsfield media_import_url, then fetch
+  it from the cloudfront URL that show_medias returns.
