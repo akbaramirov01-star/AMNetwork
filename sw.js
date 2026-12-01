@@ -1,10 +1,20 @@
-const CACHE = 'amnetwork-v85-methods';
+const CACHE = 'amnetwork-v86-offline';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
 // must survive every site update, unlike the CACHE bucket above.
 const QURAN_OFFLINE_CACHE = 'amn-quran-offline-v1';
 const QURAN_OFFLINE_HOSTS = ['api.quran.com', 'everyayah.com'];
+// The "Download for offline" pack (/offline/). Like the Quran bucket it is
+// user data — what someone chose to keep for a trip with no signal — so it
+// must survive every CACHE bump. /offline/ is its only writer. Must match
+// PACK in offline/index.html byte-for-byte.
+const OFFLINE_PACK = 'amn-offline-pack-v1';
+// Third-party files the pack may hold: hadith editions (fawazahmed0),
+// dua/dhikr (fitrahive), 99 Names (KabDeveloper) and the Google Fonts the
+// pages use. Served cache-first from the pack once downloaded; never
+// written here at runtime — only an explicit download fills the pack.
+const PACK_HOSTS = ['cdn.jsdelivr.net', 'raw.githubusercontent.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 const STATIC = [
   '/',
   '/index.html',
@@ -79,6 +89,8 @@ const STATIC = [
   '/names/index.html',
   '/quran/',
   '/quran/index.html',
+  '/offline/',
+  '/offline/index.html',
 ];
 
 self.addEventListener('install', e => {
@@ -101,7 +113,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== QURAN_OFFLINE_CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== QURAN_OFFLINE_CACHE && k !== OFFLINE_PACK).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -117,7 +129,40 @@ self.addEventListener('fetch', e => {
           .then(hit => hit || fetch(e.request))
       );
     }
+    if (PACK_HOSTS.includes(reqUrl.hostname)) {
+      e.respondWith(
+        caches.open(OFFLINE_PACK)
+          .then(c => c.match(e.request.url, { ignoreVary: true }))
+          .then(hit => hit || fetch(e.request))
+      );
+      return;
+    }
+    // AlAdhan (prayer times, Hijri dates): always network first — times
+    // depend on place and method. Only when the network fails, answer from
+    // what the offline pack downloaded (see aladhanFromPack below).
+    if (reqUrl.hostname === 'api.aladhan.com') {
+      e.respondWith(fetch(e.request).catch(err => aladhanFromPack(reqUrl).then(r => {
+        if (r) return r;
+        throw err;
+      })));
+      return;
+    }
     // Never persist third-party API quotes or private API responses.
+    return;
+  }
+
+  // Adhan recordings, once downloaded with the offline pack. Audio elements
+  // ask with Range headers, so a cached file is answered as a 206 slice.
+  if (reqUrl.pathname.startsWith('/media/adhan/')) {
+    e.respondWith(
+      caches.open(OFFLINE_PACK)
+        .then(c => c.match(reqUrl.origin + reqUrl.pathname, { ignoreVary: true }))
+        .then(hit => {
+          if (!hit) return fetch(e.request);
+          const range = e.request.headers.get('range');
+          return range ? rangeSlice(hit, range) : hit;
+        })
+    );
     return;
   }
 
@@ -162,6 +207,73 @@ self.addEventListener('fetch', e => {
     })
   );
 });
+
+// ── Offline pack helpers ──
+const json = obj => new Response(JSON.stringify(obj), { headers: { 'Content-Type': 'application/json' } });
+
+async function rangeSlice(resp, range) {
+  const buf = await resp.arrayBuffer();
+  const len = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  let start = m[1] ? parseInt(m[1], 10) : 0;
+  let end = m[2] ? parseInt(m[2], 10) : len - 1;
+  if (!m[1] && m[2]) { start = Math.max(0, len - parseInt(m[2], 10)); end = len - 1; }
+  end = Math.min(end, len - 1);
+  if (start > end || start >= len) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + len } });
+  }
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': resp.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + len,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
+// Offline answers for api.aladhan.com, built only from responses the pack
+// stored verbatim (/offline/ downloads them):
+//  - any exact URL it holds (e.g. /v1/hToGCalendar/m/y) is returned as is;
+//  - /v1/timings/DD-MM-YYYY?latitude&longitude&method&school is read from the
+//    stored /v1/calendar/{y}/{m} month with the very same four parameters;
+//  - /v1/gToH/DD-MM-YYYY and /v1/hToG/DD-MM-YYYY are read from the stored
+//    /v1/hToGCalendar months (same objects AlAdhan returns for one day).
+// Nothing is computed here: every value comes from AlAdhan's own response.
+async function aladhanFromPack(u) {
+  const c = await caches.open(OFFLINE_PACK);
+  const exact = await c.match(u.href, { ignoreVary: true });
+  if (exact) return exact;
+  let m = /^\/v1\/timings\/(\d{2})-(\d{2})-(\d{4})$/.exec(u.pathname);
+  if (m) {
+    const p = u.searchParams;
+    const key = 'https://api.aladhan.com/v1/calendar/' + parseInt(m[3], 10) + '/' + parseInt(m[2], 10) +
+      '?latitude=' + p.get('latitude') + '&longitude=' + p.get('longitude') +
+      '&method=' + p.get('method') + '&school=' + (p.get('school') || '0');
+    const hit = await c.match(key, { ignoreVary: true });
+    if (!hit) return null;
+    const data = await hit.json();
+    const want = m[1] + '-' + m[2] + '-' + m[3];
+    const day = (data.data || []).find(d => d.date && d.date.gregorian && d.date.gregorian.date === want);
+    if (!day) return null;
+    const timings = {};
+    Object.keys(day.timings || {}).forEach(k => { timings[k] = String(day.timings[k]).replace(/\s*\(.*\)\s*$/, ''); });
+    return json({ code: 200, status: 'OK', data: { timings, date: day.date, meta: day.meta } });
+  }
+  m = /^\/v1\/(gToH|hToG)\/(\d{2}-\d{2}-\d{4})$/.exec(u.pathname);
+  if (m) {
+    const side = m[1] === 'gToH' ? 'gregorian' : 'hijri';
+    const keys = (await c.keys()).filter(r => r.url.indexOf('api.aladhan.com/v1/hToGCalendar/') >= 0);
+    for (const k of keys) {
+      const r = await c.match(k, { ignoreVary: true });
+      const data = r ? await r.json().catch(() => null) : null;
+      const day = data && (data.data || []).find(d => d[side] && d[side].date === m[2]);
+      if (day) return json({ code: 200, status: 'OK', data: { hijri: day.hijri, gregorian: day.gregorian } });
+    }
+  }
+  return null;
+}
 
 // ── Web Push ──
 // Fires when the site is closed — the whole point of moving off the
