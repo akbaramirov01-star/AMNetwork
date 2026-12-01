@@ -298,12 +298,12 @@ main{padding-top:64px;min-height:100vh}
         <p class="sec-p small" data-t="manual_help">Decimal degrees (38.56) or degrees, minutes, seconds (38°33′36″ or 38 33 36). Choose N/S and E/W, or type the letter.</p>
         <div class="coord-row">
           <label class="coord-lbl" for="manualLat" data-t="manual_lat_ph">Latitude</label>
-          <input type="text" id="manualLat" class="txt-in" inputmode="text" autocomplete="off" placeholder="38.56 / 38°33′36″">
+          <input type="text" id="manualLat" class="txt-in" inputmode="text" autocomplete="off" placeholder="38.56">
           <select id="latHemi" class="txt-in sel"><option value="N" data-t="hemi_n">North</option><option value="S" data-t="hemi_s">South</option></select>
         </div>
         <div class="coord-row">
           <label class="coord-lbl" for="manualLng" data-t="manual_lng_ph">Longitude</label>
-          <input type="text" id="manualLng" class="txt-in" inputmode="text" autocomplete="off" placeholder="68.78 / 68°46′48″">
+          <input type="text" id="manualLng" class="txt-in" inputmode="text" autocomplete="off" placeholder="68.78">
           <select id="lngHemi" class="txt-in sel"><option value="E" data-t="hemi_e">East</option><option value="W" data-t="hemi_w">West</option></select>
         </div>
         <button class="btn-outline" id="manualBtn" onclick="useManualLocation()" data-t="manual_btn">Calculate</button>
