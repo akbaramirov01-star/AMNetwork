@@ -58,5 +58,60 @@
     return { id: BY_COUNTRY[cc] || 3, auto: true, cc };
   }
   function name(id) { const m = METHODS.find(x => x[0] === id); return m ? m[1] : 'Muslim World League'; }
-  window.AMN_PRAYER = { METHODS, BY_COUNTRY, settings, resolve, name, save: s => set(SET_KEY, Object.assign({ v: 2 }, s)) };
+  // Official published timetables (1 Dec 2026). Tajikistan: the Islamic Centre of the Republic of
+  // Tajikistan (shuroiulamo.tj) publishes a monthly table for Dushanbe plus minute offsets for other
+  // cities; scraped into /prayer-times/data/tj-dushanbe-<year>.json. Returns null when we have no table.
+  const OFFICIAL = {
+    TJ: { box: [36.6, 41.1, 67.3, 75.2], url: y => '/prayer-times/data/tj-dushanbe-' + y + '.json' },
+  };
+  const _tables = {};
+  function _table(url) {
+    if (!_tables[url]) {
+      _tables[url] = fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null)
+        .then(d => { if (!d) delete _tables[url]; return d; });
+    }
+    return _tables[url];
+  }
+  function _ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function _shift(hm, min) {
+    let t = parseInt(hm.slice(0, 2), 10) * 60 + parseInt(hm.slice(3, 5), 10) + min;
+    t = ((t % 1440) + 1440) % 1440;
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+  function _km(a1, o1, a2, o2) {
+    const r = Math.PI / 180, x = (o2 - o1) * r * Math.cos((a1 + a2) / 2 * r), y = (a2 - a1) * r;
+    return Math.sqrt(x * x + y * y) * 6371;
+  }
+  async function official(cc, lat, lng, date) {
+    cc = (cc || '').toUpperCase();
+    lat = parseFloat(lat); lng = parseFloat(lng);
+    const hasPos = isFinite(lat) && isFinite(lng);
+    let key = OFFICIAL[cc] ? cc : null;
+    if (!key && !cc && hasPos) {
+      key = Object.keys(OFFICIAL).find(k => { const b = OFFICIAL[k].box; return lat >= b[0] && lat <= b[1] && lng >= b[2] && lng <= b[3]; }) || null;
+    }
+    if (!key) return null;
+    const d = date instanceof Date ? date : (date ? new Date(date) : new Date());
+    const data = await _table(OFFICIAL[key].url(d.getFullYear()));
+    const day = data && data.days && data.days[_ymd(d)];
+    if (!day) return null;
+    let city = (data.cities || [])[0] || { name: data.city, offset: 0 };
+    if (hasPos && data.cities && data.cities.length) {
+      let best = Infinity;
+      data.cities.forEach(c => { const k = _km(lat, lng, c.lat, c.lng); if (k < best) { best = k; city = c; } });
+    }
+    const off = city.offset || 0;
+    return {
+      timings: {
+        Fajr: _shift(day.fajr, off), Sunrise: _shift(day.sunrise, off), Dhuhr: _shift(day.dhuhr, off),
+        Asr: _shift(day.asr, off), Maghrib: _shift(day.maghrib, off), Isha: _shift(day.isha, off),
+      },
+      makruhFrom: day.makruh_from ? _shift(day.makruh_from, off) : null,
+      source: data.source, city: city.name, offset: off,
+      cityNames: { en: city.name, ru: city.name_ru || city.name, tj: city.name_tj || city.name },
+    };
+  }
+  window.AMN_PRAYER = { METHODS, BY_COUNTRY, settings, resolve, name, official, save: s => set(SET_KEY, Object.assign({ v: 2 }, s)) };
 })();
