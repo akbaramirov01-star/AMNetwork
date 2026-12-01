@@ -1,0 +1,12 @@
+# Dependencies and generated native projects. Re-create them with the commands in docs/app/TECH.md.
+node_modules/
+android/
+ios/
+# Made by scripts/prepare-sounds.sh from /media/adhan (keep the source there only).
+www/adhan.caf
+# Signing material must never be committed (keep it in a password manager).
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+key.properties

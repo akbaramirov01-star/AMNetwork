@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<title>AM Network</title>
+<!--
+  Bundled inside the app (Capacitor webDir). The app normally shows https://amnetwork.io;
+  this page appears only when that cannot load (server.errorPath) — usually the very first
+  start without internet, before the site's service worker has saved anything.
+  It must work with no network at all: no external fonts, images or scripts.
+  On Android it has no access to Capacitor plugins (Capacitor rule), so it uses none.
+-->
+<style>
+:root{--bg:#0A1A11;--card:rgba(255,255,255,.04);--border:rgba(255,255,255,.10);--gold:#C9A84C;--gold2:#E8C87A;--text:#fff;--text2:rgba(255,255,255,.66);--text3:rgba(255,255,255,.42);--on-gold:#14231A}
+@media (prefers-color-scheme:light){:root{--bg:#F5F0E8;--card:rgba(0,0,0,.03);--border:rgba(0,0,0,.10);--gold:#8A6D1F;--gold2:#6F5715;--text:#14231A;--text2:rgba(20,35,26,.72);--text3:rgba(20,35,26,.5);--on-gold:#fff}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;align-items:center;justify-content:center;
+  padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));text-align:center;-webkit-tap-highlight-color:transparent}
+.box{max-width:380px;width:100%}
+.emblem{width:96px;height:96px;margin:0 auto 22px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 6px rgba(201,168,76,.10);font:700 30px/1 Georgia,'Times New Roman',serif;color:var(--gold);letter-spacing:.02em}
+.brand{font:600 13px/1 Georgia,serif;letter-spacing:.28em;color:var(--gold);margin-bottom:26px}
+h1{font-size:22px;font-weight:650;margin-bottom:10px}
+p{color:var(--text2);font-size:15px;line-height:1.55;margin-bottom:22px}
+button{appearance:none;border:0;border-radius:14px;padding:14px 22px;min-width:200px;font:600 16px/1 inherit;font-family:inherit;cursor:pointer;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--on-gold)}
+button:active{transform:scale(.98)}
+.note{font-size:13px;color:var(--text3);margin:22px 0 0}
+.spin{display:none;width:22px;height:22px;margin:18px auto 0;border-radius:50%;border:2px solid var(--border);border-top-color:var(--gold);animation:r 1s linear infinite}
+.busy .spin{display:block}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<main class="box" id="box">
+  <div class="emblem" aria-hidden="true">AM</div>
+  <div class="brand">AM NETWORK</div>
+  <h1 id="t-title">No internet connection</h1>
+  <p id="t-body">The app needs the internet once to load. After that, the pages you open are saved and many of them work offline.</p>
+  <button type="button" id="t-retry">Try again</button>
+  <div class="spin" aria-hidden="true"></div>
+  <p class="note" id="t-note">We will try again by ourselves as soon as the phone is online.</p>
+</main>
+<script>
+(function () {
+  var SITE = 'https://amnetwork.io/';
+  var S = {
+    en: { title: 'No internet connection', body: 'The app needs the internet once to load. After that, the pages you open are saved and many of them work offline.', retry: 'Try again', note: 'We will try again by ourselves as soon as the phone is online.' },
+    ru: { title: 'Нет подключения к интернету', body: 'Приложению один раз нужен интернет, чтобы загрузиться. Потом открытые страницы сохраняются, и многие из них работают без сети.', retry: 'Повторить', note: 'Мы попробуем снова сами, как только телефон будет в сети.' },
+    ar: { title: 'لا يوجد اتصال بالإنترنت', body: 'يحتاج التطبيق إلى الإنترنت مرة واحدة ليُحمَّل. بعد ذلك تُحفظ الصفحات التي تفتحها، ويعمل كثير منها دون اتصال.', retry: 'حاول مرة أخرى', note: 'سنحاول من جديد تلقائياً حين يتصل الهاتف بالإنترنت.' },
+    tj: { title: 'Пайвастшавӣ ба интернет нест', body: 'Барнома як бор барои боршавӣ интернет лозим дорад. Баъд саҳифаҳои кушодаатон нигоҳ дошта мешаванд ва бисёре аз онҳо бе интернет кор мекунанд.', retry: 'Боз кӯшиш кунед', note: 'Ҳамин ки телефон ба интернет пайваст шавад, мо худамон боз кӯшиш мекунем.' },
+    id: { title: 'Tidak ada koneksi internet', body: 'Aplikasi perlu internet sekali untuk memuat. Setelah itu, halaman yang Anda buka tersimpan dan banyak di antaranya bisa dibuka tanpa koneksi.', retry: 'Coba lagi', note: 'Kami akan mencoba lagi otomatis begitu ponsel kembali online.' },
+    tr: { title: 'İnternet bağlantısı yok', body: 'Uygulamanın yüklenmesi için bir kez internet gerekir. Sonrasında açtığınız sayfalar kaydedilir ve birçoğu çevrimdışı çalışır.', retry: 'Tekrar dene', note: 'Telefon çevrimiçi olur olmaz kendimiz tekrar deneyeceğiz.' },
+    zh: { title: '没有网络连接', body: '应用首次加载需要联网。之后，您打开过的页面会被保存，其中许多可离线使用。', retry: '重试', note: '手机一联网，我们会自动重试。' },
+    ms: { title: 'Tiada sambungan internet', body: 'Aplikasi memerlukan internet sekali untuk dimuatkan. Selepas itu, halaman yang anda buka disimpan dan banyak daripadanya berfungsi di luar talian.', retry: 'Cuba lagi', note: 'Kami akan cuba semula secara automatik sebaik sahaja telefon dalam talian.' },
+    fr: { title: 'Pas de connexion internet', body: "L'application a besoin d'internet une première fois pour se charger. Ensuite, les pages ouvertes sont enregistrées et beaucoup fonctionnent hors ligne.", retry: 'Réessayer', note: 'Nous réessaierons tout seuls dès que le téléphone sera en ligne.' },
+    de: { title: 'Keine Internetverbindung', body: 'Die App braucht einmal Internet, um zu laden. Danach werden geöffnete Seiten gespeichert, und viele davon funktionieren offline.', retry: 'Erneut versuchen', note: 'Sobald das Telefon online ist, versuchen wir es automatisch erneut.' }
+  };
+  // This page runs on the app's local origin, so it cannot read the site's 'amn_lang'.
+  // Use the phone language instead (Tajik is 'tg' on phones, 'tj' on our site).
+  var L = 'en', langs = (navigator.languages || [navigator.language || 'en']);
+  for (var i = 0; i < langs.length; i++) {
+    var c = String(langs[i] || '').toLowerCase().split('-')[0];
+    if (c === 'tg') c = 'tj';
+    if (S[c]) { L = c; break; }
+  }
+  var s = S[L];
+  document.documentElement.lang = L === 'tj' ? 'tg' : L;
+  document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  for (var k in s) { var el = document.getElementById('t-' + k); if (el) el.textContent = s[k]; }
+
+  var box = document.getElementById('box'), busy = false;
+  function retry() {
+    if (busy) return; busy = true; box.classList.add('busy');
+    // Ask the site for a tiny file first so we do not flash a broken page.
+    var done = false, t = setTimeout(function () { if (!done) { done = true; busy = false; box.classList.remove('busy'); } }, 8000);
+    fetch(SITE + 'manifest.json', { cache: 'no-store', mode: 'no-cors' }).then(function () {
+      done = true; clearTimeout(t); location.replace(SITE);
+    }).catch(function () { if (!done) { done = true; clearTimeout(t); busy = false; box.classList.remove('busy'); } });
+  }
+  document.getElementById('t-retry').addEventListener('click', retry);
+  window.addEventListener('online', retry);
+  setInterval(function () { if (navigator.onLine) retry(); }, 15000);
+})();
+</script>
+</body>
+</html>
