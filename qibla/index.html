@@ -383,8 +383,8 @@ function setLang(l){
   });
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.getAttribute('data-t')); });
   document.querySelectorAll('[data-t-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-t-ph')); });
-  localStorage.setItem('amn_lang', l);
-  if (typeof qiblaBearing !== 'undefined' && qiblaBearing !== null) { renderDial(); renderReadout(); updateDial(); }
+  try { localStorage.setItem('amn_lang', l); } catch(e){}
+  onLangChange();
 }
 function toggleLangDrop(){
   const d = document.getElementById('langDrop');
@@ -421,8 +421,9 @@ document.addEventListener('click', function(e){
 })();
 
 /* ═══════════════════════════════════════════════════════
-   QIBLA CALCULATION
+   QIBLA CALCULATION — pure math on the device, no network.
    Kaaba coordinates: 21.4225°N, 39.8262°E (standard published value)
+   Bearing = great-circle initial bearing; distance = haversine.
 ═══════════════════════════════════════════════════════ */
 const KAABA_LAT = 21.4225;
 const KAABA_LNG = 39.8262;
@@ -430,9 +431,16 @@ const EARTH_RADIUS_KM = 6371;
 
 let qiblaBearing = null;
 let deviceHeading = null;
+let distanceKm = null;
+let curLoc = null;   // {lat,lng,ts,src:'gps'|'city'|'manual',name,acc}
 
 function toRad(deg){ return deg * Math.PI / 180; }
 function toDeg(rad){ return rad * 180 / Math.PI; }
+function norm180(a){ return ((a % 360) + 540) % 360 - 180; }
+function norm360(a){ return ((a % 360) + 360) % 360; }
+function fill(s, o){ return String(s).replace(/\{(\w)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m)); }
+function locale(){ return currentLang === 'tj' ? 'tg' : currentLang; }
+function fmtNum(n){ try { return Number(n).toLocaleString(locale()); } catch(e){ return String(n); } }
 
 function calcBearing(lat1, lng1, lat2, lng2){
   const φ1 = toRad(lat1), φ2 = toRad(lat2), Δλ = toRad(lng2 - lng1);
@@ -446,13 +454,392 @@ function calcDistanceKm(lat1, lng1, lat2, lng2){
   return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/* ── Sun position: NOAA solar calculator formulas (Meeus, low precision, ~0.01°) ── */
+function solarParams(ms){
+  const jd = ms / 86400000 + 2440587.5, T = (jd - 2451545) / 36525;
+  const L0 = norm360(280.46646 + T * (36000.76983 + T * 0.0003032));
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const Mr = toRad(M);
+  const C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) + Math.sin(3 * Mr) * 0.000289;
+  const omega = 125.04 - 1934.136 * T;
+  const lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(toRad(omega));
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+  const eps = eps0 + 0.00256 * Math.cos(toRad(omega));
+  const decl = toDeg(Math.asin(Math.sin(toRad(eps)) * Math.sin(toRad(lambda))));
+  const y = Math.tan(toRad(eps / 2)) ** 2, L0r = toRad(L0);
+  const eot = 4 * toDeg(y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) + 4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r) - 0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * Mr));
+  return { decl, eot };   // degrees, minutes
+}
+function sunPosition(ms, lat, lng){
+  const { decl, eot } = solarParams(ms);
+  const d = new Date(ms);
+  const utcMin = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60;
+  const tst = utcMin + eot + 4 * lng;                 // true solar time, minutes
+  const H = toRad(tst / 4 - 180), φ = toRad(lat), δ = toRad(decl);
+  const cosZ = Math.sin(φ) * Math.sin(δ) + Math.cos(φ) * Math.cos(δ) * Math.cos(H);
+  let el = 90 - toDeg(Math.acos(Math.max(-1, Math.min(1, cosZ))));
+  const az = norm360(toDeg(Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(φ) - Math.tan(δ) * Math.cos(φ))) + 180);
+  // atmospheric refraction (NOAA approximation), only matters near the horizon
+  if (el > -0.575 && el < 85) {
+    const te = Math.tan(toRad(el));
+    el += (el > 5 ? 58.1 / te - 0.07 / te ** 3 + 0.000086 / te ** 5 : 1735 + el * (-518.2 + el * (103.4 + el * (-12.79 + el * 0.711)))) / 3600;
+  } else if (el <= -0.575 && el > -5) {
+    el += (-20.774 / Math.tan(toRad(el))) / 3600;
+  }
+  return { az, el, decl };
+}
+function nextSunrise(fromMs, lat, lng){
+  let prev = sunPosition(fromMs, lat, lng).el;
+  for (let m = 2; m <= 24 * 60; m += 2) {
+    const ms = fromMs + m * 60000, el = sunPosition(ms, lat, lng).el;
+    if (prev < -0.833 && el >= -0.833) return ms;
+    prev = el;
+  }
+  return null;
+}
+/* Sun overhead at the Kaaba: the Makkah solar-noon on the day when the
+   sun's declination is closest to the Kaaba's latitude (late May, mid July). */
+function sunOverKaaba(year){
+  const out = [];
+  [[4, 18, 40], [6, 6, 26]].forEach(([mon, d0, d1]) => {
+    let best = null;
+    for (let d = d0; d <= d1; d++) {
+      let ms = Date.UTC(year, mon, d, 12) - KAABA_LNG * 4 * 60000;
+      for (let i = 0; i < 2; i++) ms = Date.UTC(year, mon, d, 0) + (720 - 4 * KAABA_LNG - solarParams(ms).eot) * 60000;
+      const gap = Math.abs(solarParams(ms).decl - KAABA_LAT);
+      if (!best || gap < best.gap) best = { ms, gap };
+    }
+    out.push(Math.round(best.ms / 60000) * 60000);
+  });
+  return out;
+}
+function nextKaabaTransits(nowMs){
+  const y = new Date(nowMs).getUTCFullYear();
+  return sunOverKaaba(y).concat(sunOverKaaba(y + 1)).filter(ms => ms > nowMs - 5 * 60000).slice(0, 2);
+}
+
+/* ── Offline city list: name|country|lat|lng|other spellings ── */
+const CITY_DATA = `Dushanbe|Tajikistan|38.5598|68.7870|Душанбе Тоҷикистон Таджикистан
+Khujand|Tajikistan|40.2826|69.6222|Хуҷанд Худжанд Ходжент
+Kulob|Tajikistan|37.9146|69.7845|Кӯлоб Куляб Kulyab
+Bokhtar|Tajikistan|37.8364|68.7803|Бохтар Курган-Тюбе Qurghonteppa
+Khorog|Tajikistan|37.4897|71.5531|Хоруғ Хорог Khorugh
+Istaravshan|Tajikistan|39.9108|69.0064|Истаравшан Ura-Tyube
+Panjakent|Tajikistan|39.4952|67.6093|Панҷакент Пенджикент Penjikent
+Murghob|Tajikistan|38.1700|73.9650|Мурғоб Мургаб Murghab
+Vahdat|Tajikistan|38.5560|69.0140|Ваҳдат Вахдат
+Tursunzoda|Tajikistan|38.5120|68.2310|Турсунзода
+Hisor|Tajikistan|38.5260|68.5510|Ҳисор Гиссар
+Isfara|Tajikistan|40.1260|70.6250|Исфара
+Rasht|Tajikistan|39.0200|70.3800|Рашт Ғарм Гарм Garm
+Tashkent|Uzbekistan|41.2995|69.2401|Ташкент Тошкент Toshkent
+Samarkand|Uzbekistan|39.6542|66.9597|Самарканд Самарқанд Samarqand
+Bukhara|Uzbekistan|39.7747|64.4286|Бухара Бухоро Buxoro
+Namangan|Uzbekistan|41.0011|71.6683|Наманган
+Andijan|Uzbekistan|40.7821|72.3442|Андижан Andijon
+Fergana|Uzbekistan|40.3864|71.7864|Фергана Фарғона Farg'ona
+Nukus|Uzbekistan|42.4600|59.6100|Нукус
+Qarshi|Uzbekistan|38.8606|65.7891|Карши Қарши
+Termez|Uzbekistan|37.2242|67.2783|Термез Термиз
+Astana|Kazakhstan|51.1694|71.4491|Астана
+Almaty|Kazakhstan|43.2389|76.8897|Алматы
+Shymkent|Kazakhstan|42.3417|69.5901|Шымкент
+Bishkek|Kyrgyzstan|42.8746|74.5698|Бишкек
+Osh|Kyrgyzstan|40.5283|72.7985|Ош
+Ashgabat|Turkmenistan|37.9601|58.3261|Ашхабад Ашгабат
+Baku|Azerbaijan|40.4093|49.8671|Баку Bakı
+Moscow|Russia|55.7558|37.6173|Москва
+Saint Petersburg|Russia|59.9343|30.3351|Санкт-Петербург Петербург
+Kazan|Russia|55.7963|49.1088|Казань Tatarstan
+Ufa|Russia|54.7388|55.9721|Уфа Bashkortostan
+Grozny|Russia|43.3178|45.6949|Грозный Chechnya
+Makhachkala|Russia|42.9849|47.5047|Махачкала Dagestan
+Nalchik|Russia|43.4853|43.6071|Нальчик
+Yekaterinburg|Russia|56.8389|60.6057|Екатеринбург
+Novosibirsk|Russia|55.0084|82.9357|Новосибирск
+Kabul|Afghanistan|34.5553|69.2075|Кабул كابل
+Herat|Afghanistan|34.3529|62.2040|Герат هرات
+Mazar-i-Sharif|Afghanistan|36.7090|67.1109|Мазари-Шариф مزار شریف
+Kandahar|Afghanistan|31.6289|65.7372|Кандагар قندهار
+Kunduz|Afghanistan|36.7280|68.8680|Кундуз قندوز
+Tehran|Iran|35.6892|51.3890|Тегеран تهران
+Mashhad|Iran|36.2605|59.6168|Мешхед مشهد
+Isfahan|Iran|32.6546|51.6680|Исфахан اصفهان
+Tabriz|Iran|38.0800|46.2919|Тебриз تبریز
+Shiraz|Iran|29.5918|52.5837|Шираз شیراز
+Islamabad|Pakistan|33.6844|73.0479|Исламабад اسلام آباد
+Karachi|Pakistan|24.8607|67.0011|Карачи کراچی
+Lahore|Pakistan|31.5204|74.3587|Лахор لاہور
+Peshawar|Pakistan|34.0151|71.5249|Пешавар پشاور
+Quetta|Pakistan|30.1798|66.9750|Кветта کوئٹہ
+Faisalabad|Pakistan|31.4504|73.1350|فیصل آباد
+New Delhi|India|28.6139|77.2090|Delhi Дели
+Mumbai|India|19.0760|72.8777|Bombay Мумбаи
+Hyderabad|India|17.3850|78.4867|Хайдарабад
+Kolkata|India|22.5726|88.3639|Calcutta
+Lucknow|India|26.8467|80.9462|
+Srinagar|India|34.0837|74.7973|Kashmir
+Bengaluru|India|12.9716|77.5946|Bangalore
+Chennai|India|13.0827|80.2707|Madras
+Kozhikode|India|11.2588|75.7804|Calicut Kerala
+Dhaka|Bangladesh|23.8103|90.4125|Дакка ঢাকা
+Chittagong|Bangladesh|22.3569|91.7832|Chattogram চট্টগ্রাম
+Sylhet|Bangladesh|24.8949|91.8687|সিলেট
+Colombo|Sri Lanka|6.9271|79.8612|
+Male|Maldives|4.1755|73.5093|Malé
+Kathmandu|Nepal|27.7172|85.3240|
+Beijing|China|39.9042|116.4074|北京 Пекин
+Urumqi|China|43.8256|87.6168|乌鲁木齐 Урумчи
+Kashgar|China|39.4704|75.9897|喀什 Кашгар
+Lanzhou|China|36.0611|103.8343|兰州
+Yinchuan|China|38.4872|106.2309|银川 Ningxia
+Xi'an|China|34.3416|108.9398|西安 Xian
+Shanghai|China|31.2304|121.4737|上海
+Guangzhou|China|23.1291|113.2644|广州 Canton
+Hong Kong|China|22.3193|114.1694|香港
+Jakarta|Indonesia|-6.2088|106.8456|Джакарта
+Surabaya|Indonesia|-7.2575|112.7521|
+Bandung|Indonesia|-6.9175|107.6191|
+Medan|Indonesia|3.5952|98.6722|
+Banda Aceh|Indonesia|5.5483|95.3238|Aceh
+Makassar|Indonesia|-5.1477|119.4327|
+Yogyakarta|Indonesia|-7.7956|110.3695|Jogja
+Palembang|Indonesia|-2.9761|104.7754|
+Kuala Lumpur|Malaysia|3.1390|101.6869|KL
+George Town|Malaysia|5.4141|100.3288|Penang Pulau Pinang
+Johor Bahru|Malaysia|1.4927|103.7414|JB
+Kota Bharu|Malaysia|6.1254|102.2381|Kelantan
+Kota Kinabalu|Malaysia|5.9804|116.0735|Sabah
+Singapore|Singapore|1.3521|103.8198|Singapura 新加坡
+Bandar Seri Begawan|Brunei|4.9031|114.9398|
+Bangkok|Thailand|13.7563|100.5018|
+Pattani|Thailand|6.8693|101.2505|
+Manila|Philippines|14.5995|120.9842|
+Cotabato|Philippines|7.2236|124.2464|Mindanao
+Yangon|Myanmar|16.8409|96.1735|Rangoon
+Phnom Penh|Cambodia|11.5564|104.9282|
+Hanoi|Vietnam|21.0278|105.8342|
+Tokyo|Japan|35.6762|139.6503|東京
+Seoul|South Korea|37.5665|126.9780|서울
+Madinah|Saudi Arabia|24.5247|39.5692|Medina المدينة المنورة Медина Мадина
+Jeddah|Saudi Arabia|21.4858|39.1925|جدة Джидда
+Riyadh|Saudi Arabia|24.7136|46.6753|الرياض Эр-Рияд
+Dammam|Saudi Arabia|26.4207|50.0888|الدمام
+Taif|Saudi Arabia|21.2703|40.4158|الطائف
+Abu Dhabi|UAE|24.4539|54.3773|أبوظبي
+Dubai|UAE|25.2048|55.2708|دبي Дубай
+Sharjah|UAE|25.3463|55.4209|الشارقة
+Doha|Qatar|25.2854|51.5310|الدوحة
+Manama|Bahrain|26.2285|50.5860|المنامة
+Kuwait City|Kuwait|29.3759|47.9774|الكويت
+Muscat|Oman|23.5880|58.3829|مسقط
+Sanaa|Yemen|15.3694|44.1910|صنعاء
+Aden|Yemen|12.7855|45.0187|عدن
+Baghdad|Iraq|33.3152|44.3661|بغداد Багдад
+Basra|Iraq|30.5085|47.7804|البصرة
+Erbil|Iraq|36.1911|44.0092|أربيل Hewlêr
+Mosul|Iraq|36.3489|43.1577|الموصل
+Damascus|Syria|33.5138|36.2765|دمشق Дамаск
+Aleppo|Syria|36.2021|37.1343|حلب
+Beirut|Lebanon|33.8938|35.5018|بيروت
+Amman|Jordan|31.9454|35.9284|عمان
+Al-Quds (Jerusalem)|Palestine|31.7780|35.2354|القدس Jerusalem Иерусалим
+Gaza|Palestine|31.5017|34.4668|غزة
+Ankara|Türkiye|39.9334|32.8597|Turkey Анкара
+Istanbul|Türkiye|41.0082|28.9784|Turkey Стамбул İstanbul
+Izmir|Türkiye|38.4237|27.1428|Turkey İzmir
+Konya|Türkiye|37.8746|32.4932|Turkey
+Bursa|Türkiye|40.1885|29.0610|Turkey
+Diyarbakir|Türkiye|37.9144|40.2306|Turkey Diyarbakır
+Cairo|Egypt|30.0444|31.2357|القاهرة Каир
+Alexandria|Egypt|31.2001|29.9187|الإسكندرية
+Khartoum|Sudan|15.5007|32.5599|الخرطوم
+Tripoli|Libya|32.8872|13.1913|طرابلس
+Benghazi|Libya|32.1167|20.0667|بنغازي
+Tunis|Tunisia|36.8065|10.1815|تونس
+Algiers|Algeria|36.7538|3.0588|الجزائر Alger
+Oran|Algeria|35.6971|-0.6308|وهران
+Rabat|Morocco|34.0209|-6.8416|الرباط Maroc
+Casablanca|Morocco|33.5731|-7.5898|الدار البيضاء
+Marrakesh|Morocco|31.6295|-7.9811|مراكش Marrakech
+Fez|Morocco|34.0181|-5.0078|فاس Fès
+Nouakchott|Mauritania|18.0735|-15.9582|نواكشوط
+Dakar|Senegal|14.7167|-17.4677|
+Bamako|Mali|12.6392|-8.0029|
+Niamey|Niger|13.5116|2.1254|
+N'Djamena|Chad|12.1348|15.0557|Ndjamena
+Abuja|Nigeria|9.0765|7.3986|
+Lagos|Nigeria|6.5244|3.3792|
+Kano|Nigeria|12.0022|8.5920|
+Accra|Ghana|5.6037|-0.1870|
+Conakry|Guinea|9.6412|-13.5784|
+Freetown|Sierra Leone|8.4657|-13.2317|
+Ouagadougou|Burkina Faso|12.3714|-1.5197|
+Banjul|Gambia|13.4549|-16.5790|
+Abidjan|Côte d'Ivoire|5.3600|-4.0083|Ivory Coast
+Yaounde|Cameroon|3.8480|11.5021|Yaoundé
+Mogadishu|Somalia|2.0469|45.3182|مقديشو Muqdisho
+Hargeisa|Somalia|9.5600|44.0650|Somaliland
+Djibouti|Djibouti|11.5721|43.1456|جيبوتي
+Addis Ababa|Ethiopia|9.0300|38.7400|
+Asmara|Eritrea|15.3229|38.9251|
+Nairobi|Kenya|-1.2921|36.8219|
+Mombasa|Kenya|-4.0435|39.6682|
+Dar es Salaam|Tanzania|-6.7924|39.2083|
+Zanzibar|Tanzania|-6.1659|39.2026|
+Kampala|Uganda|0.3476|32.5825|
+Kigali|Rwanda|-1.9441|30.0619|
+Kinshasa|DR Congo|-4.4419|15.2663|
+Moroni|Comoros|-11.7172|43.2473|
+Antananarivo|Madagascar|-18.8792|47.5079|
+Maputo|Mozambique|-25.9692|32.5732|
+Johannesburg|South Africa|-26.2041|28.0473|
+Cape Town|South Africa|-33.9249|18.4241|
+Durban|South Africa|-29.8587|31.0218|
+London|United Kingdom|51.5074|-0.1278|UK Лондон
+Birmingham|United Kingdom|52.4862|-1.8904|UK
+Manchester|United Kingdom|53.4808|-2.2426|UK
+Dublin|Ireland|53.3498|-6.2603|
+Paris|France|48.8566|2.3522|Париж
+Marseille|France|43.2965|5.3698|
+Lyon|France|45.7640|4.8357|
+Brussels|Belgium|50.8503|4.3517|Bruxelles Brussel
+Amsterdam|Netherlands|52.3676|4.9041|
+Rotterdam|Netherlands|51.9244|4.4777|
+Berlin|Germany|52.5200|13.4050|Deutschland Берлин
+Hamburg|Germany|53.5511|9.9937|Deutschland
+Cologne|Germany|50.9375|6.9603|Köln Deutschland
+Frankfurt|Germany|50.1109|8.6821|Deutschland
+Munich|Germany|48.1351|11.5820|München Deutschland
+Vienna|Austria|48.2082|16.3738|Wien
+Zurich|Switzerland|47.3769|8.5417|Zürich
+Copenhagen|Denmark|55.6761|12.5683|København
+Oslo|Norway|59.9139|10.7522|
+Stockholm|Sweden|59.3293|18.0686|
+Helsinki|Finland|60.1699|24.9384|
+Madrid|Spain|40.4168|-3.7038|
+Barcelona|Spain|41.3874|2.1686|
+Lisbon|Portugal|38.7223|-9.1393|Lisboa
+Rome|Italy|41.9028|12.4964|Roma
+Milan|Italy|45.4642|9.1900|Milano
+Sarajevo|Bosnia and Herzegovina|43.8563|18.4131|Сараево
+Tirana|Albania|41.3275|19.8187|
+Pristina|Kosovo|42.6629|21.1655|Prishtina
+Skopje|North Macedonia|41.9981|21.4254|
+Sofia|Bulgaria|42.6977|23.3219|
+Athens|Greece|37.9838|23.7275|
+Bucharest|Romania|44.4268|26.1025|
+Warsaw|Poland|52.2297|21.0122|
+Kyiv|Ukraine|50.4501|30.5234|Киев Київ
+Simferopol|Crimea|44.9521|34.1024|Симферополь
+Minsk|Belarus|53.9006|27.5590|Минск
+Tbilisi|Georgia|41.7151|44.8271|Тбилиси
+Yerevan|Armenia|40.1792|44.4991|Ереван
+New York|USA|40.7128|-74.0060|
+Washington|USA|38.9072|-77.0369|
+Chicago|USA|41.8781|-87.6298|
+Dearborn|USA|42.3223|-83.1763|Detroit
+Houston|USA|29.7604|-95.3698|
+Los Angeles|USA|34.0522|-118.2437|
+San Francisco|USA|37.7749|-122.4194|
+Toronto|Canada|43.6532|-79.3832|
+Montreal|Canada|45.5017|-73.5673|Montréal
+Ottawa|Canada|45.4215|-75.6972|
+Vancouver|Canada|49.2827|-123.1207|
+Mexico City|Mexico|19.4326|-99.1332|
+Sao Paulo|Brazil|-23.5505|-46.6333|São Paulo
+Rio de Janeiro|Brazil|-22.9068|-43.1729|
+Buenos Aires|Argentina|-34.6037|-58.3816|
+Bogota|Colombia|4.7110|-74.0721|Bogotá
+Lima|Peru|-12.0464|-77.0428|
+Santiago|Chile|-33.4489|-70.6693|
+Caracas|Venezuela|10.4806|-66.9036|
+Paramaribo|Suriname|5.8520|-55.2038|
+Georgetown|Guyana|6.8013|-58.1551|
+Port of Spain|Trinidad and Tobago|10.6549|-61.5019|
+Sydney|Australia|-33.8688|151.2093|
+Melbourne|Australia|-37.8136|144.9631|
+Brisbane|Australia|-27.4698|153.0251|
+Perth|Australia|-31.9505|115.8605|
+Auckland|New Zealand|-36.8485|174.7633|`;
+const CITIES = CITY_DATA.split('\n').map(l => { const p = l.split('|'); return { n: p[0], c: p[1], lat: +p[2], lng: +p[3], alt: p[4] || '' }; });
+function fold(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е'); }
+CITIES.forEach(c => { c.key = fold(c.n + ' ' + c.c + ' ' + c.alt); });
+
+function renderCities(){
+  const box = document.getElementById('cityList');
+  const q = fold(document.getElementById('citySearch').value.trim());
+  if (!q) { box.innerHTML = ''; return; }
+  const hits = CITIES.filter(c => c.key.includes(q)).sort((a, b) => (fold(a.n).startsWith(q) ? 0 : 1) - (fold(b.n).startsWith(q) ? 0 : 1)).slice(0, 8);
+  if (!hits.length) { box.innerHTML = '<div class="city-empty">' + escapeHtml(t('city_none')) + '</div>'; return; }
+  box.innerHTML = hits.map(c => '<button type="button" class="city-item" role="option" data-i="' + CITIES.indexOf(c) + '"><span>' + escapeHtml(c.n) + ', ' + escapeHtml(c.c) + '</span><small>' + Math.round(calcBearing(c.lat, c.lng, KAABA_LAT, KAABA_LNG)) + '°</small></button>').join('');
+  box.querySelectorAll('.city-item').forEach(b => b.addEventListener('click', () => {
+    const c = CITIES[+b.getAttribute('data-i')];
+    requestCompass();
+    showResult({ lat: c.lat, lng: c.lng, src: 'city', name: c.n + ', ' + c.c, ts: Date.now() });
+  }));
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+
+/* ── Coordinates: "38.56", "-68.78", "38°33′36″ N", "38 33 36", "38,56" ── */
+function parseCoord(str, hemi, max){
+  let s = String(str || '').trim();
+  if (!s) return null;
+  s = s.replace(/(\d),(\d)/g, '$1.$2');
+  const letter = (s.match(/[NSEWСЮВЗ]/i) || [])[0];
+  const minus = /^[\s]*[-−–]/.test(s);
+  const nums = s.match(/\d+(?:\.\d+)?/g);
+  if (!nums || nums.length > 3) return null;
+  const deg = +nums[0], min = nums[1] !== undefined ? +nums[1] : 0, sec = nums[2] !== undefined ? +nums[2] : 0;
+  if (nums.length > 1 && !Number.isInteger(deg)) return null;
+  if (min >= 60 || sec >= 60) return null;
+  const v = deg + min / 60 + sec / 3600;
+  if (!(v <= max)) return null;
+  let neg;
+  if (letter) neg = /[SWЮЗ]/i.test(letter);
+  else if (minus) neg = true;
+  else neg = hemi === 'S' || hemi === 'W';
+  return neg ? -v : v;
+}
+function useManualLocation(){
+  const err = document.getElementById('coordErr');
+  const lat = parseCoord(document.getElementById('manualLat').value, document.getElementById('latHemi').value, 90);
+  const lng = parseCoord(document.getElementById('manualLng').value, document.getElementById('lngHemi').value, 180);
+  if (lat === null || lng === null) { err.textContent = t('coord_error'); return; }
+  err.textContent = '';
+  requestCompass();
+  showResult({ lat, lng, src: 'manual', ts: Date.now() });
+}
+
 const LOC_KEY = 'amn_qibla_loc';
 function saveLoc(v){ try { localStorage.setItem(LOC_KEY, JSON.stringify(v)); } catch(e){} }
-function loadLoc(){ try { return JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); } catch(e){ return null; } }
+function loadLoc(){ try { const v = JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); return v && Number.isFinite(v.lat) && Number.isFinite(v.lng) ? v : null; } catch(e){ return null; } }
+
+function placeName(loc){
+  if (!loc) return '';
+  if (loc.src === 'city' && loc.name) return loc.name;
+  const c = Math.abs(loc.lat).toFixed(4) + '° ' + (loc.lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(loc.lng).toFixed(4) + '° ' + (loc.lng >= 0 ? 'E' : 'W');
+  return (loc.src === 'gps' ? t('place_gps') : t('place_coords')) + ' (' + c + ')';
+}
+function fmtDT(ms, opts){
+  try { return new Intl.DateTimeFormat(locale(), opts).format(new Date(ms)); }
+  catch(e){ try { return new Intl.DateTimeFormat('en', opts).format(new Date(ms)); } catch(e2){ return new Date(ms).toISOString(); } }
+}
+function lastKnownText(loc){
+  return fill(t('last_known'), { p: placeName(loc), d: loc.ts ? fmtDT(loc.ts, { dateStyle: 'medium', timeStyle: 'short' }) : '—' });
+}
+function renderLastKnown(){
+  const loc = loadLoc(), box = document.getElementById('lastKnownBox');
+  if (!loc) { box.style.display = 'none'; return; }
+  box.style.display = '';
+  document.getElementById('lastKnownTxt').textContent = lastKnownText(loc);
+}
+function useLastKnown(){ const loc = loadLoc(); if (loc) { requestCompass(); showResult(loc, true); } }
 
 // iOS only lets a page read the compass after a tap, and the request has to
-// happen inside that tap — so the one "Find my Qibla" button asks for both.
-let compassStarted = false;
+// happen inside that tap — so every location button asks for it too.
+let compassStarted = false, compassSilent = false, silentTimer = null;
 function requestCompass(){
   if (compassStarted) return;
   if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -471,64 +858,64 @@ function startCompass(){
   document.getElementById('enableCompassBtn').style.display = 'none';
 }
 
+let gpsBusy = false;
 function findQibla(){
   requestCompass();
   const statusEl = document.getElementById('startStatus');
   statusEl.className = 'status-msg';
-  statusEl.textContent = t('locating_msg');
-  if (!navigator.geolocation) {
-    statusEl.className = 'status-msg error';
-    statusEl.textContent = t('loc_error');
-    return;
-  }
+  if (!navigator.geolocation) { statusEl.className = 'status-msg error'; statusEl.textContent = t('gps_unavail'); return; }
+  if (gpsBusy) return;
+  gpsBusy = true;
+  statusEl.textContent = t('gps_searching');
   navigator.geolocation.getCurrentPosition(
-    pos => showResult(pos.coords.latitude, pos.coords.longitude),
-    () => {
+    pos => { gpsBusy = false; statusEl.textContent = ''; showResult({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy, src: 'gps', ts: Date.now() }); },
+    err => {
+      gpsBusy = false;
       statusEl.className = 'status-msg error';
-      statusEl.textContent = t('loc_error');
+      statusEl.textContent = t(err && err.code === 1 ? 'gps_denied' : err && err.code === 3 ? 'gps_timeout' : 'gps_unavail');
+      renderLastKnown();
     },
-    { enableHighAccuracy: true, timeout: 10000 }
+    { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
   );
 }
 
-function useManualLocation(){
-  const lat = Number(document.getElementById('manualLat').value);
-  const lng = Number(document.getElementById('manualLng').value);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
-  requestCompass();
-  showResult(lat, lng);
-}
-
-function toggleManualForm(){
-  document.getElementById('manualForm').classList.toggle('visible');
-}
 function relocate(){
   document.getElementById('resultState').style.display = 'none';
   document.getElementById('startState').style.display = '';
+  renderLastKnown();
 }
 
-let distanceKm = null;
-function showResult(lat, lng){
-  qiblaBearing = calcBearing(lat, lng, KAABA_LAT, KAABA_LNG);
-  distanceKm = calcDistanceKm(lat, lng, KAABA_LAT, KAABA_LNG);
-  saveLoc({ lat, lng });
+function showResult(loc, fromSaved){
+  curLoc = loc;
+  qiblaBearing = calcBearing(loc.lat, loc.lng, KAABA_LAT, KAABA_LNG);
+  distanceKm = calcDistanceKm(loc.lat, loc.lng, KAABA_LAT, KAABA_LNG);
+  if (!fromSaved) saveLoc(loc);
   document.getElementById('startState').style.display = 'none';
   document.getElementById('resultState').style.display = 'block';
   document.getElementById('startStatus').textContent = '';
-  renderDial();
-  renderReadout();
-  updateDial();
+  renderAll();
+  // laptops, denied permissions and some phones never send a heading: after a
+  // few seconds without one, point to the sun / shadow methods instead.
+  clearTimeout(silentTimer);
+  silentTimer = setTimeout(() => { if (deviceHeading === null) { compassSilent = true; updateDial(); } }, 3500);
   if (!compassStarted) {
     const iosNeedsTap = typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
     if (iosNeedsTap) document.getElementById('enableCompassBtn').style.display = '';
-    else if (typeof DeviceOrientationEvent === 'undefined') document.getElementById('compassNote').textContent = t('no_compass_msg');
+    else if (typeof DeviceOrientationEvent === 'undefined') { compassSilent = true; updateDial(); }
   }
 }
+function renderAll(){
+  if (qiblaBearing === null) return;
+  renderDial(); renderReadout(); updateDial(); updateSun(); updateRasd();
+}
+function onLangChange(){ renderLastKnown(); renderCities(); if (qiblaBearing !== null) renderAll(); }
 
 function renderReadout(){
   if (qiblaBearing === null) return;
   document.getElementById('bearingValue').textContent = Math.round(qiblaBearing) + '°';
-  document.getElementById('distanceValue').textContent = t('km_to_kaaba').replace('{d}', Math.round(distanceKm).toLocaleString(currentLang === 'tj' ? 'ru' : currentLang));
+  document.getElementById('distanceValue').textContent = fill(t('km_to_kaaba'), { d: fmtNum(Math.round(distanceKm)) });
+  document.getElementById('accValue').textContent = curLoc && curLoc.src === 'gps' && Number.isFinite(curLoc.acc) ? fill(t('acc_m'), { d: fmtNum(Math.round(curLoc.acc)) }) : '';
+  document.getElementById('placeLine').textContent = curLoc ? lastKnownText(curLoc) : '';
 }
 
 // The dial is drawn once, North up; it then turns with the phone so the
@@ -544,7 +931,7 @@ function renderDial(){
   }
   [['dir_n', 0], ['dir_e', 90], ['dir_s', 180], ['dir_w', 270]].forEach(([k, d]) => {
     const a = (d - 90) * Math.PI / 180, x = (122 * Math.cos(a)).toFixed(1), y = (122 * Math.sin(a)).toFixed(1);
-    h += '<text' + (d === 0 ? ' class="card-n"' : '') + ' x="' + x + '" y="' + y + '" transform="rotate(' + d + ' ' + x + ' ' + y + ')">' + t(k) + '</text>';
+    h += '<text' + (d === 0 ? ' class="card-n"' : '') + ' x="' + x + '" y="' + y + '" transform="rotate(' + d + ' ' + x + ' ' + y + ')">' + escapeHtml(t(k)) + '</text>';
   });
   if (qiblaBearing !== null) {
     const a = (qiblaBearing - 90) * Math.PI / 180;
@@ -565,33 +952,102 @@ function updateDial(){
   document.getElementById('qDial').style.transform = 'rotate(' + dialAngle.toFixed(1) + 'deg)';
   const st = document.getElementById('qStatus'), box = document.getElementById('qCompass');
   if (deviceHeading === null) {
-    st.textContent = t('compass_active_msg');
+    st.textContent = t(compassSilent ? 'no_compass_sun' : 'compass_active_msg');
+    st.style.fontSize = compassSilent ? '13.5px' : '';
     st.classList.remove('ok'); box.classList.remove('ok');
     return;
   }
-  const off = ((qiblaBearing - heading) % 360 + 540) % 360 - 180;   // + means turn right
+  st.style.fontSize = '';
+  const off = norm180(qiblaBearing - heading);   // + means turn right
   const aligned = Math.abs(off) <= 4;
   box.classList.toggle('ok', aligned);
   st.classList.toggle('ok', aligned);
-  st.textContent = aligned ? t('facing') : t(off > 0 ? 'turn_right' : 'turn_left').replace('{d}', Math.round(Math.abs(off)));
+  st.textContent = aligned ? t('facing') : fill(t(off > 0 ? 'turn_right' : 'turn_left'), { d: Math.round(Math.abs(off)) });
   if (aligned && !wasAligned && navigator.vibrate) { try { navigator.vibrate([30, 40, 30]); } catch(e){} }
   wasAligned = aligned;
 }
 function updateArrowRotation(){ updateDial(); }
-
 function enableCompass(){ requestCompass(); }
 
 function handleOrientation(e){
   let heading = null;
   if (typeof e.webkitCompassHeading === 'number') {
-    heading = e.webkitCompassHeading; // iOS Safari: already a true compass heading
+    heading = e.webkitCompassHeading; // iOS Safari: compass heading
   } else if (e.absolute && e.alpha !== null) {
     heading = 360 - e.alpha; // Android absolute orientation
   }
   if (heading === null) return;
   deviceHeading = heading;
+  compassSilent = false;
   updateDial();
 }
+
+/* ── Sun & shadow methods ── */
+function pt(r, deg){ const a = (deg - 90) * Math.PI / 180; return [(r * Math.cos(a)).toFixed(1), (r * Math.sin(a)).toFixed(1)]; }
+function updateSun(){
+  if (!curLoc || qiblaBearing === null) return;
+  const now = Date.now(), sp = sunPosition(now, curLoc.lat, curLoc.lng);
+  const up = sp.el > 0;
+  const sunTurn = norm180(qiblaBearing - sp.az), shTurn = norm180(qiblaBearing - (sp.az + 180));
+  const azR = Math.round(sp.az), shR = Math.round(norm360(sp.az + 180));
+  const main = document.getElementById('sunMain'), shadowMain = document.getElementById('shadowMain');
+  document.getElementById('sunNow').textContent = fill(t('sun_now'), { a: azR, e: sp.el.toFixed(0) });
+  const svg = document.getElementById('sunSvg');
+  if (!up) {
+    const sr = nextSunrise(now, curLoc.lat, curLoc.lng);
+    main.textContent = sr ? fill(t('sun_below'), { t: fmtDT(sr, { hour: '2-digit', minute: '2-digit' }) }) : t('sun_below_none');
+    main.style.fontSize = '14px';
+    shadowMain.textContent = '';
+    document.getElementById('shadowHow').textContent = fill(t('shadow_how'), { a: shR });
+    document.getElementById('sunEyes').style.display = 'none';
+  } else {
+    main.style.fontSize = '';
+    main.textContent = Math.abs(sunTurn) < 2 ? t('sun_ahead') : fill(t(sunTurn > 0 ? 'sun_right' : 'sun_left'), { d: Math.round(Math.abs(sunTurn)) });
+    document.getElementById('shadowHow').textContent = fill(t('shadow_how'), { a: shR });
+    shadowMain.textContent = Math.abs(shTurn) < 2 ? t('shadow_ahead') : fill(t(shTurn > 0 ? 'shadow_right' : 'shadow_left'), { d: Math.round(Math.abs(shTurn)) });
+    document.getElementById('sunEyes').style.display = '';
+  }
+  // Diagram: you stand in the centre facing the sun (top); the shadow falls behind you.
+  const [kx, ky] = pt(78, sunTurn), [ax0, ay0] = pt(56, 0), [ax1, ay1] = pt(56, sunTurn);
+  let h = '<circle class="ring" r="96"/>';
+  h += '<g opacity="' + (up ? 1 : 0.35) + '">';
+  if (Math.abs(sunTurn) >= 2) h += '<path class="arc" d="M' + ax0 + ' ' + ay0 + ' A56 56 0 0 ' + (sunTurn > 0 ? 1 : 0) + ' ' + ax1 + ' ' + ay1 + '"/>';
+  h += '<line class="shadow" x1="0" y1="6" x2="0" y2="70"/>';
+  h += '<g transform="translate(0 -78)"><circle r="11" fill="#E8C87A"/>';
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; h += '<line x1="' + (15 * Math.cos(a)).toFixed(1) + '" y1="' + (15 * Math.sin(a)).toFixed(1) + '" x2="' + (20 * Math.cos(a)).toFixed(1) + '" y2="' + (20 * Math.sin(a)).toFixed(1) + '" stroke="#E8C87A" stroke-width="2" stroke-linecap="round"/>'; }
+  h += '</g></g>';
+  h += '<g transform="translate(' + kx + ' ' + ky + ') scale(.8)">' + KAABA_SVG + '</g>';
+  h += '<circle r="5" fill="var(--gold)"/>';
+  h += '<text class="lbl" x="0" y="-108">' + escapeHtml(t('lbl_sun')) + '</text>';
+  h += '<text class="lbl" x="0" y="86">' + escapeHtml(t('lbl_shadow')) + '</text>';
+  // label just under the Kaaba icon (or above it when the icon is low), kept inside the circle
+  let qx = Math.max(-92, Math.min(92, +kx)), qy = +ky + (+ky > 40 ? -20 : 20);
+  if (Math.abs(sunTurn) < 25) qy = +ky + 26;   // stay clear of the Sun label
+  h += '<text class="lbl" x="' + qx.toFixed(1) + '" y="' + qy.toFixed(1) + '" style="fill:var(--gold)">' + escapeHtml(t('lbl_qibla')) + '</text>';
+  svg.innerHTML = h;
+}
+
+/* ── Sun over the Kaaba (an astronomical event, twice a year) ── */
+function updateRasd(){
+  const now = Date.now(), ev = nextKaabaTransits(now);
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+  ['rasd1', 'rasd2'].forEach((id, i) => {
+    const el = document.getElementById(id), ms = ev[i];
+    if (!ms) { el.innerHTML = ''; return; }
+    const date = fmtDT(ms, { day: 'numeric', month: 'long', year: 'numeric' });
+    const local = fmtDT(ms, { hour: '2-digit', minute: '2-digit' });
+    const mk = fmtDT(ms, { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Riyadh' });
+    let line = escapeHtml(fill(t(i === 0 ? 'rasd_next' : 'rasd_after'), { d: date })) + ' — ' + escapeHtml(fill(t('rasd_local'), { t: local, z: tz })) + ' · ' + escapeHtml(fill(t('rasd_makkah'), { t: mk }));
+    if (curLoc) {
+      const el2 = sunPosition(ms, curLoc.lat, curLoc.lng).el;
+      line += '<small>' + escapeHtml(t(el2 > 2 ? 'rasd_day' : 'rasd_night')) + '</small>';
+    }
+    el.innerHTML = line;
+  });
+}
+setInterval(() => { if (document.visibilityState !== 'hidden') { updateSun(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { updateSun(); updateRasd(); } });
 
 
 /* ── INIT ── */
@@ -607,7 +1063,8 @@ function handleOrientation(e){
   document.getElementById('langName').textContent = nameMap[l] || 'English';
   setLang(l);
   const loc = loadLoc();
-  if (loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lng)) showResult(loc.lat, loc.lng);
+  renderLastKnown();
+  if (loc) showResult(loc, true);
 })();
 </script>
 <script>
