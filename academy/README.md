@@ -88,3 +88,10 @@ language there once its `content/<lang>/` files are committed.
 Progress keys are unchanged (`amn_academy_done`, `amn_academy_passed`,
 `amn_academy_aud`); `amn_academy_last` remembers the last lesson for the
 "Continue learning" button.
+
+**Media (Dec 2026):** course covers `img/academy/c-*.webp`, one analogy picture
+per lesson `img/academy/<lessonId>-720|1200.webp` with a one-line "Like…"
+caption (`CAP` in `index.html`, 10 languages), and short silent loops
+`media/academy/<id>.mp4` for the lessons in `VIDEO_LESSONS`. Videos play only
+while visible and never under reduced motion, Save-Data or 2G/3G (the still is
+shown instead). `sw.js` deliberately bypasses `/media/`.

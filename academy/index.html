@@ -445,6 +445,22 @@ details.srcbox .in{padding:0 16px 16px}
 .examcard{border-radius:22px}
 .certcard{border-radius:24px}
 
+
+/* media pack (Dec 2026): course covers + one analogy picture per lesson */
+.ccard .ccov{display:block;grid-column:1/-1;margin:-18px -16px 2px;aspect-ratio:16/7;overflow:hidden;border-radius:21px 21px 0 0;background:var(--bg3)}
+.ccov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ccard:hover .ccov img{transform:scale(1.04)}
+.ccard.soon .ccov img{filter:saturate(.55) brightness(.9)}
+.ccover{margin:4px 0 16px;aspect-ratio:16/7;border-radius:22px;overflow:hidden;background:var(--bg3);box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.ccover img{width:100%;height:100%;object-fit:cover;display:block}
+.lfig{margin:6px 0 14px}
+.lmedia{aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:var(--bg3);box-shadow:0 14px 34px rgba(0,0,0,.18);isolation:isolate}
+.lmedia img,.lmedia video{width:100%;height:100%;object-fit:cover;display:block}
+.motion .kb,.motion .ccover img{animation:kb 18s ease-in-out infinite alternate;transform-origin:60% 45%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.lfig figcaption{margin-top:9px;font-size:13.5px;line-height:1.5;color:var(--text3);font-style:italic;padding-inline-start:12px;border-inline-start:2.5px solid var(--gold)}
+[lang="ar"] .lfig figcaption{font-style:normal}
+@media (prefers-reduced-motion:reduce){.kb,.ccover img,.ccov img{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){
   .view.on,.scene-sky,.pop,.node.next .ndot::before,.skel{animation:none!important}
   .ccard,.nbtn,.cta,.bigbtn,.nmore,.nmore-in,.ring .val,.cprog .bar i,.track i{transition:none!important}
@@ -525,6 +541,7 @@ details.srcbox .in{padding:0 16px 16px}
 <section class="view" id="vCourse">
   <div class="wrap" style="max-width:720px">
     <button class="backlink" id="cBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span id="tAllCourses">Все курсы</span></button>
+    <div class="ccover" id="cCover"></div>
     <div class="chero"><span class="medal lg" id="cMedal" aria-hidden="true"></span><div><h1 id="cTitle"></h1><p id="cDesc"></p></div></div>
     <div class="cprog rise" id="cProg"><div class="bar"><i></i></div><span id="cProgTxt"></span></div>
     <p class="pathhint" id="tPathHint"></p>
@@ -536,6 +553,7 @@ details.srcbox .in{padding:0 16px 16px}
 <section class="view" id="vLesson">
   <div class="lwrap">
     <button class="backlink" id="lBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span id="lBackTxt"></span></button>
+    <figure class="lfig" id="lFig" hidden></figure>
     <div class="lstep"><span class="sdots" id="sdots" aria-hidden="true"></span><span id="lStep"></span></div>
     <h1 id="lTitle"></h1>
     <div class="audbar" id="audLesson"></div>
@@ -841,6 +859,73 @@ const I_PREV = '<path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stro
 const I_HOUR = '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 
 const ARW = () => store.lang === 'ar' ? '←' : '→';
+
+// ── lesson pictures (Dec 2026 media pack): one real-life analogy per lesson ──
+// Captions only describe the picture's analogy; they add no ruling beyond the lesson.
+// Order: en ru ar tj id tr zh ms fr de
+const CAP_LANGS = ['en','ru','ar','tj','id','tr','zh','ms','fr','de'];
+const CAP = {
+  'what-is-zakat':['Like a village well whose water reaches every home.','Как деревенский колодец, вода из которого доходит до каждого дома.','كبئر القرية التي يصل ماؤها إلى كل بيت.','Мисли чоҳи деҳа, ки обаш ба ҳар хона мерасад.','Seperti sumur desa yang airnya mengalir ke setiap rumah.','Suyu her eve ulaşan bir köy kuyusu gibi.','就像村里的一口井，井水流进每一户人家。','Seperti perigi kampung yang airnya sampai ke setiap rumah.','Comme le puits d\'un village dont l\'eau arrive dans chaque maison.','Wie ein Dorfbrunnen, dessen Wasser jedes Haus erreicht.'],
+  'nisab':['Like a scale: Zakat begins only once your savings pass a set line.','Как весы: закят начинается, только когда сбережения переходят определённую черту.','كالميزان: لا تبدأ الزكاة إلا حين تتجاوز مدّخراتك حدّاً معيّناً.','Мисли тарозу: закот танҳо вақте сар мешавад, ки пасандоз аз хатти муайян гузарад.','Seperti timbangan: zakat baru dimulai ketika tabungan melewati batas tertentu.','Bir terazi gibi: zekât, birikim belirli bir çizgiyi geçince başlar.','就像一杆秤：积蓄越过一条界线，才开始缴纳天课。','Seperti neraca: zakat hanya bermula apabila simpanan melepasi satu had.','Comme une balance : la zakat ne commence que lorsque l\'épargne dépasse un certain seuil.','Wie eine Waage: Zakat beginnt erst, wenn die Ersparnisse eine bestimmte Grenze überschreiten.'],
+  'what-counts':['Like counting gold, savings and shop goods — while the home and the car are set aside.','Как будто считаем золото, сбережения и товар в лавке, а дом и машину откладываем в сторону.','كأننا نعدّ الذهب والمدّخرات وبضاعة المتجر، ونضع البيت والسيارة جانباً.','Мисли он ки тилло, пасандоз ва моли дуконро мешуморем, хона ва мошинро як сӯ мегузорем.','Seperti menghitung emas, tabungan, dan barang dagangan — sementara rumah dan mobil disisihkan.','Altını, birikimi ve dükkândaki malları saymak gibi — ev ve araba ise kenara konur.','就像清点黄金、存款和店里的货物，而把住房和汽车放在一边。','Seperti mengira emas, simpanan dan barang kedai — manakala rumah dan kereta diketepikan.','Comme compter l\'or, l\'épargne et les marchandises de la boutique — en laissant de côté la maison et la voiture.','Wie das Zählen von Gold, Ersparnissen und Ladenwaren — Haus und Auto bleiben außen vor.'],
+  'eight-categories':['Like eight doors, each one receiving its share of help.','Как восемь дверей, и за каждую приходит своя доля помощи.','كثمانية أبواب، يصل إلى كلٍّ منها نصيبه من العون.','Мисли ҳашт дар, ки ба ҳар кадом ҳиссаи кӯмакаш мерасад.','Seperti delapan pintu, masing-masing menerima bagian bantuannya.','Her biri kendi yardım payını alan sekiz kapı gibi.','就像八扇门，每一扇都收到属于它的那份帮助。','Seperti lapan pintu, setiap satu menerima bahagian bantuannya.','Comme huit portes, chacune recevant sa part d\'aide.','Wie acht Türen, an denen jede ihren Anteil an Hilfe erhält.'],
+  'what-is-riba':['Like two seedlings side by side: one thrives, the other withers.','Как два ростка рядом: один крепнет, другой увядает.','كشتلتين متجاورتين: واحدة تزدهر والأخرى تذبل.','Мисли ду ниҳоли паҳлуи ҳам: яке мешукуфад, дигаре пажмурда мешавад.','Seperti dua bibit berdampingan: satu tumbuh subur, yang lain layu.','Yan yana iki fidan gibi: biri gelişir, öteki solar.','就像并排的两株幼苗：一株茁壮，一株枯萎。','Seperti dua anak pokok bersebelahan: satu subur, satu lagi layu.','Comme deux jeunes pousses côte à côte : l\'une s\'épanouit, l\'autre se fane.','Wie zwei Setzlinge nebeneinander: einer gedeiht, der andere welkt.'],
+  'two-kinds':['Like swapping dates for dates with an extra handful on one side.','Как обмен фиников на финики, когда с одной стороны добавляют лишнюю горсть.','كمبادلة تمر بتمر مع حفنة زائدة من جهة واحدة.','Мисли иваз кардани хурмо ба хурмо, вақте ки як тараф як мушт зиёдатӣ медиҳад.','Seperti menukar kurma dengan kurma, dengan tambahan segenggam di satu pihak.','Hurmayı hurmayla, bir tarafa fazladan bir avuç ekleyerek takas etmek gibi.','就像椰枣换椰枣，一方却多给了一把。','Seperti menukar kurma dengan kurma, dengan segenggam tambahan di satu pihak.','Comme échanger des dattes contre des dattes, avec une poignée en plus d\'un côté.','Wie Datteln gegen Datteln zu tauschen, mit einer Handvoll extra auf einer Seite.'],
+  'riba-today':['Like a snowball: the debt grows bigger the longer it rolls.','Как снежный ком: долг растёт, чем дольше катится.','ككرة الثلج: يكبر الدَّين كلما طال تدحرجه.','Мисли тӯби барфӣ: қарз ҳар қадар дарозтар ғелад, ҳамон қадар калон мешавад.','Seperti bola salju: utang makin besar semakin lama bergulir.','Bir kartopu gibi: borç yuvarlandıkça büyür.','就像滚雪球：债务滚得越久，就越大。','Seperti bola salji: hutang makin besar semakin lama ia bergolek.','Comme une boule de neige : la dette grossit à mesure qu\'elle roule.','Wie ein Schneeball: Die Schuld wird größer, je länger sie rollt.'],
+  'way-out':['Like a fork in the road: fog and thorns on one side, an open sunny valley on the other.','Как развилка: с одной стороны туман и колючки, с другой — светлая открытая долина.','كمفترق طرق: ضباب وأشواك من جهة، ووادٍ مشمس مفتوح من الجهة الأخرى.','Мисли дурроҳа: аз як тараф туман ва хор, аз тарафи дигар водии кушоду офтобӣ.','Seperti persimpangan jalan: kabut dan duri di satu sisi, lembah cerah yang terbuka di sisi lain.','Bir yol ayrımı gibi: bir yanda sis ve dikenler, öbür yanda güneşli, açık bir vadi.','就像一个岔路口：一边是迷雾和荆棘，另一边是阳光明媚的开阔山谷。','Seperti simpang jalan: kabus dan duri di satu sisi, lembah cerah yang terbuka di sisi lain.','Comme une bifurcation : brouillard et épines d\'un côté, une vallée ouverte et ensoleillée de l\'autre.','Wie eine Weggabelung: auf der einen Seite Nebel und Dornen, auf der anderen ein offenes, sonniges Tal.'],
+  'halal-basics':['Like two streams, one clear and one muddy: what feeds you should come from the clear one.','Как два ручья, чистый и мутный: то, чем вы кормитесь, должно течь из чистого.','كجدولين، صافٍ وعكِر: ينبغي أن يأتي رزقك من الصافي.','Мисли ду ҷӯй, яке соф ва дигаре лойолуд: рӯзии шумо бояд аз ҷӯи соф бошад.','Seperti dua aliran, satu jernih dan satu keruh: rezeki Anda semestinya dari yang jernih.','Biri berrak biri bulanık iki dere gibi: rızkınız berrak olandan gelmeli.','就像一清一浊两条小溪：养活你的，应当来自清澈的那一条。','Seperti dua anak sungai, satu jernih dan satu keruh: rezeki anda sepatutnya dari yang jernih.','Comme deux ruisseaux, l\'un clair et l\'autre boueux : ce qui vous nourrit devrait venir du clair.','Wie zwei Bäche, ein klarer und ein trüber: Was Sie ernährt, sollte aus dem klaren kommen.'],
+  'screening':['Like sifting grain: keep the good grain, remove the stones.','Как просеивание зерна: доброе зерно оставить, камни убрать.','كغربلة الحبوب: يُبقى الحبّ الجيد وتُزال الحصى.','Мисли ғалбер кардани ғалла: донаи хубро нигоҳ доред, сангро бароред.','Seperti mengayak gandum: simpan biji yang baik, buang kerikilnya.','Tahılı elemek gibi: iyi taneyi tut, taşları ayıkla.','就像筛谷子：留下好谷粒，挑出石子。','Seperti menapis bijirin: simpan yang baik, buang batunya.','Comme tamiser du grain : garder le bon grain, retirer les cailloux.','Wie Getreide sieben: das gute Korn behalten, die Steine entfernen.'],
+  'savings-takaful':['Like a shared village basket: everyone puts something in, and it helps whoever falls on hard times.','Как общая корзина деревни: каждый кладёт понемногу, и она выручает того, кому трудно.','كسلّة مشتركة في القرية: يضع فيها كلٌّ شيئاً، فتُعين من تصيبه الشدّة.','Мисли сабади умумии деҳа: ҳар кас чизе мегузорад ва он ба касе, ки ба мушкилӣ афтад, ёрӣ мерасонад.','Seperti keranjang bersama di desa: semua mengisi sedikit, dan itu menolong siapa pun yang sedang kesulitan.','Ortak bir köy sepeti gibi: herkes bir şey koyar, zor duruma düşene yardım eder.','就像全村共用的一只篮子：人人放进一点，谁遇到难处就帮谁。','Seperti bakul bersama kampung: semua memasukkan sedikit, dan ia membantu sesiapa yang ditimpa kesusahan.','Comme un panier commun du village : chacun y met un peu, et il aide celui qui traverse une épreuve.','Wie ein gemeinsamer Dorfkorb: Jeder legt etwas hinein, und er hilft dem, der in Not gerät.'],
+  'crypto':['Like a market in fog: move carefully and check before you buy.','Как рынок в тумане: идите осторожно и проверяйте, прежде чем покупать.','كسوق يلفّه الضباب: تحرّك بحذر وتحقّق قبل أن تشتري.','Мисли бозор дар туман: бо эҳтиёт қадам занед ва пеш аз харид санҷед.','Seperti pasar berkabut: melangkah hati-hati dan periksa sebelum membeli.','Sisli bir pazar gibi: dikkatli ilerleyin, almadan önce kontrol edin.','就像雾中的集市：小心前行，买之前先查清楚。','Seperti pasar dalam kabus: bergerak berhati-hati dan semak sebelum membeli.','Comme un marché dans le brouillard : avancez prudemment et vérifiez avant d\'acheter.','Wie ein Markt im Nebel: vorsichtig gehen und vor dem Kauf prüfen.'],
+  'three-forms':['Like a fruit given once, a tree that gives every year, and a garden set aside for good.','Как плод, отданный однажды, дерево, что плодоносит каждый год, и сад, отданный навсегда.','كثمرة تُعطى مرة، وشجرة تُثمر كل عام، وبستان موقوف على الدوام.','Мисли меве, ки як бор дода мешавад, дарахте, ки ҳар сол мева медиҳад, ва боғе, ки абадан вақф шудааст.','Seperti buah yang diberikan sekali, pohon yang berbuah setiap tahun, dan kebun yang diwakafkan selamanya.','Bir kez verilen bir meyve, her yıl veren bir ağaç ve ebediyen vakfedilmiş bir bahçe gibi.','就像一次送出的果子、年年结果的树，和永久捐出的园子。','Seperti buah yang diberi sekali, pokok yang berbuah setiap tahun, dan kebun yang diwakafkan selamanya.','Comme un fruit donné une fois, un arbre qui donne chaque année, et un jardin dédié pour toujours.','Wie eine Frucht, einmal gegeben, ein Baum, der jedes Jahr trägt, und ein Garten, der für immer gestiftet ist.'],
+  'sadaqah':['Like bread left quietly at a neighbour\'s door.','Как хлеб, тихо оставленный у двери соседа.','كخبز يُترك بهدوء عند باب الجار.','Мисли ноне, ки оромона назди дари ҳамсоя гузошта шудааст.','Seperti roti yang diletakkan diam-diam di depan pintu tetangga.','Komşunun kapısına sessizce bırakılan bir ekmek gibi.','就像悄悄放在邻居门口的一块面包。','Seperti roti yang diletakkan diam-diam di pintu jiran.','Comme du pain déposé discrètement à la porte d\'un voisin.','Wie Brot, das still vor die Tür des Nachbarn gelegt wird.'],
+  'waqf':['Like an ancient well that people still drink from, generations later.','Как древний колодец, из которого люди пьют и спустя поколения.','كبئر قديمة لا يزال الناس يشربون منها بعد أجيال.','Мисли чоҳи қадимӣ, ки мардум баъди наслҳо ҳам аз он об менӯшанд.','Seperti sumur tua yang airnya masih diminum orang, generasi demi generasi.','Nesiller sonra bile insanların hâlâ suyunu içtiği eski bir kuyu gibi.','就像一口古井，几代人之后，人们仍在饮用它的水。','Seperti perigi lama yang airnya masih diminum orang, generasi demi generasi.','Comme un puits ancien où l\'on boit encore, des générations plus tard.','Wie ein alter Brunnen, aus dem Menschen noch Generationen später trinken.'],
+  'why-contract':['Like a handshake and a sealed scroll: the terms decide what a deal really is.','Как рукопожатие и скреплённый печатью свиток: суть сделки решают её условия.','كمصافحة ووثيقة مختومة: الشروط هي التي تحدّد حقيقة الصفقة.','Мисли дастфишорӣ ва номаи мӯҳрзада: моҳияти аҳдро шартҳои он муайян мекунанд.','Seperti jabat tangan dan gulungan bersegel: isi syaratlah yang menentukan hakikat akad.','Bir tokalaşma ve mühürlü bir belge gibi: anlaşmanın ne olduğunu şartları belirler.','就像一次握手和一卷封好的文书：交易的实质由条款决定。','Seperti jabat tangan dan gulungan bermeterai: syarat-syaratlah yang menentukan hakikat urus niaga.','Comme une poignée de main et un parchemin scellé : ce sont les clauses qui disent ce qu\'est vraiment l\'accord.','Wie ein Handschlag und eine versiegelte Rolle: Die Bedingungen entscheiden, was ein Geschäft wirklich ist.'],
+  'murabaha':['Like a merchant who buys cloth and resells it with a fair margin he states openly.','Как купец, который покупает ткань и перепродаёт её с честной, открыто названной наценкой.','كتاجر يشتري القماش ثم يبيعه بربح عادل يصرّح به.','Мисли тоҷире, ки матоъ мехарад ва онро бо фоидаи одилона ва ошкоро гуфташуда мефурӯшад.','Seperti pedagang yang membeli kain lalu menjualnya kembali dengan keuntungan wajar yang ia sebutkan terbuka.','Kumaşı alıp açıkça söylediği adil bir kârla yeniden satan bir tüccar gibi.','就像一位商人买进布匹，再以公开说明的合理加价卖出。','Seperti peniaga yang membeli kain dan menjualnya semula dengan untung yang adil dan dinyatakan terbuka.','Comme un marchand qui achète du tissu et le revend avec une marge juste, annoncée ouvertement.','Wie ein Händler, der Stoff kauft und ihn mit einem fairen, offen genannten Aufschlag weiterverkauft.'],
+  'ijara':['Like handing over a house key: you pay to use the house, the owner still owns it.','Как передача ключа от дома: вы платите за пользование, а дом остаётся у владельца.','كتسليم مفتاح البيت: تدفع مقابل الانتفاع، ويبقى البيت ملكاً لصاحبه.','Мисли супоридани калиди хона: шумо барои истифода пул медиҳед, хона моли соҳибаш мемонад.','Seperti menyerahkan kunci rumah: Anda membayar untuk memakainya, rumah tetap milik pemiliknya.','Bir evin anahtarını teslim etmek gibi: kullanım için ödersiniz, ev sahibinin malı olarak kalır.','就像交出一把房门钥匙：你为使用付费，房子仍归房东所有。','Seperti menyerahkan kunci rumah: anda membayar untuk menggunakannya, rumah kekal milik tuannya.','Comme remettre la clé d\'une maison : vous payez pour l\'usage, la maison reste au propriétaire.','Wie die Übergabe eines Hausschlüssels: Sie zahlen für die Nutzung, das Haus bleibt Eigentum des Besitzers.'],
+  'mudaraba-musharaka':['Like partners in a field: one brings the capital, one brings the work, and they share the harvest.','Как партнёры на поле: один вкладывает деньги, другой — труд, а урожай делят.','كشريكين في حقل: أحدهما يأتي بالمال والآخر بالعمل، ويقتسمان المحصول.','Мисли шарикон дар саҳро: яке сармоя меорад, дигаре меҳнат, ва ҳосилро тақсим мекунанд.','Seperti mitra di ladang: satu membawa modal, satu membawa tenaga, dan hasil panen dibagi.','Bir tarladaki ortaklar gibi: biri sermayeyi, öteki emeği getirir, hasadı paylaşırlar.','就像田里的合伙人：一人出资，一人出力，收成共享。','Seperti rakan kongsi di ladang: seorang membawa modal, seorang membawa tenaga, dan hasil tuaian dikongsi.','Comme des associés dans un champ : l\'un apporte le capital, l\'autre le travail, et ils partagent la récolte.','Wie Partner auf einem Feld: Einer bringt das Kapital, einer die Arbeit, und sie teilen die Ernte.'],
+  'salam-istisna':['Like paying in spring for the autumn harvest — or ordering an item from a craftsman.','Как оплата весной за осенний урожай — или заказ вещи у мастера.','كالدفع في الربيع ثمناً لحصاد الخريف — أو طلب صنع قطعة من حِرفي.','Мисли пардохт дар баҳор барои ҳосили тирамоҳ — ё фармоиш додани чизе ба ҳунарманд.','Seperti membayar di musim semi untuk panen musim gugur — atau memesan barang kepada perajin.','İlkbaharda sonbahar hasadı için ödeme yapmak — ya da bir zanaatkâra bir şey ısmarlamak gibi.','就像春天付款、秋天收获——或向工匠订制一件物品。','Seperti membayar pada musim bunga untuk tuaian musim luruh — atau menempah barang daripada tukang.','Comme payer au printemps la récolte d\'automne — ou commander un objet à un artisan.','Wie im Frühling für die Herbsternte zu zahlen — oder bei einem Handwerker etwas in Auftrag zu geben.'],
+};
+const VIDEO_LESSONS = ['nisab','two-kinds','murabaha','ijara','mudaraba-musharaka','waqf'];
+const COVER = {zakat:'c-zakat', money:'c-halal', contracts:'c-contracts', quran:'c-quran'};
+const imgSet = base => `srcset="/img/academy/${base}-720.webp 720w, /img/academy/${base}-1200.webp 1200w" src="/img/academy/${base}-720.webp"`;
+function caption(id){
+  const row = CAP[id]; if (!row) return '';
+  const i = CAP_LANGS.indexOf(store.lang);
+  return row[i >= 0 ? i : 0];
+}
+function liteMode(){
+  const c = navigator.connection;
+  return !MOTION || !!(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')));
+}
+// Videos play only while on screen; never under reduced motion or Save-Data.
+let vio = null;
+function watchVideo(v){
+  if (!('IntersectionObserver' in window)) return;
+  if (!vio) vio = new IntersectionObserver(es => es.forEach(e => {
+    const el = e.target;
+    if (e.isIntersecting && e.intersectionRatio >= .35) { const p = el.play(); if (p && p.catch) p.catch(()=>{}); }
+    else el.pause();
+  }), {threshold:[0,.35,.7]});
+  vio.observe(v);
+}
+function lessonMedia(id){
+  const fig = $('lFig');
+  if (!CAP[id]) { fig.hidden = true; fig.innerHTML = ''; return; }
+  fig.hidden = false;
+  const sizes = 'sizes="(min-width:740px) 668px, calc(100vw - 32px)"';
+  let media;
+  if (VIDEO_LESSONS.includes(id) && !liteMode()) {
+    media = `<video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="/img/academy/${id}-720.webp">
+      <source src="/media/academy/${id}.mp4" type="video/mp4"></video>`;
+  } else {
+    media = `<img class="kb" ${imgSet(id)} ${sizes} alt="" loading="lazy" decoding="async" width="720" height="478">`;
+  }
+  fig.innerHTML = `<div class="lmedia">${media}</div><figcaption>${esc(caption(id))}</figcaption>`;
+  const v = fig.querySelector('video');
+  if (v) { v.muted = true; watchVideo(v); }
+}
+
 const courseById = id => COURSES.find(c => c.id === id);
 const courseOfMod = mid => COURSES.find(c => c.mods && c.mods.includes(mid));
 const LESSON_LANGS = ['en','ru','ar'];   // lesson prose exists only in these
@@ -1144,6 +1229,7 @@ function modSub(m){ return (modTr && modTr[m.id] && modTr[m.id].subtitle) || m.s
 // ── views + motion ─────────────────────────────────────────────────────────
 const VIEWS = ['vHome','vCourse','vLesson','vExam','vCert'];
 function showView(id){
+  document.querySelectorAll('.lfig video').forEach(v => v.pause());
   VIEWS.forEach(v => $(v).classList.toggle('on', v === id));
   $('rbar').classList.toggle('on', id === 'vLesson');
   window.scrollTo({top:0, behavior:'instant'});
@@ -1234,7 +1320,9 @@ function renderHome(){
   renderAud($('audHome'));
   $('courses').innerHTML = COURSES.map((c, i) => {
     const title = t['c_'+c.id+'_t'], desc = t['c_'+c.id+'_d'];
+    const cov = `<span class="ccov" aria-hidden="true"><img ${imgSet(COVER[c.id])} sizes="(min-width:760px) 470px, calc(100vw - 32px)" alt="" loading="${i<2?'eager':'lazy'}" decoding="async" width="720" height="407"></span>`;
     if (c.soon) return `<div class="ccard soon rise" style="--d:${i*70}ms" aria-disabled="true">
+        ${cov}
         <span class="medal">${SVG(ICONS[c.icon])}</span>
         <div><h3>${esc(title)}</h3><p>${esc(desc)}</p>
           <div class="cmeta"><span>${c.count} ${esc(t.lessons)}</span><span>${esc(t.soonShort)}</span></div></div>
@@ -1244,6 +1332,7 @@ function renderHome(){
       </div>`;
     const s = courseStats(c);
     return `<button class="ccard rise" style="--d:${i*70}ms" data-c="${c.id}">
+        ${cov}
         <span class="medal">${SVG(ICONS[c.icon])}</span>
         <div><h3>${esc(title)}</h3><p>${esc(desc)}</p>
           <div class="cmeta"><span>${s.m} ${esc(t.lessons)}</span><span>~${courseMinutes(c)} ${esc(t.min)}</span>${s.n?`<span>${esc(fmt(t.doneOf,{n:s.n,m:s.m}))}</span>`:''}</div></div>
@@ -1260,6 +1349,7 @@ async function openCourse(cid){
   const c = courseById(cid); if (!c || c.soon) return go('');
   const vt = showView('vCourse'), t = T();
   $('cMedal').innerHTML = SVG(ICONS[c.icon]);
+  $('cCover').innerHTML = `<img ${imgSet(COVER[c.id])} sizes="(min-width:760px) 688px, calc(100vw - 32px)" alt="" decoding="async" width="720" height="407">`;
   $('cTitle').textContent = t['c_'+c.id+'_t'];
   $('cDesc').textContent = t['c_'+c.id+'_d'];
   const s = courseStats(c);
@@ -1414,6 +1504,7 @@ async function loadLesson(){
   $('lBackTxt').textContent = c ? t['c_'+c.id+'_t'] : t.allCourses;
   $('lBack').onclick = () => go(c ? '#c/' + c.id : '');
   paintSteps();
+  lessonMedia(l.id);
   $('lTitle').textContent = l.title;
   $('lVis').innerHTML = renderVisual(l.visual);
   paintSources(l.sources, urls);
