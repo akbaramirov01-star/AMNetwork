@@ -33,3 +33,26 @@ Settings: AI info — on.
 Making dua and nothing happens? Zakariya (peace be upon him) waited until old age — and Allah gave him Yahya (Quran 19:7, 21:89). Never stop asking 🤲 AI-animated · Retelling, not a fatwa.
 #ProphetZakariya #StoriesOfTheProphets #Dua #MuslimTikTok #IslamicStories
 Settings: AI-generated content — on.
+
+## v3 (1 Dec 2026) — scene ambience + event-first cover — USE THIS
+Video 1:11: https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/cf20e81b-35ff-42d3-b9c1-71852d600e88.mp4
+Cover: zakariya-cover.jpg (oil lamp in a stone niche at night: "HE NEVER STOPPED ASKING… …even in extreme old age" — Quran 19:4, 19:8)
+
+YouTube title (≤100):
+He Never Stopped Asking… Then Allah Answered | Zakariya & Yahya | Stories of the Prophets #17
+
+Description:
+Maryam has been making dua for weeks and nothing happens. Then Dad tells her about Zakariya (peace be upon him).
+His bones had weakened and his hair was white, his wife was barren and he had reached extreme old age (Quran 19:4–8), yet he kept calling his Lord: "My Lord, do not leave me alone, while You are the best of inheritors." (21:89)
+Allah gave him Yahya (peace be upon him), a name given to no one before (19:7), wise even as a boy and kind to his parents (19:12–14).
+"Never have I been in my supplication to You, my Lord, unhappy." (19:4) Keep asking.
+
+What are you making dua for right now? Write it in the comments, and say "Ameen" for each other 🤲
+
+Read Surah Maryam with translation, free: amnetwork.io/quran
+
+Sources: Quran, Maryam 19:3–14; Al-Anbiya 21:89–90 (Sahih International).
+Retelling, not a fatwa. AI-animated: the characters and voices are AI-generated. Prophets are never shown or voiced.
+Stories of the Prophets · AM Academy · amnetwork.io
+
+#StoriesOfTheProphets #Dua #ProphetZakariya

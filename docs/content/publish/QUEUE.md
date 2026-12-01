@@ -17,7 +17,7 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 |---|---|---|---|---|---|
 | 3 | 26 Nov | What Would You Do? #2 — Copy my homework | 0:30 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/80f3d4b9-a8ea-46d3-87d3-daf58d9d4e9d.mp4 | what-would-you-do-1-2.md |
 | 4 | 27 Nov | Signs of the Last Day #1 — Tall buildings | 0:52 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/aa58c7c6-4c0f-4eed-b290-61780ad9773e.mp4 | signs-1.md |
-| 5 | next | Stories of the Prophets #17 — Zakariya & Yahya — **v3 with scene ambience** (rain, oil lamp, night wind, village) | 1:11 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/cf20e81b-35ff-42d3-b9c1-71852d600e88.mp4 | zakariya.md |
+| 5 | next | Stories of the Prophets #17 — Zakariya & Yahya — **v3 with scene ambience** (rain, oil lamp, night wind, village) | 1:11 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/cf20e81b-35ff-42d3-b9c1-71852d600e88.mp4 | zakariya.md v3 (cover zakariya-cover.jpg) |
 | 6 | 29 Nov | Duas for Every Day #1 — Exam in 10 minutes | 0:32 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/f39fcc59-5199-460e-8d2e-55c14d48bb97.mp4 | dua-1.md |
 | 7 | 30 Nov | Heart Stories #1 — Five More Minutes (v2) | 1:09 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/c5593441-baeb-435c-9684-fd2d4b8899a7.mp4 | heart-1.md |
 | 8 | 2 Dec | Heart Stories #2 — Eleven Missed Calls (v2) | 1:19 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/67715ce2-a2e0-41f0-895b-834620a9c363.mp4 | heart-2.md (cover heart-2-cover.jpg) |

@@ -44,7 +44,12 @@ Full text: `docs/strategy-2026-11.md`, wording rules: `docs/messaging-2026-11.md
 - Never show prophets, angels, jinn, Iblis; story scenes have **no people**, no hands/feet; no domes/minarets symbolism issues,
   no crosses or idols (a "shepherd's staff" once rendered as a cross — never ask for sticks/staffs in empty landscapes).
 - "peace be upon him" after **every** prophet name (dialogue and narration); use "he" in between.
-- English only (YouTube auto-dub). No music. Period ambience in story scenes. Sources on screen (surah:ayah) and in captions.
+- English only (YouTube auto-dub). No music. Sources on screen (surah:ayah) and in captions.
+- **Every scene has its own real sound (founder approved 1 Dec: "very beautiful and clean — film like this from now on").**
+  City = cars, horns, traffic, construction; home = room tone, rain on the window; ancient times = wind, camels, goats,
+  oil lamp; night = crickets, wind. Sounds and voices only, never music. Last build step for every video:
+  `python tools/core/amb.py WORKDIR IN.mp4 OUT.mp4` (amb.json: one bed per scene incl. card; Epidemic Sound via Higgsfield,
+  a new download per video) + compare Whisper transcripts before/after — no word may get masked.
 - Quran/dua in Arabic only from **CC0 recordings (Wikimedia Commons, user Atcovi, "Chapter N, … (Murattal)")** — famous reciters
   trigger Content ID. Arabic text on screen with word-by-word gold highlight + translation (Sahih International via api.quran.com).
 - Labels everywhere: "Retelling, not a fatwa · AI-animated". AI disclosure on: YouTube "Altered/synthetic — Yes",
