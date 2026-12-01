@@ -10,7 +10,7 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | 23 Nov 2026 | Prophet Dawud (pbuh) v2 | founder |
 | 24–25 Nov 2026 | What Would You Do? #1 — The wallet | TikTok 212, Instagram 117 views by 25 Nov (founder screenshots) |
 | 25 Nov 2026 | Prophet Sulayman (pbuh) #16 — the ant (cover v2) | founder |
-| by 1 Dec 2026 | Signs of the Last Day #1 — Tall buildings (event-first cover) | founder; all 6 playlists now exist on YouTube |
+| by 1 Dec 2026 | Signs of the Last Day #1 — Tall buildings (event-first cover) | founder; all 7 playlists now exist on YouTube |
 
 ## Ready to publish — in this order
 | # | Planned date | Video | Length | Link | Texts |

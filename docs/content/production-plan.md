@@ -246,7 +246,7 @@ Next after the Higgsfield reset: What Would You Do? #3, Heart Stories #4.
 - Until then: Shorts from QUEUE.md, 1–2 per week.
 
 ## Decision 1 Dec (founder): long-form after Isa, weekly Shorts per playlist, real sound in every scene
-- All 6 YouTube playlists exist (Stories of the Prophets, What Would You Do?, Signs of the Last Day, Heart Stories, Duas for
+- All 7 YouTube playlists exist (Stories of the Prophets, What Would You Do?, Signs of the Last Day, Heart Stories, Duas for
   Every Day, After This Life, True or Myth?). Last published: Signs of the Last Day #1. Finished Shorts go in queue order.
 - After Isa #18 (series finale) is published: 1–2 long videos from episodes #8–#18 (#1–#7 already exist as one long video).
   Then long-form becomes the main format.
