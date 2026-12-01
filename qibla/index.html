@@ -174,6 +174,47 @@ main{padding-top:64px;min-height:100vh}
 @media (prefers-reduced-motion:reduce){.scene-sky{animation:none}}
 .hero-note{max-width:640px;margin:14px auto 0;padding:0 5vw;text-align:center}
 .hero-note p{font-size:12.5px;color:var(--text3);line-height:1.7;margin:0 auto 10px}
+
+/* Offline tools (Dec 2026): GPS note, city list, coordinates, sun / shadow / sun-over-Kaaba */
+.offline-pill{font-size:12px;line-height:1.6;color:var(--text2);background:var(--gold3);border:1px solid rgba(201,168,76,.28);border-radius:14px;padding:10px 14px;margin:16px 0;text-align:center}
+.sec-h{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--text);margin:0 0 8px}
+.sub-h{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
+.sec-p{font-size:13px;color:var(--text2);line-height:1.65;margin:0 auto 12px;max-width:400px}
+.sec-p.small{font-size:12px;color:var(--text3)}
+.sec-p.warn{color:#d9a46b}
+.sub-block{border-top:1px solid var(--border);margin-top:20px;padding-top:4px}
+.txt-in{padding:10px 12px;border-radius:10px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;min-width:0}
+.txt-in:focus{border-color:var(--gold)}
+.txt-in.wide{width:100%}
+.txt-in.sel{flex:0 0 auto;width:96px;padding:10px 6px}
+.txt-in.sel option{background:var(--bg2);color:var(--text)}
+.coord-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.coord-row .txt-in:not(.sel){flex:1}
+.coord-lbl{flex:0 0 74px;font-size:12px;color:var(--text2);text-align:start}
+.city-list{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:260px;overflow-y:auto}
+.city-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px;font-family:inherit;cursor:pointer;text-align:start}
+.city-item:hover,.city-item:focus{border-color:var(--gold);outline:none}
+.city-item small{color:var(--text3);font-size:11px;white-space:nowrap}
+.city-empty{font-size:12px;color:var(--text3);padding:8px}
+.last-box{margin:6px auto 12px;padding:12px;border:1px dashed rgba(201,168,76,.4);border-radius:14px;max-width:360px}
+.last-txt{font-size:12.5px;color:var(--text2);margin-bottom:8px;line-height:1.5}
+.q-deg-sub{font-size:9px;color:var(--text3);margin-top:2px}
+.q-chip.soft{background:transparent;color:var(--text2);border-color:var(--border);font-weight:500}
+.place-line{font-size:12px;color:var(--text3);margin-top:10px;line-height:1.5}
+.tip-box{margin:14px auto 0;padding:12px 14px;border-radius:14px;background:var(--input-bg);border:1px solid var(--border);text-align:start;max-width:400px}
+.tip-box b{display:block;font-size:12.5px;color:var(--gold);margin-bottom:4px}
+.tip-box p{font-size:12px;color:var(--text2);line-height:1.6;margin:4px 0 0}
+.m-card{margin-top:16px;padding:24px 20px}
+.sun-svg{width:min(66vw,230px);height:auto;display:block;margin:4px auto 6px}
+.sun-svg .ring{fill:var(--input-bg);stroke:var(--input-border);stroke-width:1.2}
+.sun-svg .lbl{fill:var(--text2);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.sun-svg .arc{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:3 4}
+.sun-svg .shadow{stroke:var(--text3);stroke-width:5;stroke-linecap:round}
+.big-line{font-size:16px;font-weight:600;color:var(--gold2);line-height:1.5;margin:6px auto 8px;max-width:400px}
+.rasd-row{font-size:13.5px;color:var(--text);line-height:1.6;padding:10px 12px;border-radius:12px;background:var(--gold3);border:1px solid rgba(201,168,76,.25);margin-top:10px;text-align:start}
+.rasd-row.soft{background:transparent;border-color:var(--border);color:var(--text2)}
+.rasd-row:empty{display:none}
+.rasd-row small{display:block;color:var(--text3);font-size:11.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -232,20 +273,46 @@ main{padding-top:64px;min-height:100vh}
   </section>
 
   <div class="wrap">
+    <p class="offline-pill" data-t="offline_note">No internet? Everything on this page works offline once it has been opened: the direction, the sun and the city list are calculated on your phone.</p>
+
     <div class="card" id="startState">
       <div class="start-icon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 40 40"><path d="M8 14l12-6 12 6v14l-12 6-12-6z" fill="#14100c" stroke="#C9A84C" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 14l12 6 12-6M20 20v14" fill="none" stroke="#C9A84C" stroke-width="1.1" opacity=".6"/><path d="M8 17.5l12 6 12-6" fill="none" stroke="#E8C87A" stroke-width="1.8"/></svg></div>
-      <button class="btn-gold btn-big" onclick="findQibla()" data-t="find_btn">Find My Qibla</button>
+      <h2 class="sec-h" data-t="gps_title">GPS works without internet</h2>
+      <p class="sec-p" data-t="gps_note">Your phone's GPS listens to satellites directly. It needs no mobile data or Wi-Fi — only open sky. Indoors, in narrow valleys or between tall buildings the first fix can take up to a minute.</p>
+      <button class="btn-gold btn-big" id="gpsBtn" onclick="findQibla()" data-t="gps_btn">Use GPS</button>
       <div class="status-msg" id="startStatus" role="status"></div>
+      <div id="lastKnownBox" class="last-box" style="display:none">
+        <div class="last-txt" id="lastKnownTxt"></div>
+        <button class="btn-outline" onclick="useLastKnown()" data-t="use_last">Use last known place</button>
+      </div>
       <p class="loc-note" data-t="loc_note2">Your location is used only to work out the direction and is remembered on this device only — AM Network never receives it.</p>
-      <button class="manual-toggle-link" onclick="toggleManualForm()" data-t="manual_toggle">Enter location manually</button>
-      <div class="manual-form" id="manualForm">
-        <input type="number" id="manualLat" step="any" data-t-ph="manual_lat_ph" placeholder="Latitude">
-        <input type="number" id="manualLng" step="any" data-t-ph="manual_lng_ph" placeholder="Longitude">
-        <button class="btn-outline" onclick="useManualLocation()" data-t="manual_btn">Calculate</button>
+
+      <div class="sub-block">
+        <h3 class="sub-h" data-t="city_title">Or pick a city — offline list</h3>
+        <input type="search" id="citySearch" class="txt-in wide" autocomplete="off" data-t-ph="city_ph" placeholder="Search city or country…" oninput="renderCities()">
+        <div class="city-list" id="cityList" role="listbox"></div>
+      </div>
+
+      <div class="sub-block">
+        <h3 class="sub-h" data-t="manual_title">Enter coordinates</h3>
+        <p class="sec-p small" data-t="manual_help">Decimal degrees (38.56) or degrees, minutes, seconds (38°33′36″ or 38 33 36). Choose N/S and E/W, or type the letter.</p>
+        <div class="coord-row">
+          <label class="coord-lbl" for="manualLat" data-t="manual_lat_ph">Latitude</label>
+          <input type="text" id="manualLat" class="txt-in" inputmode="text" autocomplete="off" placeholder="38.56">
+          <select id="latHemi" class="txt-in sel"><option value="N" data-t="hemi_n">North</option><option value="S" data-t="hemi_s">South</option></select>
+        </div>
+        <div class="coord-row">
+          <label class="coord-lbl" for="manualLng" data-t="manual_lng_ph">Longitude</label>
+          <input type="text" id="manualLng" class="txt-in" inputmode="text" autocomplete="off" placeholder="68.78">
+          <select id="lngHemi" class="txt-in sel"><option value="E" data-t="hemi_e">East</option><option value="W" data-t="hemi_w">West</option></select>
+        </div>
+        <button class="btn-outline" id="manualBtn" onclick="useManualLocation()" data-t="manual_btn">Calculate</button>
+        <div class="status-msg error" id="coordErr" role="alert"></div>
       </div>
     </div>
 
-    <div class="card q-card" id="resultState" style="display:none">
+    <div id="resultState" style="display:none">
+    <div class="card q-card">
       <div class="q-status" id="qStatus" aria-live="polite"></div>
       <div class="q-compass" id="qCompass">
         <div class="q-pointer" aria-hidden="true"></div>
@@ -253,15 +320,42 @@ main{padding-top:64px;min-height:100vh}
         <div class="q-center">
           <div class="q-deg" id="bearingValue">—°</div>
           <div class="q-deg-label" data-t="bearing_label">Qibla Bearing</div>
+          <div class="q-deg-sub" data-t="true_north">from true North</div>
         </div>
       </div>
       <div class="q-chips">
         <span class="q-chip" id="distanceValue"></span>
+        <span class="q-chip soft" id="accValue"></span>
       </div>
+      <p class="place-line" id="placeLine"></p>
       <button class="btn-gold" id="enableCompassBtn" onclick="enableCompass()" data-t="enable_compass_btn" style="display:none;margin-top:14px">Enable Compass</button>
       <div class="compass-note" id="compassNote"></div>
-      <p class="q-hint" data-t="hold_flat">Hold your phone flat, away from metal and magnets.</p>
+      <div class="tip-box">
+        <b data-t="calib_title">If the arrow seems wrong</b>
+        <p data-t="calib_hint">Calibrate the compass: move the phone in a figure 8 a few times. Keep it away from metal, magnets, cars, speakers and magnetic phone cases.</p>
+        <p data-t="magnetic_note">Some phones show magnetic north instead of true North, so the arrow can be off by a few degrees. For true North use the sun method below.</p>
+      </div>
       <button class="manual-toggle-link" onclick="relocate()" data-t="change_loc">Update location</button>
+    </div>
+
+    <div class="card m-card" id="sunCard">
+      <h2 class="sec-h" data-t="sun_title">Sun method — no compass needed</h2>
+      <svg class="sun-svg" id="sunSvg" viewBox="-120 -120 240 240" role="img" aria-labelledby="sunMain"></svg>
+      <p class="big-line" id="sunMain"></p>
+      <p class="sec-p small" id="sunNow"></p>
+      <p class="sec-p small warn" id="sunEyes" data-t="sun_eyes">Do not look straight at the sun; lower your eyes and turn your body towards it.</p>
+      <h3 class="sub-h" data-t="shadow_title">Shadow method</h3>
+      <p class="sec-p" id="shadowHow"></p>
+      <p class="big-line" id="shadowMain"></p>
+      <p class="sec-p small" data-t="sun_live">Updates every minute from your phone's clock — make sure the time and time zone are correct.</p>
+    </div>
+
+    <div class="card m-card" id="rasdCard">
+      <h2 class="sec-h" data-t="rasd_title">When the sun is over the Kaaba</h2>
+      <p class="sec-p" data-t="rasd_p">Twice a year the sun is directly overhead at the Kaaba — around 27/28 May at 12:18 and 15/16 July at 12:27 Makkah time. At that moment, wherever it is daytime, the shadow of any vertical object points exactly away from the Qibla: face the opposite way to the shadow.</p>
+      <div class="rasd-row" id="rasd1"></div>
+      <div class="rasd-row soft" id="rasd2"></div>
+    </div>
     </div>
   </div>
 </main>
@@ -270,7 +364,7 @@ main{padding-top:64px;min-height:100vh}
 /* ═══════════════════════════════════════════════════════
    I18N
 ═══════════════════════════════════════════════════════ */
-const translations = {"en": {"nav_back": "← Main site", "hero_badge": "Location-based · Works Offline", "hero_h1": "Qibla Direction", "hero_p": "Find the direction to the Kaaba in Makkah from wherever you are, using your device's location and compass.", "location_note": "We'll ask your browser for permission to use your location — only to work out the Qibla direction from where you are. Your location is never stored or shared.", "find_btn": "Find My Qibla", "locating_msg": "Locating…", "loc_error": "Could not access your location. Please allow location access, or enter your coordinates manually below.", "bearing_label": "Qibla Bearing", "distance_label": "Distance to Kaaba", "enable_compass_btn": "Enable Compass", "compass_permission_denied": "Compass access was denied. You can still use the bearing above with a separate compass.", "no_compass_msg": "Your device doesn't support a live compass. Use the bearing above with a separate compass, or align it with true North.", "compass_active_msg": "Turn until the Kaaba reaches the gold mark at the top.", "manual_toggle": "Enter location manually", "manual_lat_ph": "Latitude", "manual_lng_ph": "Longitude", "manual_btn": "Calculate", "dir_n": "N", "dir_e": "E", "dir_s": "S", "dir_w": "W", "label_home": "Main site", "label_quran": "The Holy Quran", "label_prayertimes": "Prayer Times", "label_tasbeeh": "Count Your Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat Calculator", "label_apply": "Apply for Assistance", "label_join": "For charities & donors", "label_calendar": "Islamic Calendar", "label_hadith": "Hadith Collection", "label_dua": "Dua & Dhikr", "label_live": "Live: Makkah & Madinah", "label_names": "99 Names of Allah", "aria_tools": "Other tools", "aria_language": "Select language", "aria_theme": "Toggle theme", "loc_note2": "Your location is used only to work out the direction and is remembered on this device only — AM Network never receives it.", "facing": "You are facing the Qibla", "turn_right": "Turn right {d}°", "turn_left": "Turn left {d}°", "hold_flat": "Hold your phone flat, away from metal and magnets.", "km_to_kaaba": "{d} km to the Kaaba", "change_loc": "Update location"}, "ar": {"nav_back": "← الموقع الرئيسي", "hero_badge": "حسب الموقع · يعمل دون إنترنت", "hero_h1": "اتجاه القبلة", "hero_p": "اعرف اتجاه الكعبة في مكة من أي مكان، باستخدام موقع جهازك وبوصلته.", "location_note": "سنطلب من متصفحك إذناً لاستخدام موقعك — فقط لتحديد اتجاه القبلة من مكانك. موقعك لا يُخزَّن ولا يُشارَك أبداً.", "find_btn": "حدد قبلتي", "locating_msg": "جارٍ تحديد الموقع…", "loc_error": "تعذّر الوصول إلى موقعك. يرجى السماح بالوصول إلى الموقع، أو إدخال الإحداثيات يدوياً أدناه.", "bearing_label": "اتجاه القبلة", "distance_label": "المسافة إلى الكعبة", "enable_compass_btn": "تفعيل البوصلة", "compass_permission_denied": "تم رفض الوصول إلى البوصلة. لا يزال يمكنك استخدام الاتجاه أعلاه ببوصلة أخرى.", "no_compass_msg": "جهازك لا يدعم بوصلة مباشرة. استخدم الاتجاه أعلاه ببوصلة أخرى، أو وجّهه نحو الشمال الحقيقي.", "compass_active_msg": "استدر حتى تصل الكعبة إلى العلامة الذهبية في الأعلى.", "manual_toggle": "أدخل الموقع يدوياً", "manual_lat_ph": "خط العرض", "manual_lng_ph": "خط الطول", "manual_btn": "احسب", "dir_n": "ش", "dir_e": "ق", "dir_s": "ج", "dir_w": "غ", "label_home": "الموقع الرئيسي", "label_quran": "القرآن الكريم", "label_prayertimes": "مواقيت الصلاة", "label_tasbeeh": "عدّ أذكارك", "label_academy": "AM Academy", "label_calc": "حاسبة الزكاة", "label_apply": "تقدم بطلب للحصول على المساعدة", "label_join": "للجمعيات والمتبرعين", "label_calendar": "التقويم الإسلامي", "label_hadith": "مجموعة الأحاديث", "label_dua": "الدعاء والذكر", "label_live": "مباشر: مكة والمدينة", "label_names": "أسماء الله الحسنى", "aria_tools": "أدوات أخرى", "aria_language": "اختر اللغة", "aria_theme": "تبديل المظهر", "loc_note2": "يُستخدم موقعك فقط لحساب الاتجاه ويُحفظ على هذا الجهاز فقط — لا يصل إلى AM Network أبداً.", "facing": "أنت متجه إلى القبلة", "turn_right": "استدر يميناً {d}°", "turn_left": "استدر يساراً {d}°", "hold_flat": "أمسك هاتفك بشكل مستوٍ وبعيداً عن المعادن والمغناطيس.", "km_to_kaaba": "{d} كم إلى الكعبة", "change_loc": "تحديث الموقع"}, "ru": {"nav_back": "← Главный сайт", "hero_badge": "По геолокации · Работает офлайн", "hero_h1": "Направление на Киблу", "hero_p": "Узнайте направление на Каабу в Мекке из любой точки — по геолокации и компасу вашего устройства.", "location_note": "Мы запросим у браузера разрешение на использование вашей геолокации — только чтобы определить направление Киблы там, где вы находитесь. Ваше местоположение никогда не сохраняется и не передаётся третьим лицам.", "find_btn": "Найти мою Киблу", "locating_msg": "Определение местоположения…", "loc_error": "Не удалось получить доступ к вашему местоположению. Разрешите доступ к геолокации или введите координаты вручную ниже.", "bearing_label": "Азимут на Киблу", "distance_label": "Расстояние до Каабы", "enable_compass_btn": "Включить компас", "compass_permission_denied": "Доступ к компасу отклонён. Вы всё равно можете использовать азимут выше с обычным компасом.", "no_compass_msg": "Ваше устройство не поддерживает компас. Используйте азимут выше с обычным компасом или ориентируйтесь на истинный север.", "compass_active_msg": "Поворачивайтесь, пока Кааба не окажется под золотой меткой сверху.", "manual_toggle": "Ввести координаты вручную", "manual_lat_ph": "Широта", "manual_lng_ph": "Долгота", "manual_btn": "Рассчитать", "dir_n": "С", "dir_e": "В", "dir_s": "Ю", "dir_w": "З", "label_home": "Главный сайт", "label_quran": "Священный Коран", "label_prayertimes": "Время намаза", "label_tasbeeh": "Считайте свои зикры", "label_academy": "AM Academy", "label_calc": "Калькулятор закята", "label_apply": "Подать заявку на помощь", "label_join": "Фондам и донорам", "label_calendar": "Исламский календарь", "label_hadith": "Сборник хадисов", "label_dua": "Дуа и Зикр", "label_live": "Прямой эфир: Мекка и Медина", "label_names": "99 имён Аллаха", "aria_tools": "Другие разделы", "aria_language": "Выбрать язык", "aria_theme": "Сменить тему", "loc_note2": "Местоположение используется только для расчёта направления и запоминается только на этом устройстве — AM Network его не получает.", "facing": "Вы смотрите на Киблу", "turn_right": "Повернитесь вправо на {d}°", "turn_left": "Повернитесь влево на {d}°", "hold_flat": "Держите телефон ровно, подальше от металла и магнитов.", "km_to_kaaba": "{d} км до Каабы", "change_loc": "Обновить местоположение"}, "tj": {"nav_back": "← Сайти асосӣ", "hero_badge": "Тибқи ҷойгиршавӣ · Бе интернет кор мекунад", "hero_h1": "Самти Қибла", "hero_p": "Самти Каъбаро дар Макка аз ҳар ҷое, ки ҳастед, тавассути ҷойгиршавӣ ва қутбнамои дастгоҳатон биёбед.", "location_note": "Мо аз браузери шумо барои истифодаи ҷойгиршавӣ иҷозат мепурсем — танҳо барои муайян кардани самти Қибла аз ҷои шумо. Ҷойгиршавии шумо ҳеҷ гоҳ нигоҳ дошта намешавад ва мубодила намешавад.", "find_btn": "Қибларо ёфтан", "locating_msg": "Муайян намудани ҷойгиршавӣ…", "loc_error": "Дастрасӣ ба ҷойгиршавии шумо номумкин шуд. Лутфан дастрасиро иҷозат диҳед ё координатаҳоро дастӣ дар поён ворид кунед.", "bearing_label": "Самти Қибла", "distance_label": "Масофа то Каъба", "enable_compass_btn": "Фаъол кардани қутбнамо", "compass_permission_denied": "Дастрасӣ ба қутбнамо рад шуд. Шумо метавонед самти болоро бо қутбнамои алоҳида истифода баред.", "no_compass_msg": "Дастгоҳи шумо қутбнамои зиндаро дастгирӣ намекунад. Самти болоро бо қутбнамои алоҳида истифода баред ё ба шимоли ҳақиқӣ рост кунед.", "compass_active_msg": "Гардед, то Каъба ба нишони тиллоии боло расад.", "manual_toggle": "Ҷойгиршавиро дастӣ ворид кунед", "manual_lat_ph": "Арз", "manual_lng_ph": "Тул", "manual_btn": "Ҳисоб кун", "dir_n": "Ш", "dir_e": "Ш.Ш", "dir_s": "Ҷ", "dir_w": "Ғ", "label_home": "Сайти асосӣ", "label_quran": "Қуръони Карим", "label_prayertimes": "Вақти намоз", "label_tasbeeh": "Зикрҳои худро шуморед", "label_academy": "AM Academy", "label_calc": "Ҳисобкунаки закот", "label_apply": "Барои кӯмак аризадиҳӣ", "label_join": "Барои фондҳо ва донорҳо", "label_calendar": "Тақвими исломӣ", "label_hadith": "Маҷмӯаи ҳадисҳо", "label_dua": "Дуо ва Зикр", "label_live": "Пахши Зинда: Макка ва Мадина", "label_names": "99 номи Аллоҳ", "aria_tools": "Бахшҳои дигар", "aria_language": "Интихоби забон", "aria_theme": "Иваз кардани мавзӯъ", "loc_note2": "Ҷойгиршавӣ танҳо барои ҳисоби самт истифода мешавад ва фақат дар ҳамин дастгоҳ нигоҳ дошта мешавад — AM Network онро намегирад.", "facing": "Шумо рӯ ба Қибла ҳастед", "turn_right": "Ба рост {d}° гардед", "turn_left": "Ба чап {d}° гардед", "hold_flat": "Телефонро ҳамвор нигоҳ доред, дур аз металл ва магнит.", "km_to_kaaba": "{d} км то Каъба", "change_loc": "Навсозии ҷойгиршавӣ"}, "id": {"nav_back": "← Situs utama", "hero_badge": "Berbasis Lokasi · Berfungsi Offline", "hero_h1": "Arah Kiblat", "hero_p": "Temukan arah ke Ka'bah di Makkah dari mana pun Anda berada, menggunakan lokasi dan kompas perangkat Anda.", "location_note": "Kami akan meminta izin browser Anda untuk menggunakan lokasi — hanya untuk menentukan arah Kiblat dari tempat Anda. Lokasi Anda tidak pernah disimpan atau dibagikan.", "find_btn": "Temukan Kiblat Saya", "locating_msg": "Mencari lokasi…", "loc_error": "Tidak dapat mengakses lokasi Anda. Izinkan akses lokasi, atau masukkan koordinat secara manual di bawah.", "bearing_label": "Arah Kiblat", "distance_label": "Jarak ke Ka'bah", "enable_compass_btn": "Aktifkan Kompas", "compass_permission_denied": "Akses kompas ditolak. Anda tetap bisa menggunakan arah di atas dengan kompas terpisah.", "no_compass_msg": "Perangkat Anda tidak mendukung kompas langsung. Gunakan arah di atas dengan kompas terpisah, atau sejajarkan dengan Utara sejati.", "compass_active_msg": "Putar hingga Ka’bah tepat di tanda emas di atas.", "manual_toggle": "Masukkan lokasi secara manual", "manual_lat_ph": "Lintang", "manual_lng_ph": "Bujur", "manual_btn": "Hitung", "dir_n": "U", "dir_e": "T", "dir_s": "S", "dir_w": "B", "label_home": "Situs utama", "label_quran": "Al-Qur'an Al-Karim", "label_prayertimes": "Waktu Sholat", "label_tasbeeh": "Hitung Dzikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Ajukan Bantuan", "label_join": "Untuk lembaga amal & donatur", "label_calendar": "Kalender Islam", "label_hadith": "Koleksi Hadits", "label_dua": "Doa & Dzikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "aria_tools": "Alat lainnya", "aria_language": "Pilih bahasa", "aria_theme": "Ganti tema", "loc_note2": "Lokasi Anda hanya dipakai untuk menghitung arah dan disimpan di perangkat ini saja — AM Network tidak pernah menerimanya.", "facing": "Anda menghadap kiblat", "turn_right": "Putar ke kanan {d}°", "turn_left": "Putar ke kiri {d}°", "hold_flat": "Pegang ponsel mendatar, jauh dari logam dan magnet.", "km_to_kaaba": "{d} km ke Ka’bah", "change_loc": "Perbarui lokasi"}, "tr": {"nav_back": "← Ana site", "hero_badge": "Konum Tabanlı · Çevrimdışı Çalışır", "hero_h1": "Kıble Yönü", "hero_p": "Cihazınızın konumunu ve pusulasını kullanarak, bulunduğunuz her yerden Mekke'deki Kâbe'nin yönünü bulun.", "location_note": "Konumunuzu kullanmak için tarayıcınızdan izin isteyeceğiz — sadece bulunduğunuz yerden kıble yönünü hesaplamak amacıyla. Konumunuz asla saklanmaz veya paylaşılmaz.", "find_btn": "Kıblemi Bul", "locating_msg": "Konum belirleniyor…", "loc_error": "Konumunuza erişilemedi. Lütfen konum erişimine izin verin veya koordinatlarınızı aşağıya manuel olarak girin.", "bearing_label": "Kıble Yönü", "distance_label": "Kâbe'ye Uzaklık", "enable_compass_btn": "Pusulayı Etkinleştir", "compass_permission_denied": "Pusula erişimi reddedildi. Yukarıdaki yönü ayrı bir pusula ile kullanabilirsiniz.", "no_compass_msg": "Cihazınız canlı pusulayı desteklemiyor. Yukarıdaki yönü ayrı bir pusula ile kullanın veya gerçek Kuzey'e hizalayın.", "compass_active_msg": "Kâbe üstteki altın işarete gelene kadar dönün.", "manual_toggle": "Konumu manuel olarak girin", "manual_lat_ph": "Enlem", "manual_lng_ph": "Boylam", "manual_btn": "Hesapla", "dir_n": "K", "dir_e": "D", "dir_s": "G", "dir_w": "B", "label_home": "Ana site", "label_quran": "Kur'an-ı Kerim", "label_prayertimes": "Namaz Vakitleri", "label_tasbeeh": "Zikrinizi Sayın", "label_academy": "AM Academy", "label_calc": "Zekât Hesaplayıcı", "label_apply": "Yardım Başvurusu Yapın", "label_join": "Vakıflar ve bağışçılar için", "label_calendar": "İslami Takvim", "label_hadith": "Hadis Koleksiyonu", "label_dua": "Dua & Zikir", "label_live": "Canlı: Mekke ve Medine", "label_names": "Allah'ın 99 İsmi", "aria_tools": "Diğer araçlar", "aria_language": "Dil seçin", "aria_theme": "Temayı değiştir", "loc_note2": "Konumunuz yalnızca yönü hesaplamak için kullanılır ve sadece bu cihazda hatırlanır — AM Network'e asla ulaşmaz.", "facing": "Kıbleye dönüksünüz", "turn_right": "Sağa {d}° dönün", "turn_left": "Sola {d}° dönün", "hold_flat": "Telefonunuzu düz tutun, metal ve mıknatıslardan uzak durun.", "km_to_kaaba": "Kâbe'ye {d} km", "change_loc": "Konumu güncelle"}, "zh": {"nav_back": "← 主站", "hero_badge": "基于位置 · 离线可用", "hero_h1": "朝拜方向", "hero_p": "使用您设备的定位和指南针，从任何地方找到麦加天房的方向。", "location_note": "我们会请求浏览器授权使用您的位置信息——仅用于确定您所在位置的朝拜方向（朝向克尔白）。您的位置信息绝不会被存储或分享。", "find_btn": "查找我的朝向", "locating_msg": "正在定位…", "loc_error": "无法访问您的位置。请允许位置访问，或在下方手动输入坐标。", "bearing_label": "朝拜方位角", "distance_label": "到天房的距离", "enable_compass_btn": "启用指南针", "compass_permission_denied": "指南针访问被拒绝。您仍可以使用上方的方位角配合另一个指南针。", "no_compass_msg": "您的设备不支持实时指南针。请使用上方的方位角配合另一个指南针，或对准真北。", "compass_active_msg": "转动手机，直到克尔白对准顶部的金色标记。", "manual_toggle": "手动输入位置", "manual_lat_ph": "纬度", "manual_lng_ph": "经度", "manual_btn": "计算", "dir_n": "北", "dir_e": "东", "dir_s": "南", "dir_w": "西", "label_home": "主站", "label_quran": "尊贵的古兰经", "label_prayertimes": "礼拜时间", "label_tasbeeh": "记录您的赞念", "label_academy": "AM Academy", "label_calc": "天课计算器", "label_apply": "申请援助", "label_join": "慈善机构与捐赠者", "label_calendar": "伊斯兰历法", "label_hadith": "圣训集", "label_dua": "祈祷与赞念", "label_live": "直播：麦加与麦地那", "label_names": "安拉的99个尊名", "aria_tools": "其他工具", "aria_language": "选择语言", "aria_theme": "切换主题", "loc_note2": "您的位置仅用于计算方向，并只保存在本设备上——AM Network 从不接收。", "facing": "您正朝向朝拜方向", "turn_right": "向右转 {d}°", "turn_left": "向左转 {d}°", "hold_flat": "请将手机放平，远离金属和磁铁。", "km_to_kaaba": "距克尔白 {d} 公里", "change_loc": "更新位置"}, "ms": {"nav_back": "← Laman utama", "hero_badge": "Berasaskan Lokasi · Berfungsi Luar Talian", "hero_h1": "Arah Kiblat", "hero_p": "Cari arah ke Kaabah di Makkah dari mana-mana sahaja anda berada, menggunakan lokasi dan kompas peranti anda.", "location_note": "Kami akan meminta kebenaran pelayar anda untuk menggunakan lokasi — hanya untuk menentukan arah Kiblat dari tempat anda. Lokasi anda tidak pernah disimpan atau dikongsi.", "find_btn": "Cari Kiblat Saya", "locating_msg": "Mengesan lokasi…", "loc_error": "Tidak dapat mengakses lokasi anda. Sila benarkan akses lokasi, atau masukkan koordinat secara manual di bawah.", "bearing_label": "Arah Kiblat", "distance_label": "Jarak ke Kaabah", "enable_compass_btn": "Dayakan Kompas", "compass_permission_denied": "Akses kompas ditolak. Anda masih boleh menggunakan arah di atas dengan kompas berasingan.", "no_compass_msg": "Peranti anda tidak menyokong kompas langsung. Gunakan arah di atas dengan kompas berasingan, atau jajarkan dengan Utara sebenar.", "compass_active_msg": "Pusing sehingga Kaabah tiba di tanda emas di atas.", "manual_toggle": "Masukkan lokasi secara manual", "manual_lat_ph": "Latitud", "manual_lng_ph": "Longitud", "manual_btn": "Kira", "dir_n": "U", "dir_e": "T", "dir_s": "S", "dir_w": "B", "label_home": "Laman utama", "label_quran": "Al-Quran Al-Karim", "label_prayertimes": "Waktu Solat", "label_tasbeeh": "Kira Zikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Mohon Bantuan", "label_join": "Untuk badan amal & penderma", "label_calendar": "Kalendar Islam", "label_hadith": "Koleksi Hadis", "label_dua": "Doa & Zikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "aria_tools": "Alat lain", "aria_language": "Pilih bahasa", "aria_theme": "Tukar tema", "loc_note2": "Lokasi anda hanya digunakan untuk mengira arah dan diingati pada peranti ini sahaja — AM Network tidak pernah menerimanya.", "facing": "Anda sedang menghadap kiblat", "turn_right": "Pusing ke kanan {d}°", "turn_left": "Pusing ke kiri {d}°", "hold_flat": "Pegang telefon secara mendatar, jauh dari logam dan magnet.", "km_to_kaaba": "{d} km ke Kaabah", "change_loc": "Kemas kini lokasi"}, "fr": {"nav_back": "← Site principal", "hero_badge": "Basé sur la position · Fonctionne hors ligne", "hero_h1": "Direction de la Qibla", "hero_p": "Trouvez la direction de la Kaaba à La Mecque depuis n'importe où, grâce à la position et à la boussole de votre appareil.", "location_note": "Nous demanderons à votre navigateur l'autorisation d'utiliser votre position — uniquement pour déterminer la direction de la Qibla depuis où vous êtes. Votre position n'est jamais stockée ni partagée.", "find_btn": "Trouver ma Qibla", "locating_msg": "Localisation en cours…", "loc_error": "Impossible d'accéder à votre position. Veuillez autoriser l'accès à la position, ou saisissez vos coordonnées manuellement ci-dessous.", "bearing_label": "Cap vers la Qibla", "distance_label": "Distance jusqu'à la Kaaba", "enable_compass_btn": "Activer la boussole", "compass_permission_denied": "L'accès à la boussole a été refusé. Vous pouvez toujours utiliser le cap ci-dessus avec une boussole séparée.", "no_compass_msg": "Votre appareil ne prend pas en charge une boussole en direct. Utilisez le cap ci-dessus avec une boussole séparée, ou alignez-le sur le Nord réel.", "compass_active_msg": "Tournez jusqu'à ce que la Kaaba atteigne le repère doré en haut.", "manual_toggle": "Saisir la position manuellement", "manual_lat_ph": "Latitude", "manual_lng_ph": "Longitude", "manual_btn": "Calculer", "dir_n": "N", "dir_e": "E", "dir_s": "S", "dir_w": "O", "label_home": "Site principal", "label_quran": "Le Noble Coran", "label_prayertimes": "Heures de prière", "label_tasbeeh": "Comptez votre dhikr", "label_academy": "AM Academy", "label_calc": "Calculateur de Zakat", "label_apply": "Demander une aide", "label_join": "Associations et donateurs", "label_calendar": "Calendrier islamique", "label_hadith": "Recueil de Hadiths", "label_dua": "Dua & Dhikr", "label_live": "Direct : La Mecque et Médine", "label_names": "Les 99 Noms d'Allah", "aria_tools": "Autres outils", "aria_language": "Choisir la langue", "aria_theme": "Changer de thème", "loc_note2": "Votre position sert uniquement à calculer la direction et reste mémorisée sur cet appareil — AM Network ne la reçoit jamais.", "facing": "Vous faites face à la Qibla", "turn_right": "Tournez à droite de {d}°", "turn_left": "Tournez à gauche de {d}°", "hold_flat": "Tenez votre téléphone à plat, loin du métal et des aimants.", "km_to_kaaba": "{d} km jusqu’à la Kaaba", "change_loc": "Mettre à jour la position"}, "de": {"nav_back": "← Zur Hauptseite", "hero_badge": "Standortbasiert · Funktioniert offline", "hero_h1": "Qibla-Richtung", "hero_p": "Finden Sie die Richtung zur Kaaba in Mekka von überall aus, mithilfe des Standorts und Kompasses Ihres Geräts.", "location_note": "Wir bitten Ihren Browser um die Erlaubnis, Ihren Standort zu verwenden — nur um die Qibla-Richtung von Ihrem Standort aus zu bestimmen. Ihr Standort wird niemals gespeichert oder weitergegeben.", "find_btn": "Meine Qibla finden", "locating_msg": "Standort wird ermittelt…", "loc_error": "Auf Ihren Standort konnte nicht zugegriffen werden. Bitte erlauben Sie den Standortzugriff oder geben Sie Ihre Koordinaten unten manuell ein.", "bearing_label": "Qibla-Richtung", "distance_label": "Entfernung zur Kaaba", "enable_compass_btn": "Kompass aktivieren", "compass_permission_denied": "Der Kompasszugriff wurde verweigert. Sie können die obige Richtung weiterhin mit einem separaten Kompass verwenden.", "no_compass_msg": "Ihr Gerät unterstützt keinen Live-Kompass. Verwenden Sie die obige Richtung mit einem separaten Kompass oder richten Sie sich nach echtem Norden aus.", "compass_active_msg": "Drehen Sie sich, bis die Kaaba die goldene Markierung oben erreicht.", "manual_toggle": "Standort manuell eingeben", "manual_lat_ph": "Breitengrad", "manual_lng_ph": "Längengrad", "manual_btn": "Berechnen", "dir_n": "N", "dir_e": "O", "dir_s": "S", "dir_w": "W", "label_home": "Hauptseite", "label_quran": "Der Edle Koran", "label_prayertimes": "Gebetszeiten", "label_tasbeeh": "Zählen Sie Ihr Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat-Rechner", "label_apply": "Unterstützung beantragen", "label_join": "Für Organisationen & Spender", "label_calendar": "Islamischer Kalender", "label_hadith": "Hadith-Sammlung", "label_dua": "Dua & Dhikr", "label_live": "Live: Mekka & Medina", "label_names": "Die 99 Namen Allahs", "aria_tools": "Weitere Tools", "aria_language": "Sprache wählen", "aria_theme": "Design wechseln", "loc_note2": "Ihr Standort wird nur zur Berechnung der Richtung genutzt und nur auf diesem Gerät gespeichert — AM Network erhält ihn nie.", "facing": "Sie sind zur Qibla ausgerichtet", "turn_right": "{d}° nach rechts drehen", "turn_left": "{d}° nach links drehen", "hold_flat": "Halten Sie das Handy flach, fern von Metall und Magneten.", "km_to_kaaba": "{d} km bis zur Kaaba", "change_loc": "Standort aktualisieren"}};
+const translations = {"en": {"nav_back": "← Main site", "hero_badge": "Location-based · Works Offline", "hero_h1": "Qibla Direction", "hero_p": "Find the direction to the Kaaba in Makkah from wherever you are, using your device's location and compass.", "location_note": "We'll ask your browser for permission to use your location — only to work out the Qibla direction from where you are. Your location is never stored or shared.", "find_btn": "Find My Qibla", "locating_msg": "Locating…", "loc_error": "Could not access your location. Please allow location access, or enter your coordinates manually below.", "bearing_label": "Qibla Bearing", "distance_label": "Distance to Kaaba", "enable_compass_btn": "Enable Compass", "compass_permission_denied": "Compass access was denied. You can still use the bearing above with a separate compass.", "no_compass_msg": "Your device doesn't support a live compass. Use the bearing above with a separate compass, or align it with true North.", "compass_active_msg": "Turn until the Kaaba reaches the gold mark at the top.", "manual_toggle": "Enter location manually", "manual_lat_ph": "Latitude", "manual_lng_ph": "Longitude", "manual_btn": "Calculate", "dir_n": "N", "dir_e": "E", "dir_s": "S", "dir_w": "W", "label_home": "Main site", "label_quran": "The Holy Quran", "label_prayertimes": "Prayer Times", "label_tasbeeh": "Count Your Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat Calculator", "label_apply": "Apply for Assistance", "label_join": "For charities & donors", "label_calendar": "Islamic Calendar", "label_hadith": "Hadith Collection", "label_dua": "Dua & Dhikr", "label_live": "Live: Makkah & Madinah", "label_names": "99 Names of Allah", "aria_tools": "Other tools", "aria_language": "Select language", "aria_theme": "Toggle theme", "loc_note2": "Your location is used only to work out the direction and is remembered on this device only — AM Network never receives it.", "facing": "You are facing the Qibla", "turn_right": "Turn right {d}°", "turn_left": "Turn left {d}°", "hold_flat": "Hold your phone flat, away from metal and magnets.", "km_to_kaaba": "{d} km to the Kaaba", "change_loc": "Update location", "offline_note": "No internet? Everything on this page works offline once it has been opened: the direction, the sun and the city list are calculated on your phone.", "gps_title": "GPS works without internet", "gps_note": "Your phone's GPS listens to satellites directly. It needs no mobile data or Wi-Fi — only open sky. Indoors, in narrow valleys or between tall buildings the first fix can take up to a minute.", "gps_btn": "Use GPS", "gps_searching": "Searching for satellites… (up to 30 seconds)", "gps_timeout": "No GPS fix yet. Step outside under open sky, wait a little and try again — or pick a city or enter coordinates below.", "gps_denied": "Location access is off for this site. Pick a city or enter coordinates below.", "gps_unavail": "This device or browser can't provide GPS here. Pick a city or enter coordinates below.", "acc_m": "GPS accuracy ±{d} m", "last_known": "Last known place: {p} · {d}", "use_last": "Use last known place", "place_gps": "GPS position", "place_coords": "Entered coordinates", "manual_title": "Enter coordinates", "manual_help": "Decimal degrees (38.56) or degrees, minutes, seconds (38°33′36″ or 38 33 36). Choose N/S and E/W, or type the letter.", "hemi_n": "North", "hemi_s": "South", "hemi_e": "East", "hemi_w": "West", "coord_error": "Could not read these coordinates. Example: 38.56 N and 68.78 E, or 38°33′36″ N.", "city_title": "Or pick a city — offline list", "city_ph": "Search city or country…", "city_none": "No city found — enter coordinates instead.", "true_north": "from true North", "calib_title": "If the arrow seems wrong", "calib_hint": "Calibrate the compass: move the phone in a figure 8 a few times. Keep it away from metal, magnets, cars, speakers and magnetic phone cases.", "magnetic_note": "Some phones show magnetic north instead of true North, so the arrow can be off by a few degrees. For true North use the sun method below.", "no_compass_sun": "No compass reading from this device. Use the bearing with the sun or shadow method below.", "sun_title": "Sun method — no compass needed", "sun_now": "Sun now: {a}° from North, {e}° above the horizon", "sun_right": "Face the sun, then turn {d}° to the right.", "sun_left": "Face the sun, then turn {d}° to the left.", "sun_ahead": "The Qibla is almost exactly towards the sun — face the sun.", "sun_eyes": "Do not look straight at the sun; lower your eyes and turn your body towards it.", "sun_below": "The sun is below the horizon now. Use the bearing above with a compass, or use the sun or shadow method after sunrise (about {t}).", "sun_below_none": "The sun is below the horizon and will not rise here in the next 24 hours. Use the bearing above with a compass.", "sun_live": "Updates every minute from your phone's clock — make sure the time and time zone are correct.", "shadow_title": "Shadow method", "shadow_how": "Stand a straight stick or pen upright on flat ground. Its shadow points away from the sun ({a}° from North).", "shadow_right": "The Qibla is {d}° to the right of the shadow.", "shadow_left": "The Qibla is {d}° to the left of the shadow.", "shadow_ahead": "The Qibla is straight along the shadow.", "lbl_sun": "Sun", "lbl_shadow": "Shadow", "lbl_qibla": "Qibla", "rasd_title": "When the sun is over the Kaaba", "rasd_p": "Twice a year the sun is directly overhead at the Kaaba — around 27/28 May at 12:18 and 15/16 July at 12:27 Makkah time. At that moment, wherever it is daytime, the shadow of any vertical object points exactly away from the Qibla: face the opposite way to the shadow.", "rasd_next": "Next time: {d}", "rasd_after": "Then: {d}", "rasd_local": "your time {t} ({z})", "rasd_makkah": "Makkah {t}", "rasd_day": "The sun will be up where you are — check the shadow of a vertical pole or wall edge at that minute.", "rasd_night": "At that moment the sun is below the horizon where you are, so this check won't work there."}, "ar": {"nav_back": "← الموقع الرئيسي", "hero_badge": "حسب الموقع · يعمل دون إنترنت", "hero_h1": "اتجاه القبلة", "hero_p": "اعرف اتجاه الكعبة في مكة من أي مكان، باستخدام موقع جهازك وبوصلته.", "location_note": "سنطلب من متصفحك إذناً لاستخدام موقعك — فقط لتحديد اتجاه القبلة من مكانك. موقعك لا يُخزَّن ولا يُشارَك أبداً.", "find_btn": "حدد قبلتي", "locating_msg": "جارٍ تحديد الموقع…", "loc_error": "تعذّر الوصول إلى موقعك. يرجى السماح بالوصول إلى الموقع، أو إدخال الإحداثيات يدوياً أدناه.", "bearing_label": "اتجاه القبلة", "distance_label": "المسافة إلى الكعبة", "enable_compass_btn": "تفعيل البوصلة", "compass_permission_denied": "تم رفض الوصول إلى البوصلة. لا يزال يمكنك استخدام الاتجاه أعلاه ببوصلة أخرى.", "no_compass_msg": "جهازك لا يدعم بوصلة مباشرة. استخدم الاتجاه أعلاه ببوصلة أخرى، أو وجّهه نحو الشمال الحقيقي.", "compass_active_msg": "استدر حتى تصل الكعبة إلى العلامة الذهبية في الأعلى.", "manual_toggle": "أدخل الموقع يدوياً", "manual_lat_ph": "خط العرض", "manual_lng_ph": "خط الطول", "manual_btn": "احسب", "dir_n": "ش", "dir_e": "ق", "dir_s": "ج", "dir_w": "غ", "label_home": "الموقع الرئيسي", "label_quran": "القرآن الكريم", "label_prayertimes": "مواقيت الصلاة", "label_tasbeeh": "عدّ أذكارك", "label_academy": "AM Academy", "label_calc": "حاسبة الزكاة", "label_apply": "تقدم بطلب للحصول على المساعدة", "label_join": "للجمعيات والمتبرعين", "label_calendar": "التقويم الإسلامي", "label_hadith": "مجموعة الأحاديث", "label_dua": "الدعاء والذكر", "label_live": "مباشر: مكة والمدينة", "label_names": "أسماء الله الحسنى", "aria_tools": "أدوات أخرى", "aria_language": "اختر اللغة", "aria_theme": "تبديل المظهر", "loc_note2": "يُستخدم موقعك فقط لحساب الاتجاه ويُحفظ على هذا الجهاز فقط — لا يصل إلى AM Network أبداً.", "facing": "أنت متجه إلى القبلة", "turn_right": "استدر يميناً {d}°", "turn_left": "استدر يساراً {d}°", "hold_flat": "أمسك هاتفك بشكل مستوٍ وبعيداً عن المعادن والمغناطيس.", "km_to_kaaba": "{d} كم إلى الكعبة", "change_loc": "تحديث الموقع", "offline_note": "لا يوجد إنترنت؟ كل ما في هذه الصفحة يعمل دون اتصال بعد فتحها مرة واحدة: الاتجاه والشمس وقائمة المدن تُحسب على هاتفك.", "gps_title": "يعمل GPS دون إنترنت", "gps_note": "يستقبل GPS في هاتفك إشارات الأقمار الصناعية مباشرة، فلا يحتاج إلى بيانات الجوال أو Wi-Fi — بل إلى سماء مكشوفة فقط. داخل المباني أو في الأودية الضيقة أو بين المباني العالية قد يستغرق التحديد الأول حتى دقيقة.", "gps_btn": "استخدم GPS", "gps_searching": "جارٍ البحث عن الأقمار الصناعية… (حتى 30 ثانية)", "gps_timeout": "لم يحدد GPS موقعك بعد. اخرج إلى مكان مكشوف، وانتظر قليلاً ثم حاول مجدداً — أو اختر مدينة أو أدخل الإحداثيات أدناه.", "gps_denied": "الوصول إلى الموقع متوقف لهذا الموقع. اختر مدينة أو أدخل الإحداثيات أدناه.", "gps_unavail": "لا يستطيع هذا الجهاز أو المتصفح توفير GPS هنا. اختر مدينة أو أدخل الإحداثيات أدناه.", "acc_m": "دقة GPS ‎±{d} م", "last_known": "آخر موقع معروف: {p} · {d}", "use_last": "استخدم آخر موقع معروف", "place_gps": "موقع GPS", "place_coords": "إحداثيات مُدخلة", "manual_title": "أدخل الإحداثيات", "manual_help": "درجات عشرية (38.56) أو درجات ودقائق وثوانٍ (38°33′36″ أو 38 33 36). اختر شمال/جنوب وشرق/غرب، أو اكتب الحرف (N/S/E/W).", "hemi_n": "شمال", "hemi_s": "جنوب", "hemi_e": "شرق", "hemi_w": "غرب", "coord_error": "تعذّرت قراءة هذه الإحداثيات. مثال: 38.56 N و68.78 E، أو 38°33′36″ N.", "city_title": "أو اختر مدينة — قائمة تعمل دون إنترنت", "city_ph": "ابحث عن مدينة أو دولة…", "city_none": "لم يتم العثور على مدينة — أدخل الإحداثيات بدلاً من ذلك.", "true_north": "من الشمال الحقيقي", "calib_title": "إذا بدا السهم خاطئاً", "calib_hint": "عايِر البوصلة: حرّك الهاتف على شكل الرقم 8 عدة مرات، وأبعده عن المعادن والمغناطيس والسيارات ومكبرات الصوت والأغطية المغناطيسية.", "magnetic_note": "بعض الهواتف تُظهر الشمال المغناطيسي بدل الشمال الحقيقي، لذا قد ينحرف السهم بضع درجات. للشمال الحقيقي استخدم طريقة الشمس أدناه.", "no_compass_sun": "لا توجد قراءة بوصلة من هذا الجهاز. استخدم الاتجاه مع طريقة الشمس أو الظل أدناه.", "sun_title": "طريقة الشمس — بلا بوصلة", "sun_now": "الشمس الآن: {a}° من الشمال، و{e}° فوق الأفق", "sun_right": "استقبل الشمس، ثم استدر {d}° إلى اليمين.", "sun_left": "استقبل الشمس، ثم استدر {d}° إلى اليسار.", "sun_ahead": "القبلة تقريباً في اتجاه الشمس تماماً — استقبل الشمس.", "sun_eyes": "لا تنظر إلى الشمس مباشرة؛ اخفض بصرك ووجّه جسمك نحوها.", "sun_below": "الشمس الآن تحت الأفق. استخدم الاتجاه أعلاه مع بوصلة، أو طريقة الشمس أو الظل بعد الشروق (نحو {t}).", "sun_below_none": "الشمس تحت الأفق ولن تشرق هنا خلال الـ24 ساعة القادمة. استخدم الاتجاه أعلاه مع بوصلة.", "sun_live": "يتحدّث كل دقيقة حسب ساعة هاتفك — تأكد من صحة الوقت والمنطقة الزمنية.", "shadow_title": "طريقة الظل", "shadow_how": "ضع عصا مستقيمة أو قلماً عمودياً على أرض مستوية. يتجه ظله بعيداً عن الشمس ({a}° من الشمال).", "shadow_right": "القبلة على بُعد {d}° يمين الظل.", "shadow_left": "القبلة على بُعد {d}° يسار الظل.", "shadow_ahead": "القبلة على امتداد الظل تماماً.", "lbl_sun": "الشمس", "lbl_shadow": "الظل", "lbl_qibla": "القبلة", "rasd_title": "عندما تكون الشمس فوق الكعبة", "rasd_p": "مرتين في السنة تكون الشمس عمودية تماماً فوق الكعبة — نحو 27/28 مايو الساعة 12:18 و15/16 يوليو الساعة 12:27 بتوقيت مكة. في تلك اللحظة، وحيثما كان النهار، يتجه ظل أي جسم عمودي بعيداً عن القبلة تماماً: فاتجه عكس الظل.", "rasd_next": "المرة القادمة: {d}", "rasd_after": "ثم: {d}", "rasd_local": "بتوقيتك {t} ({z})", "rasd_makkah": "مكة {t}", "rasd_day": "ستكون الشمس فوق الأفق عندك — انظر إلى ظل عمود عمودي أو حافة جدار في تلك الدقيقة.", "rasd_night": "في تلك اللحظة تكون الشمس تحت الأفق عندك، فلن تنجح هذه الطريقة هناك."}, "ru": {"nav_back": "← Главный сайт", "hero_badge": "По геолокации · Работает офлайн", "hero_h1": "Направление на Киблу", "hero_p": "Узнайте направление на Каабу в Мекке из любой точки — по геолокации и компасу вашего устройства.", "location_note": "Мы запросим у браузера разрешение на использование вашей геолокации — только чтобы определить направление Киблы там, где вы находитесь. Ваше местоположение никогда не сохраняется и не передаётся третьим лицам.", "find_btn": "Найти мою Киблу", "locating_msg": "Определение местоположения…", "loc_error": "Не удалось получить доступ к вашему местоположению. Разрешите доступ к геолокации или введите координаты вручную ниже.", "bearing_label": "Азимут на Киблу", "distance_label": "Расстояние до Каабы", "enable_compass_btn": "Включить компас", "compass_permission_denied": "Доступ к компасу отклонён. Вы всё равно можете использовать азимут выше с обычным компасом.", "no_compass_msg": "Ваше устройство не поддерживает компас. Используйте азимут выше с обычным компасом или ориентируйтесь на истинный север.", "compass_active_msg": "Поворачивайтесь, пока Кааба не окажется под золотой меткой сверху.", "manual_toggle": "Ввести координаты вручную", "manual_lat_ph": "Широта", "manual_lng_ph": "Долгота", "manual_btn": "Рассчитать", "dir_n": "С", "dir_e": "В", "dir_s": "Ю", "dir_w": "З", "label_home": "Главный сайт", "label_quran": "Священный Коран", "label_prayertimes": "Время намаза", "label_tasbeeh": "Считайте свои зикры", "label_academy": "AM Academy", "label_calc": "Калькулятор закята", "label_apply": "Подать заявку на помощь", "label_join": "Фондам и донорам", "label_calendar": "Исламский календарь", "label_hadith": "Сборник хадисов", "label_dua": "Дуа и Зикр", "label_live": "Прямой эфир: Мекка и Медина", "label_names": "99 имён Аллаха", "aria_tools": "Другие разделы", "aria_language": "Выбрать язык", "aria_theme": "Сменить тему", "loc_note2": "Местоположение используется только для расчёта направления и запоминается только на этом устройстве — AM Network его не получает.", "facing": "Вы смотрите на Киблу", "turn_right": "Повернитесь вправо на {d}°", "turn_left": "Повернитесь влево на {d}°", "hold_flat": "Держите телефон ровно, подальше от металла и магнитов.", "km_to_kaaba": "{d} км до Каабы", "change_loc": "Обновить местоположение", "offline_note": "Нет интернета? Всё на этой странице работает офлайн, если её хотя бы раз открыли: направление, солнце и список городов считаются прямо на телефоне.", "gps_title": "GPS работает без интернета", "gps_note": "GPS телефона принимает сигнал спутников напрямую. Ему не нужны мобильный интернет и Wi-Fi — только открытое небо. В помещении, в узком ущелье или между высокими домами первое определение может занять до минуты.", "gps_btn": "Определить по GPS", "gps_searching": "Поиск спутников… (до 30 секунд)", "gps_timeout": "GPS пока не определил место. Выйдите под открытое небо, подождите немного и попробуйте снова — или выберите город либо введите координаты ниже.", "gps_denied": "Доступ к геолокации для этого сайта выключен. Выберите город или введите координаты ниже.", "gps_unavail": "Это устройство или браузер не может дать GPS здесь. Выберите город или введите координаты ниже.", "acc_m": "Точность GPS ±{d} м", "last_known": "Последнее известное место: {p} · {d}", "use_last": "Использовать последнее место", "place_gps": "Позиция GPS", "place_coords": "Введённые координаты", "manual_title": "Ввести координаты", "manual_help": "Десятичные градусы (38.56) или градусы, минуты, секунды (38°33′36″ или 38 33 36). Выберите С/Ю и В/З или впишите букву (N/S/E/W).", "hemi_n": "Север", "hemi_s": "Юг", "hemi_e": "Восток", "hemi_w": "Запад", "coord_error": "Не удалось прочитать координаты. Пример: 38.56 N и 68.78 E или 38°33′36″ N.", "city_title": "Или выберите город — список работает офлайн", "city_ph": "Город или страна…", "city_none": "Город не найден — введите координаты.", "true_north": "от истинного севера", "calib_title": "Если стрелка врёт", "calib_hint": "Откалибруйте компас: несколько раз проведите телефоном в воздухе «восьмёрку». Держите его подальше от металла, магнитов, машин, колонок и магнитных чехлов.", "magnetic_note": "Некоторые телефоны показывают магнитный север, а не истинный, поэтому стрелка может ошибаться на несколько градусов. Для истинного севера используйте способ по солнцу ниже.", "no_compass_sun": "Компас на этом устройстве не отвечает. Используйте азимут вместе со способом по солнцу или по тени ниже.", "sun_title": "Способ по солнцу — компас не нужен", "sun_now": "Солнце сейчас: {a}° от севера, {e}° над горизонтом", "sun_right": "Встаньте лицом к солнцу, затем повернитесь на {d}° вправо.", "sun_left": "Встаньте лицом к солнцу, затем повернитесь на {d}° влево.", "sun_ahead": "Кибла почти точно в сторону солнца — встаньте лицом к солнцу.", "sun_eyes": "Не смотрите прямо на солнце: опустите взгляд и повернитесь к нему корпусом.", "sun_below": "Солнце сейчас под горизонтом. Используйте азимут выше с компасом или способ по солнцу и тени после восхода (около {t}).", "sun_below_none": "Солнце под горизонтом и здесь не взойдёт в ближайшие 24 часа. Используйте азимут выше с компасом.", "sun_live": "Обновляется каждую минуту по часам телефона — проверьте, что время и часовой пояс верны.", "shadow_title": "Способ по тени", "shadow_how": "Поставьте прямую палку или ручку вертикально на ровную землю. Её тень направлена от солнца ({a}° от севера).", "shadow_right": "Кибла на {d}° правее тени.", "shadow_left": "Кибла на {d}° левее тени.", "shadow_ahead": "Кибла точно по направлению тени.", "lbl_sun": "Солнце", "lbl_shadow": "Тень", "lbl_qibla": "Кибла", "rasd_title": "Когда солнце над Каабой", "rasd_p": "Дважды в год солнце стоит точно в зените над Каабой — около 27/28 мая в 12:18 и 15/16 июля в 12:27 по времени Мекки. В этот момент везде, где день, тень любого вертикального предмета направлена точно от Киблы: встаньте спиной к тени.", "rasd_next": "Ближайший раз: {d}", "rasd_after": "Затем: {d}", "rasd_local": "ваше время {t} ({z})", "rasd_makkah": "Мекка {t}", "rasd_day": "У вас в это время будет день — посмотрите на тень вертикального столба или угла стены в эту минуту.", "rasd_night": "У вас в этот момент солнце под горизонтом, так что этот способ там не сработает."}, "tj": {"nav_back": "← Сайти асосӣ", "hero_badge": "Тибқи ҷойгиршавӣ · Бе интернет кор мекунад", "hero_h1": "Самти Қибла", "hero_p": "Самти Каъбаро дар Макка аз ҳар ҷое, ки ҳастед, тавассути ҷойгиршавӣ ва қутбнамои дастгоҳатон биёбед.", "location_note": "Мо аз браузери шумо барои истифодаи ҷойгиршавӣ иҷозат мепурсем — танҳо барои муайян кардани самти Қибла аз ҷои шумо. Ҷойгиршавии шумо ҳеҷ гоҳ нигоҳ дошта намешавад ва мубодила намешавад.", "find_btn": "Қибларо ёфтан", "locating_msg": "Муайян намудани ҷойгиршавӣ…", "loc_error": "Дастрасӣ ба ҷойгиршавии шумо номумкин шуд. Лутфан дастрасиро иҷозат диҳед ё координатаҳоро дастӣ дар поён ворид кунед.", "bearing_label": "Самти Қибла", "distance_label": "Масофа то Каъба", "enable_compass_btn": "Фаъол кардани қутбнамо", "compass_permission_denied": "Дастрасӣ ба қутбнамо рад шуд. Шумо метавонед самти болоро бо қутбнамои алоҳида истифода баред.", "no_compass_msg": "Дастгоҳи шумо қутбнамои зиндаро дастгирӣ намекунад. Самти болоро бо қутбнамои алоҳида истифода баред ё ба шимоли ҳақиқӣ рост кунед.", "compass_active_msg": "Гардед, то Каъба ба нишони тиллоии боло расад.", "manual_toggle": "Ҷойгиршавиро дастӣ ворид кунед", "manual_lat_ph": "Арз", "manual_lng_ph": "Тул", "manual_btn": "Ҳисоб кун", "dir_n": "Ш", "dir_e": "Ш.Ш", "dir_s": "Ҷ", "dir_w": "Ғ", "label_home": "Сайти асосӣ", "label_quran": "Қуръони Карим", "label_prayertimes": "Вақти намоз", "label_tasbeeh": "Зикрҳои худро шуморед", "label_academy": "AM Academy", "label_calc": "Ҳисобкунаки закот", "label_apply": "Барои кӯмак аризадиҳӣ", "label_join": "Барои фондҳо ва донорҳо", "label_calendar": "Тақвими исломӣ", "label_hadith": "Маҷмӯаи ҳадисҳо", "label_dua": "Дуо ва Зикр", "label_live": "Пахши Зинда: Макка ва Мадина", "label_names": "99 номи Аллоҳ", "aria_tools": "Бахшҳои дигар", "aria_language": "Интихоби забон", "aria_theme": "Иваз кардани мавзӯъ", "loc_note2": "Ҷойгиршавӣ танҳо барои ҳисоби самт истифода мешавад ва фақат дар ҳамин дастгоҳ нигоҳ дошта мешавад — AM Network онро намегирад.", "facing": "Шумо рӯ ба Қибла ҳастед", "turn_right": "Ба рост {d}° гардед", "turn_left": "Ба чап {d}° гардед", "hold_flat": "Телефонро ҳамвор нигоҳ доред, дур аз металл ва магнит.", "km_to_kaaba": "{d} км то Каъба", "change_loc": "Навсозии ҷойгиршавӣ", "offline_note": "Интернет нест? Ҳама чиз дар ин саҳифа бе интернет кор мекунад, агар онро як бор кушода бошед: самт, офтоб ва рӯйхати шаҳрҳо дар худи телефон ҳисоб карда мешаванд.", "gps_title": "GPS бе интернет кор мекунад", "gps_note": "GPS-и телефон сигнали моҳвораҳоро бевосита қабул мекунад. Ба он интернети мобилӣ ва Wi-Fi лозим нест — танҳо осмони кушод. Дар дохили бино, дар дараи танг ё байни биноҳои баланд муайянкунии аввал то як дақиқа тӯл мекашад.", "gps_btn": "Аз рӯи GPS муайян кардан", "gps_searching": "Ҷустуҷӯи моҳвораҳо… (то 30 сония)", "gps_timeout": "GPS ҳанӯз ҷойро муайян накард. Зери осмони кушод бароед, каме интизор шавед ва боз кӯшиш кунед — ё шаҳрро интихоб кунед ё координатаҳоро дар поён ворид кунед.", "gps_denied": "Дастрасӣ ба ҷойгиршавӣ барои ин сайт хомӯш аст. Шаҳрро интихоб кунед ё координатаҳоро дар поён ворид кунед.", "gps_unavail": "Ин дастгоҳ ё браузер дар ин ҷо GPS дода наметавонад. Шаҳрро интихоб кунед ё координатаҳоро дар поён ворид кунед.", "acc_m": "Дақиқии GPS ±{d} м", "last_known": "Ҷои охирини маълум: {p} · {d}", "use_last": "Ҷои охиринро истифода баред", "place_gps": "Мавқеи GPS", "place_coords": "Координатаҳои воридшуда", "manual_title": "Ворид кардани координатаҳо", "manual_help": "Дараҷаҳои даҳӣ (38.56) ё дараҷа, дақиқа, сония (38°33′36″ ё 38 33 36). Шимол/Ҷануб ва Шарқ/Ғарбро интихоб кунед ё ҳарфро (N/S/E/W) нависед.", "hemi_n": "Шимол", "hemi_s": "Ҷануб", "hemi_e": "Шарқ", "hemi_w": "Ғарб", "coord_error": "Координатаҳоро хондан нашуд. Намуна: 38.56 N ва 68.78 E ё 38°33′36″ N.", "city_title": "Ё шаҳрро интихоб кунед — рӯйхат бе интернет кор мекунад", "city_ph": "Шаҳр ё кишвар…", "city_none": "Шаҳр ёфт нашуд — координатаҳоро ворид кунед.", "true_north": "аз шимоли ҳақиқӣ", "calib_title": "Агар ақрабак нодуруст нишон диҳад", "calib_hint": "Қутбнаморо танзим кунед: телефонро чанд бор дар ҳаво ба шакли «8» ҳаракат диҳед. Онро аз металл, магнит, мошин, баландгӯяк ва ғилофҳои магнитдор дур нигоҳ доред.", "magnetic_note": "Баъзе телефонҳо шимоли магнитиро нишон медиҳанд, на шимоли ҳақиқиро, бинобар ин ақрабак метавонад чанд дараҷа хато кунад. Барои шимоли ҳақиқӣ усули офтобро дар поён истифода баред.", "no_compass_sun": "Қутбнамои ин дастгоҳ ҷавоб намедиҳад. Самтро бо усули офтоб ё соя дар поён истифода баред.", "sun_title": "Усули офтоб — қутбнамо лозим нест", "sun_now": "Офтоб ҳозир: {a}° аз шимол, {e}° болои уфуқ", "sun_right": "Рӯ ба офтоб истед, баъд {d}° ба рост гардед.", "sun_left": "Рӯ ба офтоб истед, баъд {d}° ба чап гардед.", "sun_ahead": "Қибла қариб дақиқ ба самти офтоб аст — рӯ ба офтоб истед.", "sun_eyes": "Ба офтоб рост нигоҳ накунед: чашмро паст кунед ва бо бадан ба сӯи он гардед.", "sun_below": "Офтоб ҳозир зери уфуқ аст. Самти болоро бо қутбнамо истифода баред ё усули офтоб ва сояро пас аз тулӯъ (тақрибан {t}).", "sun_below_none": "Офтоб зери уфуқ аст ва дар 24 соати оянда дар ин ҷо тулӯъ намекунад. Самти болоро бо қутбнамо истифода баред.", "sun_live": "Ҳар дақиқа аз рӯи соати телефон нав мешавад — санҷед, ки вақт ва минтақаи вақт дуруст бошанд.", "shadow_title": "Усули соя", "shadow_how": "Чӯб ё қалами ростро ба замини ҳамвор амудӣ гузоред. Сояи он аз офтоб дур нигаронида шудааст ({a}° аз шимол).", "shadow_right": "Қибла {d}° ба рости соя аст.", "shadow_left": "Қибла {d}° ба чапи соя аст.", "shadow_ahead": "Қибла дақиқ ба самти соя аст.", "lbl_sun": "Офтоб", "lbl_shadow": "Соя", "lbl_qibla": "Қибла", "rasd_title": "Вақте ки офтоб болои Каъба аст", "rasd_p": "Соле ду бор офтоб дақиқ дар авҷи осмон болои Каъба меистад — тақрибан 27/28 май соати 12:18 ва 15/16 июл соати 12:27 бо вақти Макка. Дар ҳамин лаҳза ҳар ҷо, ки рӯз аст, сояи ҳар ашёи амудӣ дақиқ ба тарафи муқобили Қибла нигаронида мешавад: пушт ба соя истед.", "rasd_next": "Навбати наздиктарин: {d}", "rasd_after": "Баъд: {d}", "rasd_local": "вақти шумо {t} ({z})", "rasd_makkah": "Макка {t}", "rasd_day": "Дар ин вақт дар ҷои шумо рӯз аст — дар ҳамон дақиқа ба сояи сутуни амудӣ ё кунҷи девор нигаред.", "rasd_night": "Дар ин лаҳза дар ҷои шумо офтоб зери уфуқ аст, бинобар ин ин усул кор намекунад."}, "id": {"nav_back": "← Situs utama", "hero_badge": "Berbasis Lokasi · Berfungsi Offline", "hero_h1": "Arah Kiblat", "hero_p": "Temukan arah ke Ka'bah di Makkah dari mana pun Anda berada, menggunakan lokasi dan kompas perangkat Anda.", "location_note": "Kami akan meminta izin browser Anda untuk menggunakan lokasi — hanya untuk menentukan arah Kiblat dari tempat Anda. Lokasi Anda tidak pernah disimpan atau dibagikan.", "find_btn": "Temukan Kiblat Saya", "locating_msg": "Mencari lokasi…", "loc_error": "Tidak dapat mengakses lokasi Anda. Izinkan akses lokasi, atau masukkan koordinat secara manual di bawah.", "bearing_label": "Arah Kiblat", "distance_label": "Jarak ke Ka'bah", "enable_compass_btn": "Aktifkan Kompas", "compass_permission_denied": "Akses kompas ditolak. Anda tetap bisa menggunakan arah di atas dengan kompas terpisah.", "no_compass_msg": "Perangkat Anda tidak mendukung kompas langsung. Gunakan arah di atas dengan kompas terpisah, atau sejajarkan dengan Utara sejati.", "compass_active_msg": "Putar hingga Ka’bah tepat di tanda emas di atas.", "manual_toggle": "Masukkan lokasi secara manual", "manual_lat_ph": "Lintang", "manual_lng_ph": "Bujur", "manual_btn": "Hitung", "dir_n": "U", "dir_e": "T", "dir_s": "S", "dir_w": "B", "label_home": "Situs utama", "label_quran": "Al-Qur'an Al-Karim", "label_prayertimes": "Waktu Sholat", "label_tasbeeh": "Hitung Dzikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Ajukan Bantuan", "label_join": "Untuk lembaga amal & donatur", "label_calendar": "Kalender Islam", "label_hadith": "Koleksi Hadits", "label_dua": "Doa & Dzikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "aria_tools": "Alat lainnya", "aria_language": "Pilih bahasa", "aria_theme": "Ganti tema", "loc_note2": "Lokasi Anda hanya dipakai untuk menghitung arah dan disimpan di perangkat ini saja — AM Network tidak pernah menerimanya.", "facing": "Anda menghadap kiblat", "turn_right": "Putar ke kanan {d}°", "turn_left": "Putar ke kiri {d}°", "hold_flat": "Pegang ponsel mendatar, jauh dari logam dan magnet.", "km_to_kaaba": "{d} km ke Ka’bah", "change_loc": "Perbarui lokasi", "offline_note": "Tidak ada internet? Semua di halaman ini berfungsi offline setelah pernah dibuka: arah, matahari, dan daftar kota dihitung di ponsel Anda.", "gps_title": "GPS berfungsi tanpa internet", "gps_note": "GPS ponsel menerima sinyal satelit secara langsung. Tidak perlu data seluler atau Wi-Fi — cukup langit terbuka. Di dalam ruangan, lembah sempit, atau di antara gedung tinggi, penentuan pertama bisa memakan waktu hingga satu menit.", "gps_btn": "Gunakan GPS", "gps_searching": "Mencari satelit… (hingga 30 detik)", "gps_timeout": "GPS belum menemukan lokasi. Keluarlah ke tempat terbuka, tunggu sebentar dan coba lagi — atau pilih kota atau masukkan koordinat di bawah.", "gps_denied": "Akses lokasi untuk situs ini nonaktif. Pilih kota atau masukkan koordinat di bawah.", "gps_unavail": "Perangkat atau browser ini tidak dapat memberikan GPS di sini. Pilih kota atau masukkan koordinat di bawah.", "acc_m": "Akurasi GPS ±{d} m", "last_known": "Lokasi terakhir: {p} · {d}", "use_last": "Gunakan lokasi terakhir", "place_gps": "Posisi GPS", "place_coords": "Koordinat yang dimasukkan", "manual_title": "Masukkan koordinat", "manual_help": "Derajat desimal (38.56) atau derajat, menit, detik (38°33′36″ atau 38 33 36). Pilih U/S dan T/B, atau ketik hurufnya (N/S/E/W).", "hemi_n": "Utara", "hemi_s": "Selatan", "hemi_e": "Timur", "hemi_w": "Barat", "coord_error": "Koordinat tidak dapat dibaca. Contoh: 38.56 N dan 68.78 E, atau 38°33′36″ N.", "city_title": "Atau pilih kota — daftar offline", "city_ph": "Cari kota atau negara…", "city_none": "Kota tidak ditemukan — masukkan koordinat.", "true_north": "dari Utara sejati", "calib_title": "Jika panah tampak salah", "calib_hint": "Kalibrasi kompas: gerakkan ponsel membentuk angka 8 beberapa kali. Jauhkan dari logam, magnet, mobil, speaker, dan casing magnetik.", "magnetic_note": "Sebagian ponsel menunjukkan utara magnetik, bukan Utara sejati, sehingga panah bisa meleset beberapa derajat. Untuk Utara sejati, gunakan metode matahari di bawah.", "no_compass_sun": "Tidak ada data kompas dari perangkat ini. Gunakan arah dengan metode matahari atau bayangan di bawah.", "sun_title": "Metode matahari — tanpa kompas", "sun_now": "Matahari sekarang: {a}° dari Utara, {e}° di atas cakrawala", "sun_right": "Hadap matahari, lalu putar {d}° ke kanan.", "sun_left": "Hadap matahari, lalu putar {d}° ke kiri.", "sun_ahead": "Kiblat hampir tepat ke arah matahari — hadap matahari.", "sun_eyes": "Jangan menatap matahari langsung; turunkan pandangan dan arahkan badan ke arahnya.", "sun_below": "Matahari sedang di bawah cakrawala. Gunakan arah di atas dengan kompas, atau metode matahari/bayangan setelah matahari terbit (sekitar {t}).", "sun_below_none": "Matahari di bawah cakrawala dan tidak akan terbit di sini dalam 24 jam ke depan. Gunakan arah di atas dengan kompas.", "sun_live": "Diperbarui setiap menit dari jam ponsel — pastikan waktu dan zona waktu benar.", "shadow_title": "Metode bayangan", "shadow_how": "Tegakkan tongkat lurus atau pena di tanah datar. Bayangannya mengarah menjauhi matahari ({a}° dari Utara).", "shadow_right": "Kiblat {d}° di sebelah kanan bayangan.", "shadow_left": "Kiblat {d}° di sebelah kiri bayangan.", "shadow_ahead": "Kiblat lurus searah bayangan.", "lbl_sun": "Matahari", "lbl_shadow": "Bayangan", "lbl_qibla": "Kiblat", "rasd_title": "Saat matahari tepat di atas Ka’bah", "rasd_p": "Dua kali setahun matahari tepat di atas Ka’bah — sekitar 27/28 Mei pukul 12.18 dan 15/16 Juli pukul 12.27 waktu Makkah. Pada saat itu, di mana pun sedang siang, bayangan benda tegak mengarah tepat menjauhi Kiblat: menghadaplah berlawanan dengan bayangan.", "rasd_next": "Berikutnya: {d}", "rasd_after": "Lalu: {d}", "rasd_local": "waktu Anda {t} ({z})", "rasd_makkah": "Makkah {t}", "rasd_day": "Matahari akan terbit di tempat Anda — lihat bayangan tiang tegak atau sudut dinding pada menit itu.", "rasd_night": "Saat itu matahari di bawah cakrawala di tempat Anda, jadi cara ini tidak berlaku."}, "tr": {"nav_back": "← Ana site", "hero_badge": "Konum Tabanlı · Çevrimdışı Çalışır", "hero_h1": "Kıble Yönü", "hero_p": "Cihazınızın konumunu ve pusulasını kullanarak, bulunduğunuz her yerden Mekke'deki Kâbe'nin yönünü bulun.", "location_note": "Konumunuzu kullanmak için tarayıcınızdan izin isteyeceğiz — sadece bulunduğunuz yerden kıble yönünü hesaplamak amacıyla. Konumunuz asla saklanmaz veya paylaşılmaz.", "find_btn": "Kıblemi Bul", "locating_msg": "Konum belirleniyor…", "loc_error": "Konumunuza erişilemedi. Lütfen konum erişimine izin verin veya koordinatlarınızı aşağıya manuel olarak girin.", "bearing_label": "Kıble Yönü", "distance_label": "Kâbe'ye Uzaklık", "enable_compass_btn": "Pusulayı Etkinleştir", "compass_permission_denied": "Pusula erişimi reddedildi. Yukarıdaki yönü ayrı bir pusula ile kullanabilirsiniz.", "no_compass_msg": "Cihazınız canlı pusulayı desteklemiyor. Yukarıdaki yönü ayrı bir pusula ile kullanın veya gerçek Kuzey'e hizalayın.", "compass_active_msg": "Kâbe üstteki altın işarete gelene kadar dönün.", "manual_toggle": "Konumu manuel olarak girin", "manual_lat_ph": "Enlem", "manual_lng_ph": "Boylam", "manual_btn": "Hesapla", "dir_n": "K", "dir_e": "D", "dir_s": "G", "dir_w": "B", "label_home": "Ana site", "label_quran": "Kur'an-ı Kerim", "label_prayertimes": "Namaz Vakitleri", "label_tasbeeh": "Zikrinizi Sayın", "label_academy": "AM Academy", "label_calc": "Zekât Hesaplayıcı", "label_apply": "Yardım Başvurusu Yapın", "label_join": "Vakıflar ve bağışçılar için", "label_calendar": "İslami Takvim", "label_hadith": "Hadis Koleksiyonu", "label_dua": "Dua & Zikir", "label_live": "Canlı: Mekke ve Medine", "label_names": "Allah'ın 99 İsmi", "aria_tools": "Diğer araçlar", "aria_language": "Dil seçin", "aria_theme": "Temayı değiştir", "loc_note2": "Konumunuz yalnızca yönü hesaplamak için kullanılır ve sadece bu cihazda hatırlanır — AM Network'e asla ulaşmaz.", "facing": "Kıbleye dönüksünüz", "turn_right": "Sağa {d}° dönün", "turn_left": "Sola {d}° dönün", "hold_flat": "Telefonunuzu düz tutun, metal ve mıknatıslardan uzak durun.", "km_to_kaaba": "Kâbe'ye {d} km", "change_loc": "Konumu güncelle", "offline_note": "İnternet yok mu? Bu sayfa bir kez açıldıktan sonra her şey çevrimdışı çalışır: yön, güneş ve şehir listesi telefonunuzda hesaplanır.", "gps_title": "GPS internetsiz çalışır", "gps_note": "Telefonunuzun GPS'i uydulardan doğrudan sinyal alır. Mobil veri veya Wi-Fi gerekmez — yalnızca açık gökyüzü. Kapalı alanda, dar vadilerde veya yüksek binalar arasında ilk konum bir dakikaya kadar sürebilir.", "gps_btn": "GPS kullan", "gps_searching": "Uydular aranıyor… (30 saniyeye kadar)", "gps_timeout": "GPS henüz konum bulamadı. Açık gökyüzü altına çıkın, biraz bekleyip tekrar deneyin — ya da aşağıdan bir şehir seçin veya koordinat girin.", "gps_denied": "Bu site için konum erişimi kapalı. Aşağıdan bir şehir seçin veya koordinat girin.", "gps_unavail": "Bu cihaz veya tarayıcı burada GPS sağlayamıyor. Aşağıdan bir şehir seçin veya koordinat girin.", "acc_m": "GPS doğruluğu ±{d} m", "last_known": "Bilinen son konum: {p} · {d}", "use_last": "Bilinen son konumu kullan", "place_gps": "GPS konumu", "place_coords": "Girilen koordinatlar", "manual_title": "Koordinat girin", "manual_help": "Ondalık derece (38.56) veya derece, dakika, saniye (38°33′36″ ya da 38 33 36). K/G ve D/B seçin ya da harfi yazın (N/S/E/W).", "hemi_n": "Kuzey", "hemi_s": "Güney", "hemi_e": "Doğu", "hemi_w": "Batı", "coord_error": "Bu koordinatlar okunamadı. Örnek: 38.56 N ve 68.78 E ya da 38°33′36″ N.", "city_title": "Ya da bir şehir seçin — çevrimdışı liste", "city_ph": "Şehir veya ülke ara…", "city_none": "Şehir bulunamadı — koordinat girin.", "true_north": "gerçek Kuzey'den", "calib_title": "Ok yanlış görünüyorsa", "calib_hint": "Pusulayı kalibre edin: telefonu birkaç kez havada 8 çizerek hareket ettirin. Metal, mıknatıs, araba, hoparlör ve mıknatıslı kılıflardan uzak tutun.", "magnetic_note": "Bazı telefonlar gerçek Kuzey yerine manyetik kuzeyi gösterir; bu yüzden ok birkaç derece sapabilir. Gerçek Kuzey için aşağıdaki güneş yöntemini kullanın.", "no_compass_sun": "Bu cihazdan pusula verisi gelmiyor. Yönü aşağıdaki güneş veya gölge yöntemiyle kullanın.", "sun_title": "Güneş yöntemi — pusula gerekmez", "sun_now": "Güneş şu an: Kuzey'den {a}°, ufkun {e}° üstünde", "sun_right": "Güneşe dönün, sonra {d}° sağa dönün.", "sun_left": "Güneşe dönün, sonra {d}° sola dönün.", "sun_ahead": "Kıble neredeyse tam güneş yönünde — güneşe dönün.", "sun_eyes": "Güneşe doğrudan bakmayın; gözünüzü indirip vücudunuzu ona çevirin.", "sun_below": "Güneş şu an ufkun altında. Yukarıdaki yönü bir pusulayla kullanın ya da gün doğumundan sonra (yaklaşık {t}) güneş veya gölge yöntemini kullanın.", "sun_below_none": "Güneş ufkun altında ve önümüzdeki 24 saatte burada doğmayacak. Yukarıdaki yönü bir pusulayla kullanın.", "sun_live": "Telefon saatine göre her dakika güncellenir — saatin ve saat diliminin doğru olduğundan emin olun.", "shadow_title": "Gölge yöntemi", "shadow_how": "Düz bir çubuğu veya kalemi düz zemine dik koyun. Gölgesi güneşin tersini gösterir (Kuzey'den {a}°).", "shadow_right": "Kıble gölgenin {d}° sağında.", "shadow_left": "Kıble gölgenin {d}° solunda.", "shadow_ahead": "Kıble tam gölge yönünde.", "lbl_sun": "Güneş", "lbl_shadow": "Gölge", "lbl_qibla": "Kıble", "rasd_title": "Güneş Kâbe'nin tam üstündeyken", "rasd_p": "Yılda iki kez güneş Kâbe'nin tam tepesindedir — Mekke saatiyle yaklaşık 27/28 Mayıs 12.18 ve 15/16 Temmuz 12.27'de. O anda gündüz olan her yerde dikey bir cismin gölgesi tam olarak Kıble'nin tersini gösterir: gölgenin tersine dönün.", "rasd_next": "Bir sonraki: {d}", "rasd_after": "Sonra: {d}", "rasd_local": "sizin saatinizle {t} ({z})", "rasd_makkah": "Mekke {t}", "rasd_day": "O sırada bulunduğunuz yerde gündüz olacak — o dakikada dikey bir direğin veya duvar kenarının gölgesine bakın.", "rasd_night": "O anda bulunduğunuz yerde güneş ufkun altında, bu yüzden bu yöntem orada işe yaramaz."}, "zh": {"nav_back": "← 主站", "hero_badge": "基于位置 · 离线可用", "hero_h1": "朝拜方向", "hero_p": "使用您设备的定位和指南针，从任何地方找到麦加天房的方向。", "location_note": "我们会请求浏览器授权使用您的位置信息——仅用于确定您所在位置的朝拜方向（朝向克尔白）。您的位置信息绝不会被存储或分享。", "find_btn": "查找我的朝向", "locating_msg": "正在定位…", "loc_error": "无法访问您的位置。请允许位置访问，或在下方手动输入坐标。", "bearing_label": "朝拜方位角", "distance_label": "到天房的距离", "enable_compass_btn": "启用指南针", "compass_permission_denied": "指南针访问被拒绝。您仍可以使用上方的方位角配合另一个指南针。", "no_compass_msg": "您的设备不支持实时指南针。请使用上方的方位角配合另一个指南针，或对准真北。", "compass_active_msg": "转动手机，直到克尔白对准顶部的金色标记。", "manual_toggle": "手动输入位置", "manual_lat_ph": "纬度", "manual_lng_ph": "经度", "manual_btn": "计算", "dir_n": "北", "dir_e": "东", "dir_s": "南", "dir_w": "西", "label_home": "主站", "label_quran": "尊贵的古兰经", "label_prayertimes": "礼拜时间", "label_tasbeeh": "记录您的赞念", "label_academy": "AM Academy", "label_calc": "天课计算器", "label_apply": "申请援助", "label_join": "慈善机构与捐赠者", "label_calendar": "伊斯兰历法", "label_hadith": "圣训集", "label_dua": "祈祷与赞念", "label_live": "直播：麦加与麦地那", "label_names": "安拉的99个尊名", "aria_tools": "其他工具", "aria_language": "选择语言", "aria_theme": "切换主题", "loc_note2": "您的位置仅用于计算方向，并只保存在本设备上——AM Network 从不接收。", "facing": "您正朝向朝拜方向", "turn_right": "向右转 {d}°", "turn_left": "向左转 {d}°", "hold_flat": "请将手机放平，远离金属和磁铁。", "km_to_kaaba": "距克尔白 {d} 公里", "change_loc": "更新位置", "offline_note": "没有网络？本页面打开过一次后即可完全离线使用：方向、太阳位置和城市列表都在您的手机上计算。", "gps_title": "GPS 无需网络即可使用", "gps_note": "手机 GPS 直接接收卫星信号，不需要移动数据或 Wi-Fi，只需开阔的天空。在室内、狭窄山谷或高楼之间，首次定位可能需要一分钟左右。", "gps_btn": "使用 GPS", "gps_searching": "正在搜索卫星…（最多 30 秒）", "gps_timeout": "GPS 尚未定位。请走到开阔天空下，稍等后重试——或在下方选择城市或输入坐标。", "gps_denied": "本网站的定位权限已关闭。请在下方选择城市或输入坐标。", "gps_unavail": "此设备或浏览器无法在此提供 GPS。请在下方选择城市或输入坐标。", "acc_m": "GPS 精度 ±{d} 米", "last_known": "上次已知位置：{p} · {d}", "use_last": "使用上次已知位置", "place_gps": "GPS 位置", "place_coords": "手动输入的坐标", "manual_title": "输入坐标", "manual_help": "十进制度数（38.56）或度分秒（38°33′36″ 或 38 33 36）。选择北/南和东/西，或输入字母（N/S/E/W）。", "hemi_n": "北纬", "hemi_s": "南纬", "hemi_e": "东经", "hemi_w": "西经", "coord_error": "无法识别这些坐标。示例：38.56 N 和 68.78 E，或 38°33′36″ N。", "city_title": "或选择城市——离线列表", "city_ph": "搜索城市或国家…", "city_none": "未找到城市——请改为输入坐标。", "true_north": "自真北起算", "calib_title": "如果箭头不准", "calib_hint": "校准指南针：让手机在空中画几次“8”字形。远离金属、磁铁、汽车、音箱和带磁铁的手机壳。", "magnetic_note": "部分手机显示的是磁北而非真北，因此箭头可能偏差几度。如需真北，请使用下方的太阳法。", "no_compass_sun": "此设备没有指南针读数。请结合下方的太阳法或影子法使用方位角。", "sun_title": "太阳法——无需指南针", "sun_now": "当前太阳：自北 {a}°，高出地平线 {e}°", "sun_right": "面向太阳，然后向右转 {d}°。", "sun_left": "面向太阳，然后向左转 {d}°。", "sun_ahead": "朝拜方向几乎正对太阳——面向太阳即可。", "sun_eyes": "不要直视太阳；目光放低，身体转向太阳即可。", "sun_below": "太阳目前在地平线以下。请用指南针配合上方的方位角，或在日出后（约 {t}）使用太阳法或影子法。", "sun_below_none": "太阳在地平线以下，未来 24 小时内此地不会日出。请用指南针配合上方的方位角。", "sun_live": "根据手机时钟每分钟更新——请确认时间和时区正确。", "shadow_title": "影子法", "shadow_how": "在平地上竖直立一根直棍或笔。它的影子指向背离太阳的方向（自北 {a}°）。", "shadow_right": "朝拜方向在影子右侧 {d}°。", "shadow_left": "朝拜方向在影子左侧 {d}°。", "shadow_ahead": "朝拜方向正沿着影子方向。", "lbl_sun": "太阳", "lbl_shadow": "影子", "lbl_qibla": "朝向", "rasd_title": "太阳位于克尔白正上方时", "rasd_p": "每年有两次太阳正好位于克尔白正上方——约在麦加时间 5 月 27/28 日 12:18 和 7 月 15/16 日 12:27。此时，凡是白天的地方，任何竖直物体的影子都正好指向背离朝拜方向：背对影子即为朝向。", "rasd_next": "下一次：{d}", "rasd_after": "再下一次：{d}", "rasd_local": "您的时间 {t}（{z}）", "rasd_makkah": "麦加 {t}", "rasd_day": "届时您所在地是白天——请在那一分钟观察竖直杆子或墙角的影子。", "rasd_night": "届时您所在地太阳在地平线以下，此方法无法使用。"}, "ms": {"nav_back": "← Laman utama", "hero_badge": "Berasaskan Lokasi · Berfungsi Luar Talian", "hero_h1": "Arah Kiblat", "hero_p": "Cari arah ke Kaabah di Makkah dari mana-mana sahaja anda berada, menggunakan lokasi dan kompas peranti anda.", "location_note": "Kami akan meminta kebenaran pelayar anda untuk menggunakan lokasi — hanya untuk menentukan arah Kiblat dari tempat anda. Lokasi anda tidak pernah disimpan atau dikongsi.", "find_btn": "Cari Kiblat Saya", "locating_msg": "Mengesan lokasi…", "loc_error": "Tidak dapat mengakses lokasi anda. Sila benarkan akses lokasi, atau masukkan koordinat secara manual di bawah.", "bearing_label": "Arah Kiblat", "distance_label": "Jarak ke Kaabah", "enable_compass_btn": "Dayakan Kompas", "compass_permission_denied": "Akses kompas ditolak. Anda masih boleh menggunakan arah di atas dengan kompas berasingan.", "no_compass_msg": "Peranti anda tidak menyokong kompas langsung. Gunakan arah di atas dengan kompas berasingan, atau jajarkan dengan Utara sebenar.", "compass_active_msg": "Pusing sehingga Kaabah tiba di tanda emas di atas.", "manual_toggle": "Masukkan lokasi secara manual", "manual_lat_ph": "Latitud", "manual_lng_ph": "Longitud", "manual_btn": "Kira", "dir_n": "U", "dir_e": "T", "dir_s": "S", "dir_w": "B", "label_home": "Laman utama", "label_quran": "Al-Quran Al-Karim", "label_prayertimes": "Waktu Solat", "label_tasbeeh": "Kira Zikir Anda", "label_academy": "AM Academy", "label_calc": "Kalkulator Zakat", "label_apply": "Mohon Bantuan", "label_join": "Untuk badan amal & penderma", "label_calendar": "Kalendar Islam", "label_hadith": "Koleksi Hadis", "label_dua": "Doa & Zikir", "label_live": "Langsung: Makkah & Madinah", "label_names": "99 Nama Allah", "aria_tools": "Alat lain", "aria_language": "Pilih bahasa", "aria_theme": "Tukar tema", "loc_note2": "Lokasi anda hanya digunakan untuk mengira arah dan diingati pada peranti ini sahaja — AM Network tidak pernah menerimanya.", "facing": "Anda sedang menghadap kiblat", "turn_right": "Pusing ke kanan {d}°", "turn_left": "Pusing ke kiri {d}°", "hold_flat": "Pegang telefon secara mendatar, jauh dari logam dan magnet.", "km_to_kaaba": "{d} km ke Kaabah", "change_loc": "Kemas kini lokasi", "offline_note": "Tiada internet? Semua di halaman ini berfungsi luar talian selepas dibuka sekali: arah, matahari dan senarai bandar dikira pada telefon anda.", "gps_title": "GPS berfungsi tanpa internet", "gps_note": "GPS telefon menerima isyarat satelit secara terus. Ia tidak memerlukan data mudah alih atau Wi-Fi — hanya langit terbuka. Di dalam bangunan, lembah sempit atau antara bangunan tinggi, penentuan pertama boleh mengambil masa sehingga seminit.", "gps_btn": "Guna GPS", "gps_searching": "Mencari satelit… (sehingga 30 saat)", "gps_timeout": "GPS belum menemui lokasi. Keluar ke kawasan terbuka, tunggu sebentar dan cuba lagi — atau pilih bandar atau masukkan koordinat di bawah.", "gps_denied": "Akses lokasi untuk laman ini dimatikan. Pilih bandar atau masukkan koordinat di bawah.", "gps_unavail": "Peranti atau pelayar ini tidak dapat memberikan GPS di sini. Pilih bandar atau masukkan koordinat di bawah.", "acc_m": "Ketepatan GPS ±{d} m", "last_known": "Lokasi terakhir diketahui: {p} · {d}", "use_last": "Guna lokasi terakhir", "place_gps": "Kedudukan GPS", "place_coords": "Koordinat dimasukkan", "manual_title": "Masukkan koordinat", "manual_help": "Darjah perpuluhan (38.56) atau darjah, minit, saat (38°33′36″ atau 38 33 36). Pilih U/S dan T/B, atau taip hurufnya (N/S/E/W).", "hemi_n": "Utara", "hemi_s": "Selatan", "hemi_e": "Timur", "hemi_w": "Barat", "coord_error": "Koordinat tidak dapat dibaca. Contoh: 38.56 N dan 68.78 E, atau 38°33′36″ N.", "city_title": "Atau pilih bandar — senarai luar talian", "city_ph": "Cari bandar atau negara…", "city_none": "Bandar tidak ditemui — masukkan koordinat.", "true_north": "dari Utara sebenar", "calib_title": "Jika anak panah kelihatan salah", "calib_hint": "Tentukur kompas: gerakkan telefon membentuk angka 8 beberapa kali. Jauhkan daripada logam, magnet, kereta, pembesar suara dan sarung bermagnet.", "magnetic_note": "Sesetengah telefon menunjukkan utara magnet, bukan Utara sebenar, jadi anak panah boleh tersasar beberapa darjah. Untuk Utara sebenar, guna kaedah matahari di bawah.", "no_compass_sun": "Tiada bacaan kompas daripada peranti ini. Guna arah bersama kaedah matahari atau bayang di bawah.", "sun_title": "Kaedah matahari — tanpa kompas", "sun_now": "Matahari kini: {a}° dari Utara, {e}° di atas ufuk", "sun_right": "Hadap matahari, kemudian pusing {d}° ke kanan.", "sun_left": "Hadap matahari, kemudian pusing {d}° ke kiri.", "sun_ahead": "Kiblat hampir tepat ke arah matahari — hadap matahari.", "sun_eyes": "Jangan pandang matahari secara terus; tundukkan pandangan dan hadapkan badan ke arahnya.", "sun_below": "Matahari kini di bawah ufuk. Guna arah di atas dengan kompas, atau kaedah matahari/bayang selepas matahari terbit (kira-kira {t}).", "sun_below_none": "Matahari di bawah ufuk dan tidak akan terbit di sini dalam 24 jam akan datang. Guna arah di atas dengan kompas.", "sun_live": "Dikemas kini setiap minit mengikut jam telefon — pastikan masa dan zon waktu betul.", "shadow_title": "Kaedah bayang", "shadow_how": "Tegakkan kayu lurus atau pen di atas tanah rata. Bayangnya menghala menjauhi matahari ({a}° dari Utara).", "shadow_right": "Kiblat {d}° ke kanan bayang.", "shadow_left": "Kiblat {d}° ke kiri bayang.", "shadow_ahead": "Kiblat lurus searah bayang.", "lbl_sun": "Matahari", "lbl_shadow": "Bayang", "lbl_qibla": "Kiblat", "rasd_title": "Apabila matahari tepat di atas Kaabah", "rasd_p": "Dua kali setahun matahari tepat di atas Kaabah — sekitar 27/28 Mei jam 12.18 dan 15/16 Julai jam 12.27 waktu Makkah. Pada saat itu, di mana-mana yang sedang siang, bayang objek tegak menghala tepat menjauhi Kiblat: hadaplah bertentangan dengan bayang.", "rasd_next": "Seterusnya: {d}", "rasd_after": "Kemudian: {d}", "rasd_local": "waktu anda {t} ({z})", "rasd_makkah": "Makkah {t}", "rasd_day": "Matahari akan berada di atas ufuk di tempat anda — lihat bayang tiang tegak atau bucu dinding pada minit itu.", "rasd_night": "Pada saat itu matahari di bawah ufuk di tempat anda, jadi kaedah ini tidak berfungsi."}, "fr": {"nav_back": "← Site principal", "hero_badge": "Basé sur la position · Fonctionne hors ligne", "hero_h1": "Direction de la Qibla", "hero_p": "Trouvez la direction de la Kaaba à La Mecque depuis n'importe où, grâce à la position et à la boussole de votre appareil.", "location_note": "Nous demanderons à votre navigateur l'autorisation d'utiliser votre position — uniquement pour déterminer la direction de la Qibla depuis où vous êtes. Votre position n'est jamais stockée ni partagée.", "find_btn": "Trouver ma Qibla", "locating_msg": "Localisation en cours…", "loc_error": "Impossible d'accéder à votre position. Veuillez autoriser l'accès à la position, ou saisissez vos coordonnées manuellement ci-dessous.", "bearing_label": "Cap vers la Qibla", "distance_label": "Distance jusqu'à la Kaaba", "enable_compass_btn": "Activer la boussole", "compass_permission_denied": "L'accès à la boussole a été refusé. Vous pouvez toujours utiliser le cap ci-dessus avec une boussole séparée.", "no_compass_msg": "Votre appareil ne prend pas en charge une boussole en direct. Utilisez le cap ci-dessus avec une boussole séparée, ou alignez-le sur le Nord réel.", "compass_active_msg": "Tournez jusqu'à ce que la Kaaba atteigne le repère doré en haut.", "manual_toggle": "Saisir la position manuellement", "manual_lat_ph": "Latitude", "manual_lng_ph": "Longitude", "manual_btn": "Calculer", "dir_n": "N", "dir_e": "E", "dir_s": "S", "dir_w": "O", "label_home": "Site principal", "label_quran": "Le Noble Coran", "label_prayertimes": "Heures de prière", "label_tasbeeh": "Comptez votre dhikr", "label_academy": "AM Academy", "label_calc": "Calculateur de Zakat", "label_apply": "Demander une aide", "label_join": "Associations et donateurs", "label_calendar": "Calendrier islamique", "label_hadith": "Recueil de Hadiths", "label_dua": "Dua & Dhikr", "label_live": "Direct : La Mecque et Médine", "label_names": "Les 99 Noms d'Allah", "aria_tools": "Autres outils", "aria_language": "Choisir la langue", "aria_theme": "Changer de thème", "loc_note2": "Votre position sert uniquement à calculer la direction et reste mémorisée sur cet appareil — AM Network ne la reçoit jamais.", "facing": "Vous faites face à la Qibla", "turn_right": "Tournez à droite de {d}°", "turn_left": "Tournez à gauche de {d}°", "hold_flat": "Tenez votre téléphone à plat, loin du métal et des aimants.", "km_to_kaaba": "{d} km jusqu’à la Kaaba", "change_loc": "Mettre à jour la position", "offline_note": "Pas d'internet ? Tout sur cette page fonctionne hors ligne une fois ouverte : la direction, le soleil et la liste des villes sont calculés sur votre téléphone.", "gps_title": "Le GPS fonctionne sans internet", "gps_note": "Le GPS de votre téléphone capte directement les satellites. Il n'a besoin ni de données mobiles ni de Wi-Fi — seulement d'un ciel dégagé. À l'intérieur, dans une vallée étroite ou entre de hauts immeubles, la première position peut prendre jusqu'à une minute.", "gps_btn": "Utiliser le GPS", "gps_searching": "Recherche des satellites… (jusqu'à 30 secondes)", "gps_timeout": "Pas encore de position GPS. Sortez sous un ciel dégagé, patientez un peu et réessayez — ou choisissez une ville ou saisissez des coordonnées ci-dessous.", "gps_denied": "L'accès à la position est désactivé pour ce site. Choisissez une ville ou saisissez des coordonnées ci-dessous.", "gps_unavail": "Cet appareil ou ce navigateur ne peut pas fournir le GPS ici. Choisissez une ville ou saisissez des coordonnées ci-dessous.", "acc_m": "Précision GPS ±{d} m", "last_known": "Dernier lieu connu : {p} · {d}", "use_last": "Utiliser le dernier lieu connu", "place_gps": "Position GPS", "place_coords": "Coordonnées saisies", "manual_title": "Saisir des coordonnées", "manual_help": "Degrés décimaux (38.56) ou degrés, minutes, secondes (38°33′36″ ou 38 33 36). Choisissez N/S et E/O, ou tapez la lettre (N/S/E/W).", "hemi_n": "Nord", "hemi_s": "Sud", "hemi_e": "Est", "hemi_w": "Ouest", "coord_error": "Coordonnées illisibles. Exemple : 38.56 N et 68.78 E, ou 38°33′36″ N.", "city_title": "Ou choisissez une ville — liste hors ligne", "city_ph": "Ville ou pays…", "city_none": "Aucune ville trouvée — saisissez plutôt des coordonnées.", "true_north": "depuis le Nord vrai", "calib_title": "Si la flèche semble fausse", "calib_hint": "Calibrez la boussole : décrivez plusieurs fois un 8 en l'air avec le téléphone. Éloignez-le du métal, des aimants, des voitures, des haut-parleurs et des coques aimantées.", "magnetic_note": "Certains téléphones indiquent le nord magnétique et non le Nord vrai : la flèche peut donc dévier de quelques degrés. Pour le Nord vrai, utilisez la méthode du soleil ci-dessous.", "no_compass_sun": "Aucune donnée de boussole sur cet appareil. Utilisez le cap avec la méthode du soleil ou de l'ombre ci-dessous.", "sun_title": "Méthode du soleil — sans boussole", "sun_now": "Soleil maintenant : {a}° depuis le Nord, {e}° au-dessus de l'horizon", "sun_right": "Faites face au soleil, puis tournez de {d}° vers la droite.", "sun_left": "Faites face au soleil, puis tournez de {d}° vers la gauche.", "sun_ahead": "La Qibla est presque exactement vers le soleil — faites face au soleil.", "sun_eyes": "Ne regardez pas directement le soleil ; baissez les yeux et tournez le corps vers lui.", "sun_below": "Le soleil est sous l'horizon. Utilisez le cap ci-dessus avec une boussole, ou la méthode du soleil ou de l'ombre après le lever du soleil (vers {t}).", "sun_below_none": "Le soleil est sous l'horizon et ne se lèvera pas ici dans les prochaines 24 heures. Utilisez le cap ci-dessus avec une boussole.", "sun_live": "Mis à jour chaque minute selon l'horloge du téléphone — vérifiez l'heure et le fuseau horaire.", "shadow_title": "Méthode de l'ombre", "shadow_how": "Plantez un bâton droit ou un stylo bien vertical sur un sol plat. Son ombre pointe à l'opposé du soleil ({a}° depuis le Nord).", "shadow_right": "La Qibla est à {d}° à droite de l'ombre.", "shadow_left": "La Qibla est à {d}° à gauche de l'ombre.", "shadow_ahead": "La Qibla est exactement dans le sens de l'ombre.", "lbl_sun": "Soleil", "lbl_shadow": "Ombre", "lbl_qibla": "Qibla", "rasd_title": "Quand le soleil est au-dessus de la Kaaba", "rasd_p": "Deux fois par an, le soleil est exactement au zénith de la Kaaba — vers le 27/28 mai à 12 h 18 et le 15/16 juillet à 12 h 27, heure de La Mecque. À cet instant, partout où il fait jour, l'ombre de tout objet vertical pointe exactement à l'opposé de la Qibla : tournez le dos à l'ombre.", "rasd_next": "Prochaine fois : {d}", "rasd_after": "Puis : {d}", "rasd_local": "votre heure {t} ({z})", "rasd_makkah": "La Mecque {t}", "rasd_day": "Il fera jour chez vous — observez l'ombre d'un poteau vertical ou d'une arête de mur à cette minute-là.", "rasd_night": "À ce moment-là, le soleil est sous l'horizon chez vous : cette méthode n'y fonctionne pas."}, "de": {"nav_back": "← Zur Hauptseite", "hero_badge": "Standortbasiert · Funktioniert offline", "hero_h1": "Qibla-Richtung", "hero_p": "Finden Sie die Richtung zur Kaaba in Mekka von überall aus, mithilfe des Standorts und Kompasses Ihres Geräts.", "location_note": "Wir bitten Ihren Browser um die Erlaubnis, Ihren Standort zu verwenden — nur um die Qibla-Richtung von Ihrem Standort aus zu bestimmen. Ihr Standort wird niemals gespeichert oder weitergegeben.", "find_btn": "Meine Qibla finden", "locating_msg": "Standort wird ermittelt…", "loc_error": "Auf Ihren Standort konnte nicht zugegriffen werden. Bitte erlauben Sie den Standortzugriff oder geben Sie Ihre Koordinaten unten manuell ein.", "bearing_label": "Qibla-Richtung", "distance_label": "Entfernung zur Kaaba", "enable_compass_btn": "Kompass aktivieren", "compass_permission_denied": "Der Kompasszugriff wurde verweigert. Sie können die obige Richtung weiterhin mit einem separaten Kompass verwenden.", "no_compass_msg": "Ihr Gerät unterstützt keinen Live-Kompass. Verwenden Sie die obige Richtung mit einem separaten Kompass oder richten Sie sich nach echtem Norden aus.", "compass_active_msg": "Drehen Sie sich, bis die Kaaba die goldene Markierung oben erreicht.", "manual_toggle": "Standort manuell eingeben", "manual_lat_ph": "Breitengrad", "manual_lng_ph": "Längengrad", "manual_btn": "Berechnen", "dir_n": "N", "dir_e": "O", "dir_s": "S", "dir_w": "W", "label_home": "Hauptseite", "label_quran": "Der Edle Koran", "label_prayertimes": "Gebetszeiten", "label_tasbeeh": "Zählen Sie Ihr Dhikr", "label_academy": "AM Academy", "label_calc": "Zakat-Rechner", "label_apply": "Unterstützung beantragen", "label_join": "Für Organisationen & Spender", "label_calendar": "Islamischer Kalender", "label_hadith": "Hadith-Sammlung", "label_dua": "Dua & Dhikr", "label_live": "Live: Mekka & Medina", "label_names": "Die 99 Namen Allahs", "aria_tools": "Weitere Tools", "aria_language": "Sprache wählen", "aria_theme": "Design wechseln", "loc_note2": "Ihr Standort wird nur zur Berechnung der Richtung genutzt und nur auf diesem Gerät gespeichert — AM Network erhält ihn nie.", "facing": "Sie sind zur Qibla ausgerichtet", "turn_right": "{d}° nach rechts drehen", "turn_left": "{d}° nach links drehen", "hold_flat": "Halten Sie das Handy flach, fern von Metall und Magneten.", "km_to_kaaba": "{d} km bis zur Kaaba", "change_loc": "Standort aktualisieren", "offline_note": "Kein Internet? Alles auf dieser Seite funktioniert offline, sobald sie einmal geöffnet wurde: Richtung, Sonne und Städteliste werden auf Ihrem Handy berechnet.", "gps_title": "GPS funktioniert ohne Internet", "gps_note": "Das GPS Ihres Handys empfängt Satelliten direkt. Es braucht weder mobile Daten noch WLAN — nur freien Himmel. In Gebäuden, engen Tälern oder zwischen hohen Häusern kann die erste Ortung bis zu einer Minute dauern.", "gps_btn": "GPS verwenden", "gps_searching": "Satelliten werden gesucht … (bis zu 30 Sekunden)", "gps_timeout": "Noch keine GPS-Ortung. Gehen Sie unter freien Himmel, warten Sie kurz und versuchen Sie es erneut — oder wählen Sie unten eine Stadt bzw. geben Sie Koordinaten ein.", "gps_denied": "Der Standortzugriff ist für diese Seite ausgeschaltet. Wählen Sie unten eine Stadt oder geben Sie Koordinaten ein.", "gps_unavail": "Dieses Gerät oder dieser Browser kann hier kein GPS liefern. Wählen Sie unten eine Stadt oder geben Sie Koordinaten ein.", "acc_m": "GPS-Genauigkeit ±{d} m", "last_known": "Letzter bekannter Ort: {p} · {d}", "use_last": "Letzten bekannten Ort verwenden", "place_gps": "GPS-Position", "place_coords": "Eingegebene Koordinaten", "manual_title": "Koordinaten eingeben", "manual_help": "Dezimalgrad (38.56) oder Grad, Minuten, Sekunden (38°33′36″ oder 38 33 36). Wählen Sie N/S und O/W oder tippen Sie den Buchstaben (N/S/E/W).", "hemi_n": "Nord", "hemi_s": "Süd", "hemi_e": "Ost", "hemi_w": "West", "coord_error": "Diese Koordinaten konnten nicht gelesen werden. Beispiel: 38.56 N und 68.78 E oder 38°33′36″ N.", "city_title": "Oder eine Stadt wählen — Offline-Liste", "city_ph": "Stadt oder Land suchen …", "city_none": "Keine Stadt gefunden — geben Sie Koordinaten ein.", "true_north": "von geografisch Nord", "calib_title": "Wenn der Pfeil falsch wirkt", "calib_hint": "Kompass kalibrieren: Bewegen Sie das Handy einige Male in Form einer 8. Halten Sie es fern von Metall, Magneten, Autos, Lautsprechern und magnetischen Hüllen.", "magnetic_note": "Manche Handys zeigen magnetisch Nord statt geografisch Nord, daher kann der Pfeil um einige Grad abweichen. Für geografisch Nord nutzen Sie unten die Sonnenmethode.", "no_compass_sun": "Kein Kompasswert von diesem Gerät. Nutzen Sie die Richtung mit der Sonnen- oder Schattenmethode unten.", "sun_title": "Sonnenmethode — ohne Kompass", "sun_now": "Sonne jetzt: {a}° von Nord, {e}° über dem Horizont", "sun_right": "Zur Sonne drehen, dann {d}° nach rechts drehen.", "sun_left": "Zur Sonne drehen, dann {d}° nach links drehen.", "sun_ahead": "Die Qibla liegt fast genau in Richtung Sonne — zur Sonne drehen.", "sun_eyes": "Nicht direkt in die Sonne schauen; Blick senken und den Körper zu ihr drehen.", "sun_below": "Die Sonne steht unter dem Horizont. Nutzen Sie die Richtung oben mit einem Kompass oder die Sonnen- bzw. Schattenmethode nach Sonnenaufgang (gegen {t}).", "sun_below_none": "Die Sonne steht unter dem Horizont und geht hier in den nächsten 24 Stunden nicht auf. Nutzen Sie die Richtung oben mit einem Kompass.", "sun_live": "Wird jede Minute nach der Handyuhr aktualisiert — prüfen Sie Uhrzeit und Zeitzone.", "shadow_title": "Schattenmethode", "shadow_how": "Stellen Sie einen geraden Stab oder Stift senkrecht auf ebenen Boden. Sein Schatten zeigt von der Sonne weg ({a}° von Nord).", "shadow_right": "Die Qibla liegt {d}° rechts vom Schatten.", "shadow_left": "Die Qibla liegt {d}° links vom Schatten.", "shadow_ahead": "Die Qibla liegt genau in Schattenrichtung.", "lbl_sun": "Sonne", "lbl_shadow": "Schatten", "lbl_qibla": "Qibla", "rasd_title": "Wenn die Sonne über der Kaaba steht", "rasd_p": "Zweimal im Jahr steht die Sonne genau senkrecht über der Kaaba — um den 27./28. Mai um 12:18 und den 15./16. Juli um 12:27 Uhr Mekka-Zeit. In diesem Moment zeigt überall, wo es Tag ist, der Schatten jedes senkrechten Gegenstands genau von der Qibla weg: Wenden Sie sich gegen den Schatten.", "rasd_next": "Nächstes Mal: {d}", "rasd_after": "Danach: {d}", "rasd_local": "Ihre Zeit {t} ({z})", "rasd_makkah": "Mekka {t}", "rasd_day": "Bei Ihnen ist dann Tag — prüfen Sie in dieser Minute den Schatten eines senkrechten Pfostens oder einer Wandkante.", "rasd_night": "In diesem Moment steht die Sonne bei Ihnen unter dem Horizont, daher funktioniert diese Methode dort nicht."}};
 
 let currentLang = 'en';
 function t(key){
@@ -289,8 +383,8 @@ function setLang(l){
   });
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.getAttribute('data-t')); });
   document.querySelectorAll('[data-t-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-t-ph')); });
-  localStorage.setItem('amn_lang', l);
-  if (typeof qiblaBearing !== 'undefined' && qiblaBearing !== null) { renderDial(); renderReadout(); updateDial(); }
+  try { localStorage.setItem('amn_lang', l); } catch(e){}
+  onLangChange();
 }
 function toggleLangDrop(){
   const d = document.getElementById('langDrop');
@@ -327,8 +421,9 @@ document.addEventListener('click', function(e){
 })();
 
 /* ═══════════════════════════════════════════════════════
-   QIBLA CALCULATION
+   QIBLA CALCULATION — pure math on the device, no network.
    Kaaba coordinates: 21.4225°N, 39.8262°E (standard published value)
+   Bearing = great-circle initial bearing; distance = haversine.
 ═══════════════════════════════════════════════════════ */
 const KAABA_LAT = 21.4225;
 const KAABA_LNG = 39.8262;
@@ -336,9 +431,16 @@ const EARTH_RADIUS_KM = 6371;
 
 let qiblaBearing = null;
 let deviceHeading = null;
+let distanceKm = null;
+let curLoc = null;   // {lat,lng,ts,src:'gps'|'city'|'manual',name,acc}
 
 function toRad(deg){ return deg * Math.PI / 180; }
 function toDeg(rad){ return rad * 180 / Math.PI; }
+function norm180(a){ return ((a % 360) + 540) % 360 - 180; }
+function norm360(a){ return ((a % 360) + 360) % 360; }
+function fill(s, o){ return String(s).replace(/\{(\w)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m)); }
+function locale(){ return currentLang === 'tj' ? 'tg' : currentLang; }
+function fmtNum(n){ try { return Number(n).toLocaleString(locale()); } catch(e){ return String(n); } }
 
 function calcBearing(lat1, lng1, lat2, lng2){
   const φ1 = toRad(lat1), φ2 = toRad(lat2), Δλ = toRad(lng2 - lng1);
@@ -352,13 +454,392 @@ function calcDistanceKm(lat1, lng1, lat2, lng2){
   return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/* ── Sun position: NOAA solar calculator formulas (Meeus, low precision, ~0.01°) ── */
+function solarParams(ms){
+  const jd = ms / 86400000 + 2440587.5, T = (jd - 2451545) / 36525;
+  const L0 = norm360(280.46646 + T * (36000.76983 + T * 0.0003032));
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const Mr = toRad(M);
+  const C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) + Math.sin(3 * Mr) * 0.000289;
+  const omega = 125.04 - 1934.136 * T;
+  const lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(toRad(omega));
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+  const eps = eps0 + 0.00256 * Math.cos(toRad(omega));
+  const decl = toDeg(Math.asin(Math.sin(toRad(eps)) * Math.sin(toRad(lambda))));
+  const y = Math.tan(toRad(eps / 2)) ** 2, L0r = toRad(L0);
+  const eot = 4 * toDeg(y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) + 4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r) - 0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * Mr));
+  return { decl, eot };   // degrees, minutes
+}
+function sunPosition(ms, lat, lng){
+  const { decl, eot } = solarParams(ms);
+  const d = new Date(ms);
+  const utcMin = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60;
+  const tst = utcMin + eot + 4 * lng;                 // true solar time, minutes
+  const H = toRad(tst / 4 - 180), φ = toRad(lat), δ = toRad(decl);
+  const cosZ = Math.sin(φ) * Math.sin(δ) + Math.cos(φ) * Math.cos(δ) * Math.cos(H);
+  let el = 90 - toDeg(Math.acos(Math.max(-1, Math.min(1, cosZ))));
+  const az = norm360(toDeg(Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(φ) - Math.tan(δ) * Math.cos(φ))) + 180);
+  // atmospheric refraction (NOAA approximation), only matters near the horizon
+  if (el > -0.575 && el < 85) {
+    const te = Math.tan(toRad(el));
+    el += (el > 5 ? 58.1 / te - 0.07 / te ** 3 + 0.000086 / te ** 5 : 1735 + el * (-518.2 + el * (103.4 + el * (-12.79 + el * 0.711)))) / 3600;
+  } else if (el <= -0.575 && el > -5) {
+    el += (-20.774 / Math.tan(toRad(el))) / 3600;
+  }
+  return { az, el, decl };
+}
+function nextSunrise(fromMs, lat, lng){
+  let prev = sunPosition(fromMs, lat, lng).el;
+  for (let m = 2; m <= 24 * 60; m += 2) {
+    const ms = fromMs + m * 60000, el = sunPosition(ms, lat, lng).el;
+    if (prev < -0.833 && el >= -0.833) return ms;
+    prev = el;
+  }
+  return null;
+}
+/* Sun overhead at the Kaaba: the Makkah solar-noon on the day when the
+   sun's declination is closest to the Kaaba's latitude (late May, mid July). */
+function sunOverKaaba(year){
+  const out = [];
+  [[4, 18, 40], [6, 6, 26]].forEach(([mon, d0, d1]) => {
+    let best = null;
+    for (let d = d0; d <= d1; d++) {
+      let ms = Date.UTC(year, mon, d, 12) - KAABA_LNG * 4 * 60000;
+      for (let i = 0; i < 2; i++) ms = Date.UTC(year, mon, d, 0) + (720 - 4 * KAABA_LNG - solarParams(ms).eot) * 60000;
+      const gap = Math.abs(solarParams(ms).decl - KAABA_LAT);
+      if (!best || gap < best.gap) best = { ms, gap };
+    }
+    out.push(Math.round(best.ms / 60000) * 60000);
+  });
+  return out;
+}
+function nextKaabaTransits(nowMs){
+  const y = new Date(nowMs).getUTCFullYear();
+  return sunOverKaaba(y).concat(sunOverKaaba(y + 1)).filter(ms => ms > nowMs - 5 * 60000).slice(0, 2);
+}
+
+/* ── Offline city list: name|country|lat|lng|other spellings ── */
+const CITY_DATA = `Dushanbe|Tajikistan|38.5598|68.7870|Душанбе Тоҷикистон Таджикистан
+Khujand|Tajikistan|40.2826|69.6222|Хуҷанд Худжанд Ходжент
+Kulob|Tajikistan|37.9146|69.7845|Кӯлоб Куляб Kulyab
+Bokhtar|Tajikistan|37.8364|68.7803|Бохтар Курган-Тюбе Qurghonteppa
+Khorog|Tajikistan|37.4897|71.5531|Хоруғ Хорог Khorugh
+Istaravshan|Tajikistan|39.9108|69.0064|Истаравшан Ura-Tyube
+Panjakent|Tajikistan|39.4952|67.6093|Панҷакент Пенджикент Penjikent
+Murghob|Tajikistan|38.1700|73.9650|Мурғоб Мургаб Murghab
+Vahdat|Tajikistan|38.5560|69.0140|Ваҳдат Вахдат
+Tursunzoda|Tajikistan|38.5120|68.2310|Турсунзода
+Hisor|Tajikistan|38.5260|68.5510|Ҳисор Гиссар
+Isfara|Tajikistan|40.1260|70.6250|Исфара
+Rasht|Tajikistan|39.0200|70.3800|Рашт Ғарм Гарм Garm
+Tashkent|Uzbekistan|41.2995|69.2401|Ташкент Тошкент Toshkent
+Samarkand|Uzbekistan|39.6542|66.9597|Самарканд Самарқанд Samarqand
+Bukhara|Uzbekistan|39.7747|64.4286|Бухара Бухоро Buxoro
+Namangan|Uzbekistan|41.0011|71.6683|Наманган
+Andijan|Uzbekistan|40.7821|72.3442|Андижан Andijon
+Fergana|Uzbekistan|40.3864|71.7864|Фергана Фарғона Farg'ona
+Nukus|Uzbekistan|42.4600|59.6100|Нукус
+Qarshi|Uzbekistan|38.8606|65.7891|Карши Қарши
+Termez|Uzbekistan|37.2242|67.2783|Термез Термиз
+Astana|Kazakhstan|51.1694|71.4491|Астана
+Almaty|Kazakhstan|43.2389|76.8897|Алматы
+Shymkent|Kazakhstan|42.3417|69.5901|Шымкент
+Bishkek|Kyrgyzstan|42.8746|74.5698|Бишкек
+Osh|Kyrgyzstan|40.5283|72.7985|Ош
+Ashgabat|Turkmenistan|37.9601|58.3261|Ашхабад Ашгабат
+Baku|Azerbaijan|40.4093|49.8671|Баку Bakı
+Moscow|Russia|55.7558|37.6173|Москва
+Saint Petersburg|Russia|59.9343|30.3351|Санкт-Петербург Петербург
+Kazan|Russia|55.7963|49.1088|Казань Tatarstan
+Ufa|Russia|54.7388|55.9721|Уфа Bashkortostan
+Grozny|Russia|43.3178|45.6949|Грозный Chechnya
+Makhachkala|Russia|42.9849|47.5047|Махачкала Dagestan
+Nalchik|Russia|43.4853|43.6071|Нальчик
+Yekaterinburg|Russia|56.8389|60.6057|Екатеринбург
+Novosibirsk|Russia|55.0084|82.9357|Новосибирск
+Kabul|Afghanistan|34.5553|69.2075|Кабул كابل
+Herat|Afghanistan|34.3529|62.2040|Герат هرات
+Mazar-i-Sharif|Afghanistan|36.7090|67.1109|Мазари-Шариф مزار شریف
+Kandahar|Afghanistan|31.6289|65.7372|Кандагар قندهار
+Kunduz|Afghanistan|36.7280|68.8680|Кундуз قندوز
+Tehran|Iran|35.6892|51.3890|Тегеран تهران
+Mashhad|Iran|36.2605|59.6168|Мешхед مشهد
+Isfahan|Iran|32.6546|51.6680|Исфахан اصفهان
+Tabriz|Iran|38.0800|46.2919|Тебриз تبریز
+Shiraz|Iran|29.5918|52.5837|Шираз شیراز
+Islamabad|Pakistan|33.6844|73.0479|Исламабад اسلام آباد
+Karachi|Pakistan|24.8607|67.0011|Карачи کراچی
+Lahore|Pakistan|31.5204|74.3587|Лахор لاہور
+Peshawar|Pakistan|34.0151|71.5249|Пешавар پشاور
+Quetta|Pakistan|30.1798|66.9750|Кветта کوئٹہ
+Faisalabad|Pakistan|31.4504|73.1350|فیصل آباد
+New Delhi|India|28.6139|77.2090|Delhi Дели
+Mumbai|India|19.0760|72.8777|Bombay Мумбаи
+Hyderabad|India|17.3850|78.4867|Хайдарабад
+Kolkata|India|22.5726|88.3639|Calcutta
+Lucknow|India|26.8467|80.9462|
+Srinagar|India|34.0837|74.7973|Kashmir
+Bengaluru|India|12.9716|77.5946|Bangalore
+Chennai|India|13.0827|80.2707|Madras
+Kozhikode|India|11.2588|75.7804|Calicut Kerala
+Dhaka|Bangladesh|23.8103|90.4125|Дакка ঢাকা
+Chittagong|Bangladesh|22.3569|91.7832|Chattogram চট্টগ্রাম
+Sylhet|Bangladesh|24.8949|91.8687|সিলেট
+Colombo|Sri Lanka|6.9271|79.8612|
+Male|Maldives|4.1755|73.5093|Malé
+Kathmandu|Nepal|27.7172|85.3240|
+Beijing|China|39.9042|116.4074|北京 Пекин
+Urumqi|China|43.8256|87.6168|乌鲁木齐 Урумчи
+Kashgar|China|39.4704|75.9897|喀什 Кашгар
+Lanzhou|China|36.0611|103.8343|兰州
+Yinchuan|China|38.4872|106.2309|银川 Ningxia
+Xi'an|China|34.3416|108.9398|西安 Xian
+Shanghai|China|31.2304|121.4737|上海
+Guangzhou|China|23.1291|113.2644|广州 Canton
+Hong Kong|China|22.3193|114.1694|香港
+Jakarta|Indonesia|-6.2088|106.8456|Джакарта
+Surabaya|Indonesia|-7.2575|112.7521|
+Bandung|Indonesia|-6.9175|107.6191|
+Medan|Indonesia|3.5952|98.6722|
+Banda Aceh|Indonesia|5.5483|95.3238|Aceh
+Makassar|Indonesia|-5.1477|119.4327|
+Yogyakarta|Indonesia|-7.7956|110.3695|Jogja
+Palembang|Indonesia|-2.9761|104.7754|
+Kuala Lumpur|Malaysia|3.1390|101.6869|KL
+George Town|Malaysia|5.4141|100.3288|Penang Pulau Pinang
+Johor Bahru|Malaysia|1.4927|103.7414|JB
+Kota Bharu|Malaysia|6.1254|102.2381|Kelantan
+Kota Kinabalu|Malaysia|5.9804|116.0735|Sabah
+Singapore|Singapore|1.3521|103.8198|Singapura 新加坡
+Bandar Seri Begawan|Brunei|4.9031|114.9398|
+Bangkok|Thailand|13.7563|100.5018|
+Pattani|Thailand|6.8693|101.2505|
+Manila|Philippines|14.5995|120.9842|
+Cotabato|Philippines|7.2236|124.2464|Mindanao
+Yangon|Myanmar|16.8409|96.1735|Rangoon
+Phnom Penh|Cambodia|11.5564|104.9282|
+Hanoi|Vietnam|21.0278|105.8342|
+Tokyo|Japan|35.6762|139.6503|東京
+Seoul|South Korea|37.5665|126.9780|서울
+Madinah|Saudi Arabia|24.5247|39.5692|Medina المدينة المنورة Медина Мадина
+Jeddah|Saudi Arabia|21.4858|39.1925|جدة Джидда
+Riyadh|Saudi Arabia|24.7136|46.6753|الرياض Эр-Рияд
+Dammam|Saudi Arabia|26.4207|50.0888|الدمام
+Taif|Saudi Arabia|21.2703|40.4158|الطائف
+Abu Dhabi|UAE|24.4539|54.3773|أبوظبي
+Dubai|UAE|25.2048|55.2708|دبي Дубай
+Sharjah|UAE|25.3463|55.4209|الشارقة
+Doha|Qatar|25.2854|51.5310|الدوحة
+Manama|Bahrain|26.2285|50.5860|المنامة
+Kuwait City|Kuwait|29.3759|47.9774|الكويت
+Muscat|Oman|23.5880|58.3829|مسقط
+Sanaa|Yemen|15.3694|44.1910|صنعاء
+Aden|Yemen|12.7855|45.0187|عدن
+Baghdad|Iraq|33.3152|44.3661|بغداد Багдад
+Basra|Iraq|30.5085|47.7804|البصرة
+Erbil|Iraq|36.1911|44.0092|أربيل Hewlêr
+Mosul|Iraq|36.3489|43.1577|الموصل
+Damascus|Syria|33.5138|36.2765|دمشق Дамаск
+Aleppo|Syria|36.2021|37.1343|حلب
+Beirut|Lebanon|33.8938|35.5018|بيروت
+Amman|Jordan|31.9454|35.9284|عمان
+Al-Quds (Jerusalem)|Palestine|31.7780|35.2354|القدس Jerusalem Иерусалим
+Gaza|Palestine|31.5017|34.4668|غزة
+Ankara|Türkiye|39.9334|32.8597|Turkey Анкара
+Istanbul|Türkiye|41.0082|28.9784|Turkey Стамбул İstanbul
+Izmir|Türkiye|38.4237|27.1428|Turkey İzmir
+Konya|Türkiye|37.8746|32.4932|Turkey
+Bursa|Türkiye|40.1885|29.0610|Turkey
+Diyarbakir|Türkiye|37.9144|40.2306|Turkey Diyarbakır
+Cairo|Egypt|30.0444|31.2357|القاهرة Каир
+Alexandria|Egypt|31.2001|29.9187|الإسكندرية
+Khartoum|Sudan|15.5007|32.5599|الخرطوم
+Tripoli|Libya|32.8872|13.1913|طرابلس
+Benghazi|Libya|32.1167|20.0667|بنغازي
+Tunis|Tunisia|36.8065|10.1815|تونس
+Algiers|Algeria|36.7538|3.0588|الجزائر Alger
+Oran|Algeria|35.6971|-0.6308|وهران
+Rabat|Morocco|34.0209|-6.8416|الرباط Maroc
+Casablanca|Morocco|33.5731|-7.5898|الدار البيضاء
+Marrakesh|Morocco|31.6295|-7.9811|مراكش Marrakech
+Fez|Morocco|34.0181|-5.0078|فاس Fès
+Nouakchott|Mauritania|18.0735|-15.9582|نواكشوط
+Dakar|Senegal|14.7167|-17.4677|
+Bamako|Mali|12.6392|-8.0029|
+Niamey|Niger|13.5116|2.1254|
+N'Djamena|Chad|12.1348|15.0557|Ndjamena
+Abuja|Nigeria|9.0765|7.3986|
+Lagos|Nigeria|6.5244|3.3792|
+Kano|Nigeria|12.0022|8.5920|
+Accra|Ghana|5.6037|-0.1870|
+Conakry|Guinea|9.6412|-13.5784|
+Freetown|Sierra Leone|8.4657|-13.2317|
+Ouagadougou|Burkina Faso|12.3714|-1.5197|
+Banjul|Gambia|13.4549|-16.5790|
+Abidjan|Côte d'Ivoire|5.3600|-4.0083|Ivory Coast
+Yaounde|Cameroon|3.8480|11.5021|Yaoundé
+Mogadishu|Somalia|2.0469|45.3182|مقديشو Muqdisho
+Hargeisa|Somalia|9.5600|44.0650|Somaliland
+Djibouti|Djibouti|11.5721|43.1456|جيبوتي
+Addis Ababa|Ethiopia|9.0300|38.7400|
+Asmara|Eritrea|15.3229|38.9251|
+Nairobi|Kenya|-1.2921|36.8219|
+Mombasa|Kenya|-4.0435|39.6682|
+Dar es Salaam|Tanzania|-6.7924|39.2083|
+Zanzibar|Tanzania|-6.1659|39.2026|
+Kampala|Uganda|0.3476|32.5825|
+Kigali|Rwanda|-1.9441|30.0619|
+Kinshasa|DR Congo|-4.4419|15.2663|
+Moroni|Comoros|-11.7172|43.2473|
+Antananarivo|Madagascar|-18.8792|47.5079|
+Maputo|Mozambique|-25.9692|32.5732|
+Johannesburg|South Africa|-26.2041|28.0473|
+Cape Town|South Africa|-33.9249|18.4241|
+Durban|South Africa|-29.8587|31.0218|
+London|United Kingdom|51.5074|-0.1278|UK Лондон
+Birmingham|United Kingdom|52.4862|-1.8904|UK
+Manchester|United Kingdom|53.4808|-2.2426|UK
+Dublin|Ireland|53.3498|-6.2603|
+Paris|France|48.8566|2.3522|Париж
+Marseille|France|43.2965|5.3698|
+Lyon|France|45.7640|4.8357|
+Brussels|Belgium|50.8503|4.3517|Bruxelles Brussel
+Amsterdam|Netherlands|52.3676|4.9041|
+Rotterdam|Netherlands|51.9244|4.4777|
+Berlin|Germany|52.5200|13.4050|Deutschland Берлин
+Hamburg|Germany|53.5511|9.9937|Deutschland
+Cologne|Germany|50.9375|6.9603|Köln Deutschland
+Frankfurt|Germany|50.1109|8.6821|Deutschland
+Munich|Germany|48.1351|11.5820|München Deutschland
+Vienna|Austria|48.2082|16.3738|Wien
+Zurich|Switzerland|47.3769|8.5417|Zürich
+Copenhagen|Denmark|55.6761|12.5683|København
+Oslo|Norway|59.9139|10.7522|
+Stockholm|Sweden|59.3293|18.0686|
+Helsinki|Finland|60.1699|24.9384|
+Madrid|Spain|40.4168|-3.7038|
+Barcelona|Spain|41.3874|2.1686|
+Lisbon|Portugal|38.7223|-9.1393|Lisboa
+Rome|Italy|41.9028|12.4964|Roma
+Milan|Italy|45.4642|9.1900|Milano
+Sarajevo|Bosnia and Herzegovina|43.8563|18.4131|Сараево
+Tirana|Albania|41.3275|19.8187|
+Pristina|Kosovo|42.6629|21.1655|Prishtina
+Skopje|North Macedonia|41.9981|21.4254|
+Sofia|Bulgaria|42.6977|23.3219|
+Athens|Greece|37.9838|23.7275|
+Bucharest|Romania|44.4268|26.1025|
+Warsaw|Poland|52.2297|21.0122|
+Kyiv|Ukraine|50.4501|30.5234|Киев Київ
+Simferopol|Crimea|44.9521|34.1024|Симферополь
+Minsk|Belarus|53.9006|27.5590|Минск
+Tbilisi|Georgia|41.7151|44.8271|Тбилиси
+Yerevan|Armenia|40.1792|44.4991|Ереван
+New York|USA|40.7128|-74.0060|
+Washington|USA|38.9072|-77.0369|
+Chicago|USA|41.8781|-87.6298|
+Dearborn|USA|42.3223|-83.1763|Detroit
+Houston|USA|29.7604|-95.3698|
+Los Angeles|USA|34.0522|-118.2437|
+San Francisco|USA|37.7749|-122.4194|
+Toronto|Canada|43.6532|-79.3832|
+Montreal|Canada|45.5017|-73.5673|Montréal
+Ottawa|Canada|45.4215|-75.6972|
+Vancouver|Canada|49.2827|-123.1207|
+Mexico City|Mexico|19.4326|-99.1332|
+Sao Paulo|Brazil|-23.5505|-46.6333|São Paulo
+Rio de Janeiro|Brazil|-22.9068|-43.1729|
+Buenos Aires|Argentina|-34.6037|-58.3816|
+Bogota|Colombia|4.7110|-74.0721|Bogotá
+Lima|Peru|-12.0464|-77.0428|
+Santiago|Chile|-33.4489|-70.6693|
+Caracas|Venezuela|10.4806|-66.9036|
+Paramaribo|Suriname|5.8520|-55.2038|
+Georgetown|Guyana|6.8013|-58.1551|
+Port of Spain|Trinidad and Tobago|10.6549|-61.5019|
+Sydney|Australia|-33.8688|151.2093|
+Melbourne|Australia|-37.8136|144.9631|
+Brisbane|Australia|-27.4698|153.0251|
+Perth|Australia|-31.9505|115.8605|
+Auckland|New Zealand|-36.8485|174.7633|`;
+const CITIES = CITY_DATA.split('\n').map(l => { const p = l.split('|'); return { n: p[0], c: p[1], lat: +p[2], lng: +p[3], alt: p[4] || '' }; });
+function fold(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е'); }
+CITIES.forEach(c => { c.key = fold(c.n + ' ' + c.c + ' ' + c.alt); });
+
+function renderCities(){
+  const box = document.getElementById('cityList');
+  const q = fold(document.getElementById('citySearch').value.trim());
+  if (!q) { box.innerHTML = ''; return; }
+  const hits = CITIES.filter(c => c.key.includes(q)).sort((a, b) => (fold(a.n).startsWith(q) ? 0 : 1) - (fold(b.n).startsWith(q) ? 0 : 1)).slice(0, 8);
+  if (!hits.length) { box.innerHTML = '<div class="city-empty">' + escapeHtml(t('city_none')) + '</div>'; return; }
+  box.innerHTML = hits.map(c => '<button type="button" class="city-item" role="option" data-i="' + CITIES.indexOf(c) + '"><span>' + escapeHtml(c.n) + ', ' + escapeHtml(c.c) + '</span><small>' + Math.round(calcBearing(c.lat, c.lng, KAABA_LAT, KAABA_LNG)) + '°</small></button>').join('');
+  box.querySelectorAll('.city-item').forEach(b => b.addEventListener('click', () => {
+    const c = CITIES[+b.getAttribute('data-i')];
+    requestCompass();
+    showResult({ lat: c.lat, lng: c.lng, src: 'city', name: c.n + ', ' + c.c, ts: Date.now() });
+  }));
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+
+/* ── Coordinates: "38.56", "-68.78", "38°33′36″ N", "38 33 36", "38,56" ── */
+function parseCoord(str, hemi, max){
+  let s = String(str || '').trim();
+  if (!s) return null;
+  s = s.replace(/(\d),(\d)/g, '$1.$2');
+  const letter = (s.match(/[NSEWСЮВЗ]/i) || [])[0];
+  const minus = /^[\s]*[-−–]/.test(s);
+  const nums = s.match(/\d+(?:\.\d+)?/g);
+  if (!nums || nums.length > 3) return null;
+  const deg = +nums[0], min = nums[1] !== undefined ? +nums[1] : 0, sec = nums[2] !== undefined ? +nums[2] : 0;
+  if (nums.length > 1 && !Number.isInteger(deg)) return null;
+  if (min >= 60 || sec >= 60) return null;
+  const v = deg + min / 60 + sec / 3600;
+  if (!(v <= max)) return null;
+  let neg;
+  if (letter) neg = /[SWЮЗ]/i.test(letter);
+  else if (minus) neg = true;
+  else neg = hemi === 'S' || hemi === 'W';
+  return neg ? -v : v;
+}
+function useManualLocation(){
+  const err = document.getElementById('coordErr');
+  const lat = parseCoord(document.getElementById('manualLat').value, document.getElementById('latHemi').value, 90);
+  const lng = parseCoord(document.getElementById('manualLng').value, document.getElementById('lngHemi').value, 180);
+  if (lat === null || lng === null) { err.textContent = t('coord_error'); return; }
+  err.textContent = '';
+  requestCompass();
+  showResult({ lat, lng, src: 'manual', ts: Date.now() });
+}
+
 const LOC_KEY = 'amn_qibla_loc';
 function saveLoc(v){ try { localStorage.setItem(LOC_KEY, JSON.stringify(v)); } catch(e){} }
-function loadLoc(){ try { return JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); } catch(e){ return null; } }
+function loadLoc(){ try { const v = JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); return v && Number.isFinite(v.lat) && Number.isFinite(v.lng) ? v : null; } catch(e){ return null; } }
+
+function placeName(loc){
+  if (!loc) return '';
+  if (loc.src === 'city' && loc.name) return loc.name;
+  const c = Math.abs(loc.lat).toFixed(4) + '° ' + (loc.lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(loc.lng).toFixed(4) + '° ' + (loc.lng >= 0 ? 'E' : 'W');
+  return (loc.src === 'gps' ? t('place_gps') : t('place_coords')) + ' (' + c + ')';
+}
+function fmtDT(ms, opts){
+  try { return new Intl.DateTimeFormat(locale(), opts).format(new Date(ms)); }
+  catch(e){ try { return new Intl.DateTimeFormat('en', opts).format(new Date(ms)); } catch(e2){ return new Date(ms).toISOString(); } }
+}
+function lastKnownText(loc){
+  return fill(t('last_known'), { p: placeName(loc), d: loc.ts ? fmtDT(loc.ts, { dateStyle: 'medium', timeStyle: 'short' }) : '—' });
+}
+function renderLastKnown(){
+  const loc = loadLoc(), box = document.getElementById('lastKnownBox');
+  if (!loc) { box.style.display = 'none'; return; }
+  box.style.display = '';
+  document.getElementById('lastKnownTxt').textContent = lastKnownText(loc);
+}
+function useLastKnown(){ const loc = loadLoc(); if (loc) { requestCompass(); showResult(loc, true); } }
 
 // iOS only lets a page read the compass after a tap, and the request has to
-// happen inside that tap — so the one "Find my Qibla" button asks for both.
-let compassStarted = false;
+// happen inside that tap — so every location button asks for it too.
+let compassStarted = false, compassSilent = false, silentTimer = null;
 function requestCompass(){
   if (compassStarted) return;
   if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -377,64 +858,64 @@ function startCompass(){
   document.getElementById('enableCompassBtn').style.display = 'none';
 }
 
+let gpsBusy = false;
 function findQibla(){
   requestCompass();
   const statusEl = document.getElementById('startStatus');
   statusEl.className = 'status-msg';
-  statusEl.textContent = t('locating_msg');
-  if (!navigator.geolocation) {
-    statusEl.className = 'status-msg error';
-    statusEl.textContent = t('loc_error');
-    return;
-  }
+  if (!navigator.geolocation) { statusEl.className = 'status-msg error'; statusEl.textContent = t('gps_unavail'); return; }
+  if (gpsBusy) return;
+  gpsBusy = true;
+  statusEl.textContent = t('gps_searching');
   navigator.geolocation.getCurrentPosition(
-    pos => showResult(pos.coords.latitude, pos.coords.longitude),
-    () => {
+    pos => { gpsBusy = false; statusEl.textContent = ''; showResult({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy, src: 'gps', ts: Date.now() }); },
+    err => {
+      gpsBusy = false;
       statusEl.className = 'status-msg error';
-      statusEl.textContent = t('loc_error');
+      statusEl.textContent = t(err && err.code === 1 ? 'gps_denied' : err && err.code === 3 ? 'gps_timeout' : 'gps_unavail');
+      renderLastKnown();
     },
-    { enableHighAccuracy: true, timeout: 10000 }
+    { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
   );
 }
 
-function useManualLocation(){
-  const lat = Number(document.getElementById('manualLat').value);
-  const lng = Number(document.getElementById('manualLng').value);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
-  requestCompass();
-  showResult(lat, lng);
-}
-
-function toggleManualForm(){
-  document.getElementById('manualForm').classList.toggle('visible');
-}
 function relocate(){
   document.getElementById('resultState').style.display = 'none';
   document.getElementById('startState').style.display = '';
+  renderLastKnown();
 }
 
-let distanceKm = null;
-function showResult(lat, lng){
-  qiblaBearing = calcBearing(lat, lng, KAABA_LAT, KAABA_LNG);
-  distanceKm = calcDistanceKm(lat, lng, KAABA_LAT, KAABA_LNG);
-  saveLoc({ lat, lng });
+function showResult(loc, fromSaved){
+  curLoc = loc;
+  qiblaBearing = calcBearing(loc.lat, loc.lng, KAABA_LAT, KAABA_LNG);
+  distanceKm = calcDistanceKm(loc.lat, loc.lng, KAABA_LAT, KAABA_LNG);
+  if (!fromSaved) saveLoc(loc);
   document.getElementById('startState').style.display = 'none';
   document.getElementById('resultState').style.display = 'block';
   document.getElementById('startStatus').textContent = '';
-  renderDial();
-  renderReadout();
-  updateDial();
+  renderAll();
+  // laptops, denied permissions and some phones never send a heading: after a
+  // few seconds without one, point to the sun / shadow methods instead.
+  clearTimeout(silentTimer);
+  silentTimer = setTimeout(() => { if (deviceHeading === null) { compassSilent = true; updateDial(); } }, 3500);
   if (!compassStarted) {
     const iosNeedsTap = typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
     if (iosNeedsTap) document.getElementById('enableCompassBtn').style.display = '';
-    else if (typeof DeviceOrientationEvent === 'undefined') document.getElementById('compassNote').textContent = t('no_compass_msg');
+    else if (typeof DeviceOrientationEvent === 'undefined') { compassSilent = true; updateDial(); }
   }
 }
+function renderAll(){
+  if (qiblaBearing === null) return;
+  renderDial(); renderReadout(); updateDial(); updateSun(); updateRasd();
+}
+function onLangChange(){ renderLastKnown(); renderCities(); if (qiblaBearing !== null) renderAll(); }
 
 function renderReadout(){
   if (qiblaBearing === null) return;
   document.getElementById('bearingValue').textContent = Math.round(qiblaBearing) + '°';
-  document.getElementById('distanceValue').textContent = t('km_to_kaaba').replace('{d}', Math.round(distanceKm).toLocaleString(currentLang === 'tj' ? 'ru' : currentLang));
+  document.getElementById('distanceValue').textContent = fill(t('km_to_kaaba'), { d: fmtNum(Math.round(distanceKm)) });
+  document.getElementById('accValue').textContent = curLoc && curLoc.src === 'gps' && Number.isFinite(curLoc.acc) ? fill(t('acc_m'), { d: fmtNum(Math.round(curLoc.acc)) }) : '';
+  document.getElementById('placeLine').textContent = curLoc ? lastKnownText(curLoc) : '';
 }
 
 // The dial is drawn once, North up; it then turns with the phone so the
@@ -450,7 +931,7 @@ function renderDial(){
   }
   [['dir_n', 0], ['dir_e', 90], ['dir_s', 180], ['dir_w', 270]].forEach(([k, d]) => {
     const a = (d - 90) * Math.PI / 180, x = (122 * Math.cos(a)).toFixed(1), y = (122 * Math.sin(a)).toFixed(1);
-    h += '<text' + (d === 0 ? ' class="card-n"' : '') + ' x="' + x + '" y="' + y + '" transform="rotate(' + d + ' ' + x + ' ' + y + ')">' + t(k) + '</text>';
+    h += '<text' + (d === 0 ? ' class="card-n"' : '') + ' x="' + x + '" y="' + y + '" transform="rotate(' + d + ' ' + x + ' ' + y + ')">' + escapeHtml(t(k)) + '</text>';
   });
   if (qiblaBearing !== null) {
     const a = (qiblaBearing - 90) * Math.PI / 180;
@@ -471,33 +952,102 @@ function updateDial(){
   document.getElementById('qDial').style.transform = 'rotate(' + dialAngle.toFixed(1) + 'deg)';
   const st = document.getElementById('qStatus'), box = document.getElementById('qCompass');
   if (deviceHeading === null) {
-    st.textContent = t('compass_active_msg');
+    st.textContent = t(compassSilent ? 'no_compass_sun' : 'compass_active_msg');
+    st.style.fontSize = compassSilent ? '13.5px' : '';
     st.classList.remove('ok'); box.classList.remove('ok');
     return;
   }
-  const off = ((qiblaBearing - heading) % 360 + 540) % 360 - 180;   // + means turn right
+  st.style.fontSize = '';
+  const off = norm180(qiblaBearing - heading);   // + means turn right
   const aligned = Math.abs(off) <= 4;
   box.classList.toggle('ok', aligned);
   st.classList.toggle('ok', aligned);
-  st.textContent = aligned ? t('facing') : t(off > 0 ? 'turn_right' : 'turn_left').replace('{d}', Math.round(Math.abs(off)));
+  st.textContent = aligned ? t('facing') : fill(t(off > 0 ? 'turn_right' : 'turn_left'), { d: Math.round(Math.abs(off)) });
   if (aligned && !wasAligned && navigator.vibrate) { try { navigator.vibrate([30, 40, 30]); } catch(e){} }
   wasAligned = aligned;
 }
 function updateArrowRotation(){ updateDial(); }
-
 function enableCompass(){ requestCompass(); }
 
 function handleOrientation(e){
   let heading = null;
   if (typeof e.webkitCompassHeading === 'number') {
-    heading = e.webkitCompassHeading; // iOS Safari: already a true compass heading
+    heading = e.webkitCompassHeading; // iOS Safari: compass heading
   } else if (e.absolute && e.alpha !== null) {
     heading = 360 - e.alpha; // Android absolute orientation
   }
   if (heading === null) return;
   deviceHeading = heading;
+  compassSilent = false;
   updateDial();
 }
+
+/* ── Sun & shadow methods ── */
+function pt(r, deg){ const a = (deg - 90) * Math.PI / 180; return [(r * Math.cos(a)).toFixed(1), (r * Math.sin(a)).toFixed(1)]; }
+function updateSun(){
+  if (!curLoc || qiblaBearing === null) return;
+  const now = Date.now(), sp = sunPosition(now, curLoc.lat, curLoc.lng);
+  const up = sp.el > 0;
+  const sunTurn = norm180(qiblaBearing - sp.az), shTurn = norm180(qiblaBearing - (sp.az + 180));
+  const azR = Math.round(sp.az), shR = Math.round(norm360(sp.az + 180));
+  const main = document.getElementById('sunMain'), shadowMain = document.getElementById('shadowMain');
+  document.getElementById('sunNow').textContent = fill(t('sun_now'), { a: azR, e: sp.el.toFixed(0) });
+  const svg = document.getElementById('sunSvg');
+  if (!up) {
+    const sr = nextSunrise(now, curLoc.lat, curLoc.lng);
+    main.textContent = sr ? fill(t('sun_below'), { t: fmtDT(sr, { hour: '2-digit', minute: '2-digit' }) }) : t('sun_below_none');
+    main.style.fontSize = '14px';
+    shadowMain.textContent = '';
+    document.getElementById('shadowHow').textContent = fill(t('shadow_how'), { a: shR });
+    document.getElementById('sunEyes').style.display = 'none';
+  } else {
+    main.style.fontSize = '';
+    main.textContent = Math.abs(sunTurn) < 2 ? t('sun_ahead') : fill(t(sunTurn > 0 ? 'sun_right' : 'sun_left'), { d: Math.round(Math.abs(sunTurn)) });
+    document.getElementById('shadowHow').textContent = fill(t('shadow_how'), { a: shR });
+    shadowMain.textContent = Math.abs(shTurn) < 2 ? t('shadow_ahead') : fill(t(shTurn > 0 ? 'shadow_right' : 'shadow_left'), { d: Math.round(Math.abs(shTurn)) });
+    document.getElementById('sunEyes').style.display = '';
+  }
+  // Diagram: you stand in the centre facing the sun (top); the shadow falls behind you.
+  const [kx, ky] = pt(78, sunTurn), [ax0, ay0] = pt(56, 0), [ax1, ay1] = pt(56, sunTurn);
+  let h = '<circle class="ring" r="96"/>';
+  h += '<g opacity="' + (up ? 1 : 0.35) + '">';
+  if (Math.abs(sunTurn) >= 2) h += '<path class="arc" d="M' + ax0 + ' ' + ay0 + ' A56 56 0 0 ' + (sunTurn > 0 ? 1 : 0) + ' ' + ax1 + ' ' + ay1 + '"/>';
+  h += '<line class="shadow" x1="0" y1="6" x2="0" y2="70"/>';
+  h += '<g transform="translate(0 -78)"><circle r="11" fill="#E8C87A"/>';
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; h += '<line x1="' + (15 * Math.cos(a)).toFixed(1) + '" y1="' + (15 * Math.sin(a)).toFixed(1) + '" x2="' + (20 * Math.cos(a)).toFixed(1) + '" y2="' + (20 * Math.sin(a)).toFixed(1) + '" stroke="#E8C87A" stroke-width="2" stroke-linecap="round"/>'; }
+  h += '</g></g>';
+  h += '<g transform="translate(' + kx + ' ' + ky + ') scale(.8)">' + KAABA_SVG + '</g>';
+  h += '<circle r="5" fill="var(--gold)"/>';
+  h += '<text class="lbl" x="0" y="-108">' + escapeHtml(t('lbl_sun')) + '</text>';
+  h += '<text class="lbl" x="0" y="86">' + escapeHtml(t('lbl_shadow')) + '</text>';
+  // label just under the Kaaba icon (or above it when the icon is low), kept inside the circle
+  let qx = Math.max(-92, Math.min(92, +kx)), qy = +ky + (+ky > 40 ? -20 : 20);
+  if (Math.abs(sunTurn) < 25) qy = +ky + 26;   // stay clear of the Sun label
+  h += '<text class="lbl" x="' + qx.toFixed(1) + '" y="' + qy.toFixed(1) + '" style="fill:var(--gold)">' + escapeHtml(t('lbl_qibla')) + '</text>';
+  svg.innerHTML = h;
+}
+
+/* ── Sun over the Kaaba (an astronomical event, twice a year) ── */
+function updateRasd(){
+  const now = Date.now(), ev = nextKaabaTransits(now);
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+  ['rasd1', 'rasd2'].forEach((id, i) => {
+    const el = document.getElementById(id), ms = ev[i];
+    if (!ms) { el.innerHTML = ''; return; }
+    const date = fmtDT(ms, { day: 'numeric', month: 'long', year: 'numeric' });
+    const local = fmtDT(ms, { hour: '2-digit', minute: '2-digit' });
+    const mk = fmtDT(ms, { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Riyadh' });
+    let line = escapeHtml(fill(t(i === 0 ? 'rasd_next' : 'rasd_after'), { d: date })) + ' — ' + escapeHtml(fill(t('rasd_local'), { t: local, z: tz })) + ' · ' + escapeHtml(fill(t('rasd_makkah'), { t: mk }));
+    if (curLoc) {
+      const el2 = sunPosition(ms, curLoc.lat, curLoc.lng).el;
+      line += '<small>' + escapeHtml(t(el2 > 2 ? 'rasd_day' : 'rasd_night')) + '</small>';
+    }
+    el.innerHTML = line;
+  });
+}
+setInterval(() => { if (document.visibilityState !== 'hidden') { updateSun(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { updateSun(); updateRasd(); } });
 
 
 /* ── INIT ── */
@@ -513,7 +1063,8 @@ function handleOrientation(e){
   document.getElementById('langName').textContent = nameMap[l] || 'English';
   setLang(l);
   const loc = loadLoc();
-  if (loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lng)) showResult(loc.lat, loc.lng);
+  renderLastKnown();
+  if (loc) showResult(loc, true);
 })();
 </script>
 <script>
