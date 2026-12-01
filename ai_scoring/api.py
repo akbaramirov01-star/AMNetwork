@@ -505,11 +505,19 @@ _SLUG = re.compile(r"^[a-z_]{2,20}$")
 _PHONE = re.compile(r"\+?[0-9][0-9 ()\-]{6,}[0-9]")
 
 
+SUBMITS_PER_DAY = 6            # per client; the database adds one open request per person
+MIN_FILL_MS = 15000            # a person cannot fill five steps faster than this
+_URL = re.compile(r"(https?://|www\.)\S+|\b[\w-]+\.(com|net|org|io|ru|xyz|top|info|biz|link|site|online|me|tk|ly)(/\S*)?\b", re.I)
+_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_REF = re.compile(r"^AMN-\d{4}-\d{1,8}$")
+_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
 def _submit_allowed(client: str) -> bool:
     now = _time.time()
     with _submit_lock:
-        recent = [t for t in _submit_log.get(client, []) if now - t < 3600]
-        if len(recent) >= SUBMITS_PER_HOUR:
+        recent = [t for t in _submit_log.get(client, []) if now - t < 86400]
+        if len(recent) >= SUBMITS_PER_DAY or sum(1 for t in recent if now - t < 3600) >= SUBMITS_PER_HOUR:
             _submit_log[client] = recent
             return False
         recent.append(now)
@@ -557,13 +565,27 @@ def _num(v, lo=0, hi=10**8):
 def requests_submit():
     if not cheap_limiter.allow(client_address()) or not _submit_allowed(client_address()):
         return jsonify(error="Too many requests. Please try again later."), 429
-    p = request.get_json(force=True, silent=True) or {}
-    story = str(p.get("story") or "").strip()
+    p = request.get_json(force=True, silent=True)
+    if not isinstance(p, dict):
+        return jsonify(error="bad_request"), 400
+    # Bots: a filled hidden field, or five steps "filled" in a few seconds. They get an answer
+    # that looks like success (so they do not retry or adapt) and nothing is stored.
+    fill_ms = _num(p.get("fill_ms"), 0, 10**10)
+    if str(p.get("website") or "").strip() or (fill_ms is not None and fill_ms < MIN_FILL_MS):
+        app.logger.info("requests/submit: bot-like submission dropped")
+        return jsonify(ref="AM-" + os.urandom(4).hex().upper(), reviewing=False)
+    story = _CTRL.sub("", str(p.get("story") or "")).strip()
     if len(story) < MIN_STORY:
         return jsonify(error="story_too_short"), 400
     if len(story) > 3000:
         return jsonify(error="story_too_long"), 400
-    city = str(p.get("city") or "").strip()[:80]
+    links = _URL.findall(story)
+    if len(links) > 3 or len(re.sub(r"\s+", " ", _URL.sub(" ", story)).strip()) < MIN_STORY:
+        return jsonify(error="story_links"), 400
+    email = str(p.get("email") or "").strip()[:160]
+    if email and not _EMAIL.match(email):
+        return jsonify(error="email_invalid"), 400
+    city = _CTRL.sub("", str(p.get("city") or "")).strip()[:80]
     if len(city) < 2:
         return jsonify(error="city_required"), 400
     country = str(p.get("country") or "").strip()
@@ -574,7 +596,7 @@ def requests_submit():
         v = p.get(key) or []
         return [x for x in v if isinstance(x, str) and _SLUG.match(x)][:12] if isinstance(v, list) else []
     payload = {
-        "name": str(p.get("name") or "")[:120], "email": str(p.get("email") or "")[:160],
+        "name": _CTRL.sub("", str(p.get("name") or "")).strip()[:120], "email": email,
         "city": city, "country": country.upper(), "currency": currency.upper(),
         "members": _num(p.get("members"), 1, 31), "children": _num(p.get("children"), 0, 31),
         "income": _num(p.get("income")), "expenses": _num(p.get("expenses")),
@@ -597,8 +619,21 @@ def requests_submit():
     except Exception as e:
         app.logger.exception("requests/submit: unhandled")
         return jsonify(error="intake_unavailable", why=type(e).__name__), 503
-    row = rows[0] if isinstance(rows, list) and rows else {}
-    if _ai_review_on() and row.get("id"):
+    row = rows[0] if isinstance(rows, list) and rows and isinstance(rows[0], dict) else {}
+    err = row.get("error")
+    if err == "duplicate_contact":
+        # One open request per person (matching-5.sql): only that request's number comes back.
+        ref = str(row.get("ref") or "")
+        # Only the last two digits are shown: whoever types someone else's e-mail or phone
+        # must not learn that person's full reference number.
+        masked = (ref[:9] + "••" + ref[-2:]) if _REF.match(ref) else None
+        return jsonify(error="duplicate_contact", ref=masked), 409
+    if err == "daily_cap":
+        return jsonify(error="intake_busy"), 503
+    if err or not row.get("id"):
+        app.logger.error("requests/submit: unexpected intake answer %r", err)
+        return jsonify(error="intake_unavailable", why="unexpected_answer"), 503
+    if _ai_review_on():
         _review_in_background(row["id"])
     return jsonify(ref=row.get("ref"), reviewing=_ai_review_on())
 

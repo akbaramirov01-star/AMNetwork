@@ -247,13 +247,56 @@ html,body{overflow-x:clip}
       return tzMap[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'ZZ';
     } catch (e) { return 'ZZ'; }
   }
-  function sendView(sb, path) {
+  // Rough traffic source, worked out here from document.referrer / utm_source. Only one word from
+  // this list ever leaves the browser (supabase/stats-2.sql) — never the referring URL itself.
+  const SRC_HOST = [
+    ['google', /(^|\.)google(\.[a-z]{2,3}){1,2}$|^com\.google\./], ['bing', /(^|\.)bing\.com$/],
+    ['yandex', /(^|\.)(yandex(\.[a-z]{2,3}){1,2}|ya\.ru)$/],
+    ['other_search', /(^|\.)(duckduckgo\.com|yahoo(\.[a-z]{2,3}){1,2}|baidu\.com|ecosia\.org|search\.brave\.com|qwant\.com|startpage\.com|naver\.com|seznam\.cz|go\.mail\.ru|sogou\.com|so\.com|yep\.com)$/],
+    ['instagram', /(^|\.)instagram\.com$|^com\.instagram\./], ['facebook', /(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$|^com\.facebook\./],
+    ['telegram', /(^|\.)(t\.me|telegram\.(org|me))$|^org\.telegram\./], ['whatsapp', /(^|\.)(whatsapp\.(com|net)|wa\.me)$|^com\.whatsapp/],
+    ['tiktok', /(^|\.)tiktok\.com$|musically/], ['youtube', /(^|\.)(youtube\.com|youtu\.be)$|^com\.google\.android\.youtube/],
+    ['x', /(^|\.)(twitter\.com|x\.com|t\.co)$/], ['linkedin', /(^|\.)(linkedin\.com|lnkd\.in)$/], ['vk', /(^|\.)(vk\.com|vk\.ru|vkontakte\.ru)$/]
+  ];
+  const SRC_UTM = { google: 'google', bing: 'bing', yandex: 'yandex', instagram: 'instagram', ig: 'instagram', facebook: 'facebook', fb: 'facebook', meta: 'facebook',
+    telegram: 'telegram', tg: 'telegram', whatsapp: 'whatsapp', wa: 'whatsapp', tiktok: 'tiktok', youtube: 'youtube', yt: 'youtube', x: 'x', twitter: 'x',
+    linkedin: 'linkedin', vk: 'vk', vkontakte: 'vk', duckduckgo: 'other_search', yahoo: 'other_search', baidu: 'other_search', ecosia: 'other_search' };
+  function srcFromHost(h) {
+    h = String(h || '').toLowerCase().replace(/^www\./, '');
+    // the youtube app id contains "google", so check youtube first
+    if (/^com\.google\.android\.youtube/.test(h)) return 'youtube';
+    for (const [k, re] of SRC_HOST) if (re.test(h)) return k;
+    return 'other';
+  }
+  function visitSource() {
+    try {
+      const u = (new URLSearchParams(location.search).get('utm_source') || '').trim().toLowerCase();
+      if (u) return SRC_UTM[u] || (/[a-z0-9-]+\.[a-z]{2,}/.test(u) ? srcFromHost(u) : 'other');
+    } catch (e) {}
+    let r = ''; try { r = document.referrer || ''; } catch (e) {}
+    if (!r) return 'direct';
+    let h = ''; try { h = new URL(r).hostname.toLowerCase(); } catch (e) { return 'other'; }
+    if (!h) { const m = /^android-app:\/\/([^/]+)/i.exec(r); h = m ? m[1].toLowerCase() : ''; }
+    if (!h) return 'other';
+    const me = location.hostname.toLowerCase().replace(/^www\./, '');
+    const hh = h.replace(/^www\./, '');
+    if (hh === me || hh === 'amnetwork.io' || hh.endsWith('.amnetwork.io')) return 'internal';
+    return srcFromHost(hh);
+  }
+  function sendView(sb, path, source) {
     if (!sb || !sb.url || !sb.key) return;
     let lg = 'xx'; try { lg = localStorage.getItem('amn_lang') || 'xx'; } catch (e) {}
-    fetch(sb.url + '/rest/v1/rpc/track_view', {
+    const cc = countryGuess();
+    const post = (fn, body) => fetch(sb.url + '/rest/v1/rpc/' + fn, {
       method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { 'Content-Type': 'application/json', apikey: sb.key, Authorization: 'Bearer ' + sb.key },
-      body: JSON.stringify({ p_path: path, p_country: countryGuess(), p_lang: lg })
+      body: JSON.stringify(body)
+    });
+    const v1 = () => post('track_view', { p_path: path, p_country: cc, p_lang: lg }).catch(() => {});
+    let noV2 = false; try { noV2 = sessionStorage.getItem('amn_tv2') === '0'; } catch (e) {}
+    if (noV2) return v1();
+    post('track_view2', { p_path: path, p_country: cc, p_lang: lg, p_source: source || null }).then(r => {
+      if (r.status === 404) { try { sessionStorage.setItem('amn_tv2', '0'); } catch (e) {} v1(); }   // part 6 not run yet
     }).catch(() => {});
   }
   function countView() {
@@ -262,14 +305,19 @@ html,body{overflow-x:clip}
       const dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
       if (dnt === '1' || dnt === 'yes') return;
       if (navigator.webdriver && !window.AMN_STATS_TEST) return;            // bots / automation
+      try { if (localStorage.getItem('amn_nostats') === '1') return; } catch (e) {}   // team / "don't count me" (cabinet)
       if (!/^https?:$/.test(location.protocol)) return;
       const path = location.pathname.replace(/index\.html$/, '') || '/';
       if (/^\/(cabinet|chat|supabase|transparency)\//.test(path)) return;    // private areas: never counted
       const key = 'amn_sv:' + path, now = Date.now();
-      try { const last = +sessionStorage.getItem(key) || 0; if (now - last < 30 * 60 * 1000) return; sessionStorage.setItem(key, String(now)); } catch (e) {}
-      if (window.AMN_SB) return sendView(window.AMN_SB, path);
+      let source = null;
+      try {
+        const last = +sessionStorage.getItem(key) || 0; if (now - last < 30 * 60 * 1000) return; sessionStorage.setItem(key, String(now));
+        if (!sessionStorage.getItem('amn_visit')) { sessionStorage.setItem('amn_visit', '1'); source = visitSource(); }   // first page of the visit
+      } catch (e) {}
+      if (window.AMN_SB) return sendView(window.AMN_SB, path, source);
       const s = document.createElement('script'); s.src = '/vendor/amn-supabase.js'; s.async = true;
-      s.onload = () => { try { sendView(window.AMN_SB, path); } catch (e) {} };
+      s.onload = () => { try { sendView(window.AMN_SB, path, source); } catch (e) {} };
       s.onerror = () => {};
       document.head.appendChild(s);
     } catch (e) {}
@@ -277,7 +325,7 @@ html,body{overflow-x:clip}
   const later = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 1500));
   if (document.readyState === 'complete') later(countView); else window.addEventListener('load', () => later(countView), { once: true });
 
-  window.AMN_SITE = { openSheet, closeSheet, countryGuess };
+  window.AMN_SITE = { openSheet, closeSheet, countryGuess, visitSource };
   window.AMN_TOOL_NAMES = L;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 })();
