@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v87-team';
+const CACHE = 'amnetwork-v88-bio';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -24,7 +24,7 @@ const STATIC = [
   '/assistant-ui.js?v=20261124',
   '/site-motion.js?v=20261124',
   '/amn-site.js?v=20261201',
-  '/i18n-data.js?v=1a0420d6c4',
+  '/i18n-data.js?v=607e3db7c8',
   '/logo.webp',
   '/favicon.svg?v=20260914',
   '/manifest.json',
