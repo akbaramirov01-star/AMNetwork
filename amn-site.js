@@ -213,7 +213,69 @@ html,body{overflow-x:clip}
       });
     }, { passive: true });
   }
-  window.AMN_SITE = { openSheet, closeSheet };
+  // ── Our own anonymous page counter (1 Dec 2026, supabase/stats.sql). One count per page per
+  // 30 minutes per browser tab session: section, country, language — no cookies, no IP stored, no ids.
+  // Skipped with Do Not Track / Global Privacy Control. The URL and publishable key live only in
+  // /vendor/amn-supabase.js; pages that don't already load it get it fetched (tiny, cached) when idle.
+  const TZ_CC = ('Asia/Dushanbe:TJ Asia/Tashkent:UZ Asia/Samarkand:UZ Asia/Bishkek:KG Asia/Almaty:KZ Asia/Qostanay:KZ Asia/Aqtobe:KZ Asia/Aqtau:KZ Asia/Atyrau:KZ Asia/Oral:KZ Asia/Qyzylorda:KZ ' +
+    'Asia/Ashgabat:TM Asia/Baku:AZ Asia/Tbilisi:GE Asia/Yerevan:AM Asia/Kabul:AF Asia/Tehran:IR Asia/Karachi:PK Asia/Kolkata:IN Asia/Calcutta:IN Asia/Dhaka:BD ' +
+    'Asia/Kathmandu:NP Asia/Colombo:LK Indian/Maldives:MV Asia/Riyadh:SA Asia/Dubai:AE Asia/Qatar:QA Asia/Kuwait:KW Asia/Bahrain:BH Asia/Muscat:OM Asia/Aden:YE ' +
+    'Asia/Baghdad:IQ Asia/Damascus:SY Asia/Amman:JO Asia/Beirut:LB Asia/Jerusalem:PS Asia/Gaza:PS Asia/Hebron:PS Europe/Istanbul:TR Asia/Istanbul:TR Asia/Nicosia:CY ' +
+    'Africa/Cairo:EG Africa/Tripoli:LY Africa/Tunis:TN Africa/Algiers:DZ Africa/Casablanca:MA Africa/El_Aaiun:MA Africa/Khartoum:SD Africa/Juba:SS Africa/Mogadishu:SO ' +
+    'Africa/Djibouti:DJ Africa/Addis_Ababa:ET Africa/Asmara:ER Africa/Nairobi:KE Africa/Dar_es_Salaam:TZ Africa/Kampala:UG Africa/Lagos:NG Africa/Niamey:NE ' +
+    'Africa/Bamako:ML Africa/Dakar:SN Africa/Nouakchott:MR Africa/Ndjamena:TD Africa/Conakry:GN Africa/Abidjan:CI Africa/Accra:GH Africa/Ouagadougou:BF ' +
+    'Africa/Banjul:GM Africa/Freetown:SL Africa/Douala:CM Africa/Johannesburg:ZA Indian/Comoro:KM Asia/Jakarta:ID Asia/Makassar:ID Asia/Jayapura:ID Asia/Pontianak:ID ' +
+    'Asia/Kuala_Lumpur:MY Asia/Kuching:MY Asia/Singapore:SG Asia/Brunei:BN Asia/Manila:PH Asia/Bangkok:TH Asia/Ho_Chi_Minh:VN Asia/Yangon:MM Asia/Shanghai:CN ' +
+    'Asia/Urumqi:CN Asia/Hong_Kong:HK Asia/Taipei:TW Asia/Tokyo:JP Asia/Seoul:KR Australia/Sydney:AU Australia/Melbourne:AU Australia/Perth:AU Australia/Brisbane:AU ' +
+    'Pacific/Auckland:NZ Europe/Moscow:RU Europe/Kazan:RU Europe/Samara:RU Europe/Volgograd:RU Asia/Yekaterinburg:RU Asia/Omsk:RU Asia/Novosibirsk:RU ' +
+    'Asia/Krasnoyarsk:RU Asia/Irkutsk:RU Asia/Vladivostok:RU Europe/Makhachkala:RU Europe/Kyiv:UA Europe/Kiev:UA Europe/Minsk:BY Europe/Chisinau:MD ' +
+    'Europe/London:GB Europe/Dublin:IE Europe/Paris:FR Europe/Berlin:DE Europe/Vienna:AT Europe/Zurich:CH Europe/Brussels:BE Europe/Amsterdam:NL ' +
+    'Europe/Luxembourg:LU Europe/Madrid:ES Europe/Lisbon:PT Europe/Rome:IT Europe/Athens:GR Europe/Sofia:BG Europe/Bucharest:RO Europe/Belgrade:RS ' +
+    'Europe/Sarajevo:BA Europe/Skopje:MK Europe/Tirane:AL Europe/Podgorica:ME Europe/Zagreb:HR Europe/Ljubljana:SI Europe/Budapest:HU Europe/Prague:CZ ' +
+    'Europe/Warsaw:PL Europe/Stockholm:SE Europe/Oslo:NO Europe/Copenhagen:DK Europe/Helsinki:FI Europe/Tallinn:EE Europe/Riga:LV Europe/Vilnius:LT ' +
+    'America/New_York:US America/Chicago:US America/Denver:US America/Los_Angeles:US America/Phoenix:US America/Detroit:US America/Anchorage:US Pacific/Honolulu:US ' +
+    'America/Toronto:CA America/Vancouver:CA America/Edmonton:CA America/Winnipeg:CA America/Halifax:CA America/Mexico_City:MX America/Sao_Paulo:BR ' +
+    'America/Argentina/Buenos_Aires:AR America/Bogota:CO America/Lima:PE America/Santiago:CL America/Caracas:VE America/Guyana:GY America/Paramaribo:SR ' +
+    'America/Port_of_Spain:TT').split(' ');
+  let tzMap = null;
+  function countryGuess() {
+    try { const lc = JSON.parse(localStorage.getItem('amn_pt_loc') || 'null'); if (lc && /^[A-Z]{2}$/.test(String(lc.cc || '').toUpperCase())) return String(lc.cc).toUpperCase(); } catch (e) {}
+    try {
+      if (!tzMap) { tzMap = {}; TZ_CC.forEach(p => { const i = p.lastIndexOf(':'); tzMap[p.slice(0, i)] = p.slice(i + 1); }); }
+      return tzMap[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'ZZ';
+    } catch (e) { return 'ZZ'; }
+  }
+  function sendView(sb, path) {
+    if (!sb || !sb.url || !sb.key) return;
+    let lg = 'xx'; try { lg = localStorage.getItem('amn_lang') || 'xx'; } catch (e) {}
+    fetch(sb.url + '/rest/v1/rpc/track_view', {
+      method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json', apikey: sb.key, Authorization: 'Bearer ' + sb.key },
+      body: JSON.stringify({ p_path: path, p_country: countryGuess(), p_lang: lg })
+    }).catch(() => {});
+  }
+  function countView() {
+    try {
+      if (navigator.globalPrivacyControl === true) return;
+      const dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      if (dnt === '1' || dnt === 'yes') return;
+      if (navigator.webdriver && !window.AMN_STATS_TEST) return;            // bots / automation
+      if (!/^https?:$/.test(location.protocol)) return;
+      const path = location.pathname.replace(/index\.html$/, '') || '/';
+      if (/^\/(cabinet|chat|supabase|transparency)\//.test(path)) return;    // private areas: never counted
+      const key = 'amn_sv:' + path, now = Date.now();
+      try { const last = +sessionStorage.getItem(key) || 0; if (now - last < 30 * 60 * 1000) return; sessionStorage.setItem(key, String(now)); } catch (e) {}
+      if (window.AMN_SB) return sendView(window.AMN_SB, path);
+      const s = document.createElement('script'); s.src = '/vendor/amn-supabase.js'; s.async = true;
+      s.onload = () => { try { sendView(window.AMN_SB, path); } catch (e) {} };
+      s.onerror = () => {};
+      document.head.appendChild(s);
+    } catch (e) {}
+  }
+  const later = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 1500));
+  if (document.readyState === 'complete') later(countView); else window.addEventListener('load', () => later(countView), { once: true });
+
+  window.AMN_SITE = { openSheet, closeSheet, countryGuess };
   window.AMN_TOOL_NAMES = L;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 })();
