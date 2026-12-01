@@ -131,6 +131,46 @@ th{font-size:12px;color:var(--text3);font-weight:600}
 .hash,.chk .pts{direction:ltr;unicode-bidi:isolate}
 @media (max-width:420px){#navLog{display:none}}
 @media (max-width:560px){dl.facts{grid-template-columns:1fr}dl.facts dt{margin-top:6px}}
+/* AMN_CHARTS_CSS — palette validated (dataviz validator): dark on #132a1d, light on #F5F0E8 */
+[data-theme="dark"]{--amc-gold:#C9A84C;--amc-c1:#B08D33;--amc-c2:#00a888;--amc-c3:#e76624;--amc-c4:#338ced;--amc-c5:#e24d8b;--amc-c6:#9887ef;--amc-grid:rgba(255,255,255,.07);--amc-axis:rgba(255,255,255,.5);--amc-surface:#132a1d}
+[data-theme="light"]{--amc-gold:#A88528;--amc-c1:#A88528;--amc-c2:#00866d;--amc-c3:#d95a1c;--amc-c4:#2370cd;--amc-c5:#c9367a;--amc-c6:#6a4ce2;--amc-grid:rgba(28,46,31,.08);--amc-axis:rgba(28,46,31,.55);--amc-surface:#fffdf8}
+.amc-area{position:relative;width:100%;touch-action:pan-y}
+.amc-area svg{display:block;width:100%;height:auto;overflow:visible}
+.amc-grid{stroke:var(--amc-grid);stroke-width:1}.amc-base{stroke:var(--amc-axis);stroke-opacity:.35;stroke-width:1}
+.amc-ax{fill:var(--amc-axis);font:500 11px 'DM Sans',system-ui,sans-serif}
+.amc-line{fill:none;stroke:var(--amc-gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.amc-cross{stroke:var(--amc-axis);stroke-opacity:.45;stroke-dasharray:3 3}
+.amc-dot{fill:var(--amc-gold);stroke:var(--amc-surface);stroke-width:2}
+.amc-tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .15s;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:6px 10px;font-size:12.5px;white-space:nowrap;color:var(--text2);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.amc-tip b{color:var(--text);font-size:14px;margin-inline-end:4px}
+.amc-bars{display:flex;flex-direction:column;gap:11px}
+.amc-bar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;align-items:center;gap:10px;font-size:13.5px}
+.amc-bl{display:flex;align-items:center;gap:8px;color:var(--text);min-width:0}.amc-bl span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amc-pre{font-size:18px;line-height:1}
+.amc-bt{height:10px;border-radius:0 4px 4px 0;background:var(--amc-grid);overflow:hidden}
+[dir="rtl"] .amc-bt{border-radius:4px 0 0 4px}
+.amc-bt i{display:block;height:100%;width:0;background:var(--amc-gold);border-radius:0 4px 4px 0;transition:width 1s cubic-bezier(.3,.7,.2,1)}
+[dir="rtl"] .amc-bt i{border-radius:4px 0 0 4px}
+.amc-bars.in .amc-bt i{width:var(--w)}
+.amc-bv{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;text-align:end;min-width:52px}.amc-bv small{display:block;font-size:11px;color:var(--text3);font-weight:500}
+@media (max-width:520px){.amc-bar{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}.amc-bt{grid-column:1/-1;grid-row:2}}
+.amc-donut{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.amc-dw{position:relative;width:168px;height:168px;flex:none}.amc-dw svg{display:block}
+.amc-track{fill:none;stroke:var(--amc-grid);stroke-width:22}
+.amc-seg{fill:none;stroke-width:22;transition:opacity .2s;cursor:default}.amc-seg.dim{opacity:.25}
+.amc-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px;pointer-events:none}
+.amc-mid b{font:700 24px 'Cormorant Garamond',Georgia,serif;color:var(--text)}.amc-mid span{font-size:11px;color:var(--text3);line-height:1.25}
+.amc-legend{list-style:none;margin:0!important;padding:0;display:flex;flex-direction:column;gap:7px;min-width:170px;flex:1}
+.amc-legend li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text);margin:0;transition:opacity .2s}.amc-legend li.dim{opacity:.4}
+.amc-legend i{width:11px;height:11px;border-radius:3px;flex:none}.amc-legend span{flex:1}.amc-legend b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.amc-bt i,.amc-seg,.amc-tip{transition:none}}
+/* AMN_CHARTS_CSS_END */
+.st-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st-kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+.st-kpi b{display:block;font:700 30px/1.1 var(--fh);font-variant-numeric:tabular-nums}.st-kpi span{font-size:12.5px;color:var(--text3)}
+.st-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+@media (max-width:760px){.st-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.st-kpis{grid-template-columns:1fr 1fr}.st-kpis .st-kpi:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -536,6 +576,9 @@ const T2={"en": {"t_feed": "Requests", "t_offers": "Offers", "fd_intro": "Reques
 const T3={"en": {"e_ai_reviewed": "AI review done", "e_listed": "Shown to approved givers", "e_unlisted": "Hidden from givers", "e_offer": "A giver offered help", "e_offer_connected": "Giver and applicant connected", "e_offer_helped": "Help confirmed", "e_offer_closed": "Offer closed", "e_offer_new": "Offer reopened", "e_chat_opened": "Secure chat opened", "e_chat_closed": "Secure chat closed", "by_ai": "by AI (a hint)", "by_admin": "by AM Network admin", "by_giver": "by the giver", "by_applicant": "by the applicant", "by_system": "automatically"}, "ru": {"e_ai_reviewed": "Разбор ИИ готов", "e_listed": "Показана одобренным дарителям", "e_unlisted": "Скрыта от дарителей", "e_offer": "Даритель предложил помощь", "e_offer_connected": "Даритель и заявитель на связи", "e_offer_helped": "Помощь подтверждена", "e_offer_closed": "Предложение закрыто", "e_offer_new": "Предложение снова открыто", "e_chat_opened": "Открыт защищённый чат", "e_chat_closed": "Защищённый чат закрыт", "by_ai": "ИИ (подсказка)", "by_admin": "админ AM Network", "by_giver": "даритель", "by_applicant": "заявитель", "by_system": "автоматически"}, "tj": {"e_ai_reviewed": "Таҳлили ЗС тайёр шуд", "e_listed": "Ба саховатмандони тасдиқшуда нишон дода шуд", "e_unlisted": "Аз саховатмандон пинҳон шуд", "e_offer": "Саховатманд кӯмак пешниҳод кард", "e_offer_connected": "Саховатманд ва аризадиҳанда пайваст шуданд", "e_offer_helped": "Кӯмак тасдиқ шуд", "e_offer_closed": "Пешниҳод баста шуд", "e_offer_new": "Пешниҳод боз кушода шуд", "e_chat_opened": "Чати бехатар кушода шуд", "e_chat_closed": "Чати бехатар баста шуд", "by_ai": "ЗС (маслиҳат)", "by_admin": "админи AM Network", "by_giver": "саховатманд", "by_applicant": "аризадиҳанда", "by_system": "худкор"}, "ar": {"e_ai_reviewed": "اكتملت مراجعة الذكاء الاصطناعي", "e_listed": "عُرض على المانحين المعتمدين", "e_unlisted": "أُخفي عن المانحين", "e_offer": "عرض مانح المساعدة", "e_offer_connected": "تم التواصل بين المانح ومقدم الطلب", "e_offer_helped": "تأكدت المساعدة", "e_offer_closed": "أُغلق العرض", "e_offer_new": "أُعيد فتح العرض", "e_chat_opened": "فُتحت محادثة آمنة", "e_chat_closed": "أُغلقت المحادثة الآمنة", "by_ai": "الذكاء الاصطناعي (تلميح)", "by_admin": "مشرف AM Network", "by_giver": "المانح", "by_applicant": "مقدم الطلب", "by_system": "تلقائيًا"}, "id": {"e_ai_reviewed": "Tinjauan AI selesai", "e_listed": "Ditampilkan kepada pemberi yang disetujui", "e_unlisted": "Disembunyikan dari pemberi", "e_offer": "Seorang pemberi menawarkan bantuan", "e_offer_connected": "Pemberi dan pemohon terhubung", "e_offer_helped": "Bantuan dikonfirmasi", "e_offer_closed": "Tawaran ditutup", "e_offer_new": "Tawaran dibuka kembali", "e_chat_opened": "Obrolan aman dibuka", "e_chat_closed": "Obrolan aman ditutup", "by_ai": "oleh AI (petunjuk)", "by_admin": "oleh admin AM Network", "by_giver": "oleh pemberi", "by_applicant": "oleh pemohon", "by_system": "otomatis"}, "tr": {"e_ai_reviewed": "Yapay zekâ incelemesi tamamlandı", "e_listed": "Onaylı bağışçılara gösterildi", "e_unlisted": "Bağışçılardan gizlendi", "e_offer": "Bir bağışçı yardım teklif etti", "e_offer_connected": "Bağışçı ile başvuran bağlantı kurdu", "e_offer_helped": "Yardım onaylandı", "e_offer_closed": "Teklif kapatıldı", "e_offer_new": "Teklif yeniden açıldı", "e_chat_opened": "Güvenli sohbet açıldı", "e_chat_closed": "Güvenli sohbet kapatıldı", "by_ai": "yapay zekâ (ipucu)", "by_admin": "AM Network yöneticisi", "by_giver": "bağışçı", "by_applicant": "başvuran", "by_system": "otomatik"}, "zh": {"e_ai_reviewed": "AI 审阅完成", "e_listed": "已展示给已批准的捐助者", "e_unlisted": "已对捐助者隐藏", "e_offer": "有捐助者表示愿意帮助", "e_offer_connected": "捐助者与申请人已建立联系", "e_offer_helped": "帮助已确认", "e_offer_closed": "提议已关闭", "e_offer_new": "提议已重新开放", "e_chat_opened": "已开启安全聊天", "e_chat_closed": "安全聊天已关闭", "by_ai": "由 AI（仅供参考）", "by_admin": "由 AM Network 管理员", "by_giver": "由捐助者", "by_applicant": "由申请人", "by_system": "自动"}, "ms": {"e_ai_reviewed": "Semakan AI selesai", "e_listed": "Ditunjukkan kepada pemberi yang diluluskan", "e_unlisted": "Disembunyikan daripada pemberi", "e_offer": "Seorang pemberi menawarkan bantuan", "e_offer_connected": "Pemberi dan pemohon dihubungkan", "e_offer_helped": "Bantuan disahkan", "e_offer_closed": "Tawaran ditutup", "e_offer_new": "Tawaran dibuka semula", "e_chat_opened": "Sembang selamat dibuka", "e_chat_closed": "Sembang selamat ditutup", "by_ai": "oleh AI (petunjuk)", "by_admin": "oleh pentadbir AM Network", "by_giver": "oleh pemberi", "by_applicant": "oleh pemohon", "by_system": "secara automatik"}, "fr": {"e_ai_reviewed": "Analyse IA terminée", "e_listed": "Montrée aux donateurs approuvés", "e_unlisted": "Masquée aux donateurs", "e_offer": "Un donateur a proposé son aide", "e_offer_connected": "Donateur et demandeur mis en relation", "e_offer_helped": "Aide confirmée", "e_offer_closed": "Offre fermée", "e_offer_new": "Offre rouverte", "e_chat_opened": "Discussion sécurisée ouverte", "e_chat_closed": "Discussion sécurisée fermée", "by_ai": "par l’IA (indication)", "by_admin": "par l’admin AM Network", "by_giver": "par le donateur", "by_applicant": "par le demandeur", "by_system": "automatiquement"}, "de": {"e_ai_reviewed": "KI-Prüfung fertig", "e_listed": "Freigegebenen Gebern angezeigt", "e_unlisted": "Vor Gebern verborgen", "e_offer": "Ein Geber hat Hilfe angeboten", "e_offer_connected": "Geber und Antragsteller verbunden", "e_offer_helped": "Hilfe bestätigt", "e_offer_closed": "Angebot geschlossen", "e_offer_new": "Angebot wieder geöffnet", "e_chat_opened": "Sicherer Chat geöffnet", "e_chat_closed": "Sicherer Chat geschlossen", "by_ai": "durch KI (Hinweis)", "by_admin": "durch AM-Network-Admin", "by_giver": "durch den Geber", "by_applicant": "durch den Antragsteller", "by_system": "automatisch"}};
 for(const l in T3){T2[l]=Object.assign(T2[l]||{},T3[l]);}
 for(const l in T2){T[l]=T[l]||{};Object.assign(T[l],T2[l])}
+// Statistics tab (1 Dec 2026)
+const T4={"en": {"t_stats": "Statistics", "st_intro_admin": "Site usage (anonymous: only page, country and language per day) and how requests move through the stages.", "st_intro_giver": "Requests open to approved givers right now: where they come from and how many offers have been made.", "st_views30": "Views · 30 days", "st_all": "Views · all time", "st_cc": "Countries · 30 days", "st_daily": "Views per day", "st_sections": "Most visited sections", "st_langs": "Site languages", "st_countries": "Visitors by country", "st_funnel": "Request stages", "st_funnel_note": "How many requests reached each stage.", "st_f_new": "Received", "st_f_listed": "Shown to givers", "st_f_offer": "Got an offer", "st_f_connected": "Connected", "st_f_helped": "Helped", "st_req_cc": "Requests by country", "st_open": "Open requests", "st_offers_all": "Offers made", "st_my_offers": "My offers", "st_public": "Public page with these numbers", "st_nousage": "Usage numbers are not available yet — run “Platform, part 5: statistics” in Supabase.", "st_views": "views", "st_other": "Other", "st_unknown": "Country unknown", "st_none": "No data yet."}, "ru": {"t_stats": "Статистика", "st_intro_admin": "Посещаемость сайта (анонимно: только страница, страна и язык за день) и путь заявок по этапам.", "st_intro_giver": "Заявки, открытые сейчас для одобренных благотворителей: откуда они и сколько предложений помощи уже сделано.", "st_views30": "Просмотры · 30 дней", "st_all": "Просмотры · за всё время", "st_cc": "Страны · 30 дней", "st_daily": "Просмотры по дням", "st_sections": "Самые посещаемые разделы", "st_langs": "Языки сайта", "st_countries": "Посетители по странам", "st_funnel": "Этапы заявок", "st_funnel_note": "Сколько заявок дошло до каждого этапа.", "st_f_new": "Получено", "st_f_listed": "Показано благотворителям", "st_f_offer": "Есть предложение", "st_f_connected": "Соединены", "st_f_helped": "Помощь оказана", "st_req_cc": "Заявки по странам", "st_open": "Открытые заявки", "st_offers_all": "Предложений помощи", "st_my_offers": "Мои предложения", "st_public": "Публичная страница с этими цифрами", "st_nousage": "Цифры посещаемости пока недоступны — запустите «Платформа, часть 5: статистика» в Supabase.", "st_views": "просмотров", "st_other": "Другие", "st_unknown": "Страна неизвестна", "st_none": "Данных пока нет."}, "tj": {"t_stats": "Омор", "st_intro_admin": "Ташрифи сайт (беном: танҳо саҳифа, кишвар ва забон дар як рӯз) ва роҳи аризаҳо аз рӯи марҳилаҳо.", "st_intro_giver": "Аризаҳое, ки ҳоло барои хайрхоҳони тасдиқшуда кушодаанд: аз куҷоянд ва чанд пешниҳоди кӯмак шудааст.", "st_views30": "Тамошо · 30 рӯз", "st_all": "Тамошо · дар тамоми вақт", "st_cc": "Кишварҳо · 30 рӯз", "st_daily": "Тамошо дар як рӯз", "st_sections": "Бахшҳои серкоршуда", "st_langs": "Забонҳои сайт", "st_countries": "Ташрифоварандагон аз рӯи кишвар", "st_funnel": "Марҳилаҳои аризаҳо", "st_funnel_note": "Чанд ариза то ҳар марҳила расид.", "st_f_new": "Қабул шуд", "st_f_listed": "Ба хайрхоҳон нишон дода шуд", "st_f_offer": "Пешниҳод ҳаст", "st_f_connected": "Пайваст шуданд", "st_f_helped": "Кӯмак расонида шуд", "st_req_cc": "Аризаҳо аз рӯи кишвар", "st_open": "Аризаҳои кушода", "st_offers_all": "Пешниҳодҳои кӯмак", "st_my_offers": "Пешниҳодҳои ман", "st_public": "Саҳифаи оммавӣ бо ин рақамҳо", "st_nousage": "Рақамҳои ташриф ҳоло дастрас нестанд — дар Supabase «Платформа, қисми 5: омор»-ро иҷро кунед.", "st_views": "тамошо", "st_other": "Дигар", "st_unknown": "Кишвар номаълум", "st_none": "Ҳоло маълумот нест."}, "ar": {"t_stats": "الإحصاءات", "st_intro_admin": "زيارات الموقع (دون هوية: الصفحة والبلد واللغة فقط في كل يوم) ومسار الطلبات عبر المراحل.", "st_intro_giver": "الطلبات المتاحة الآن للمانحين المعتمدين: من أين تأتي وكم عرض مساعدة قُدِّم.", "st_views30": "المشاهدات · 30 يومًا", "st_all": "المشاهدات · منذ البداية", "st_cc": "البلدان · 30 يومًا", "st_daily": "المشاهدات يوميًا", "st_sections": "الأقسام الأكثر زيارة", "st_langs": "لغات الموقع", "st_countries": "الزوار حسب البلد", "st_funnel": "مراحل الطلبات", "st_funnel_note": "كم طلبًا وصل إلى كل مرحلة.", "st_f_new": "مستلمة", "st_f_listed": "معروضة على المانحين", "st_f_offer": "تلقّت عرضًا", "st_f_connected": "تم التواصل", "st_f_helped": "تمت المساعدة", "st_req_cc": "الطلبات حسب البلد", "st_open": "الطلبات المفتوحة", "st_offers_all": "عروض المساعدة", "st_my_offers": "عروضي", "st_public": "الصفحة العامة لهذه الأرقام", "st_nousage": "أرقام الزيارات غير متاحة بعد — شغّل «المنصة، الجزء 5: الإحصاءات» في Supabase.", "st_views": "مشاهدة", "st_other": "أخرى", "st_unknown": "بلد غير معروف", "st_none": "لا توجد بيانات بعد."}, "id": {"t_stats": "Statistik", "st_intro_admin": "Kunjungan situs (anonim: hanya halaman, negara, dan bahasa per hari) dan perjalanan permohonan melalui tahap-tahapnya.", "st_intro_giver": "Permohonan yang saat ini terbuka untuk pemberi yang disetujui: dari mana asalnya dan berapa tawaran yang sudah dibuat.", "st_views30": "Kunjungan · 30 hari", "st_all": "Kunjungan · sepanjang waktu", "st_cc": "Negara · 30 hari", "st_daily": "Kunjungan per hari", "st_sections": "Bagian yang paling sering dikunjungi", "st_langs": "Bahasa situs", "st_countries": "Pengunjung per negara", "st_funnel": "Tahap permohonan", "st_funnel_note": "Berapa permohonan yang mencapai setiap tahap.", "st_f_new": "Diterima", "st_f_listed": "Ditampilkan ke pemberi", "st_f_offer": "Mendapat tawaran", "st_f_connected": "Terhubung", "st_f_helped": "Sudah dibantu", "st_req_cc": "Permohonan per negara", "st_open": "Permohonan terbuka", "st_offers_all": "Tawaran dibuat", "st_my_offers": "Tawaran saya", "st_public": "Halaman publik dengan angka ini", "st_nousage": "Angka kunjungan belum tersedia — jalankan “Platform, bagian 5: statistik” di Supabase.", "st_views": "kunjungan", "st_other": "Lainnya", "st_unknown": "Negara tidak diketahui", "st_none": "Belum ada data."}, "tr": {"t_stats": "İstatistikler", "st_intro_admin": "Site kullanımı (anonim: günde yalnızca sayfa, ülke ve dil) ve başvuruların aşamalardaki ilerleyişi.", "st_intro_giver": "Şu anda onaylı bağışçılara açık başvurular: nereden geldikleri ve kaç yardım teklifi yapıldığı.", "st_views30": "Görüntülenme · 30 gün", "st_all": "Görüntülenme · tüm zamanlar", "st_cc": "Ülkeler · 30 gün", "st_daily": "Günlük görüntülenme", "st_sections": "En çok ziyaret edilen bölümler", "st_langs": "Site dilleri", "st_countries": "Ülkelere göre ziyaretçiler", "st_funnel": "Başvuru aşamaları", "st_funnel_note": "Her aşamaya kaç başvurunun ulaştığı.", "st_f_new": "Alındı", "st_f_listed": "Bağışçılara gösterildi", "st_f_offer": "Teklif aldı", "st_f_connected": "Bağlantı kuruldu", "st_f_helped": "Yardım edildi", "st_req_cc": "Ülkelere göre başvurular", "st_open": "Açık başvurular", "st_offers_all": "Yapılan teklifler", "st_my_offers": "Tekliflerim", "st_public": "Bu rakamların herkese açık sayfası", "st_nousage": "Kullanım rakamları henüz yok — Supabase'de “Platform, bölüm 5: istatistikler” betiğini çalıştırın.", "st_views": "görüntülenme", "st_other": "Diğer", "st_unknown": "Ülke bilinmiyor", "st_none": "Henüz veri yok."}, "zh": {"t_stats": "统计", "st_intro_admin": "网站访问情况（匿名：每天只记录页面、国家和语言）以及申请在各阶段的进展。", "st_intro_giver": "目前向已批准捐助者开放的申请：来自哪里，以及已提出多少帮助意向。", "st_views30": "浏览量 · 30 天", "st_all": "浏览量 · 累计", "st_cc": "国家 · 30 天", "st_daily": "每日浏览量", "st_sections": "最常访问的栏目", "st_langs": "网站语言", "st_countries": "访客所在国家", "st_funnel": "申请阶段", "st_funnel_note": "到达各阶段的申请数量。", "st_f_new": "已收到", "st_f_listed": "已向捐助者展示", "st_f_offer": "收到帮助意向", "st_f_connected": "已建立联系", "st_f_helped": "已获帮助", "st_req_cc": "各国申请", "st_open": "开放的申请", "st_offers_all": "帮助意向数", "st_my_offers": "我的帮助意向", "st_public": "公开这些数据的页面", "st_nousage": "暂无访问数据——请在 Supabase 中运行“平台，第 5 部分：统计”。", "st_views": "次浏览", "st_other": "其他", "st_unknown": "国家未知", "st_none": "暂无数据。"}, "ms": {"t_stats": "Statistik", "st_intro_admin": "Penggunaan laman (tanpa nama: hanya halaman, negara dan bahasa sehari) dan perjalanan permohonan melalui peringkat.", "st_intro_giver": "Permohonan yang kini terbuka kepada pemberi yang diluluskan: dari mana ia datang dan berapa tawaran telah dibuat.", "st_views30": "Paparan · 30 hari", "st_all": "Paparan · sepanjang masa", "st_cc": "Negara · 30 hari", "st_daily": "Paparan sehari", "st_sections": "Bahagian paling banyak dilawati", "st_langs": "Bahasa laman", "st_countries": "Pelawat mengikut negara", "st_funnel": "Peringkat permohonan", "st_funnel_note": "Berapa permohonan yang mencapai setiap peringkat.", "st_f_new": "Diterima", "st_f_listed": "Ditunjukkan kepada pemberi", "st_f_offer": "Mendapat tawaran", "st_f_connected": "Dihubungkan", "st_f_helped": "Telah dibantu", "st_req_cc": "Permohonan mengikut negara", "st_open": "Permohonan terbuka", "st_offers_all": "Tawaran dibuat", "st_my_offers": "Tawaran saya", "st_public": "Halaman awam dengan angka ini", "st_nousage": "Angka penggunaan belum tersedia — jalankan “Platform, bahagian 5: statistik” dalam Supabase.", "st_views": "paparan", "st_other": "Lain-lain", "st_unknown": "Negara tidak diketahui", "st_none": "Belum ada data."}, "fr": {"t_stats": "Statistiques", "st_intro_admin": "Fréquentation du site (anonyme : uniquement la page, le pays et la langue par jour) et parcours des demandes à travers les étapes.", "st_intro_giver": "Demandes ouvertes en ce moment aux donateurs approuvés : d’où elles viennent et combien d’offres ont été faites.", "st_views30": "Vues · 30 jours", "st_all": "Vues · depuis le début", "st_cc": "Pays · 30 jours", "st_daily": "Vues par jour", "st_sections": "Rubriques les plus visitées", "st_langs": "Langues du site", "st_countries": "Visiteurs par pays", "st_funnel": "Étapes des demandes", "st_funnel_note": "Combien de demandes ont atteint chaque étape.", "st_f_new": "Reçues", "st_f_listed": "Montrées aux donateurs", "st_f_offer": "Ont reçu une offre", "st_f_connected": "Mises en relation", "st_f_helped": "Aidées", "st_req_cc": "Demandes par pays", "st_open": "Demandes ouvertes", "st_offers_all": "Offres faites", "st_my_offers": "Mes offres", "st_public": "Page publique de ces chiffres", "st_nousage": "Les chiffres de fréquentation ne sont pas encore disponibles — lancez « Plateforme, partie 5 : statistiques » dans Supabase.", "st_views": "vues", "st_other": "Autres", "st_unknown": "Pays inconnu", "st_none": "Pas encore de données."}, "de": {"t_stats": "Statistik", "st_intro_admin": "Nutzung der Website (anonym: nur Seite, Land und Sprache pro Tag) und wie Anfragen die Stufen durchlaufen.", "st_intro_giver": "Anfragen, die gerade für freigegebene Spender offen sind: woher sie kommen und wie viele Hilfsangebote gemacht wurden.", "st_views30": "Aufrufe · 30 Tage", "st_all": "Aufrufe · insgesamt", "st_cc": "Länder · 30 Tage", "st_daily": "Aufrufe pro Tag", "st_sections": "Meistbesuchte Bereiche", "st_langs": "Sprachen der Website", "st_countries": "Besucher nach Land", "st_funnel": "Stufen der Anfragen", "st_funnel_note": "Wie viele Anfragen jede Stufe erreicht haben.", "st_f_new": "Eingegangen", "st_f_listed": "Spendern gezeigt", "st_f_offer": "Angebot erhalten", "st_f_connected": "Verbunden", "st_f_helped": "Geholfen", "st_req_cc": "Anfragen nach Land", "st_open": "Offene Anfragen", "st_offers_all": "Gemachte Angebote", "st_my_offers": "Meine Angebote", "st_public": "Öffentliche Seite mit diesen Zahlen", "st_nousage": "Nutzungszahlen sind noch nicht verfügbar — führen Sie „Plattform, Teil 5: Statistik“ in Supabase aus.", "st_views": "Aufrufe", "st_other": "Andere", "st_unknown": "Land unbekannt", "st_none": "Noch keine Daten."}};
+for(const l in T4){T[l]=T[l]||{};Object.assign(T[l],T4[l])}
 const FACTS=['consent_signed','id_seen','lives_here','household','income','no_other'];
 const NEED=[['no_income',20],['below_min',14],['no_assets',10],['widow',10],['illness',12],['housing',10],['debt',8],['elderly',6],['displaced',6],['food',8]];
 const STATUSES=['new','assigned','verified','approved','rejected','paid'];
@@ -586,9 +629,10 @@ const isVer=()=>role()==='verifier'||isAdmin();
 
 function tabsFor(){
   const r=role(),tabs=[];
-  if(r==='admin')tabs.push(['all','t_all'],['feed','t_feed'],['offers','t_offers'],['check','t_check'],['people','t_people']);
+  if(r==='admin')tabs.push(['all','t_all'],['feed','t_feed'],['offers','t_offers'],['check','t_check'],['people','t_people'],['stats','t_stats']);
   if(r==='verifier')tabs.push(['check','t_check']);
   if(r==='donor')tabs.push(['feed','t_feed'],['gifts','t_gifts']);
+  if(r==='donor'&&S.me&&S.me.giver_approved)tabs.push(['stats','t_stats']);
   if(r==='applicant'||r==='verifier')tabs.push(['feed','fd_help']);
   tabs.push(['mine','t_mine'],['new','t_new'],['profile','t_profile']);
   return tabs;
@@ -1272,6 +1316,171 @@ async function onProfSubmit(e){
 
 // ───────────── render ─────────────
 let renderSeq=0;
+/* AMN_CHARTS_START — tiny own SVG/HTML charts (no libraries). Shared by /stats/ and /cabinet/. */
+const AMNC = (function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function niceMax(v) { if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+  // Monotone cubic path (Fritsch–Carlson): smooth, never overshoots below zero.
+  function smooth(pts) {
+    const n = pts.length; if (n < 2) return n ? `M${pts[0][0]},${pts[0][1]}` : '';
+    const dx = [], dy = [], m = [], t = [];
+    for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; dy[i] = pts[i + 1][1] - pts[i][1]; m[i] = dy[i] / dx[i]; }
+    t[0] = m[0]; t[n - 1] = m[n - 2];
+    for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+    for (let i = 0; i < n - 1; i++) { if (m[i] === 0) { t[i] = t[i + 1] = 0; continue; } const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b; if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; } }
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; d += `C${pts[i][0] + h},${pts[i][1] + t[i] * h} ${pts[i + 1][0] - h},${pts[i + 1][1] - t[i + 1] * h} ${pts[i + 1][0]},${pts[i + 1][1]}`; }
+    return d;
+  }
+  // Run fn once when the element scrolls into view (charts animate in then).
+  function reveal(node, fn) {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: 0.15 });
+    io.observe(node);
+  }
+  /* Area chart. points: [{label, n}] in time order. o: {fmt, tip(p)->html, height} */
+  function area(host, points, o) {
+    o = o || {}; const fmt = o.fmt || (x => String(x));
+    host.innerHTML = ''; host.classList.add('amc-area');
+    const W = Math.max(280, host.clientWidth || 600), H = o.height || (W < 500 ? 190 : 240);
+    const L = 40, R = 12, Tp = 12, B = 26, iw = W - L - R, ih = H - Tp - B;
+    const max = niceMax(Math.max(1, ...points.map(p => p.n)));
+    const X = i => L + (points.length < 2 ? iw / 2 : i * iw / (points.length - 1)), Y = v => Tp + ih - v / max * ih;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.aria || '' }, host);
+    svg.style.direction = 'ltr';
+    const gid = 'amcg' + Math.random().toString(36).slice(2, 8), defs = el('defs', {}, svg), lg = el('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: '0%', 'stop-color': 'var(--amc-gold)', 'stop-opacity': .38 }, lg); el('stop', { offset: '100%', 'stop-color': 'var(--amc-gold)', 'stop-opacity': 0 }, lg);
+    for (let k = 0; k <= 4; k++) {
+      const v = max * k / 4, y = Y(v);
+      el('line', { x1: L, x2: W - R, y1: y, y2: y, class: k ? 'amc-grid' : 'amc-base' }, svg);
+      const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', class: 'amc-ax' }, svg); tx.textContent = fmt(v);
+    }
+    const ticks = points.length <= 8 ? points.map((_, i) => i) : [0, Math.round((points.length - 1) / 2), points.length - 1];
+    ticks.forEach((i, k) => { const tx = el('text', { x: X(i), y: H - 7, 'text-anchor': points.length > 1 && k === ticks.length - 1 && i === points.length - 1 ? 'end' : (i === 0 && points.length > 1 ? 'start' : 'middle'), class: 'amc-ax' }, svg); tx.textContent = points[i].label; });
+    const pts = points.map((p, i) => [X(i), Y(p.n)]);
+    const line = smooth(pts);
+    const ar = el('path', { d: line + `L${X(points.length - 1)},${Y(0)}L${X(0)},${Y(0)}Z`, fill: `url(#${gid})`, class: 'amc-fill' }, svg);
+    const ln = el('path', { d: line, class: 'amc-line' }, svg);
+    if (points.length === 1) el('circle', { cx: pts[0][0], cy: pts[0][1], r: 4, class: 'amc-dot' }, svg);
+    const vline = el('line', { y1: Tp, y2: Tp + ih, class: 'amc-cross' }, svg), dot = el('circle', { r: 5, class: 'amc-dot' }, svg);
+    vline.style.display = dot.style.display = 'none';
+    const tip = document.createElement('div'); tip.className = 'amc-tip'; host.appendChild(tip);
+    function show(i) {
+      const p = points[i]; vline.setAttribute('x1', X(i)); vline.setAttribute('x2', X(i)); dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(p.n));
+      vline.style.display = dot.style.display = ''; tip.innerHTML = o.tip ? o.tip(p) : `<b>${esc(fmt(p.n))}</b> ${esc(p.label)}`; tip.style.opacity = 1;
+      const sx = svg.getBoundingClientRect().width / W, x = X(i) * sx, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(host.clientWidth - tw, x - tw / 2)) + 'px'; tip.style.top = Math.max(0, Y(p.n) * sx - 46) + 'px';
+    }
+    function hide() { vline.style.display = dot.style.display = 'none'; tip.style.opacity = 0; }
+    function move(ev) { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width; let i = Math.round((x - L) / (iw / Math.max(1, points.length - 1))); i = Math.max(0, Math.min(points.length - 1, i)); show(i); }
+    svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', hide);
+    if (o.anim !== false && !RM() && ln.getTotalLength) {
+      const len = ln.getTotalLength(); ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; ar.style.opacity = 0;
+      reveal(host, () => { requestAnimationFrame(() => { ln.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(.3,.7,.2,1)'; ar.style.transition = 'opacity 1s ease .5s'; ln.style.strokeDashoffset = 0; ar.style.opacity = 1; }); });
+    }
+  }
+  /* Horizontal bars (HTML, so long localised labels wrap and RTL just works). items: [{label, n, pre}]; o.pctOf: base for % (default: sum) */
+  function bars(host, items, o) {
+    o = o || {}; const fmt = o.fmt || (x => String(x)), max = Math.max(1, ...items.map(i => i.n)), tot = o.pctOf || items.reduce((s, i) => s + i.n, 0) || 1;
+    host.innerHTML = items.map(i => `<div class="amc-bar" title="${esc(i.label)}: ${esc(fmt(i.n))}"><div class="amc-bl">${i.pre ? `<span class="amc-pre" aria-hidden="true">${esc(i.pre)}</span>` : ''}<span>${esc(i.label)}</span></div><div class="amc-bt"><i style="--w:${(i.n / max * 100).toFixed(2)}%"></i></div><div class="amc-bv">${esc(fmt(i.n))}<small>${Math.round(i.n / tot * 100)}%</small></div></div>`).join('');
+    host.classList.add('amc-bars');
+    if (o.anim === false || RM()) { host.classList.add('in'); return; }
+    reveal(host, () => requestAnimationFrame(() => host.classList.add('in')));
+  }
+  /* Donut. items: [{label, n}] — at most 6 slices, the rest is folded into "Other" by the caller. */
+  function donut(host, items, o) {
+    o = o || {}; const fmt = o.fmt || (x => String(x)), tot = items.reduce((s, i) => s + i.n, 0) || 1;
+    const S = 168, r = 62, c = 2 * Math.PI * r, gap = items.length > 1 ? 2 : 0;
+    host.innerHTML = ''; host.classList.add('amc-donut');
+    const wrap = document.createElement('div'); wrap.className = 'amc-dw'; host.appendChild(wrap);
+    const svg = el('svg', { viewBox: `0 0 ${S} ${S}`, width: S, height: S, role: 'img', 'aria-label': o.aria || '' }, wrap);
+    el('circle', { cx: S / 2, cy: S / 2, r, class: 'amc-track' }, svg);
+    const g = el('g', { transform: `rotate(-90 ${S / 2} ${S / 2})` }, svg);
+    let acc = 0; const segs = items.map((it, k) => {
+      const len = Math.max(0, it.n / tot * c - gap);
+      const s = el('circle', { cx: S / 2, cy: S / 2, r, class: 'amc-seg', stroke: `var(--amc-c${k + 1})`, 'stroke-dasharray': `${len} ${c}`, 'stroke-dashoffset': -acc }, g);
+      s.dataset.len = len; acc += it.n / tot * c; return s;
+    });
+    const mid = document.createElement('div'); mid.className = 'amc-mid'; wrap.appendChild(mid);
+    const setMid = k => { mid.innerHTML = k == null ? `<b>${esc(fmt(tot))}</b><span>${esc(o.totalLabel || '')}</span>` : `<b>${Math.round(items[k].n / tot * 100)}%</b><span>${esc(items[k].label)}</span>`; };
+    setMid(null);
+    const lg = document.createElement('ul'); lg.className = 'amc-legend'; host.appendChild(lg);
+    lg.innerHTML = items.map((it, k) => `<li data-k="${k}"><i style="background:var(--amc-c${k + 1})"></i><span>${esc(it.label)}</span><b>${Math.round(it.n / tot * 100)}%</b></li>`).join('');
+    const hl = k => { segs.forEach((s, j) => s.classList.toggle('dim', k != null && j !== k)); lg.querySelectorAll('li').forEach((li, j) => li.classList.toggle('dim', k != null && j !== k)); setMid(k); };
+    segs.forEach((s, k) => { s.addEventListener('pointerenter', () => hl(k)); s.addEventListener('pointerleave', () => hl(null)); });
+    lg.querySelectorAll('li').forEach(li => { li.addEventListener('pointerenter', () => hl(+li.dataset.k)); li.addEventListener('pointerleave', () => hl(null)); });
+    if (o.anim !== false && !RM()) {
+      segs.forEach(s => s.setAttribute('stroke-dasharray', `0 ${c}`));
+      reveal(host, () => requestAnimationFrame(() => segs.forEach((s, k) => { s.style.transition = `stroke-dasharray .9s cubic-bezier(.3,.7,.2,1) ${k * 90}ms`; s.setAttribute('stroke-dasharray', `${s.dataset.len} ${c}`); })));
+    }
+  }
+  function flag(cc) { return /^[A-Z]{2}$/.test(cc) && cc !== 'ZZ' ? String.fromCodePoint(...[...cc].map(ch => 127397 + ch.charCodeAt(0))) : '🌐'; }
+  return { area, bars, donut, flag, reveal, esc };
+})();
+/* AMN_CHARTS_END */
+
+// ───────────── Statistics (admin + approved givers) ─────────────
+const SEC_TOOL={'/':'home','/today/':'today','/quran/':'quran','/hadith/':'hadith','/dua/':'dua','/tasbeeh/':'tasbeeh','/prayer-times/':'prayertimes','/qibla/':'qibla','/calendar/':'calendar','/names/':'names','/zakat/':'calc','/apply/':'help','/academy/':'academy','/live/':'live','/faq/':'faq'};
+const LANG_NAMES={en:'English',ru:'Русский',ar:'العربية',tj:'Тоҷикӣ',id:'Indonesia',tr:'Türkçe',zh:'中文',ms:'Melayu',fr:'Français',de:'Deutsch'};
+function secLabel(p){if(p==='other')return t('st_other');const k=SEC_TOOL[p],N=window.AMN_TOOL_NAMES;return (k&&N&&((N[LANG]||N.en)[k]))||p}
+function ccLabel(cc){if(!cc||cc==='ZZ')return t('st_unknown');if(!/^[A-Z]{2}$/.test(cc))return cc;try{return new Intl.DisplayNames([LANG==='tj'?'tg':LANG,'en'],{type:'region'}).of(cc)||cc}catch(e){return cc}}
+const nfmt=n=>{try{return Number(n).toLocaleString(LOCALE[LANG]||'en-GB')}catch(e){return String(n)}};
+const ddShort=iso=>{try{return new Date(iso+'T00:00:00Z').toLocaleDateString(LOCALE[LANG]||'en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}catch(e){return iso}};
+function countBy(arr,f){const m={};arr.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+const kpi=(v,l)=>`<div class="st-kpi"><b>${esc(nfmt(v))}</b><span>${esc(l)}</span></div>`;
+async function viewStats(){
+  const adm=isAdmin();
+  let html=`<p class="sub" style="margin-bottom:14px">${esc(t(adm?'st_intro_admin':'st_intro_giver'))} <a href="/stats/" target="_blank" rel="noopener">${esc(t('st_public'))} ↗</a></p><div class="stack">`;
+  const draw=[];
+  if(adm){
+    const [u,apps,offs]=await Promise.all([
+      q(sb.rpc('public_usage',{p_days:30})).catch(()=>null),
+      q(sb.from('applications').select('id,status,listed,country')),
+      q(sb.from('offers').select('application_id,status')).catch(()=>[])]);
+    // request stages: how many requests reached each stage
+    const by={};offs.forEach(o=>{(by[o.application_id]=by[o.application_id]||[]).push(o.status)});
+    const lvl=a=>{const os=by[a.id]||[];if(a.status==='paid'||os.includes('helped'))return 4;if(os.includes('connected'))return 3;if(os.length)return 2;if(a.listed)return 1;return 0};
+    const reach=[0,0,0,0,0];apps.forEach(a=>{const l=lvl(a);for(let i=0;i<=l;i++)reach[i]++});
+    const fun=['st_f_new','st_f_listed','st_f_offer','st_f_connected','st_f_helped'].map((k,i)=>({label:t(k),n:reach[i]}));
+    const rcc=countBy(apps,a=>a.country).slice(0,15).map(([cc,n])=>({label:ccLabel(cc),pre:AMNC.flag(cc),n}));
+    html+=`<div class="card"><h2>${esc(t('st_funnel'))}</h2><p class="muted" style="font-size:13px;margin-bottom:12px">${esc(t('st_funnel_note'))}</p><div id="stFunnel"></div></div>`;
+    draw.push(()=>{if(apps.length)AMNC.bars($('#stFunnel'),fun,{fmt:nfmt,pctOf:reach[0]||1});else $('#stFunnel').innerHTML=`<p class="muted">${esc(t('st_none'))}</p>`});
+    html+=`<div class="card"><h2>${esc(t('st_req_cc'))}</h2><div id="stReqCc"></div></div>`;
+    draw.push(()=>{if(rcc.length)AMNC.bars($('#stReqCc'),rcc,{fmt:nfmt});else $('#stReqCc').innerHTML=`<p class="muted">${esc(t('st_none'))}</p>`});
+    if(!u){html+=`<div class="msg info">${esc(t('st_nousage'))}</div>`}
+    else{
+      const pts=(u.days||[]).map(d=>({iso:d.d,label:ddShort(d.d),n:+d.n||0}));
+      html+=`<div class="st-kpis">${kpi(+u.total_period||0,t('st_views30'))}${kpi(+u.total_all||0,t('st_all'))}${kpi(+u.countries_period||0,t('st_cc'))}</div>
+      <div class="card"><h2>${esc(t('st_daily'))}</h2><div id="stDaily"></div></div>
+      <div class="st-grid"><div class="card"><h2>${esc(t('st_sections'))}</h2><div id="stSec"></div></div><div class="card"><h2>${esc(t('st_langs'))}</h2><div id="stLang"></div></div></div>
+      <div class="card"><h2>${esc(t('st_countries'))}</h2><div id="stCc"></div></div>`;
+      const none=id=>{$(id).innerHTML=`<p class="muted">${esc(t('st_none'))}</p>`};
+      draw.push(()=>{
+        if(+u.total_period){AMNC.area($('#stDaily'),pts,{fmt:nfmt,aria:t('st_daily'),tip:p=>'<b>'+esc(nfmt(p.n))+'</b>'+esc(t('st_views'))+' · '+esc(p.label)})}else none('#stDaily');
+        const sec=(u.sections||[]).slice(0,12).map(x=>({label:secLabel(x.path),n:+x.n}));sec.length?AMNC.bars($('#stSec'),sec,{fmt:nfmt}):none('#stSec');
+        const known=(u.langs||[]).filter(l=>LANG_NAMES[l.lang]).map(l=>({label:LANG_NAMES[l.lang],n:+l.n}));
+        let rest=(u.langs||[]).filter(l=>!LANG_NAMES[l.lang]).reduce((s,l)=>s+(+l.n||0),0),ls=known;
+        if(known.length>5+(rest?0:1)){rest+=known.slice(5).reduce((s,l)=>s+l.n,0);ls=known.slice(0,5)}
+        if(rest)ls=ls.concat([{label:t('st_other'),n:rest}]);
+        ls.length?AMNC.donut($('#stLang'),ls,{fmt:nfmt,totalLabel:t('st_views'),aria:t('st_langs')}):none('#stLang');
+        const cc=(u.countries||[]).map(c=>({label:ccLabel(c.cc),pre:AMNC.flag(c.cc),n:+c.n}));cc.length?AMNC.bars($('#stCc'),cc,{fmt:nfmt}):none('#stCc');
+      });
+    }
+  }else{
+    const rows=await q(sb.rpc('open_requests'));
+    const offers=rows.reduce((s,r)=>s+(+r.offers||0),0),mine=rows.filter(r=>r.my_offer).length;
+    const rcc=countBy(rows,r=>r.country).slice(0,15).map(([cc,n])=>({label:ccLabel(cc),pre:AMNC.flag(cc),n}));
+    html+=`<div class="st-kpis">${kpi(rows.length,t('st_open'))}${kpi(offers,t('st_offers_all'))}${kpi(mine,t('st_my_offers'))}</div>
+      <div class="card"><h2>${esc(t('st_req_cc'))}</h2><div id="stReqCc"></div></div>`;
+    draw.push(()=>{if(rcc.length)AMNC.bars($('#stReqCc'),rcc,{fmt:nfmt});else $('#stReqCc').innerHTML=`<p class="muted">${esc(t('st_none'))}</p>`});
+  }
+  S.afterRender=()=>draw.forEach(f=>{try{f()}catch(e){}});
+  return html+'</div>';
+}
+
 async function render(){
   chrome();const app=$('#app');const my=++renderSeq;
   if(!S.session||S.recovery){app.innerHTML=viewAuth();S.flash=null;bindForms();return}
@@ -1279,7 +1488,7 @@ async function render(){
   if(role()==='admin'&&S.mfaChecked!==S.me.id){S.mfaChecked=S.me.id;try{const sec=(await q(sb.rpc('admin_security')))[0]||{};S.mfaNeeded=!!(sec.has_factor&&sec.aal!=='aal2')}catch(_){S.mfaNeeded=false}}
   if(role()==='admin'&&S.mfaNeeded){app.innerHTML=header()+flashHTML()+mfaPrompt();S.flash=null;bindForms();return}
   const r=route();const allowed=tabsFor().map(x=>x[0]);
-  let body;
+  let body;S.afterRender=null;
   try{
     const fl=r.view==='app'?'':flashHTML();
     if(r.view==='app'&&r.id)body=await viewApp(r.id);
@@ -1290,11 +1499,13 @@ async function render(){
     else if(r.view==='gifts')body=fl+await viewGifts();
     else if(r.view==='feed')body=fl+await viewFeed();
     else if(r.view==='offers')body=fl+await viewOffers();
+    else if(r.view==='stats')body=fl+await viewStats();
     else if(r.view==='profile')body=fl+viewProfile()+await mfaProfileHTML();
     else body=fl+await viewList(r.view);
   }catch(err){body=`<div class="msg err">${esc(errText(err))}</div>`}
   if(my!==renderSeq)return;
   S.flash=null;app.innerHTML=header()+body;bindForms();
+  if(S.afterRender){const f=S.afterRender;S.afterRender=null;try{f()}catch(e){}}
   if($('#fVer'))$('#vScore').textContent=needScore($('#fVer'));
 }
 function bindForms(){

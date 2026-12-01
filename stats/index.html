@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Project numbers — AM Network</title>
+<meta name="description" content="AM Network usage in the open: views per day, sections, countries and languages. Counted without cookies and without personal data.">
+<link rel="canonical" href="https://amnetwork.io/stats/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Project numbers — AM Network">
+<meta property="og:description" content="How many people use AM Network, from which countries and in which languages — counted without cookies and without personal data.">
+<meta property="og:url" content="https://amnetwork.io/stats/">
+<meta property="og:image" content="https://amnetwork.io/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AM Network">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1A11">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config','G-G4GSRVJB5M');
+if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{analytics_storage:'granted'});}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G4GSRVJB5M"></script>
+<script src="/vendor/amn-supabase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+[data-theme="dark"]{
+  --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;
+  --gold:#C9A84C;--gold2:#E8C87A;
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.68);--text3:rgba(255,255,255,0.46);
+  --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
+}
+[data-theme="light"]{
+  --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;
+  --gold:#8A6D1F;--gold2:#6F5715;
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.72);--text3:rgba(28,46,31,0.55);
+  --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+[lang="ar"]{font-family:'Noto Naskh Arabic',sans-serif}
+body{font-family:'DM Sans',sans-serif;background:var(--bg1);color:var(--text);line-height:1.7;transition:background-color .3s,color .3s}
+.wrap{max-width:760px;margin:0 auto;padding:0 5vw 100px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg1);z-index:10;backdrop-filter:blur(20px);direction:ltr}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.nav-logo img{height:38px}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700}
+.nav-logo-text .am{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.back-link{font-size:13px;color:var(--text2);text-decoration:none;border:1px solid var(--border);padding:8px 16px;border-radius:7px;transition:all .2s;white-space:nowrap}
+.back-link:hover{border-color:var(--gold);color:var(--gold)}
+.theme-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:15px;flex-shrink:0}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lang-wrap{position:relative}
+.lang-sel{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--text2);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.lang-sel:hover{border-color:var(--gold);color:var(--gold)}
+.lang-drop{position:absolute;top:calc(100% + 6px);right:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;min-width:150px;z-index:200;display:none;overflow:hidden}
+.lang-item{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--text2)}
+.lang-item:hover{background:var(--card)}
+header.page-head{padding:56px 0 32px}
+.eyebrow{font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,46px);font-weight:700;margin-bottom:12px}
+.updated{font-size:13px;color:var(--text3)}
+.lead{font-size:16px;color:var(--text2);margin-top:22px;max-width:620px}
+section{padding:34px 0;border-top:1px solid var(--border)}
+h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin-bottom:14px;color:var(--gold)}
+h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+p{color:var(--text2);font-size:15px;margin-bottom:12px}
+ul{margin:10px 0 10px 20px;color:var(--text2);font-size:15px}
+[dir="rtl"] ul{margin:10px 20px 10px 0}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+[dir="rtl"] th,[dir="rtl"] td{text-align:right}
+th{color:var(--text);font-weight:600;background:var(--card)}
+a.inline{color:var(--gold);text-decoration:underline}
+.callout{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:14px;color:var(--text2)}
+[dir="rtl"] .callout{border-left:none;border-right:3px solid var(--gold)}
+footer.foot{border-top:1px solid var(--border);padding:32px 5vw;text-align:center;font-size:12.5px;color:var(--text3)}
+footer.foot a{color:var(--gold);text-decoration:none}
+@media (max-width:440px){nav{padding:12px 16px}.nav-logo-text{display:none}.nav-right{gap:8px}.back-link{padding:8px 10px}.lang-sel{padding:7px 9px}#langName{display:none}.wrap{padding:0 16px 80px}th,td{padding:8px 6px}}
+.wrap{max-width:980px}
+.privacy{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:22px}
+.privacy svg{flex:none;color:var(--gold);margin-top:2px}
+.privacy p{margin:0;font-size:14px}.privacy p b{color:var(--text)}
+.privacy small{display:block;font-size:12.5px;color:var(--text3);margin-top:5px;line-height:1.55}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.since{font-size:12.5px;color:var(--text3)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:11px;padding:3px;background:var(--card)}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text2);transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#14110a}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:auto -30% -60% auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.16),transparent 70%)}
+.kpi .v{font:700 clamp(28px,6vw,40px)/1.05 'Cormorant Garamond',Georgia,serif;color:var(--text);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--text3);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 18px 16px;margin-top:14px;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.card.in{opacity:1;transform:none}
+.card h2{font-size:21px;margin-bottom:4px}
+.card .sub{font-size:12.5px;color:var(--text3);margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.grid2 .card{margin-top:0}
+.cards-row{margin-top:14px}
+.state{padding:30px 0;text-align:center;color:var(--text3);font-size:14px}
+details.tbl{margin-top:10px}details.tbl summary{cursor:pointer;font-size:12.5px;color:var(--gold)}
+details.tbl table{font-size:13px}details.tbl td:last-child,details.tbl th:last-child{text-align:end}
+.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.pf div{border:1px solid var(--border);border-radius:12px;padding:12px}.pf b{display:block;font:700 28px 'Cormorant Garamond',Georgia,serif;color:var(--text)}.pf span{font-size:12px;color:var(--text3)}
+.how ul{margin-top:6px}
+.sk{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--card),rgba(201,168,76,.12),var(--card));background-size:200% 100%;animation:sk 1.4s linear infinite;margin:10px 0}
+@keyframes sk{to{background-position:-200% 0}}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.pf{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:first-child{grid-column:1/-1}.card{padding:15px 14px}}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}.sk{animation:none}}
+/* AMN_CHARTS_CSS — palette validated (dataviz validator): dark on #132a1d, light on #F5F0E8 */
+[data-theme="dark"]{--amc-gold:#C9A84C;--amc-c1:#B08D33;--amc-c2:#00a888;--amc-c3:#e76624;--amc-c4:#338ced;--amc-c5:#e24d8b;--amc-c6:#9887ef;--amc-grid:rgba(255,255,255,.07);--amc-axis:rgba(255,255,255,.5);--amc-surface:#132a1d}
+[data-theme="light"]{--amc-gold:#A88528;--amc-c1:#A88528;--amc-c2:#00866d;--amc-c3:#d95a1c;--amc-c4:#2370cd;--amc-c5:#c9367a;--amc-c6:#6a4ce2;--amc-grid:rgba(28,46,31,.08);--amc-axis:rgba(28,46,31,.55);--amc-surface:#fffdf8}
+.amc-area{position:relative;width:100%;touch-action:pan-y}
+.amc-area svg{display:block;width:100%;height:auto;overflow:visible}
+.amc-grid{stroke:var(--amc-grid);stroke-width:1}.amc-base{stroke:var(--amc-axis);stroke-opacity:.35;stroke-width:1}
+.amc-ax{fill:var(--amc-axis);font:500 11px 'DM Sans',system-ui,sans-serif}
+.amc-line{fill:none;stroke:var(--amc-gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.amc-cross{stroke:var(--amc-axis);stroke-opacity:.45;stroke-dasharray:3 3}
+.amc-dot{fill:var(--amc-gold);stroke:var(--amc-surface);stroke-width:2}
+.amc-tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .15s;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:6px 10px;font-size:12.5px;white-space:nowrap;color:var(--text2);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.amc-tip b{color:var(--text);font-size:14px;margin-inline-end:4px}
+.amc-bars{display:flex;flex-direction:column;gap:11px}
+.amc-bar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;align-items:center;gap:10px;font-size:13.5px}
+.amc-bl{display:flex;align-items:center;gap:8px;color:var(--text);min-width:0}.amc-bl span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amc-pre{font-size:18px;line-height:1}
+.amc-bt{height:10px;border-radius:0 4px 4px 0;background:var(--amc-grid);overflow:hidden}
+[dir="rtl"] .amc-bt{border-radius:4px 0 0 4px}
+.amc-bt i{display:block;height:100%;width:0;background:var(--amc-gold);border-radius:0 4px 4px 0;transition:width 1s cubic-bezier(.3,.7,.2,1)}
+[dir="rtl"] .amc-bt i{border-radius:4px 0 0 4px}
+.amc-bars.in .amc-bt i{width:var(--w)}
+.amc-bv{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;text-align:end;min-width:52px}.amc-bv small{display:block;font-size:11px;color:var(--text3);font-weight:500}
+@media (max-width:520px){.amc-bar{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}.amc-bt{grid-column:1/-1;grid-row:2}}
+.amc-donut{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.amc-dw{position:relative;width:168px;height:168px;flex:none}.amc-dw svg{display:block}
+.amc-track{fill:none;stroke:var(--amc-grid);stroke-width:22}
+.amc-seg{fill:none;stroke-width:22;transition:opacity .2s;cursor:default}.amc-seg.dim{opacity:.25}
+.amc-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px;pointer-events:none}
+.amc-mid b{font:700 24px 'Cormorant Garamond',Georgia,serif;color:var(--text)}.amc-mid span{font-size:11px;color:var(--text3);line-height:1.25}
+.amc-legend{list-style:none;margin:0!important;padding:0;display:flex;flex-direction:column;gap:7px;min-width:170px;flex:1}
+.amc-legend li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text);margin:0;transition:opacity .2s}.amc-legend li.dim{opacity:.4}
+.amc-legend i{width:11px;height:11px;border-radius:3px;flex:none}.amc-legend span{flex:1}.amc-legend b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.amc-bt i,.amc-seg,.amc-tip{transition:none}}
+/* AMN_CHARTS_CSS_END */
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">
+    <img src="/logo.webp" alt="AM Network">
+  </a>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-sel" onclick="toggleLangDrop()" aria-label="Select language" data-t-aria="aria_language">
+        <img id="langFlag" src="https://flagcdn.com/gb.svg" width="18" height="13" style="border-radius:2px" alt="">
+        <span id="langName">English</span>
+      </button>
+      <div class="lang-drop" id="langDrop">
+        <div class="lang-item" onclick="selectLang('en','gb','English')"><img src="https://flagcdn.com/gb.svg" width="18" height="13" style="border-radius:2px" alt=""> English</div>
+        <div class="lang-item" onclick="selectLang('ru','ru','Русский')"><img src="https://flagcdn.com/ru.svg" width="18" height="13" style="border-radius:2px" alt=""> Русский</div>
+        <div class="lang-item" onclick="selectLang('ar','sa','العربية')"><img src="https://flagcdn.com/sa.svg" width="18" height="13" style="border-radius:2px" alt=""> العربية</div>
+        <div class="lang-item" onclick="selectLang('de','de','Deutsch')"><img src="https://flagcdn.com/de.svg" width="18" height="13" style="border-radius:2px" alt=""> Deutsch</div>
+        <div class="lang-item" onclick="selectLang('tj','tj','Тоҷикӣ')"><img src="https://flagcdn.com/tj.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Тоҷикӣ</div>
+        <div class="lang-item" onclick="selectLang('id','id','Indonesia')"><img src="https://flagcdn.com/id.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Indonesia</div>
+        <div class="lang-item" onclick="selectLang('tr','tr','Türkçe')"><img src="https://flagcdn.com/tr.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Türkçe</div>
+        <div class="lang-item" onclick="selectLang('zh','cn','中文')"><img src="https://flagcdn.com/cn.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> 中文</div>
+        <div class="lang-item" onclick="selectLang('ms','my','Melayu')"><img src="https://flagcdn.com/my.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Melayu</div>
+        <div class="lang-item" onclick="selectLang('fr','fr','Français')"><img src="https://flagcdn.com/fr.svg" width="18" height="13" style="border-radius:2px" alt="" loading="lazy"> Français</div>
+      </div>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" data-t-aria="aria_theme">🌙</button>
+    <a class="back-link" href="/" data-t="nav_back">← Main site</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="page-head">
+    <div class="eyebrow" data-t="eyebrow">Open numbers</div>
+    <h1 data-t="h1">Project numbers</h1>
+    <p class="lead" data-t="lead">How many people use AM Network, from which countries and in which languages — shown openly, as it is.</p>
+    <div class="privacy">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <p><b data-t="privacy_note">Counted without cookies and without personal data: only page, country and language per day.</b><small data-t="privacy_more">No IP addresses, accounts or device details are stored. The country is a rough guess from the time zone or the city you chose for prayer times. If your browser sends Do Not Track or Global Privacy Control, you are not counted at all.</small></p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Period" data-t-aria="range_label" id="range">
+      <button type="button" data-d="7" aria-pressed="false" data-t="r7">7 days</button>
+      <button type="button" data-d="30" aria-pressed="true" data-t="r30">30 days</button>
+      <button type="button" data-d="90" aria-pressed="false" data-t="r90">90 days</button>
+    </div>
+    <div class="since" id="since"></div>
+  </div>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi"><div class="v" id="kViews">—</div><div class="l" id="kViewsL"></div></div>
+    <div class="kpi"><div class="v" id="kAll">—</div><div class="l" data-t="k_all">Views · all time</div></div>
+    <div class="kpi"><div class="v" id="kCc">—</div><div class="l" id="kCcL"></div></div>
+  </div>
+
+  <div class="card" id="cDaily">
+    <h2 data-t="h_daily">Views per day</h2>
+    <div class="sub" id="dailySub"></div>
+    <div id="chDaily"><div class="sk"></div><div class="sk" style="width:70%"></div></div>
+    <details class="tbl"><summary data-t="show_table">Show as a table</summary><div style="overflow-x:auto"><table><thead><tr><th data-t="th_date">Date</th><th data-t="th_views">Views</th></tr></thead><tbody id="tblDaily"></tbody></table></div></details>
+  </div>
+
+  <div class="grid2 cards-row">
+    <div class="card" id="cSections"><h2 data-t="h_sections">Most visited sections</h2><div class="sub" id="secSub"></div><div id="chSections"><div class="sk"></div></div></div>
+    <div class="card" id="cLangs"><h2 data-t="h_langs">Languages of the site</h2><div class="sub" id="langSub"></div><div id="chLangs"><div class="sk"></div></div></div>
+  </div>
+
+  <div class="card" id="cCountries"><h2 data-t="h_countries">Countries</h2><div class="sub" id="ccSub"></div><div id="chCountries"><div class="sk"></div></div></div>
+
+  <div class="card" id="cPlatform">
+    <h2 data-t="h_platform">Matching platform</h2>
+    <div class="sub" data-t="platform_note">Requests for help sent through the site and offers from approved givers. Requests are not verified by AM Network.</div>
+    <div id="pf"><div class="sk"></div></div>
+  </div>
+
+  <section class="how" style="margin-top:34px">
+    <h2 data-t="how_h">How it is counted</h2>
+    <ul>
+      <li data-t="how_1">When a page opens, the browser sends three things: which section, the country (a rough guess) and the site language.</li>
+      <li data-t="how_2">The same page is counted at most once per 30 minutes in one browser session.</li>
+      <li data-t="how_3">Only daily totals are kept — no time of day, no IP address, no cookie, no account.</li>
+      <li data-t="how_4">The personal cabinet, the secure chat and the admin pages are never counted.</li>
+    </ul>
+  </section>
+</div>
+
+<footer class="foot">
+  © 2026 AM Network · <a href="/privacy/" data-t="footer_privacy">Privacy Policy</a> · <a href="/terms/" data-t="footer_terms">Terms of Service</a> · <a href="mailto:contact@amnetwork.io">contact@amnetwork.io</a>
+</footer>
+
+<script>
+// <!--AMNET_STATS_DATA_START-->
+const T = {"en": {"doc_title": "Project numbers — AM Network", "nav_back": "← Main site", "aria_language": "Select language", "aria_theme": "Toggle theme", "footer_privacy": "Privacy Policy", "footer_terms": "Terms of Service", "eyebrow": "Open numbers", "h1": "Project numbers", "lead": "How many people use AM Network, from which countries and in which languages — shown openly, as it is.", "privacy_note": "Counted without cookies and without personal data: only page, country and language per day.", "privacy_more": "No IP addresses, accounts or device details are stored. The country is a rough guess from the time zone or the city you chose for prayer times. If your browser sends Do Not Track or Global Privacy Control, you are not counted at all.", "range_label": "Period", "r7": "7 days", "r30": "30 days", "r90": "90 days", "k_views": "Views · {n} days", "k_all": "Views · all time", "k_cc": "Countries · {n} days", "k_since": "Counting since {d}", "h_daily": "Views per day", "daily_avg": "Average {n} per day", "daily_peak": "Peak: {n} on {d}", "show_table": "Show as a table", "th_date": "Date", "th_views": "Views", "h_sections": "Most visited sections", "h_countries": "Countries", "h_langs": "Languages of the site", "h_platform": "Matching platform", "platform_note": "Requests for help sent through the site and offers from approved givers. Requests are not verified by AM Network.", "pf_requests": "Requests", "pf_countries": "Countries of requests", "pf_offers": "Offers to help", "pf_givers": "Approved givers", "pf_soon": "Platform numbers appear here once there are at least 10 requests.", "how_h": "How it is counted", "how_1": "When a page opens, the browser sends three things: which section, the country (a rough guess) and the site language.", "how_2": "The same page is counted at most once per 30 minutes in one browser session.", "how_3": "Only daily totals are kept — no time of day, no IP address, no cookie, no account.", "how_4": "The personal cabinet, the secure chat and the admin pages are never counted.", "loading": "Loading…", "error": "The numbers are not available right now. Please try again later.", "empty": "No data yet for this period.", "cc_unknown": "Country unknown", "other": "Other", "views_word": "views", "sec_home": "Home page", "sec_today": "Today", "sec_quran": "Quran", "sec_hadith": "Hadith", "sec_dua": "Dua & Dhikr", "sec_tasbeeh": "Tasbih counter", "sec_prayer_times": "Prayer times", "sec_qibla": "Qibla", "sec_calendar": "Islamic calendar", "sec_names": "99 Names of Allah", "sec_zakat": "Zakat calculator", "sec_apply": "Ask for help", "sec_academy": "Academy", "sec_givers": "For givers", "sec_verification": "How requests are checked", "sec_demo": "Demo for charities", "sec_masjids": "Mosques nearby", "sec_faq": "Questions", "sec_live": "Live: Makkah & Madinah", "sec_why_zakat": "Why Zakat", "sec_roadmap": "Roadmap", "sec_team": "Team", "sec_offline": "Offline page", "sec_stats": "Project numbers", "sec_other": "Other pages"}, "ru": {"doc_title": "Цифры проекта — AM Network", "nav_back": "← На главную", "aria_language": "Выбрать язык", "aria_theme": "Сменить тему", "footer_privacy": "Политика конфиденциальности", "footer_terms": "Условия использования", "eyebrow": "Открытые цифры", "h1": "Цифры проекта", "lead": "Сколько людей пользуются AM Network, из каких стран и на каких языках — открыто и как есть.", "privacy_note": "Считаем без cookie и без личных данных: только страница, страна и язык за день.", "privacy_more": "Мы не храним IP-адреса, аккаунты и данные об устройстве. Страна — приблизительная догадка по часовому поясу или по городу, выбранному для времени намаза. Если браузер отправляет Do Not Track или Global Privacy Control, вас не считают вовсе.", "range_label": "Период", "r7": "7 дней", "r30": "30 дней", "r90": "90 дней", "k_views": "Просмотры · {n} дн.", "k_all": "Просмотры · за всё время", "k_cc": "Страны · {n} дн.", "k_since": "Считаем с {d}", "h_daily": "Просмотры по дням", "daily_avg": "В среднем {n} в день", "daily_peak": "Пик: {n} — {d}", "show_table": "Показать таблицей", "th_date": "Дата", "th_views": "Просмотры", "h_sections": "Самые посещаемые разделы", "h_countries": "Страны", "h_langs": "Языки сайта", "h_platform": "Платформа помощи", "platform_note": "Заявки на помощь, отправленные через сайт, и предложения от одобренных благотворителей. Заявки не проверены AM Network.", "pf_requests": "Заявки", "pf_countries": "Страны заявок", "pf_offers": "Предложения помочь", "pf_givers": "Одобренные благотворители", "pf_soon": "Цифры платформы появятся здесь, когда заявок будет не меньше 10.", "how_h": "Как считаем", "how_1": "При открытии страницы браузер отправляет три вещи: раздел, страну (приблизительно) и язык сайта.", "how_2": "Одна и та же страница учитывается не чаще раза в 30 минут в одной сессии браузера.", "how_3": "Хранятся только суммы за день — без времени, IP-адреса, cookie и аккаунта.", "how_4": "Личный кабинет, защищённый чат и страницы администратора не считаются никогда.", "loading": "Загрузка…", "error": "Цифры сейчас недоступны. Попробуйте позже.", "empty": "За этот период данных пока нет.", "cc_unknown": "Страна неизвестна", "other": "Другие", "views_word": "просмотров", "sec_home": "Главная", "sec_today": "Сегодня", "sec_quran": "Коран", "sec_hadith": "Хадисы", "sec_dua": "Дуа и зикр", "sec_tasbeeh": "Тасбих", "sec_prayer_times": "Время намаза", "sec_qibla": "Кибла", "sec_calendar": "Исламский календарь", "sec_names": "99 имён Аллаха", "sec_zakat": "Калькулятор закята", "sec_apply": "Попросить помощь", "sec_academy": "Академия", "sec_givers": "Для благотворителей", "sec_verification": "Как проверяются заявки", "sec_demo": "Демо для фондов", "sec_masjids": "Мечети рядом", "sec_faq": "Вопросы", "sec_live": "Эфир: Мекка и Медина", "sec_why_zakat": "Почему закят", "sec_roadmap": "План развития", "sec_team": "Команда", "sec_offline": "Офлайн-страница", "sec_stats": "Цифры проекта", "sec_other": "Другие страницы"}, "tj": {"doc_title": "Рақамҳои лоиҳа — AM Network", "nav_back": "← Ба саҳифаи асосӣ", "aria_language": "Интихоби забон", "aria_theme": "Иваз кардани мавзӯъ", "footer_privacy": "Сиёсати махфият", "footer_terms": "Шартҳои истифода", "eyebrow": "Рақамҳои кушода", "h1": "Рақамҳои лоиҳа", "lead": "Чанд нафар аз AM Network истифода мебаранд, аз кадом кишварҳо ва бо кадом забонҳо — ошкоро, ҳамон тавре ки ҳаст.", "privacy_note": "Бе cookie ва бе маълумоти шахсӣ ҳисоб мекунем: танҳо саҳифа, кишвар ва забон дар як рӯз.", "privacy_more": "Мо суроғаи IP, ҳисоб ва маълумоти дастгоҳро нигоҳ намедорем. Кишвар тахминан аз минтақаи вақт ё шаҳре, ки барои вақти намоз интихоб кардаед, муайян мешавад. Агар браузер Do Not Track ё Global Privacy Control фиристад, шумо тамоман ҳисоб карда намешавед.", "range_label": "Давра", "r7": "7 рӯз", "r30": "30 рӯз", "r90": "90 рӯз", "k_views": "Тамошо · {n} рӯз", "k_all": "Тамошо · дар тамоми вақт", "k_cc": "Кишварҳо · {n} рӯз", "k_since": "Ҳисоб аз {d}", "h_daily": "Тамошо дар як рӯз", "daily_avg": "Ба ҳисоби миёна {n} дар як рӯз", "daily_peak": "Баландтарин: {n} — {d}", "show_table": "Ҳамчун ҷадвал нишон додан", "th_date": "Сана", "th_views": "Тамошо", "h_sections": "Бахшҳои серкоршуда", "h_countries": "Кишварҳо", "h_langs": "Забонҳои сайт", "h_platform": "Платформаи кӯмак", "platform_note": "Аризаҳои кӯмак, ки тавассути сайт фиристода шудаанд, ва пешниҳодҳои хайрхоҳони тасдиқшуда. Аризаҳо аз ҷониби AM Network санҷида нашудаанд.", "pf_requests": "Аризаҳо", "pf_countries": "Кишварҳои аризаҳо", "pf_offers": "Пешниҳодҳои кӯмак", "pf_givers": "Хайрхоҳони тасдиқшуда", "pf_soon": "Рақамҳои платформа дар ин ҷо пайдо мешаванд, вақте ки аризаҳо на камтар аз 10 бошанд.", "how_h": "Чӣ тавр ҳисоб мекунем", "how_1": "Ҳангоми кушодани саҳифа браузер се чизро мефиристад: бахш, кишвар (тахминан) ва забони сайт.", "how_2": "Як саҳифа дар як ҷаласаи браузер на зиёда аз як маротиба дар 30 дақиқа ҳисоб мешавад.", "how_3": "Танҳо ҷамъи рӯзона нигоҳ дошта мешавад — бе вақт, суроғаи IP, cookie ва ҳисоб.", "how_4": "Кабинети шахсӣ, чати бехатар ва саҳифаҳои маъмур ҳеҷ гоҳ ҳисоб карда намешаванд.", "loading": "Бор шуда истодааст…", "error": "Ҳоло рақамҳо дастрас нестанд. Баъдтар кӯшиш кунед.", "empty": "Барои ин давра ҳоло маълумот нест.", "cc_unknown": "Кишвар номаълум", "other": "Дигар", "views_word": "тамошо", "sec_home": "Саҳифаи асосӣ", "sec_today": "Имрӯз", "sec_quran": "Қуръон", "sec_hadith": "Ҳадисҳо", "sec_dua": "Дуо ва зикр", "sec_tasbeeh": "Тасбеҳ", "sec_prayer_times": "Вақти намоз", "sec_qibla": "Қибла", "sec_calendar": "Тақвими исломӣ", "sec_names": "99 номи Аллоҳ", "sec_zakat": "Ҳисобкунаки закот", "sec_apply": "Дархости кӯмак", "sec_academy": "Академия", "sec_givers": "Барои хайрхоҳон", "sec_verification": "Аризаҳо чӣ тавр санҷида мешаванд", "sec_demo": "Демо барои фондҳо", "sec_masjids": "Масҷидҳои наздик", "sec_faq": "Саволҳо", "sec_live": "Пахш: Макка ва Мадина", "sec_why_zakat": "Чаро закот", "sec_roadmap": "Нақшаи рушд", "sec_team": "Даста", "sec_offline": "Саҳифаи офлайн", "sec_stats": "Рақамҳои лоиҳа", "sec_other": "Саҳифаҳои дигар"}, "ar": {"doc_title": "أرقام المشروع — AM Network", "nav_back": "← الموقع الرئيسي", "aria_language": "اختر اللغة", "aria_theme": "تبديل المظهر", "footer_privacy": "سياسة الخصوصية", "footer_terms": "شروط الاستخدام", "eyebrow": "أرقام مفتوحة", "h1": "أرقام المشروع", "lead": "كم شخصًا يستخدم AM Network، ومن أي بلدان، وبأي لغات — نعرضها بشفافية كما هي.", "privacy_note": "نَعُدّ دون ملفات تعريف الارتباط ودون بيانات شخصية: الصفحة والبلد واللغة فقط في كل يوم.", "privacy_more": "لا نحفظ عناوين IP ولا الحسابات ولا بيانات الجهاز. البلد تقدير تقريبي من المنطقة الزمنية أو من المدينة التي اخترتها لمواقيت الصلاة. إذا أرسل متصفحك Do Not Track أو Global Privacy Control فلن تُحتسب زيارتك أصلًا.", "range_label": "الفترة", "r7": "7 أيام", "r30": "30 يومًا", "r90": "90 يومًا", "k_views": "المشاهدات · {n} يومًا", "k_all": "المشاهدات · منذ البداية", "k_cc": "البلدان · {n} يومًا", "k_since": "العدّ منذ {d}", "h_daily": "المشاهدات يوميًا", "daily_avg": "بمعدل {n} يوميًا", "daily_peak": "الذروة: {n} في {d}", "show_table": "عرض كجدول", "th_date": "التاريخ", "th_views": "المشاهدات", "h_sections": "الأقسام الأكثر زيارة", "h_countries": "البلدان", "h_langs": "لغات الموقع", "h_platform": "منصة المساعدة", "platform_note": "طلبات المساعدة المرسلة عبر الموقع والعروض من المانحين المعتمدين. الطلبات غير متحقق منها من قِبل AM Network.", "pf_requests": "الطلبات", "pf_countries": "بلدان الطلبات", "pf_offers": "عروض المساعدة", "pf_givers": "المانحون المعتمدون", "pf_soon": "ستظهر أرقام المنصة هنا عندما يبلغ عدد الطلبات 10 على الأقل.", "how_h": "كيف نَعُدّ", "how_1": "عند فتح الصفحة يرسل المتصفح ثلاثة أشياء: القسم، والبلد (تقديرًا)، ولغة الموقع.", "how_2": "تُحتسب الصفحة نفسها مرة واحدة على الأكثر كل 30 دقيقة في جلسة المتصفح الواحدة.", "how_3": "نحفظ المجاميع اليومية فقط — دون وقت أو عنوان IP أو ملفات تعريف الارتباط أو حساب.", "how_4": "لا تُحتسب أبدًا صفحات الحساب الشخصي والمحادثة الآمنة وصفحات الإدارة.", "loading": "جارٍ التحميل…", "error": "الأرقام غير متاحة الآن. حاول لاحقًا.", "empty": "لا توجد بيانات لهذه الفترة بعد.", "cc_unknown": "بلد غير معروف", "other": "أخرى", "views_word": "مشاهدة", "sec_home": "الصفحة الرئيسية", "sec_today": "اليوم", "sec_quran": "القرآن", "sec_hadith": "الحديث", "sec_dua": "الدعاء والذكر", "sec_tasbeeh": "عدّاد التسبيح", "sec_prayer_times": "مواقيت الصلاة", "sec_qibla": "القبلة", "sec_calendar": "التقويم الإسلامي", "sec_names": "أسماء الله الحسنى", "sec_zakat": "حاسبة الزكاة", "sec_apply": "طلب المساعدة", "sec_academy": "الأكاديمية", "sec_givers": "للمانحين", "sec_verification": "كيف تُراجع الطلبات", "sec_demo": "عرض تجريبي للجمعيات", "sec_masjids": "مساجد قريبة", "sec_faq": "الأسئلة", "sec_live": "مباشر: مكة والمدينة", "sec_why_zakat": "لماذا الزكاة", "sec_roadmap": "خطة التطوير", "sec_team": "الفريق", "sec_offline": "صفحة دون اتصال", "sec_stats": "أرقام المشروع", "sec_other": "صفحات أخرى"}, "id": {"doc_title": "Angka proyek — AM Network", "nav_back": "← Situs utama", "aria_language": "Pilih bahasa", "aria_theme": "Ganti tema", "footer_privacy": "Kebijakan Privasi", "footer_terms": "Ketentuan Layanan", "eyebrow": "Angka terbuka", "h1": "Angka proyek", "lead": "Berapa banyak orang yang memakai AM Network, dari negara mana dan dalam bahasa apa — ditampilkan terbuka, apa adanya.", "privacy_note": "Dihitung tanpa cookie dan tanpa data pribadi: hanya halaman, negara, dan bahasa per hari.", "privacy_more": "Kami tidak menyimpan alamat IP, akun, atau data perangkat. Negara hanya perkiraan kasar dari zona waktu atau kota yang Anda pilih untuk waktu sholat. Jika browser Anda mengirim Do Not Track atau Global Privacy Control, Anda sama sekali tidak dihitung.", "range_label": "Periode", "r7": "7 hari", "r30": "30 hari", "r90": "90 hari", "k_views": "Kunjungan · {n} hari", "k_all": "Kunjungan · sepanjang waktu", "k_cc": "Negara · {n} hari", "k_since": "Dihitung sejak {d}", "h_daily": "Kunjungan per hari", "daily_avg": "Rata-rata {n} per hari", "daily_peak": "Puncak: {n} pada {d}", "show_table": "Tampilkan sebagai tabel", "th_date": "Tanggal", "th_views": "Kunjungan", "h_sections": "Bagian yang paling sering dikunjungi", "h_countries": "Negara", "h_langs": "Bahasa situs", "h_platform": "Platform bantuan", "platform_note": "Permohonan bantuan yang dikirim lewat situs dan tawaran dari pemberi yang disetujui. Permohonan tidak diverifikasi oleh AM Network.", "pf_requests": "Permohonan", "pf_countries": "Negara pemohon", "pf_offers": "Tawaran membantu", "pf_givers": "Pemberi yang disetujui", "pf_soon": "Angka platform akan muncul di sini setelah ada minimal 10 permohonan.", "how_h": "Cara menghitung", "how_1": "Saat halaman dibuka, browser mengirim tiga hal: bagian situs, negara (perkiraan), dan bahasa situs.", "how_2": "Halaman yang sama dihitung paling banyak sekali per 30 menit dalam satu sesi browser.", "how_3": "Hanya total harian yang disimpan — tanpa jam, alamat IP, cookie, atau akun.", "how_4": "Kabinet pribadi, obrolan aman, dan halaman admin tidak pernah dihitung.", "loading": "Memuat…", "error": "Angka belum tersedia saat ini. Silakan coba lagi nanti.", "empty": "Belum ada data untuk periode ini.", "cc_unknown": "Negara tidak diketahui", "other": "Lainnya", "views_word": "kunjungan", "sec_home": "Beranda", "sec_today": "Hari ini", "sec_quran": "Al-Qur'an", "sec_hadith": "Hadits", "sec_dua": "Doa & Dzikir", "sec_tasbeeh": "Penghitung tasbih", "sec_prayer_times": "Waktu sholat", "sec_qibla": "Kiblat", "sec_calendar": "Kalender Islam", "sec_names": "99 Nama Allah", "sec_zakat": "Kalkulator zakat", "sec_apply": "Ajukan bantuan", "sec_academy": "Akademi", "sec_givers": "Untuk pemberi", "sec_verification": "Cara permohonan diperiksa", "sec_demo": "Demo untuk lembaga amal", "sec_masjids": "Masjid terdekat", "sec_faq": "Tanya jawab", "sec_live": "Langsung: Makkah & Madinah", "sec_why_zakat": "Mengapa zakat", "sec_roadmap": "Peta jalan", "sec_team": "Tim", "sec_offline": "Halaman offline", "sec_stats": "Angka proyek", "sec_other": "Halaman lain"}, "tr": {"doc_title": "Proje rakamları — AM Network", "nav_back": "← Ana site", "aria_language": "Dil seçin", "aria_theme": "Temayı değiştir", "footer_privacy": "Gizlilik Politikası", "footer_terms": "Kullanım Koşulları", "eyebrow": "Açık rakamlar", "h1": "Proje rakamları", "lead": "AM Network'ü kaç kişinin, hangi ülkelerden ve hangi dillerde kullandığı — olduğu gibi, açıkça.", "privacy_note": "Çerez ve kişisel veri olmadan sayılır: günde yalnızca sayfa, ülke ve dil.", "privacy_more": "IP adresi, hesap veya cihaz bilgisi saklanmaz. Ülke, saat diliminden ya da namaz vakitleri için seçtiğiniz şehirden yapılan kaba bir tahmindir. Tarayıcınız Do Not Track veya Global Privacy Control gönderiyorsa hiç sayılmazsınız.", "range_label": "Dönem", "r7": "7 gün", "r30": "30 gün", "r90": "90 gün", "k_views": "Görüntülenme · {n} gün", "k_all": "Görüntülenme · tüm zamanlar", "k_cc": "Ülkeler · {n} gün", "k_since": "{d} tarihinden beri sayılıyor", "h_daily": "Günlük görüntülenme", "daily_avg": "Günde ortalama {n}", "daily_peak": "Zirve: {d} günü {n}", "show_table": "Tablo olarak göster", "th_date": "Tarih", "th_views": "Görüntülenme", "h_sections": "En çok ziyaret edilen bölümler", "h_countries": "Ülkeler", "h_langs": "Site dilleri", "h_platform": "Yardım platformu", "platform_note": "Site üzerinden gönderilen yardım başvuruları ve onaylı bağışçıların teklifleri. Başvurular AM Network tarafından doğrulanmamıştır.", "pf_requests": "Başvurular", "pf_countries": "Başvuru ülkeleri", "pf_offers": "Yardım teklifleri", "pf_givers": "Onaylı bağışçılar", "pf_soon": "Platform rakamları en az 10 başvuru olduğunda burada görünecek.", "how_h": "Nasıl sayıyoruz", "how_1": "Sayfa açıldığında tarayıcı üç şey gönderir: bölüm, ülke (kaba tahmin) ve site dili.", "how_2": "Aynı sayfa bir tarayıcı oturumunda en fazla 30 dakikada bir sayılır.", "how_3": "Yalnızca günlük toplamlar tutulur — saat, IP adresi, çerez veya hesap yok.", "how_4": "Kişisel hesap, güvenli sohbet ve yönetici sayfaları asla sayılmaz.", "loading": "Yükleniyor…", "error": "Rakamlar şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.", "empty": "Bu dönem için henüz veri yok.", "cc_unknown": "Ülke bilinmiyor", "other": "Diğer", "views_word": "görüntülenme", "sec_home": "Ana sayfa", "sec_today": "Bugün", "sec_quran": "Kur'an", "sec_hadith": "Hadis", "sec_dua": "Dua & Zikir", "sec_tasbeeh": "Tesbih sayacı", "sec_prayer_times": "Namaz vakitleri", "sec_qibla": "Kıble", "sec_calendar": "İslami takvim", "sec_names": "Allah'ın 99 İsmi", "sec_zakat": "Zekât hesaplayıcı", "sec_apply": "Yardım iste", "sec_academy": "Akademi", "sec_givers": "Bağışçılar için", "sec_verification": "Başvurular nasıl kontrol edilir", "sec_demo": "Vakıflar için demo", "sec_masjids": "Yakındaki camiler", "sec_faq": "Sorular", "sec_live": "Canlı: Mekke ve Medine", "sec_why_zakat": "Neden zekât", "sec_roadmap": "Yol haritası", "sec_team": "Ekip", "sec_offline": "Çevrimdışı sayfa", "sec_stats": "Proje rakamları", "sec_other": "Diğer sayfalar"}, "zh": {"doc_title": "项目数据 — AM Network", "nav_back": "← 返回主站", "aria_language": "选择语言", "aria_theme": "切换主题", "footer_privacy": "隐私政策", "footer_terms": "服务条款", "eyebrow": "公开数据", "h1": "项目数据", "lead": "有多少人在使用 AM Network、来自哪些国家、使用哪些语言——如实公开展示。", "privacy_note": "统计不使用 Cookie，也不涉及个人数据：每天只记录页面、国家和语言。", "privacy_more": "我们不保存 IP 地址、账户或设备信息。国家只是根据时区或您为礼拜时间选择的城市做出的粗略估计。如果您的浏览器发送“请勿跟踪”或“全球隐私控制”信号，则完全不会被统计。", "range_label": "时间段", "r7": "7 天", "r30": "30 天", "r90": "90 天", "k_views": "浏览量 · {n} 天", "k_all": "浏览量 · 累计", "k_cc": "国家 · {n} 天", "k_since": "自 {d} 起统计", "h_daily": "每日浏览量", "daily_avg": "平均每天 {n}", "daily_peak": "峰值：{d} 共 {n}", "show_table": "以表格显示", "th_date": "日期", "th_views": "浏览量", "h_sections": "最常访问的栏目", "h_countries": "国家", "h_langs": "网站语言", "h_platform": "援助平台", "platform_note": "通过网站提交的援助申请以及已批准捐助者的帮助意向。申请未经 AM Network 核实。", "pf_requests": "申请", "pf_countries": "申请来源国家", "pf_offers": "帮助意向", "pf_givers": "已批准的捐助者", "pf_soon": "当申请达到至少 10 份时，平台数据将显示在这里。", "how_h": "统计方式", "how_1": "打开页面时，浏览器只发送三项信息：栏目、国家（粗略估计）和网站语言。", "how_2": "同一页面在一次浏览器会话中每 30 分钟最多计一次。", "how_3": "只保存每日总数——不记录时间、IP 地址、Cookie 或账户。", "how_4": "个人账户、安全聊天和管理页面永远不会被统计。", "loading": "加载中…", "error": "暂时无法获取数据，请稍后再试。", "empty": "此时间段暂无数据。", "cc_unknown": "国家未知", "other": "其他", "views_word": "次浏览", "sec_home": "首页", "sec_today": "今日", "sec_quran": "古兰经", "sec_hadith": "圣训", "sec_dua": "祈祷与赞念", "sec_tasbeeh": "赞念计数器", "sec_prayer_times": "礼拜时间", "sec_qibla": "朝向", "sec_calendar": "伊斯兰历", "sec_names": "安拉的99个尊名", "sec_zakat": "天课计算器", "sec_apply": "申请援助", "sec_academy": "学院", "sec_givers": "致捐助者", "sec_verification": "申请如何核查", "sec_demo": "慈善机构演示", "sec_masjids": "附近的清真寺", "sec_faq": "常见问题", "sec_live": "直播：麦加与麦地那", "sec_why_zakat": "为何天课", "sec_roadmap": "路线图", "sec_team": "团队", "sec_offline": "离线页面", "sec_stats": "项目数据", "sec_other": "其他页面"}, "ms": {"doc_title": "Angka projek — AM Network", "nav_back": "← Laman utama", "aria_language": "Pilih bahasa", "aria_theme": "Tukar tema", "footer_privacy": "Dasar Privasi", "footer_terms": "Terma Perkhidmatan", "eyebrow": "Angka terbuka", "h1": "Angka projek", "lead": "Berapa ramai orang menggunakan AM Network, dari negara mana dan dalam bahasa apa — dipaparkan secara terbuka, seadanya.", "privacy_note": "Dikira tanpa kuki dan tanpa data peribadi: hanya halaman, negara dan bahasa sehari.", "privacy_more": "Kami tidak menyimpan alamat IP, akaun atau butiran peranti. Negara hanyalah anggaran kasar daripada zon waktu atau bandar yang anda pilih untuk waktu solat. Jika pelayar anda menghantar Do Not Track atau Global Privacy Control, anda tidak dikira langsung.", "range_label": "Tempoh", "r7": "7 hari", "r30": "30 hari", "r90": "90 hari", "k_views": "Paparan · {n} hari", "k_all": "Paparan · sepanjang masa", "k_cc": "Negara · {n} hari", "k_since": "Dikira sejak {d}", "h_daily": "Paparan sehari", "daily_avg": "Purata {n} sehari", "daily_peak": "Puncak: {n} pada {d}", "show_table": "Papar sebagai jadual", "th_date": "Tarikh", "th_views": "Paparan", "h_sections": "Bahagian paling banyak dilawati", "h_countries": "Negara", "h_langs": "Bahasa laman", "h_platform": "Platform bantuan", "platform_note": "Permohonan bantuan yang dihantar melalui laman dan tawaran daripada pemberi yang diluluskan. Permohonan tidak disahkan oleh AM Network.", "pf_requests": "Permohonan", "pf_countries": "Negara permohonan", "pf_offers": "Tawaran membantu", "pf_givers": "Pemberi yang diluluskan", "pf_soon": "Angka platform akan muncul di sini apabila ada sekurang-kurangnya 10 permohonan.", "how_h": "Cara kami mengira", "how_1": "Apabila halaman dibuka, pelayar menghantar tiga perkara: bahagian, negara (anggaran) dan bahasa laman.", "how_2": "Halaman yang sama dikira paling banyak sekali setiap 30 minit dalam satu sesi pelayar.", "how_3": "Hanya jumlah harian disimpan — tanpa masa, alamat IP, kuki atau akaun.", "how_4": "Kabinet peribadi, sembang selamat dan halaman pentadbir tidak pernah dikira.", "loading": "Memuatkan…", "error": "Angka tidak tersedia buat masa ini. Sila cuba lagi nanti.", "empty": "Belum ada data untuk tempoh ini.", "cc_unknown": "Negara tidak diketahui", "other": "Lain-lain", "views_word": "paparan", "sec_home": "Laman utama", "sec_today": "Hari ini", "sec_quran": "Al-Quran", "sec_hadith": "Hadis", "sec_dua": "Doa & Zikir", "sec_tasbeeh": "Pengira tasbih", "sec_prayer_times": "Waktu solat", "sec_qibla": "Kiblat", "sec_calendar": "Kalendar Islam", "sec_names": "99 Nama Allah", "sec_zakat": "Kalkulator zakat", "sec_apply": "Mohon bantuan", "sec_academy": "Akademi", "sec_givers": "Untuk pemberi", "sec_verification": "Cara permohonan disemak", "sec_demo": "Demo untuk badan amal", "sec_masjids": "Masjid berhampiran", "sec_faq": "Soalan", "sec_live": "Langsung: Makkah & Madinah", "sec_why_zakat": "Mengapa zakat", "sec_roadmap": "Peta jalan", "sec_team": "Pasukan", "sec_offline": "Halaman luar talian", "sec_stats": "Angka projek", "sec_other": "Halaman lain"}, "fr": {"doc_title": "Chiffres du projet — AM Network", "nav_back": "← Site principal", "aria_language": "Choisir la langue", "aria_theme": "Changer de thème", "footer_privacy": "Politique de confidentialité", "footer_terms": "Conditions d’utilisation", "eyebrow": "Chiffres ouverts", "h1": "Chiffres du projet", "lead": "Combien de personnes utilisent AM Network, depuis quels pays et dans quelles langues — affiché ouvertement, tel quel.", "privacy_note": "Compté sans cookies et sans données personnelles : uniquement la page, le pays et la langue par jour.", "privacy_more": "Aucune adresse IP, aucun compte ni aucune donnée d’appareil n’est conservé. Le pays est une estimation approximative à partir du fuseau horaire ou de la ville choisie pour les heures de prière. Si votre navigateur envoie Do Not Track ou Global Privacy Control, vous n’êtes pas compté du tout.", "range_label": "Période", "r7": "7 jours", "r30": "30 jours", "r90": "90 jours", "k_views": "Vues · {n} jours", "k_all": "Vues · depuis le début", "k_cc": "Pays · {n} jours", "k_since": "Comptage depuis le {d}", "h_daily": "Vues par jour", "daily_avg": "En moyenne {n} par jour", "daily_peak": "Pic : {n} le {d}", "show_table": "Afficher sous forme de tableau", "th_date": "Date", "th_views": "Vues", "h_sections": "Rubriques les plus visitées", "h_countries": "Pays", "h_langs": "Langues du site", "h_platform": "Plateforme d’aide", "platform_note": "Demandes d’aide envoyées via le site et offres des donateurs approuvés. Les demandes ne sont pas vérifiées par AM Network.", "pf_requests": "Demandes", "pf_countries": "Pays des demandes", "pf_offers": "Offres d’aide", "pf_givers": "Donateurs approuvés", "pf_soon": "Les chiffres de la plateforme apparaîtront ici dès qu’il y aura au moins 10 demandes.", "how_h": "Comment nous comptons", "how_1": "À l’ouverture d’une page, le navigateur envoie trois choses : la rubrique, le pays (approximatif) et la langue du site.", "how_2": "Une même page est comptée au plus une fois toutes les 30 minutes par session de navigateur.", "how_3": "Seuls les totaux quotidiens sont conservés — sans heure, adresse IP, cookie ni compte.", "how_4": "L’espace personnel, la messagerie sécurisée et les pages d’administration ne sont jamais comptés.", "loading": "Chargement…", "error": "Les chiffres ne sont pas disponibles pour le moment. Réessayez plus tard.", "empty": "Pas encore de données pour cette période.", "cc_unknown": "Pays inconnu", "other": "Autres", "views_word": "vues", "sec_home": "Accueil", "sec_today": "Aujourd’hui", "sec_quran": "Coran", "sec_hadith": "Hadiths", "sec_dua": "Dua & Dhikr", "sec_tasbeeh": "Compteur de tasbih", "sec_prayer_times": "Heures de prière", "sec_qibla": "Qibla", "sec_calendar": "Calendrier islamique", "sec_names": "Les 99 Noms d’Allah", "sec_zakat": "Calculateur de Zakat", "sec_apply": "Demander de l’aide", "sec_academy": "Académie", "sec_givers": "Pour les donateurs", "sec_verification": "Comment les demandes sont vérifiées", "sec_demo": "Démo pour associations", "sec_masjids": "Mosquées à proximité", "sec_faq": "Questions", "sec_live": "Direct : La Mecque et Médine", "sec_why_zakat": "Pourquoi la Zakat", "sec_roadmap": "Feuille de route", "sec_team": "Équipe", "sec_offline": "Page hors ligne", "sec_stats": "Chiffres du projet", "sec_other": "Autres pages"}, "de": {"doc_title": "Projektzahlen — AM Network", "nav_back": "← Hauptseite", "aria_language": "Sprache wählen", "aria_theme": "Design wechseln", "footer_privacy": "Datenschutzerklärung", "footer_terms": "Nutzungsbedingungen", "eyebrow": "Offene Zahlen", "h1": "Projektzahlen", "lead": "Wie viele Menschen AM Network nutzen, aus welchen Ländern und in welchen Sprachen — offen gezeigt, so wie es ist.", "privacy_note": "Gezählt ohne Cookies und ohne personenbezogene Daten: nur Seite, Land und Sprache pro Tag.", "privacy_more": "Es werden keine IP-Adressen, Konten oder Gerätedaten gespeichert. Das Land ist eine grobe Schätzung aus der Zeitzone oder der Stadt, die Sie für die Gebetszeiten gewählt haben. Sendet Ihr Browser Do Not Track oder Global Privacy Control, werden Sie gar nicht gezählt.", "range_label": "Zeitraum", "r7": "7 Tage", "r30": "30 Tage", "r90": "90 Tage", "k_views": "Aufrufe · {n} Tage", "k_all": "Aufrufe · insgesamt", "k_cc": "Länder · {n} Tage", "k_since": "Gezählt seit {d}", "h_daily": "Aufrufe pro Tag", "daily_avg": "Durchschnittlich {n} pro Tag", "daily_peak": "Höchstwert: {n} am {d}", "show_table": "Als Tabelle anzeigen", "th_date": "Datum", "th_views": "Aufrufe", "h_sections": "Meistbesuchte Bereiche", "h_countries": "Länder", "h_langs": "Sprachen der Website", "h_platform": "Hilfsplattform", "platform_note": "Hilfsanfragen über die Website und Angebote freigegebener Spender. Anfragen sind nicht von AM Network geprüft.", "pf_requests": "Anfragen", "pf_countries": "Länder der Anfragen", "pf_offers": "Hilfsangebote", "pf_givers": "Freigegebene Spender", "pf_soon": "Die Plattformzahlen erscheinen hier, sobald es mindestens 10 Anfragen gibt.", "how_h": "So wird gezählt", "how_1": "Beim Öffnen einer Seite sendet der Browser drei Dinge: den Bereich, das Land (grob geschätzt) und die Sprache der Website.", "how_2": "Dieselbe Seite wird pro Browsersitzung höchstens einmal in 30 Minuten gezählt.", "how_3": "Gespeichert werden nur Tagessummen — keine Uhrzeit, keine IP-Adresse, kein Cookie, kein Konto.", "how_4": "Das persönliche Konto, der sichere Chat und die Admin-Seiten werden nie gezählt.", "loading": "Wird geladen…", "error": "Die Zahlen sind gerade nicht verfügbar. Bitte später erneut versuchen.", "empty": "Für diesen Zeitraum gibt es noch keine Daten.", "cc_unknown": "Land unbekannt", "other": "Andere", "views_word": "Aufrufe", "sec_home": "Startseite", "sec_today": "Heute", "sec_quran": "Koran", "sec_hadith": "Hadithe", "sec_dua": "Dua & Dhikr", "sec_tasbeeh": "Tasbih-Zähler", "sec_prayer_times": "Gebetszeiten", "sec_qibla": "Qibla", "sec_calendar": "Islamischer Kalender", "sec_names": "Die 99 Namen Allahs", "sec_zakat": "Zakat-Rechner", "sec_apply": "Hilfe beantragen", "sec_academy": "Akademie", "sec_givers": "Für Spender", "sec_verification": "Wie Anfragen geprüft werden", "sec_demo": "Demo für Hilfsorganisationen", "sec_masjids": "Moscheen in der Nähe", "sec_faq": "Fragen", "sec_live": "Live: Mekka & Medina", "sec_why_zakat": "Warum Zakat", "sec_roadmap": "Fahrplan", "sec_team": "Team", "sec_offline": "Offline-Seite", "sec_stats": "Projektzahlen", "sec_other": "Andere Seiten"}};
+// <!--AMNET_STATS_DATA_END-->
+
+/* AMN_CHARTS_START — tiny own SVG/HTML charts (no libraries). Shared by /stats/ and /cabinet/. */
+const AMNC = (function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function niceMax(v) { if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+  // Monotone cubic path (Fritsch–Carlson): smooth, never overshoots below zero.
+  function smooth(pts) {
+    const n = pts.length; if (n < 2) return n ? `M${pts[0][0]},${pts[0][1]}` : '';
+    const dx = [], dy = [], m = [], t = [];
+    for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; dy[i] = pts[i + 1][1] - pts[i][1]; m[i] = dy[i] / dx[i]; }
+    t[0] = m[0]; t[n - 1] = m[n - 2];
+    for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+    for (let i = 0; i < n - 1; i++) { if (m[i] === 0) { t[i] = t[i + 1] = 0; continue; } const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b; if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; } }
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; d += `C${pts[i][0] + h},${pts[i][1] + t[i] * h} ${pts[i + 1][0] - h},${pts[i + 1][1] - t[i + 1] * h} ${pts[i + 1][0]},${pts[i + 1][1]}`; }
+    return d;
+  }
+  // Run fn once when the element scrolls into view (charts animate in then).
+  function reveal(node, fn) {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: 0.15 });
+    io.observe(node);
+  }
+  /* Area chart. points: [{label, n}] in time order. o: {fmt, tip(p)->html, height} */
+  function area(host, points, o) {
+    o = o || {}; const fmt = o.fmt || (x => String(x));
+    host.innerHTML = ''; host.classList.add('amc-area');
+    const W = Math.max(280, host.clientWidth || 600), H = o.height || (W < 500 ? 190 : 240);
+    const L = 40, R = 12, Tp = 12, B = 26, iw = W - L - R, ih = H - Tp - B;
+    const max = niceMax(Math.max(1, ...points.map(p => p.n)));
+    const X = i => L + (points.length < 2 ? iw / 2 : i * iw / (points.length - 1)), Y = v => Tp + ih - v / max * ih;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.aria || '' }, host);
+    svg.style.direction = 'ltr';
+    const gid = 'amcg' + Math.random().toString(36).slice(2, 8), defs = el('defs', {}, svg), lg = el('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: '0%', 'stop-color': 'var(--amc-gold)', 'stop-opacity': .38 }, lg); el('stop', { offset: '100%', 'stop-color': 'var(--amc-gold)', 'stop-opacity': 0 }, lg);
+    for (let k = 0; k <= 4; k++) {
+      const v = max * k / 4, y = Y(v);
+      el('line', { x1: L, x2: W - R, y1: y, y2: y, class: k ? 'amc-grid' : 'amc-base' }, svg);
+      const tx = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', class: 'amc-ax' }, svg); tx.textContent = fmt(v);
+    }
+    const ticks = points.length <= 8 ? points.map((_, i) => i) : [0, Math.round((points.length - 1) / 2), points.length - 1];
+    ticks.forEach((i, k) => { const tx = el('text', { x: X(i), y: H - 7, 'text-anchor': points.length > 1 && k === ticks.length - 1 && i === points.length - 1 ? 'end' : (i === 0 && points.length > 1 ? 'start' : 'middle'), class: 'amc-ax' }, svg); tx.textContent = points[i].label; });
+    const pts = points.map((p, i) => [X(i), Y(p.n)]);
+    const line = smooth(pts);
+    const ar = el('path', { d: line + `L${X(points.length - 1)},${Y(0)}L${X(0)},${Y(0)}Z`, fill: `url(#${gid})`, class: 'amc-fill' }, svg);
+    const ln = el('path', { d: line, class: 'amc-line' }, svg);
+    if (points.length === 1) el('circle', { cx: pts[0][0], cy: pts[0][1], r: 4, class: 'amc-dot' }, svg);
+    const vline = el('line', { y1: Tp, y2: Tp + ih, class: 'amc-cross' }, svg), dot = el('circle', { r: 5, class: 'amc-dot' }, svg);
+    vline.style.display = dot.style.display = 'none';
+    const tip = document.createElement('div'); tip.className = 'amc-tip'; host.appendChild(tip);
+    function show(i) {
+      const p = points[i]; vline.setAttribute('x1', X(i)); vline.setAttribute('x2', X(i)); dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(p.n));
+      vline.style.display = dot.style.display = ''; tip.innerHTML = o.tip ? o.tip(p) : `<b>${esc(fmt(p.n))}</b> ${esc(p.label)}`; tip.style.opacity = 1;
+      const sx = svg.getBoundingClientRect().width / W, x = X(i) * sx, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(host.clientWidth - tw, x - tw / 2)) + 'px'; tip.style.top = Math.max(0, Y(p.n) * sx - 46) + 'px';
+    }
+    function hide() { vline.style.display = dot.style.display = 'none'; tip.style.opacity = 0; }
+    function move(ev) { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width; let i = Math.round((x - L) / (iw / Math.max(1, points.length - 1))); i = Math.max(0, Math.min(points.length - 1, i)); show(i); }
+    svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', hide);
+    if (o.anim !== false && !RM() && ln.getTotalLength) {
+      const len = ln.getTotalLength(); ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; ar.style.opacity = 0;
+      reveal(host, () => { requestAnimationFrame(() => { ln.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(.3,.7,.2,1)'; ar.style.transition = 'opacity 1s ease .5s'; ln.style.strokeDashoffset = 0; ar.style.opacity = 1; }); });
+    }
+  }
+  /* Horizontal bars (HTML, so long localised labels wrap and RTL just works). items: [{label, n, pre}]; o.pctOf: base for % (default: sum) */
+  function bars(host, items, o) {
+    o = o || {}; const fmt = o.fmt || (x => String(x)), max = Math.max(1, ...items.map(i => i.n)), tot = o.pctOf || items.reduce((s, i) => s + i.n, 0) || 1;
+    host.innerHTML = items.map(i => `<div class="amc-bar" title="${esc(i.label)}: ${esc(fmt(i.n))}"><div class="amc-bl">${i.pre ? `<span class="amc-pre" aria-hidden="true">${esc(i.pre)}</span>` : ''}<span>${esc(i.label)}</span></div><div class="amc-bt"><i style="--w:${(i.n / max * 100).toFixed(2)}%"></i></div><div class="amc-bv">${esc(fmt(i.n))}<small>${Math.round(i.n / tot * 100)}%</small></div></div>`).join('');
+    host.classList.add('amc-bars');
+    if (o.anim === false || RM()) { host.classList.add('in'); return; }
+    reveal(host, () => requestAnimationFrame(() => host.classList.add('in')));
+  }
+  /* Donut. items: [{label, n}] — at most 6 slices, the rest is folded into "Other" by the caller. */
+  function donut(host, items, o) {
+    o = o || {}; const fmt = o.fmt || (x => String(x)), tot = items.reduce((s, i) => s + i.n, 0) || 1;
+    const S = 168, r = 62, c = 2 * Math.PI * r, gap = items.length > 1 ? 2 : 0;
+    host.innerHTML = ''; host.classList.add('amc-donut');
+    const wrap = document.createElement('div'); wrap.className = 'amc-dw'; host.appendChild(wrap);
+    const svg = el('svg', { viewBox: `0 0 ${S} ${S}`, width: S, height: S, role: 'img', 'aria-label': o.aria || '' }, wrap);
+    el('circle', { cx: S / 2, cy: S / 2, r, class: 'amc-track' }, svg);
+    const g = el('g', { transform: `rotate(-90 ${S / 2} ${S / 2})` }, svg);
+    let acc = 0; const segs = items.map((it, k) => {
+      const len = Math.max(0, it.n / tot * c - gap);
+      const s = el('circle', { cx: S / 2, cy: S / 2, r, class: 'amc-seg', stroke: `var(--amc-c${k + 1})`, 'stroke-dasharray': `${len} ${c}`, 'stroke-dashoffset': -acc }, g);
+      s.dataset.len = len; acc += it.n / tot * c; return s;
+    });
+    const mid = document.createElement('div'); mid.className = 'amc-mid'; wrap.appendChild(mid);
+    const setMid = k => { mid.innerHTML = k == null ? `<b>${esc(fmt(tot))}</b><span>${esc(o.totalLabel || '')}</span>` : `<b>${Math.round(items[k].n / tot * 100)}%</b><span>${esc(items[k].label)}</span>`; };
+    setMid(null);
+    const lg = document.createElement('ul'); lg.className = 'amc-legend'; host.appendChild(lg);
+    lg.innerHTML = items.map((it, k) => `<li data-k="${k}"><i style="background:var(--amc-c${k + 1})"></i><span>${esc(it.label)}</span><b>${Math.round(it.n / tot * 100)}%</b></li>`).join('');
+    const hl = k => { segs.forEach((s, j) => s.classList.toggle('dim', k != null && j !== k)); lg.querySelectorAll('li').forEach((li, j) => li.classList.toggle('dim', k != null && j !== k)); setMid(k); };
+    segs.forEach((s, k) => { s.addEventListener('pointerenter', () => hl(k)); s.addEventListener('pointerleave', () => hl(null)); });
+    lg.querySelectorAll('li').forEach(li => { li.addEventListener('pointerenter', () => hl(+li.dataset.k)); li.addEventListener('pointerleave', () => hl(null)); });
+    if (o.anim !== false && !RM()) {
+      segs.forEach(s => s.setAttribute('stroke-dasharray', `0 ${c}`));
+      reveal(host, () => requestAnimationFrame(() => segs.forEach((s, k) => { s.style.transition = `stroke-dasharray .9s cubic-bezier(.3,.7,.2,1) ${k * 90}ms`; s.setAttribute('stroke-dasharray', `${s.dataset.len} ${c}`); })));
+    }
+  }
+  function flag(cc) { return /^[A-Z]{2}$/.test(cc) && cc !== 'ZZ' ? String.fromCodePoint(...[...cc].map(ch => 127397 + ch.charCodeAt(0))) : '🌐'; }
+  return { area, bars, donut, flag, reveal, esc };
+})();
+/* AMN_CHARTS_END */
+
+let LANG = 'en', DAYS = 30;
+const cache = {};
+let platform = null, platformErr = false;
+function tx(l, key){ const t = T[l] || T.en; return (t && t[key] !== undefined) ? t[key] : (T.en[key] || ''); }
+const t = (k, vars) => { let s = tx(LANG, k); if (vars) for (const v in vars) s = s.split('{' + v + '}').join(vars[v]); return s; };
+const LOC = { tj: 'tg', zh: 'zh-CN' };
+const loc = () => LOC[LANG] || LANG;
+const nf = n => { try { return new Intl.NumberFormat(loc()).format(n); } catch (e) { return String(n); } };
+const df = (iso, long) => { try { return new Date(iso + 'T00:00:00Z').toLocaleDateString(loc(), long ? { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' }); } catch (e) { return iso; } };
+const LANG_NAMES = { en: 'English', ru: 'Русский', ar: 'العربية', tj: 'Тоҷикӣ', id: 'Indonesia', tr: 'Türkçe', zh: '中文', ms: 'Melayu', fr: 'Français', de: 'Deutsch' };
+function ccName(cc) {
+  if (cc === 'ZZ') return t('cc_unknown');
+  try { return new Intl.DisplayNames([loc(), 'en'], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; }
+}
+const secKey = p => p === 'other' ? 'sec_other' : (p === '/' ? 'sec_home' : 'sec_' + p.replace(/\//g, '').replace(/-/g, '_'));
+const secName = p => tx(LANG, secKey(p)) || p;
+
+function rpc(name, body) {
+  const sb = window.AMN_SB;
+  if (!sb) return Promise.reject(new Error('no config'));
+  return fetch(sb.url + '/rest/v1/rpc/' + name, {
+    method: 'POST', credentials: 'omit',
+    headers: { 'Content-Type': 'application/json', apikey: sb.key, Authorization: 'Bearer ' + sb.key },
+    body: JSON.stringify(body || {})
+  }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+function load(days) {
+  if (!cache[days]) cache[days] = rpc('public_usage', { p_days: days }).catch(e => { delete cache[days]; throw e; });
+  return cache[days];
+}
+function state(id, key) { document.getElementById(id).innerHTML = '<div class="state">' + AMNC.esc(t(key)) + '</div>'; }
+
+function renderUsage(u) {
+  const empty = !u || !+u.total_period;
+  document.getElementById('kViews').textContent = nf(+u.total_period || 0);
+  document.getElementById('kAll').textContent = nf(+u.total_all || 0);
+  document.getElementById('kCc').textContent = nf(+u.countries_period || 0);
+  document.getElementById('since').textContent = u.since ? t('k_since', { d: df(u.since, true) }) : '';
+  // daily
+  const pts = (u.days || []).map(d => ({ iso: d.d, label: df(d.d), n: +d.n || 0 }));
+  const tot = pts.reduce((s, p) => s + p.n, 0);
+  if (!pts.length || !tot) { state('chDaily', 'empty'); document.getElementById('dailySub').textContent = ''; }
+  else {
+    const peak = pts.reduce((a, b) => b.n > a.n ? b : a, pts[0]);
+    document.getElementById('dailySub').textContent = t('daily_avg', { n: nf(Math.round(tot / pts.length * 10) / 10) }) + ' · ' + t('daily_peak', { n: nf(peak.n), d: peak.label });
+    AMNC.area(document.getElementById('chDaily'), pts, { fmt: nf, aria: t('h_daily'), tip: p => '<b>' + AMNC.esc(nf(p.n)) + '</b>' + AMNC.esc(t('views_word')) + ' · ' + AMNC.esc(df(p.iso, true)) });
+  }
+  document.getElementById('tblDaily').innerHTML = pts.slice().reverse().map(p => '<tr><td>' + AMNC.esc(df(p.iso, true)) + '</td><td>' + AMNC.esc(nf(p.n)) + '</td></tr>').join('');
+  // sections
+  const secs = (u.sections || []).map(s => ({ label: secName(s.path), n: +s.n }));
+  if (empty || !secs.length) state('chSections', 'empty'); else AMNC.bars(document.getElementById('chSections'), secs.slice(0, 10), { fmt: nf });
+  // languages: top 5 + other (never more than 6 colours)
+  const known = (u.langs || []).filter(l => LANG_NAMES[l.lang]).map(l => ({ label: LANG_NAMES[l.lang], n: +l.n }));
+  let rest = (u.langs || []).filter(l => !LANG_NAMES[l.lang]).reduce((s, l) => s + (+l.n || 0), 0);
+  let langs = known;
+  if (known.length > 5 + (rest ? 0 : 1)) { rest += known.slice(5).reduce((s, l) => s + l.n, 0); langs = known.slice(0, 5); }
+  if (rest) langs = langs.concat([{ label: t('other'), n: rest }]);
+  if (empty || !langs.length) state('chLangs', 'empty'); else AMNC.donut(document.getElementById('chLangs'), langs, { fmt: nf, totalLabel: t('views_word'), aria: t('h_langs') });
+  // countries
+  const ccs = (u.countries || []).map(c => ({ label: ccName(c.cc), pre: AMNC.flag(c.cc), n: +c.n }));
+  if (empty || !ccs.length) state('chCountries', 'empty'); else AMNC.bars(document.getElementById('chCountries'), ccs, { fmt: nf });
+  const lbl = t('r' + DAYS);
+  ['secSub', 'langSub', 'ccSub'].forEach(id => document.getElementById(id).textContent = lbl);
+}
+function renderLabels() {
+  document.getElementById('kViewsL').textContent = t('k_views', { n: DAYS });
+  document.getElementById('kCcL').textContent = t('k_cc', { n: DAYS });
+}
+function renderPlatform() {
+  const el = document.getElementById('pf');
+  if (platformErr) return state('pf', 'error');
+  if (!platform) return;
+  const p = Array.isArray(platform) ? platform[0] : platform;
+  if (!p || (+p.requests || 0) < 10) { el.innerHTML = '<div class="state">' + AMNC.esc(t('pf_soon')) + '</div>'; return; }
+  const box = (v, k) => '<div><b>' + AMNC.esc(nf(+v || 0)) + '</b><span>' + AMNC.esc(t(k)) + '</span></div>';
+  el.innerHTML = '<div class="pf">' + box(p.requests, 'pf_requests') + box(p.countries, 'pf_countries') + box(p.offers, 'pf_offers') + box(p.givers, 'pf_givers') + '</div>';
+}
+function refresh() {
+  renderLabels();
+  const d = DAYS;
+  load(d).then(u => { if (d === DAYS) renderUsage(u); }).catch(() => { if (d !== DAYS) return; ['chDaily', 'chSections', 'chLangs', 'chCountries'].forEach(id => state(id, 'error')); });
+}
+document.getElementById('range').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  DAYS = +b.dataset.d;
+  document.querySelectorAll('#range button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  refresh();
+});
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (cache[DAYS]) cache[DAYS].then(u => { if (u && +u.total_period) { const pts = (u.days || []).map(d => ({ iso: d.d, label: df(d.d), n: +d.n || 0 })); AMNC.area(document.getElementById('chDaily'), pts, { fmt: nf, anim: false, aria: t('h_daily'), tip: p => '<b>' + AMNC.esc(nf(p.n)) + '</b>' + AMNC.esc(t('views_word')) + ' · ' + AMNC.esc(df(p.iso, true)) }); } }).catch(() => {}); }, 200); });
+
+// reveal cards
+document.querySelectorAll('.card').forEach(c => AMNC.reveal(c, () => c.classList.add('in')));
+
+function setLang(l){
+  LANG = T[l] ? l : 'en';
+  document.querySelectorAll('[data-t-aria]').forEach(el => { const v = tx(LANG, el.getAttribute('data-t-aria')); if (v) el.setAttribute('aria-label', v); });
+  document.querySelectorAll('[data-t]').forEach(el => { const v = tx(LANG, el.getAttribute('data-t')); if (v) el.textContent = v; });
+  document.title = tx(LANG, 'doc_title');
+  document.documentElement.setAttribute('lang', LANG);
+  document.documentElement.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('amn_lang', LANG); } catch (e) {}
+  refresh(); renderPlatform();
+}
+function toggleLangDrop(){ const d = document.getElementById('langDrop'); d.style.display = d.style.display === 'block' ? 'none' : 'block'; }
+function selectLang(l, flag, name){
+  document.getElementById('langFlag').src = 'https://flagcdn.com/w20/' + flag + '.png';
+  document.getElementById('langName').textContent = name;
+  document.getElementById('langDrop').style.display = 'none';
+  setLang(l);
+}
+document.addEventListener('click', function(e){ const wrap = document.querySelector('.lang-wrap'); if (wrap && !wrap.contains(e.target)) document.getElementById('langDrop').style.display = 'none'; });
+function toggleTheme(){
+  const th = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', th);
+  document.querySelector('.theme-btn').textContent = th === 'dark' ? '🌙' : '☀️';
+  try { localStorage.setItem('amn_theme', th); } catch (e) {}
+}
+(function(){
+  let savedTheme = null; try { savedTheme = localStorage.getItem('amn_theme'); } catch (e) {}
+  if (savedTheme) { document.documentElement.setAttribute('data-theme', savedTheme); document.querySelector('.theme-btn').textContent = savedTheme === 'dark' ? '🌙' : '☀️'; }
+  const lm = {en:['gb','English'],ru:['ru','Русский'],ar:['sa','العربية'],de:['de','Deutsch'],tj:['tj','Тоҷикӣ'],id:['id','Indonesia'],tr:['tr','Türkçe'],zh:['cn','中文'],ms:['my','Melayu'],fr:['fr','Français']};
+  let savedLang = 'en';
+  try { const sl = localStorage.getItem('amn_lang'); if (sl && T[sl]) savedLang = sl; } catch(e) {}
+  const lv = lm[savedLang] || lm.en;
+  document.getElementById('langFlag').src = 'https://flagcdn.com/w20/' + lv[0] + '.png';
+  document.getElementById('langName').textContent = lv[1];
+  setLang(savedLang);
+  rpc('match_stats').then(r => { platform = r || []; renderPlatform(); }).catch(() => { platformErr = true; renderPlatform(); });
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+<script src="/amn-site.js?v=20261201" defer></script>
+</body>
+</html>

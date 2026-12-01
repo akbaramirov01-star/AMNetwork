@@ -121,7 +121,11 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const reqUrl = new URL(e.request.url);
+  // fetch(url, {cache: 'reload'}) is how /offline/ asks for a fresh copy on
+  // "Update": it must reach the network, not get the stored copy back.
+  const reload = e.request.cache === 'reload';
   if (reqUrl.origin !== self.location.origin) {
+    if (reload && (QURAN_OFFLINE_HOSTS.includes(reqUrl.hostname) || PACK_HOSTS.includes(reqUrl.hostname))) return;
     if (QURAN_OFFLINE_HOSTS.includes(reqUrl.hostname)) {
       e.respondWith(
         caches.open(QURAN_OFFLINE_CACHE)
@@ -191,6 +195,11 @@ self.addEventListener('fetch', e => {
          .catch(() => { if (!done) { done = true; clearTimeout(timer); resolve(fallback()); } });
     }));
     e.waitUntil(net.catch(() => {}));
+    return;
+  }
+
+  if (reload) {
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }
 
