@@ -1,4 +1,4 @@
--- AM Network — matching part 5b (1 Dec 2026): one open request per person.
+-- AM Network — matching part 7 on amnetwork.io/supabase/ ("5b", 1 Dec 2026): one open request per person.
 -- Run in Supabase → SQL Editor AFTER matching.sql, matching-2.sql, matching-3.sql and matching-4.sql.
 -- Additive and safe to re-run; it deletes no data.
 --

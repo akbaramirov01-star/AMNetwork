@@ -624,7 +624,10 @@ def requests_submit():
     if err == "duplicate_contact":
         # One open request per person (matching-5.sql): only that request's number comes back.
         ref = str(row.get("ref") or "")
-        return jsonify(error="duplicate_contact", ref=ref if _REF.match(ref) else None), 409
+        # Only the last two digits are shown: whoever types someone else's e-mail or phone
+        # must not learn that person's full reference number.
+        masked = (ref[:9] + "••" + ref[-2:]) if _REF.match(ref) else None
+        return jsonify(error="duplicate_contact", ref=masked), 409
     if err == "daily_cap":
         return jsonify(error="intake_busy"), 503
     if err or not row.get("id"):

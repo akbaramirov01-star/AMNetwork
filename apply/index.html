@@ -714,7 +714,7 @@ async function sendToPlatform(){
   const ac=new AbortController();const to=setTimeout(()=>ac.abort(),45000);
   try{const r=await fetch(AMN_API+'/requests/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
       const j=await r.json().catch(()=>({}));
-      if(r.status===409&&j.error==='duplicate_contact')return {dup:/^AMN-\d{4}-\d{1,8}$/.test(j.ref||'')?j.ref:'AMN-…'};
+      if(r.status===409&&j.error==='duplicate_contact')return {dup:/^AMN-\d{4}-(\d{1,8}|••\d{2})$/.test(j.ref||'')?j.ref:'AMN-…'};
       if(r.status===400&&j.error==='story_links')return {err:'err_links'};
       return r.ok&&j.ref?{ref:j.ref}:null;}
   catch(_){return null;}finally{clearTimeout(to);}
@@ -945,6 +945,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#tyShare')
   try{await navigator.clipboard.writeText(text);b.querySelector('span').textContent=L.ty_share_copied||'Link copied ✓'}catch(_){location.href='https://t.me/share/url?url='+encodeURIComponent('https://amnetwork.io')+'&text='+encodeURIComponent(text)}
 });
 </script>
-<script src="/amn-site.js?v=20261201" defer></script>
+<script src="/amn-site.js?v=20261201b" defer></script>
 </body>
 </html>

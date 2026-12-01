@@ -126,6 +126,10 @@ alter sequence public.app_ref_seq restart with 1;</textarea>
 <p>После части 5. Добавляет, откуда пришёл посетитель — одно слово из списка (Google, Instagram, Telegram, «напрямую», «с наших страниц» и т.п.), определённое в браузере, никогда не сама ссылка, — и первую страницу визита. Создаёт таблицу <code>source_stats</code>, функцию <code>track_view2</code> и обновляет <code>public_usage</code> (графики «Откуда приходят посетители» и «Первая страница визита» на <a href="/stats/">/stats/</a> и в кабинете). Повторный запуск безопасен, данные не удаляет. SQL Editor → New query → вставить → Run.</p>
 <button id="cm6">Скопировать скрипт части 6</button><div class="ok" id="om6"></div>
 <textarea id="m6sql" readonly>Загрузка…</textarea>
+<h2 id="part7">Платформа, часть 7 (5б): одна заявка на контакт</h2>
+<p>После частей 1–4. SQL Editor → New query → вставить → Run. Данные не удаляет, повторный запуск безопасен. Пока у человека есть открытая заявка (та же почта <b>или</b> тот же телефон, за последние 180 дней, не отклонена, не оплачена и не отмечена «помогли»), новая не создаётся: форма покажет номер его заявки (AMN-…) и попросит написать на contact@amnetwork.io, если ситуация изменилась. Почта сравнивается без учёта регистра (у Gmail — и без точек и «+метки»), телефон — только по цифрам. Повторные попытки видны в кабинете (значок ↻ и «⚠ ☎» у заявок с одинаковым контактом). Ещё: не больше 200 заявок с сайта в сутки (<code>amn_settings.intake_daily_cap</code>) и не больше 3 заявок в сутки с одного аккаунта в кабинете.</p>
+<button id="cm7">Скопировать скрипт части 7</button><div class="ok" id="om7"></div>
+<textarea id="m7sql" readonly>Загрузка…</textarea>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -153,6 +157,8 @@ fetch('/supabase/stats.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m
 $('#cm5').onclick=()=>copy($('#m5sql').value,'#om5');
 fetch('/supabase/stats-2.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m6sql').value=t}).catch(()=>{});
 $('#cm6').onclick=()=>copy($('#m6sql').value,'#om6');
+fetch('/supabase/matching-5.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m7sql').value=t}).catch(()=>{});
+$('#cm7').onclick=()=>copy($('#m7sql').value,'#om7');
 $('#gs').onclick=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);$('#sv').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 $('#css').onclick=()=>{const v=$('#sv').value;if(!v){$('#oss').textContent='Сначала «Создать секрет»';return}
 copy("insert into public.amn_settings(key,value) values('svc_secret','"+v+"') on conflict (key) do update set value=excluded.value;",'#oss')};

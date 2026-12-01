@@ -1,0 +1,32 @@
+{
+  "name": "amnetwork-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AM Network native shell (Capacitor). The app loads https://amnetwork.io, so content and design updates reach users without a store update. Only the native features in this folder need a new store build.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "add:android": "cap add android",
+    "add:ios": "cap add ios",
+    "sounds": "sh scripts/prepare-sounds.sh",
+    "sync": "cap sync",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios",
+    "doctor": "cap doctor"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.3.7",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.3.7",
+    "@capacitor/ios": "8.3.7",
+    "@capacitor/local-notifications": "8.3.1",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.7"
+  }
+}

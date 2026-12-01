@@ -55,7 +55,7 @@ review.svc_rpc = fake_svc2
 
 fresh(); intake_answer["row"] = [{"id": None, "ref": "AMN-2026-0042", "error": "duplicate_contact"}]
 r = c.post("/requests/submit", json=base)
-assert r.status_code == 409 and r.json == {"error": "duplicate_contact", "ref": "AMN-2026-0042"}, r.json
+assert r.status_code == 409 and r.json == {"error": "duplicate_contact", "ref": "AMN-2026-••42"}, r.json
 fresh(); intake_answer["row"] = [{"id": None, "ref": "<script>", "error": "duplicate_contact"}]
 r = c.post("/requests/submit", json=base)
 assert r.status_code == 409 and r.json["ref"] is None, r.json
