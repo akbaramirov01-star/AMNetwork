@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AM Academy — исламские финансы понятным языком">
 <meta name="twitter:description" content="Бесплатные короткие уроки о закяте и исламских финансах.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://amnetwork.onrender.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' https://everyayah.com https://audio.qurancdn.com; connect-src 'self' https://amnetwork.onrender.com https://api.quran.com https://everyayah.com https://audio.qurancdn.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
@@ -577,6 +577,11 @@ details.srcbox .in{padding:0 16px 16px}
   </div>
 </section>
 
+<!-- ── Quran reading lesson (quran-course/qc.js renders into #qcRoot) ── -->
+<section class="view" id="vQuran">
+  <div class="lwrap" id="qcRoot"></div>
+</section>
+
 <!-- ── module test ── -->
 <section class="view" id="vExam">
   <div class="wrap examwrap">
@@ -832,16 +837,20 @@ const MODS = {
   'riba':              {min:22, ls:['what-is-riba','two-kinds','riba-today','way-out']},
   'halal-income':      {min:24, ls:['halal-basics','screening','savings-takaful','crypto']},
   'contracts':         {min:26, ls:['why-contract','murabaha','ijara','mudaraba-musharaka','salam-istisna']},
+  // Quran reading course (quran-course/qc.js): no curriculum.js entry, no test.
+  'quran-reading':     {min:90, noExam:true, ls:['letters','similar','forms','joined','fatha','kasra','damma','short','tanwin','sukun','shadda','madd','long','hamza','lam','waqf','fatiha','surahs']},
 };
 // Courses group the curriculum modules. Exams and certificates stay per module.
-// The Quran reading course is announced only: no lesson exists until a
-// qualified Quran teacher has reviewed it (founder's rule: nothing about the
-// Quran is authored by us without an authentic, checked source).
+// The Quran reading course (quran-course/) teaches only from authentic sources:
+// every Quran word, its text and its audio come from quran-course/examples.json,
+// built and checked from the Quran.com API by quran-course/tools/build_examples.py;
+// whole ayat use al-Husary's teaching recitation (everyayah.com). Founder's rule:
+// nothing about the Quran is invented or recorded by us.
 const COURSES = [
   {id:'zakat',     icon:'zakat',  mods:['zakat-basics','zakat-sadaqah-waqf']},
   {id:'money',     icon:'scale',  mods:['riba','halal-income']},
   {id:'contracts', icon:'scroll', mods:['contracts']},
-  {id:'quran',     icon:'quran',  soon:true, count:18},
+  {id:'quran',     icon:'quran',  mods:['quran-reading'], qc:true},
 ];
 const ICONS = {
   zakat:'<circle cx="15.5" cy="6.5" r="3.5"/><path d="M15.5 5v3M2 14h3.5l3.2 1.6h4.1a1.6 1.6 0 0 1 0 3.2H9.5"/><path d="M12.8 18.8h3.4l4.6-3.3a1.5 1.5 0 0 0-1.9-2.3L15.6 15"/><path d="M2 20.5h3.5V13H2"/>',
@@ -952,6 +961,8 @@ let viewToken = 0;
 const $ = id => document.getElementById(id);
 const T = () => Object.assign({}, UI.en, UI[store.lang] || {}, U2.en, U2[store.lang] || {});
 const esc = s => { const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; };
+// Russian plural for the lesson count: 1 урок, 2–4 урока, 5+ уроков.
+const lessonsWord = (n, t) => { if (store.lang !== 'ru') return t.lessons; const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'урок' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'урока' : 'уроков'; };
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 if (MOTION && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');
@@ -1227,9 +1238,10 @@ function modTitle(m){ return (modTr && modTr[m.id] && modTr[m.id].title) || m.ti
 function modSub(m){ return (modTr && modTr[m.id] && modTr[m.id].subtitle) || m.subtitle; }
 
 // ── views + motion ─────────────────────────────────────────────────────────
-const VIEWS = ['vHome','vCourse','vLesson','vExam','vCert'];
+const VIEWS = ['vHome','vCourse','vLesson','vExam','vCert','vQuran'];
 function showView(id){
   document.querySelectorAll('.lfig video').forEach(v => v.pause());
+  if (window.AMQuranCourse) AMQuranCourse.stop();
   VIEWS.forEach(v => $(v).classList.toggle('on', v === id));
   $('rbar').classList.toggle('on', id === 'vLesson');
   window.scrollTo({top:0, behavior:'instant'});
@@ -1264,7 +1276,7 @@ function nextInCourse(c){
   for (const mid of c.mods) {
     const i = MODS[mid].ls.findIndex(l => !(d[mid]||[]).includes(l));
     if (i >= 0) return {mod:mid, idx:i};
-    if (!p[mid]) return {mod:mid, exam:true};
+    if (!p[mid] && !MODS[mid].noExam) return {mod:mid, exam:true};
   }
   return null;
 }
@@ -1325,7 +1337,7 @@ function renderHome(){
         ${cov}
         <span class="medal">${SVG(ICONS[c.icon])}</span>
         <div><h3>${esc(title)}</h3><p>${esc(desc)}</p>
-          <div class="cmeta"><span>${c.count} ${esc(t.lessons)}</span><span>${esc(t.soonShort)}</span></div></div>
+          <div class="cmeta"><span>${c.count} ${esc(lessonsWord(c.count, t))}</span><span>${esc(t.soonShort)}</span></div></div>
         <span></span>
         <div class="soonbox"><span class="soonbadge">${SVG(I_HOUR,15)}<span>${esc(t.soonBadge)}</span></span>
           <p class="soonnote">${esc(t.soonNote)}</p></div>
@@ -1335,7 +1347,7 @@ function renderHome(){
         ${cov}
         <span class="medal">${SVG(ICONS[c.icon])}</span>
         <div><h3>${esc(title)}</h3><p>${esc(desc)}</p>
-          <div class="cmeta"><span>${s.m} ${esc(t.lessons)}</span><span>~${courseMinutes(c)} ${esc(t.min)}</span>${s.n?`<span>${esc(fmt(t.doneOf,{n:s.n,m:s.m}))}</span>`:''}</div></div>
+          <div class="cmeta"><span>${s.m} ${esc(lessonsWord(s.m, t))}</span><span>~${courseMinutes(c)} ${esc(t.min)}</span>${s.n?`<span>${esc(fmt(t.doneOf,{n:s.n,m:s.m}))}</span>`:''}</div></div>
         ${ringSVG(s.p)}
       </button>`;
   }).join('');
@@ -1358,12 +1370,46 @@ async function openCourse(cid){
   $('cProgTxt').textContent = fmt(t.doneOf, {n:s.n, m:s.m});
   $('path').innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
   reveal($('vCourse'));
+  if (c.qc) return openQuranCourse(c);
   let chrome = null;
   try {
     [, chrome] = await Promise.all([ensureCur(), store.lang === 'ru' ? null : loadBundleOrEn(store.lang, 'chrome'), loadModTr()]);
   } catch(e) { if (vt === viewToken) $('path').innerHTML = `<p class="err">${esc(t.offErr)}</p>`; return; }
   if (vt !== viewToken) return;
   renderPath(c, chrome);
+}
+
+// ── Quran reading course: its own module, loaded on first use ──────────────
+let qcP = null;
+function ensureQC(){
+  if (window.AMQuranCourse) return Promise.resolve(window.AMQuranCourse);
+  if (qcP) return qcP;
+  qcP = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'quran-course/qc.js?v=20261201';
+    s.onload = () => {
+      const q = window.AMQuranCourse;
+      if (q && q.LESSONS.join(',') !== MODS['quran-reading'].ls.join(',')) console.warn('[academy] MODS manifest out of sync with quran-course/qc.js');
+      return q ? res(q.init({
+      store, T, esc, SVG, go, track, toggleNode, fillTrack, reveal, ARW, motion: MOTION,
+      icons: {check: I_CHECK, arr: I_ARR, prev: I_PREV, chev: I_CHEV, play: I_PLAY, book: ICONS.quran},
+      })) : rej(new Error('qc'));
+    };
+    s.onerror = () => { qcP = null; rej(new Error('qc')); };
+    document.head.appendChild(s);
+  });
+  return qcP;
+}
+async function openQuranCourse(c){
+  const vt = viewToken, t = T();
+  try { const qc = await ensureQC(); if (vt !== viewToken) return; await qc.renderPath($('path'), store.lang); }
+  catch(e) { if (vt === viewToken) $('path').innerHTML = `<p class="err">${esc(t.offErr)}</p>`; }
+}
+async function openQuranLesson(idx){
+  showView('vQuran');
+  const vt = viewToken, t = T();
+  try { const qc = await ensureQC(); if (vt !== viewToken) return; await qc.openLesson(idx, store.lang, $('qcRoot')); }
+  catch(e) { if (vt === viewToken) $('qcRoot').innerHTML = `<p class="err">${esc(t.offErr)}</p>`; }
 }
 
 function lessonChromeFor(chrome, m, l){
@@ -1702,12 +1748,14 @@ function go(hash){
 function route(){
   const h = (location.hash || '').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   if (h[0] === 'c' && courseById(h[1]) && !courseById(h[1]).soon) return openCourse(h[1]);
+  if (h[0] === 'l' && h[1] === 'quran-reading') { const i = MODS[h[1]].ls.indexOf(h[2]); if (i >= 0) return openQuranLesson(i); }
   if (h[0] === 'l' && MODS[h[1]]) { const i = MODS[h[1]].ls.indexOf(h[2]); if (i >= 0) return openLesson(h[1], i); }
-  if (h[0] === 'e' && MODS[h[1]]) return openExamRoute(h[1]);
+  if (h[0] === 'e' && MODS[h[1]] && !MODS[h[1]].noExam) return openExamRoute(h[1]);
   if (h[0] === 'cert' && MODS[h[1]] && store.passed[h[1]]) return openCertRoute(h[1]);
   openHome();
 }
 addEventListener('hashchange', route);
+$('cBack').onclick = () => go('');
 
 function certId(){
   const m = cur.mod ? cur.mod.id : 'x';
