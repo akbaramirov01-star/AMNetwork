@@ -201,7 +201,7 @@ All of the above (`/quran/`, `/hadith/`, `/dua/`, `/tasbeeh/`, `/qibla/`, `/pray
 
 ## Next Priority Tasks
 
-- [ ] **Founder photo** — replace SVG placeholder in Team section (photo coming ~2 weeks, after wedding photoshoot)
+- [x] **Founder photo** — founder chose NO photo on the site (1 Dec 2026): /team/ shows the AM emblem, name, role, bio and LinkedIn; founder.jpg/webp deleted. Do not add a photo back.
 - [ ] **Email notifications for Apply form** — auto-email applicant with reference number (Apps Script code ready, needs deployment)
 - [ ] **Technical Co-Founder / CTO** — Solidity + Web3 + AI/ML, equity-based
 - [ ] **Sharia Advisory Board** — formal fatwa process
