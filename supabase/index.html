@@ -122,6 +122,10 @@ alter sequence public.app_ref_seq restart with 1;</textarea>
 <p>Наша собственная анонимная статистика посещений: только страница, страна и язык за день — без cookie, IP-адресов и аккаунтов. Создаёт таблицу <code>page_stats</code> и функции <code>track_view</code> (счётчик) и <code>public_usage</code> (цифры для страницы <a href="/stats/">/stats/</a> и кабинета). Можно запускать после части 1; повторный запуск безопасен, данные не удаляет. SQL Editor → New query → вставить → Run.</p>
 <button id="cm5">Скопировать скрипт части 5</button><div class="ok" id="om5"></div>
 <textarea id="m5sql" readonly>Загрузка…</textarea>
+<h2>Платформа, часть 6: источники трафика</h2>
+<p>После части 5. Добавляет, откуда пришёл посетитель — одно слово из списка (Google, Instagram, Telegram, «напрямую», «с наших страниц» и т.п.), определённое в браузере, никогда не сама ссылка, — и первую страницу визита. Создаёт таблицу <code>source_stats</code>, функцию <code>track_view2</code> и обновляет <code>public_usage</code> (графики «Откуда приходят посетители» и «Первая страница визита» на <a href="/stats/">/stats/</a> и в кабинете). Повторный запуск безопасен, данные не удаляет. SQL Editor → New query → вставить → Run.</p>
+<button id="cm6">Скопировать скрипт части 6</button><div class="ok" id="om6"></div>
+<textarea id="m6sql" readonly>Загрузка…</textarea>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -147,6 +151,8 @@ fetch('/supabase/matching-4.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{
 $('#cm4').onclick=()=>copy($('#m4sql').value,'#om4');
 fetch('/supabase/stats.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m5sql').value=t}).catch(()=>{});
 $('#cm5').onclick=()=>copy($('#m5sql').value,'#om5');
+fetch('/supabase/stats-2.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m6sql').value=t}).catch(()=>{});
+$('#cm6').onclick=()=>copy($('#m6sql').value,'#om6');
 $('#gs').onclick=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);$('#sv').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 $('#css').onclick=()=>{const v=$('#sv').value;if(!v){$('#oss').textContent='Сначала «Создать секрет»';return}
 copy("insert into public.amn_settings(key,value) values('svc_secret','"+v+"') on conflict (key) do update set value=excluded.value;",'#oss')};
