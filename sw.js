@@ -23,7 +23,7 @@ const STATIC = [
   '/voice-assistant.js?v=20261130',
   '/assistant-ui.js?v=20261124',
   '/site-motion.js?v=20261124',
-  '/amn-site.js?v=20261126',
+  '/amn-site.js?v=20261201',
   '/i18n-data.js?v=1a0420d6c4',
   '/logo.webp',
   '/favicon.svg?v=20260914',
@@ -90,6 +90,8 @@ const STATIC = [
   '/quran/',
   '/quran/index.html',
   '/offline/',
+  '/stats/',
+  '/masjids/',
   '/offline/index.html',
 ];
 
