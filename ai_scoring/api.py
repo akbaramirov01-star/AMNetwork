@@ -561,6 +561,10 @@ def _num(v, lo=0, hi=10**8):
     return x if lo <= x < hi else None
 
 
+# matching-6.sql: evidence an applicant can show on request (same list, same order as the database).
+CAN_SHOW_KEYS = ("id_doc", "income_proof", "household_proof", "medical", "debt_rent", "local_ref", "photos")
+
+
 @app.route("/requests/submit", methods=["POST"])
 def requests_submit():
     if not cheap_limiter.allow(client_address()) or not _submit_allowed(client_address()):
@@ -607,6 +611,9 @@ def requests_submit():
         "phone": re.sub(r"[^0-9+]", "", str(p.get("phone") or ""))[:20],
         "channel": str(p.get("channel") or "") if p.get("channel") in ("whatsapp", "telegram", "email") else None,
         "lang": str(p.get("lang") or "")[:2].lower() if re.match(r"^[a-z]{2}$", str(p.get("lang") or "")[:2]) else None,
+        # What the applicant says they CAN show a giver on request (nothing is uploaded).
+        "can_show": [k for k in CAN_SHOW_KEYS
+                     if isinstance(p.get("can_show"), list) and k in p.get("can_show")],
     }
     for k in ("members", "children", "months"):
         if payload[k] is not None:
