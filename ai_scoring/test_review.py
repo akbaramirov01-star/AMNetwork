@@ -97,6 +97,13 @@ assert r.status_code in (400, 415), r.status_code
 fresh(); r = c.post("/requests/submit", json={**base, "name": "Ali\x00\x07 K", "email": " a@b.co "})
 last = [a for f, a in calls if f == "intake_request"][-1]["p"]
 assert last["name"] == "Ali K" and last["email"] == "a@b.co", last
+# can_show: only known evidence keys reach the database, in a fixed order, never duplicated
+fresh(); r = c.post("/requests/submit", json={**base, "can_show": ["photos", "<x>", "id_doc", "id_doc", 5]})
+last = [a for f, a in calls if f == "intake_request"][-1]["p"]
+assert last["can_show"] == ["id_doc", "photos"], last
+fresh(); r = c.post("/requests/submit", json={**base, "can_show": "id_doc"})
+last = [a for f, a in calls if f == "intake_request"][-1]["p"]
+assert last["can_show"] == [], last
 # per-client daily cap: 6 a day even when spread over hours
 fresh()
 api._submit_log["127.0.0.1"] = [time.time() - 7200 - i for i in range(6)]
