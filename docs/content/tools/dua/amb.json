@@ -1,0 +1,3 @@
+{"sfx": "SFX_DIR",
+ "bed": {"01":"clock","02":"home","03":"home","04":"home","05":"home","card":"home"},
+ "gain": {"clock": -4}}
