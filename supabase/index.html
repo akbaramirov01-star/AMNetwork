@@ -139,6 +139,15 @@ alter sequence public.app_ref_seq restart with 1;</textarea>
 <p style="font-size:13px"><b>In English:</b> applicants tick what they can show a giver on request (nothing is uploaded); the admin marks an item “seen” with a date, and givers see either “says they can show it” or “seen by the AM Network admin on &lt;date&gt;”. Givers who checked a request can leave a short note for the next giver; it appears only after the admin approves it.</p>
 <button id="cm8">Скопировать скрипт части 8</button><div class="ok" id="om8"></div>
 <textarea id="m8sql" readonly>Загрузка…</textarea>
+<h2>Уведомления (пятница и перед сном)</h2>
+<p>Нужны три секрета. Они создаются здесь, на телефоне, и никуда не отправляются. Нажми кнопку и скопируй каждое значение по очереди.</p>
+<button id="gv">Создать ключи уведомлений</button><div class="ok" id="ov"></div>
+<p style="margin-bottom:2px"><b>VAPID_PUBLIC_KEY</b></p><input id="vpub" readonly placeholder="появится здесь"><button class="vcp" data-f="vpub">Скопировать</button>
+<p style="margin-bottom:2px"><b>VAPID_PRIVATE_KEY</b> (секрет)</p><input id="vpriv" readonly placeholder="появится здесь"><button class="vcp" data-f="vpriv">Скопировать</button>
+<p style="margin-bottom:2px"><b>PUSH_DISPATCH_TOKEN</b> (секрет)</p><input id="vtok" readonly placeholder="появится здесь"><button class="vcp" data-f="vtok">Скопировать</button>
+<p>1) Render → сервис <code>amnetwork</code> → Environment → Add Environment Variable: добавь эти три строки и ещё <code>VAPID_SUBJECT</code> = <code>mailto:contact@amnetwork.io</code>. Сохрани (Render перезапустится сам).</p>
+<p>2) GitHub → репозиторий AMNetwork → Settings → Secrets and variables → Actions → New repository secret: <code>PUSH_DISPATCH_TOKEN</code> (то же значение) и <code>BACKEND_URL</code> = <code>https://amnetwork.onrender.com</code>.</p>
+<p style="font-size:13px">Ключи создаются один раз. Если создать новые, всем придётся заново включить уведомления. После копирования закрой страницу.</p>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -178,6 +187,17 @@ $('#c1').onclick=()=>copy($('#sql').value,'#o1');
 const build=()=>{const e=$('#em').value.trim().replace(/'/g,"''");$('#adm').value=e?"update public.profiles set role='admin' where email='"+e+"';":''};
 $('#em').addEventListener('input',build);
 $('#c2').onclick=()=>{build();if($('#adm').value)copy($('#adm').value,'#o2')};
+</script>
+<script>
+(function(){const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const g=document.getElementById('gv');if(!g)return;
+g.onclick=async()=>{try{const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+const raw=await crypto.subtle.exportKey('raw',k.publicKey);const jwk=await crypto.subtle.exportKey('jwk',k.privateKey);
+document.getElementById('vpub').value=b64(raw);document.getElementById('vpriv').value=jwk.d;
+const a=new Uint8Array(32);crypto.getRandomValues(a);document.getElementById('vtok').value=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+document.getElementById('ov').textContent='Готово — скопируй три значения.';}catch(e){document.getElementById('ov').textContent='Браузер не смог создать ключи: '+e.message}};
+document.querySelectorAll('.vcp').forEach(x=>x.onclick=async()=>{const v=document.getElementById(x.dataset.f).value;if(!v)return;try{await navigator.clipboard.writeText(v);x.textContent='Скопировано ✓'}catch(e){document.getElementById(x.dataset.f).select()}});
+})();
 </script>
 </body>
 </html>
