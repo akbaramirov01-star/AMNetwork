@@ -1,23 +1,28 @@
-# This is the external clock for the Friday reminder.
+# This is the external clock for the Friday and bedtime reminders.
 #
 # The backend runs on Render's free tier, which sleeps when idle and has no
 # scheduler of its own, so something outside has to wake it and ask it to
-# send. This runs hourly; the backend itself decides who is actually due —
-# it only sends to people whose *local* time is the configured hour on
-# their local Friday, and it refuses to send twice within 12 hours, so an
-# extra or retried run cannot double-send.
+# send. This runs every 10 minutes; the backend itself decides who is due:
+#  - Friday: people whose *local* time is the configured hour on their local
+#    Friday, never twice within 12 hours (so the six runs in that hour, or a
+#    retried run, cannot double-send);
+#  - Bedtime: each device's own "Isha + N min" times (sent by the browser),
+#    each sent once, and skipped if more than 60 minutes late.
+# GitHub does not guarantee the schedule: runs are often 5-15 minutes late
+# and can be dropped under load, so a bedtime push may arrive late or, rarely,
+# not at all. The .ics calendar download on /today/ is the exact-time option.
 #
 # Needs two repository secrets:
 #   PUSH_DISPATCH_TOKEN — the same value as the backend's env var
 #   BACKEND_URL         — https://amnetwork.onrender.com
 
-name: Friday reminders
+name: Push reminders (Friday, bedtime)
 
 on:
   schedule:
-    # Hourly, a few minutes past, so it never collides with the top-of-hour
-    # spike every other GitHub cron job runs at.
-    - cron: '7 * * * *'
+    # Every 10 minutes (bedtime follows each person's Isha, which moves every
+    # day). GitHub may delay or skip scheduled runs at busy times.
+    - cron: '*/10 * * * *'
   workflow_dispatch: {}
 
 jobs:

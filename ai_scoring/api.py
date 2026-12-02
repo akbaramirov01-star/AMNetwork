@@ -25,6 +25,7 @@ from quran_audio import get_reciters as quran_get_reciters, get_chapter_audio, Q
 from hadith_translate import translate_hadiths, LANG_NAMES as HADITH_TRANSLATE_LANGS
 from translate_cache import cache as translation_cache
 from push_store import store as push_store, VALID_KINDS as PUSH_KINDS
+from push_store import BEDTIME_MAX_TIMES, BEDTIME_HORIZON, BEDTIME_MIN_GAP
 import push_send
 import review as ai_review
 
@@ -482,9 +483,37 @@ def hadith_translate_route():
 # ── Web Push ────────────────────────────────────────────────────────────────
 # Reminders that fire when the site is closed, which the old
 # Notification-API version could never do. Free tier sleeps, so the clock
-# comes from outside: a GitHub Actions cron calls /push/dispatch hourly
-# (see .github/workflows/push-reminders.yml) with PUSH_DISPATCH_TOKEN.
+# comes from outside: a GitHub Actions cron calls /push/dispatch every 10
+# minutes (see .github/workflows/push-reminders.yml) with PUSH_DISPATCH_TOKEN.
 MAX_SUBSCRIPTION_BYTES = 2000
+BEDTIME_OFFSETS = range(0, 121)  # minutes after Isha; the UI offers 10/20/30/45
+
+
+def parse_bedtime(value, now=None):
+    """The browser's own upcoming Isha times (UTC seconds) plus the chosen
+    offset in minutes. Returns the list of send times, or raises ValueError.
+    We never compute prayer times here, so all we can do is refuse anything
+    that does not look like one evening per day for the next few weeks."""
+    now = int(_time.time() if now is None else now)
+    if not isinstance(value, dict):
+        raise ValueError("bedtime must be an object")
+    times, offset = value.get("times"), value.get("offsetMinutes")
+    if isinstance(offset, bool) or not isinstance(offset, int) or offset not in BEDTIME_OFFSETS:
+        raise ValueError("invalid bedtime offsetMinutes")
+    if not isinstance(times, list) or len(times) > BEDTIME_MAX_TIMES:
+        raise ValueError(f"bedtime times must be a list of at most {BEDTIME_MAX_TIMES}")
+    out = []
+    for x in times:
+        if isinstance(x, bool) or not isinstance(x, int):
+            raise ValueError("bedtime times must be integers (UTC seconds)")
+        at = x + offset * 60
+        if not now - 3600 <= x <= now + BEDTIME_HORIZON:
+            raise ValueError("bedtime time out of range")
+        out.append(at)
+    out = sorted(set(out))
+    if any(b - a < BEDTIME_MIN_GAP for a, b in zip(out, out[1:])):
+        raise ValueError("bedtime times must be at least 12 hours apart")
+    return out
 
 
 # ── Requests for help: public form → Supabase, then an AI hint (24 Nov 2026) ──
@@ -734,12 +763,25 @@ def push_subscribe():
 
     lang = p.get("lang") if isinstance(p.get("lang"), str) else "en"
 
+    # Optional: the next ~30 local Isha times for the bedtime reminder. Sent
+    # on opt-in and again whenever the page refreshes its prayer times.
+    bedtime = None
+    if "bedtime" in kinds and p.get("bedtime") is not None:
+        try:
+            bedtime = parse_bedtime(p.get("bedtime"))
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
+
     try:
         push_store.save(subscription, kinds, offset, lang[:5])
+        stored = push_store.set_bedtime(subscription["endpoint"], bedtime) if bedtime is not None else None
     except (ValueError, sqlite3.Error) as e:
         app.logger.warning("push/subscribe rejected: %s", e)
         return jsonify({"error": "could not save subscription"}), 400
-    return jsonify({"ok": True})
+    out = {"ok": True}
+    if stored is not None:
+        out["bedtime"] = stored
+    return jsonify(out)
 
 
 @app.route("/push/unsubscribe", methods=["POST"])
@@ -795,7 +837,38 @@ def push_dispatch():
         else:
             failed += 1
     push_store.mark_sent(sent)
-    return jsonify({"considered": len(due), "sent": len(sent), "dropped": dropped, "failed": failed})
+
+    # Bedtime: each device's own "Isha + N min" times, sent once each, and
+    # skipped (never sent late) once more than an hour has passed.
+    try:
+        due_bt = push_store.due_bedtime()
+    except sqlite3.Error:
+        due_bt = []
+    bt_sent, bt_dropped, bt_failed = [], 0, 0
+    for row in due_bt:
+        try:
+            ok, status = push_send.send(row["subscription"], push_send.build_payload("bedtime", row["lang"]))
+        except RuntimeError as e:
+            app.logger.error("push/dispatch: %s", e)
+            return jsonify({"error": "push not configured"}), 503
+        except Exception:
+            app.logger.exception("push/dispatch: bedtime send failed")
+            bt_failed += 1
+            continue
+        if ok:
+            bt_sent.append(row["endpoint"])
+        elif status in (404, 410):
+            push_store.delete(row["endpoint"])
+            bt_dropped += 1
+        else:
+            bt_failed += 1
+    try:
+        push_store.mark_bedtime_sent(bt_sent)
+    except sqlite3.Error:
+        app.logger.exception("push/dispatch: could not mark bedtime sent")
+    return jsonify({"considered": len(due), "sent": len(sent), "dropped": dropped, "failed": failed,
+                    "bedtime": {"considered": len(due_bt), "sent": len(bt_sent),
+                                "dropped": bt_dropped, "failed": bt_failed}})
 
 
 if __name__ == "__main__":

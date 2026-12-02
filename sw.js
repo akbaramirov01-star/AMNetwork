@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v98-evidence-notes';
+const CACHE = 'amnetwork-v99-bedtime';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -58,6 +58,7 @@ const STATIC = [
   '/demo/index.html',
   '/amn-demo.js',
   '/amn-prayer-method.js',
+  '/amn-push.js',
   '/verification/index.html',
   '/videos/',
   '/givers/index.html',
@@ -301,7 +302,8 @@ self.addEventListener('push', e => {
     icon: '/icons/icon-192.png',
     badge: '/icons/icon-192.png',
     tag: data.tag || 'amnetwork',
-    data: { url: data.url || '/' },
+    // The bedtime reminder (after Isha) always opens /today/, where the dua is shown.
+    data: { url: data.url || (data.tag === 'bedtime' ? '/today/' : '/') },
   }));
 });
 
