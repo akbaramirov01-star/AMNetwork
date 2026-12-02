@@ -26,7 +26,32 @@ MESSAGES = {
 }
 
 
+# Bedtime reminder, a few minutes after the subscriber's own Isha. The dua
+# is the one in al-Bukhari 6324 (from Hudhayfa; also 6312, 6314): "Bismika
+# Allahumma amutu wa ahya" — the Arabic and transliteration exactly as in our dua dataset
+# (fitrahive/dua-dhikr, "Supplication Before Sleeping"; Tajik Cyrillic from
+# dua/data/ai/tj), never re-worded.
+# The "sleep early" line is our own gentle wording, not a quote; the hadith
+# behind it (Abu Barzah: disliking sleep before Isha and talk after it,
+# al-Bukhari 568, Muslim 647) is shown with its source on /today/.
+BEDTIME = {
+    "en": ("Time to rest", "Sleep early to wake for Fajr. Before sleep: «Bismika Allahumma amutu wa ahya» (al-Bukhari 6324)"),
+    "ar": ("وقت الراحة", "نَم مبكرًا لتستيقظ للفجر. قبل النوم: «بِاسْمِكَ اللَّهُمَّ أَمُوْتُ وَأَحْيَا» (البخاري ٦٣٢٤)"),
+    "ru": ("Время отдыха", "Ложитесь пораньше, чтобы встать на фаджр. Перед сном: «Bismika Allahumma amutu wa ahya» (аль-Бухари 6324)"),
+    "tj": ("Вақти истироҳат", "Барвақт хобед, то ба бомдод бедор шавед. Пеш аз хоб: «Бисмика Аллоҳумма амуту ва аҳё» (Бухорӣ 6324)"),
+    "id": ("Waktunya istirahat", "Tidurlah lebih awal agar bangun untuk Subuh. Sebelum tidur: «Bismika Allāhumma amūtu wa aḥyā» (al-Bukhari 6324)"),
+    "tr": ("Dinlenme vakti", "Sabah namazına kalkmak için erken uyuyun. Uyumadan önce: «Bismika Allahumma amutu wa ahya» (Buhârî 6324)"),
+    "zh": ("该休息了", "早点睡，以便起来礼晨礼。睡前念：«Bismika Allahumma amutu wa ahya»（布哈里 6324）"),
+    "ms": ("Masa untuk berehat", "Tidurlah awal supaya bangun untuk Subuh. Sebelum tidur: «Bismika Allahumma amutu wa ahya» (al-Bukhari 6324)"),
+    "fr": ("L'heure du repos", "Couchez-vous tôt pour vous lever pour Fajr. Avant de dormir : « Bismika Allahumma amutu wa ahya » (al-Bukhari 6324)"),
+    "de": ("Zeit zum Ruhen", "Früh schlafen, um zum Fajr aufzuwachen. Vor dem Schlafen: „Bismika Allahumma amutu wa ahya“ (al-Bukhari 6324)"),
+}
+
+
 def build_payload(kind: str, lang: str) -> str:
+    if kind == "bedtime":
+        title, body = BEDTIME.get(lang) or BEDTIME["en"]
+        return json.dumps({"title": title, "body": body, "url": "/today/", "tag": "bedtime"})
     title, body = MESSAGES.get(lang) or MESSAGES["en"]
     return json.dumps({
         "title": title,

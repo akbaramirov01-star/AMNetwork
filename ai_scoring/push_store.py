@@ -17,7 +17,17 @@ import tempfile
 import time
 from contextlib import closing
 
-VALID_KINDS = {"jumua"}  # room to grow (ramadan, …) without a schema change
+VALID_KINDS = {"jumua", "bedtime"}  # room to grow (ramadan, …) without a schema change
+
+# Bedtime reminder (Dec 2026): the server never computes prayer times. The
+# browser sends its own upcoming local Isha times as UTC timestamps, already
+# shifted by the person's chosen offset ("Isha + 20 min"), and we just send
+# a push at each one. Limits on what we accept:
+BEDTIME_MAX_TIMES = 40
+BEDTIME_HORIZON = 40 * 86400       # nothing further ahead than 40 days
+BEDTIME_MIN_GAP = 12 * 3600        # one per night: Isha is ~24 h apart
+BEDTIME_LATE = 3600                # more than an hour late -> skip it, never send stale
+BEDTIME_NIGHT_GUARD = 6 * 3600     # never two bedtime pushes within 6 h
 
 
 class PushStore:
@@ -33,6 +43,15 @@ class PushStore:
                 lang TEXT NOT NULL DEFAULT 'en',
                 created INTEGER NOT NULL,
                 last_sent INTEGER NOT NULL DEFAULT 0
+            )""")
+            cols = {r[1] for r in db.execute("PRAGMA table_info(subscriptions)")}
+            if "bedtime_last" not in cols:  # added Dec 2026; older DBs get it on start
+                db.execute("ALTER TABLE subscriptions ADD COLUMN bedtime_last INTEGER NOT NULL DEFAULT 0")
+            db.execute("""CREATE TABLE IF NOT EXISTS bedtime (
+                endpoint TEXT NOT NULL,
+                at INTEGER NOT NULL,
+                sent INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (endpoint, at)
             )""")
 
     def _connect(self):
@@ -53,10 +72,62 @@ class PushStore:
                 " kinds=excluded.kinds, utc_offset=excluded.utc_offset, lang=excluded.lang",
                 (endpoint, json.dumps(subscription), ",".join(kinds), int(utc_offset), lang, int(time.time())),
             )
+            if "bedtime" not in kinds:
+                db.execute("DELETE FROM bedtime WHERE endpoint = ?", (endpoint,))
 
     def delete(self, endpoint: str) -> None:
         with closing(self._connect()) as db:
             db.execute("DELETE FROM subscriptions WHERE endpoint = ?", (endpoint,))
+            db.execute("DELETE FROM bedtime WHERE endpoint = ?", (endpoint,))
+
+    # ── bedtime ────────────────────────────────────────────────────────────
+    def set_bedtime(self, endpoint: str, times: list[int], now: int | None = None) -> int:
+        """Replace this device's upcoming (unsent) bedtime times. Times close
+        to one already sent are dropped, so a refresh after tonight's push
+        can never bring tonight back. Returns how many are stored."""
+        now = int(time.time() if now is None else now)
+        with closing(self._connect()) as db:
+            db.execute("DELETE FROM bedtime WHERE at < ?", (now - 3 * 86400,))
+            db.execute("DELETE FROM bedtime WHERE endpoint = ? AND sent = 0", (endpoint,))
+            sent = [r[0] for r in db.execute(
+                "SELECT at FROM bedtime WHERE endpoint = ? AND sent = 1", (endpoint,))]
+            keep = [t for t in times if all(abs(t - s) >= BEDTIME_NIGHT_GUARD for s in sent)]
+            db.executemany("INSERT OR IGNORE INTO bedtime (endpoint, at) VALUES (?, ?)",
+                           [(endpoint, int(t)) for t in keep])
+        return len(keep)
+
+    def bedtime_times(self, endpoint: str) -> list[tuple[int, int]]:
+        with closing(self._connect()) as db:
+            return db.execute("SELECT at, sent FROM bedtime WHERE endpoint = ? ORDER BY at",
+                              (endpoint,)).fetchall()
+
+    def due_bedtime(self, now: int | None = None) -> list[dict]:
+        """One row per device whose bedtime time has come within the last
+        hour, not yet sent, and with no bedtime push in the last 6 hours."""
+        now = int(time.time() if now is None else now)
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                "SELECT b.endpoint, MAX(b.at), s.subscription, s.lang FROM bedtime b"
+                " JOIN subscriptions s ON s.endpoint = b.endpoint"
+                " WHERE b.sent = 0 AND b.at <= ? AND b.at > ?"
+                " AND s.kinds LIKE '%bedtime%' AND s.bedtime_last <= ?"
+                " GROUP BY b.endpoint",
+                (now, now - BEDTIME_LATE, now - BEDTIME_NIGHT_GUARD),
+            ).fetchall()
+        return [{"endpoint": e, "at": at, "subscription": json.loads(sub), "lang": lang}
+                for e, at, sub, lang in rows]
+
+    def mark_bedtime_sent(self, endpoints: list[str], now: int | None = None) -> None:
+        """Marks every past time of these devices as done (a late one that
+        was skipped is never picked up again) and starts the 6-hour guard."""
+        if not endpoints:
+            return
+        now = int(time.time() if now is None else now)
+        with closing(self._connect()) as db:
+            db.executemany("UPDATE bedtime SET sent = 1 WHERE endpoint = ? AND at <= ?",
+                           [(e, now) for e in endpoints])
+            db.executemany("UPDATE subscriptions SET bedtime_last = ? WHERE endpoint = ?",
+                           [(now, e) for e in endpoints])
 
     def due(self, kind: str, local_hour: int, weekday: int | None, now: int | None = None) -> list[dict]:
         """Subscriptions whose *local* clock is at local_hour right now, and —
