@@ -130,6 +130,15 @@ alter sequence public.app_ref_seq restart with 1;</textarea>
 <p>После частей 1–4. SQL Editor → New query → вставить → Run. Данные не удаляет, повторный запуск безопасен. Пока у человека есть открытая заявка (та же почта <b>или</b> тот же телефон, за последние 180 дней, не отклонена, не оплачена и не отмечена «помогли»), новая не создаётся: форма покажет номер его заявки (AMN-…) и попросит написать на contact@amnetwork.io, если ситуация изменилась. Почта сравнивается без учёта регистра (у Gmail — и без точек и «+метки»), телефон — только по цифрам. Повторные попытки видны в кабинете (значок ↻ и «⚠ ☎» у заявок с одинаковым контактом). Ещё: не больше 200 заявок с сайта в сутки (<code>amn_settings.intake_daily_cap</code>) и не больше 3 заявок в сутки с одного аккаунта в кабинете.</p>
 <button id="cm7">Скопировать скрипт части 7</button><div class="ok" id="om7"></div>
 <textarea id="m7sql" readonly>Загрузка…</textarea>
+<h2 id="part8">Платформа, часть 8: что заявитель может показать и заметки дарителей</h2>
+<p>После частей 1–4 и части 7. SQL Editor → New query → вставить → Run. Данные не удаляет, повторный запуск безопасен.</p>
+<ul>
+<li><b>Что заявитель может показать.</b> В форме <a href="/apply/" style="color:#E8C87A">/apply/</a> (шаг 4) человек отмечает, что сможет показать дарителю по запросу: документ личности, справку о доходе/пенсии, документы о семье, медицинские, о долге/аренде/счетах, местного человека, который подтвердит, фото. Ничего не загружается — это только его слова. В кабинете (заявка → вкладка «Проверка») ты ставишь галочку «видел» только после того, как сам увидел документ; сохраняется дата. Дарители видят по каждому пункту либо «заявитель говорит, что может показать», либо «видел админ AM Network <дата>». Сами документы никогда не хранятся и не показываются.</li>
+<li><b>Заметки дарителей.</b> Одобренный даритель, который проверил заявку, может оставить короткую заметку для следующего (10–500 знаков; телефоны и почта скрываются автоматически; не больше 3 заметок на заявку и 10 в день). Другие дарители видят заметку только после того, как ты её одобришь: список ждущих заметок — вверху вкладки «Все заявки» и во вкладке «Проверка» у заявки.</li>
+</ul>
+<p style="font-size:13px"><b>In English:</b> applicants tick what they can show a giver on request (nothing is uploaded); the admin marks an item “seen” with a date, and givers see either “says they can show it” or “seen by the AM Network admin on &lt;date&gt;”. Givers who checked a request can leave a short note for the next giver; it appears only after the admin approves it.</p>
+<button id="cm8">Скопировать скрипт части 8</button><div class="ok" id="om8"></div>
+<textarea id="m8sql" readonly>Загрузка…</textarea>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -159,6 +168,8 @@ fetch('/supabase/stats-2.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('
 $('#cm6').onclick=()=>copy($('#m6sql').value,'#om6');
 fetch('/supabase/matching-5.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m7sql').value=t}).catch(()=>{});
 $('#cm7').onclick=()=>copy($('#m7sql').value,'#om7');
+fetch('/supabase/matching-6.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m8sql').value=t}).catch(()=>{});
+$('#cm8').onclick=()=>copy($('#m8sql').value,'#om8');
 $('#gs').onclick=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);$('#sv').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 $('#css').onclick=()=>{const v=$('#sv').value;if(!v){$('#oss').textContent='Сначала «Создать секрет»';return}
 copy("insert into public.amn_settings(key,value) values('svc_secret','"+v+"') on conflict (key) do update set value=excluded.value;",'#oss')};
