@@ -52,6 +52,8 @@ create table if not exists public.amn_ai_log (id bigint generated always as iden
 alter table public.amn_ai_log enable row level security;
 revoke all on public.amn_ai_log from anon, authenticated;
 
+-- Later parts (7, 8) change this function's return type, so drop it first: part 3 stays re-runnable.
+drop function if exists public.intake_request(text, jsonb);
 -- intake v3: + messenger number and channel (digits only; shown to the admin, never to givers or the AI)
 create or replace function public.intake_request(p_secret text, p jsonb)
 returns table (id uuid, ref text)

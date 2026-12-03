@@ -22,6 +22,13 @@ input{font:16px system-ui,sans-serif;min-height:48px}
 </head>
 <body>
 <main>
+<div style="border:2px solid #E8C87A;border-radius:14px;padding:14px;margin:0 0 18px">
+<h2 style="margin-top:0">⚠️ Исправление (3 декабря) — сделать один раз</h2>
+<p>С 2 декабря новые заявки с сайта не сохранялись в кабинет (письма приходили, а в базу не попадали): в базе не было части 3. Этот скрипт — части 3, 4, 7 и 8 в правильном порядке. Данные не удаляет.</p>
+<p>SQL Editor → New query → вставить → <b>Run</b> → должно быть «Success».</p>
+<button id="cfix">Скопировать скрипт исправления</button><div class="ok" id="ofix"></div>
+<textarea id="fixsql" readonly>Загрузка…</textarea>
+</div>
 <h1>Настройка базы AM Network</h1>
 <p>Страница для основателя. Ничего никуда не отправляет: только копирует текст в буфер обмена.</p>
 
@@ -179,6 +186,8 @@ fetch('/supabase/matching-5.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{
 $('#cm7').onclick=()=>copy($('#m7sql').value,'#om7');
 fetch('/supabase/matching-6.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m8sql').value=t}).catch(()=>{});
 $('#cm8').onclick=()=>copy($('#m8sql').value,'#om8');
+fetch('/supabase/repair-2026-12.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#fixsql').value=t}).catch(()=>{});
+$('#cfix').onclick=()=>copy($('#fixsql').value,'#ofix');
 $('#gs').onclick=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);$('#sv').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 $('#css').onclick=()=>{const v=$('#sv').value;if(!v){$('#oss').textContent='Сначала «Создать секрет»';return}
 copy("insert into public.amn_settings(key,value) values('svc_secret','"+v+"') on conflict (key) do update set value=excluded.value;",'#oss')};
