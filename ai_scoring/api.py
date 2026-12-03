@@ -76,7 +76,7 @@ ENUM_FIELDS = {
 
 @app.route("/health", methods=["GET"])
 def health():
-    return jsonify({"status": "ok", "service": "am-network-ai-scoring", "version": "2.2", "ai_request_limits": True})
+    return jsonify({"status": "ok", "service": "am-network-ai-scoring", "version": "2.3", "ai_request_limits": True})
 
 
 @app.route("/quran/reciters", methods=["GET"])
@@ -563,7 +563,11 @@ def _why(msg: str) -> str:
         return "settings_missing"
     m = re.search(r"HTTP (\d{3})", msg)
     if m:
-        return "supabase_http_" + m.group(1) + (" not_allowed" if "not allowed" in msg else "")
+        # The Postgres/PostgREST error code (e.g. 22P02, 23514, PGRST202) is not secret and says
+        # exactly which rule failed; the message text itself may contain data, so it stays out.
+        c = re.search(r'"code"\s*:\s*"([0-9A-Z]{5}|PGRST\d{3})"', msg)
+        return ("supabase_http_" + m.group(1) + (" not_allowed" if "not allowed" in msg else "")
+                + (" " + c.group(1) if c else ""))
     return msg.split(": ")[-1][:40]
 
 
