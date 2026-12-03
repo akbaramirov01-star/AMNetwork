@@ -33,3 +33,15 @@ Settings: AI info — on.
 "Five more minutes, Grandma!" … and she waited the whole evening 💔 Quran 17:24 · Sahih Muslim 45:10. Call your grandparents today 🤍 AI-animated · Not a fatwa.
 #Parents #Grandma #Islam #MuslimTikTok #IslamicStories
 Settings: AI-generated content — on.
+
+## v3 (3 Dec 2026) — scene ambience + event-first cover — USE THIS
+Video 1:09: https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/f1c7fea2-64d3-448a-a42f-028403b7cee5.mp4
+Sound: quiet room + controller clicks while Yusuf plays; ticking clock while Grandma waits alone; evening living room for the
+rest (Epidemic Sound via amb.py; Whisper transcript unchanged except the spelling of "Yusuf").
+Cover: heart-1-cover.jpg (Grandma alone at the dinner table: "“FIVE MORE MINUTES, GRANDMA!” …she waited the whole evening").
+Hadith quote checked 3 Dec against the fawazahmed0 eng-muslim edition (#6510, in-book 45:10). Use this exact wording in the
+description: "Let him be humbled into dust… He who sees either of his parents during their old age or he sees both of them,
+but he does not enter Paradise." (The end card abbreviates it as "who finds his parents in old age" — same meaning, shorter.)
+
+YouTube title:
+"Five More Minutes, Grandma!" — She Waited the Whole Evening… | Heart Stories #1

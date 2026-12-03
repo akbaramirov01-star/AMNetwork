@@ -4,7 +4,7 @@
 # usage: python core/amb.py WORKDIR IN.mp4 OUT.mp4
 #   WORKDIR holds segs.json (written by build.py) and amb.json:
 #   {"sfx": "/path/to/sfx/dir",              # files <name>.mp3 — Epidemic Sound SFX, one download per video
-#    "bed": {"01": "rain", "04": "fire", ..., "card": "rain"},   # every scene key incl. "card" must be listed
+#    "bed": {"01": "rain", "04": ["room", "fire"], ..., "card": "rain"},   # every scene incl. "card"; a list layers sounds
 #    "solo": ["02"],                          # scenes with no speech: bed is louder there
 #    "gain": {"fire": 3}}                     # optional per-sound trim in dB
 # Levels: under speech -30 LUFS, solo scenes -23 LUFS; the card fades the bed out. Video stream is copied.
@@ -24,16 +24,19 @@ missing = [s["k"] for s in SEG if s["k"] not in A["bed"]]
 if missing: raise SystemExit(f"AMB: no bed for scenes {missing} — every scene needs its own sound")
 os.makedirs("amb", exist_ok=True); pos = {}; parts = []
 for i, s in enumerate(SEG):
-    k, name = s["k"], A["bed"][s["k"]]; src = os.path.join(A["sfx"], name + ".mp3")
-    if not os.path.exists(src): raise SystemExit(f"AMB: missing sound {src}")
-    d = s["dur"] + (X if i + 1 < len(SEG) else 0); off = pos.get(name, 2.0); pos[name] = off + d
-    tgt = (-23.0 if k in A.get("solo", []) else -30.0) + A.get("gain", {}).get(name, 0)
-    raw = f"amb/r{k}.wav"
-    sh(f"ffmpeg -v error -y -stream_loop -1 -ss {off:.3f} -i {src} -t {d:.3f} -ac 2 -ar {SR} {raw}")
-    g = max(-30, min(30, tgt - lufs(raw)))
+    k = s["k"]; names = A["bed"][k]; names = names if isinstance(names, list) else [names]  # several beds may share a scene
+    d = s["dur"] + (X if i + 1 < len(SEG) else 0)
     fo = f"afade=t=out:st=0:d={d:.3f}" if k == "card" else f"afade=t=out:st={d - X:.3f}:d={X}"
-    sh(f"ffmpeg -v error -y -i {raw} -af volume={g:.2f}dB,afade=t=in:d={X if i else 0.05},{fo},adelay={int(s['start']*1000)}:all=1 amb/p{k}.wav")
-    parts.append(f"amb/p{k}.wav")
+    for j, name in enumerate(names):
+        src = os.path.join(A["sfx"], name + ".mp3")
+        if not os.path.exists(src): raise SystemExit(f"AMB: missing sound {src}")
+        off = pos.get(name, 2.0); pos[name] = off + d
+        tgt = (-23.0 if k in A.get("solo", []) else -30.0) + A.get("gain", {}).get(name, 0)
+        raw = f"amb/r{k}_{j}.wav"
+        sh(f"ffmpeg -v error -y -stream_loop -1 -ss {off:.3f} -i {src} -t {d:.3f} -ac 2 -ar {SR} {raw}")
+        g = max(-30, min(30, tgt - lufs(raw)))
+        sh(f"ffmpeg -v error -y -i {raw} -af volume={g:.2f}dB,afade=t=in:d={X if i else 0.05},{fo},adelay={int(s['start']*1000)}:all=1 amb/p{k}_{j}.wav")
+        parts.append(f"amb/p{k}_{j}.wav")
 ins = " ".join(f"-i {p}" for p in parts)
 sh(f"ffmpeg -v error -y {ins} -filter_complex amix=inputs={len(parts)}:normalize=0:duration=longest -ac 2 amb/bed.wav")
 sh(f"ffmpeg -v error -y -i {IN} -i amb/bed.wav -filter_complex \"[0:a]aresample={SR}[v];[1:a]aresample={SR}[b];[v][b]amix=inputs=2:normalize=0:duration=first[o]\" -map 0:v -map '[o]' -c:v copy -c:a pcm_s16le amb/mix.mov")

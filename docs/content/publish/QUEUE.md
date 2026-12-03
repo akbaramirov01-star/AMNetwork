@@ -12,14 +12,14 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | 25 Nov 2026 | Prophet Sulayman (pbuh) #16 — the ant (cover v2) | founder |
 | by 1 Dec 2026 | Signs of the Last Day #1 — Tall buildings (event-first cover) | founder; all 7 playlists now exist on YouTube |
 | 1–2 Dec 2026 | Stories of the Prophets #17 — Zakariya & Yahya v3 (scene ambience, cover zakariya-cover.jpg) | founder (asked for the next one on 2 Dec) |
+| 2–3 Dec 2026 | Duas for Every Day #1 — Exam in 10 minutes v3 (scene ambience, cover dua-1-cover.jpg) | founder (asked for the next one on 3 Dec) |
 
 ## Ready to publish — in this order
 | # | Planned date | Video | Length | Link | Texts |
 |---|---|---|---|---|---|
 | 3 | 26 Nov | What Would You Do? #2 — Copy my homework | 0:30 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/80f3d4b9-a8ea-46d3-87d3-daf58d9d4e9d.mp4 | what-would-you-do-1-2.md |
 | 4 | 27 Nov | Signs of the Last Day #1 — Tall buildings | 0:52 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/aa58c7c6-4c0f-4eed-b290-61780ad9773e.mp4 | signs-1.md |
-| 6 | next | Duas for Every Day #1 — Exam in 10 minutes — **v3 with scene ambience** (ticking clock, quiet home) | 0:32 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/000b3618-b523-4d2c-b320-5e5cdfc99d59.mp4 | dua-1.md v3 (cover dua-1-cover.jpg) |
-| 7 | 30 Nov | Heart Stories #1 — Five More Minutes (v2) | 1:09 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/c5593441-baeb-435c-9684-fd2d4b8899a7.mp4 | heart-1.md |
+| 7 | next | Heart Stories #1 — Five More Minutes — **v3 with scene ambience** (room + controller clicks, ticking clock while Grandma waits) | 1:09 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/f1c7fea2-64d3-448a-a42f-028403b7cee5.mp4 | heart-1.md v3 (cover heart-1-cover.jpg) |
 | 8 | 2 Dec | Heart Stories #2 — Eleven Missed Calls (v2) | 1:19 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/67715ce2-a2e0-41f0-895b-834620a9c363.mp4 | heart-2.md (cover heart-2-cover.jpg) |
 | 9 | 1 Dec | Stories of the Prophets #18 — Prophet Isa (peace be upon him), series finale | 1:37 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/32de58ef-ec3c-4d78-bb75-1f42b7e0d6aa.mp4 | isa.md (cover isa-cover.jpg) |
 | 10 | 3 Dec | Signs of the Last Day #2 — Every prophet warned about him | 0:53 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/532c3bf4-4965-404b-987d-d6ca96b266bb.mp4 | signs-2.md (cover signs-2-cover.jpg) |
@@ -33,7 +33,7 @@ All links above are the **captioned v2** versions (23 Nov evening: one Whisper p
 
 (New videos are added below as they are made; dates are shifted so formats alternate and a prophet episode comes every 2–3 days.)
 
-Sound rule (1 Dec): before posting, every video gets a scene ambience bed (`tools/core/amb.py`). Done: Zakariya, Dua #1. Still to do: every other row above.
+Sound rule (1 Dec): before posting, every video gets a scene ambience bed (`tools/core/amb.py`). Done: Zakariya, Dua #1, Heart #1. Still to do: every other row above.
 
 ## Rotation rule
 Prophet episode → short (What Would You Do? / Signs Before the Hour / Family Dua / After This Life / True or Myth) → prophet …
