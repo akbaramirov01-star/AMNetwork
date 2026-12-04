@@ -803,7 +803,7 @@ function viewNew(){
     <label>${esc(t('f_hh'))}<input name="household_size" type="number" min="1" max="30" inputmode="numeric"></label>
     <label>${esc(t('f_dep'))}<input name="dependents" type="number" min="0" max="30" inputmode="numeric"></label>
     <label>${esc(t('f_income'))}<input name="monthly_income" type="number" min="0" step="1" inputmode="numeric"></label>
-    <label>${esc(t('f_cur'))}<select name="currency">${[...new Set([a.currency,'TJS','USD','EUR','RUB','UZS','KZT','EGP','TRY'].filter(Boolean))].map(c=>`<option>${c}</option>`).join('')}</select></label>
+    <label>${esc(t('f_cur'))}<select name="currency">${[...new Set(['TJS','USD','EUR','RUB','UZS','KZT','EGP','TRY'].filter(Boolean))].map(c=>`<option>${c}</option>`).join('')}</select></label>
    </div>
    <fieldset class="checks" style="border:0"><legend style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px">${esc(t('f_cats'))}</legend>
     ${Object.keys(CATS).map(k=>`<label class="chk"><input type="checkbox" name="cat" value="${k}"><span>${esc(cat(k))}</span></label>`).join('')}</fieldset>
