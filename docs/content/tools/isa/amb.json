@@ -1,0 +1,3 @@
+{"sfx": "SFX_DIR",
+ "bed": {"01":"wind","02":"fire","03":"fire","04":"wind","06":"wind","07":"fire","08":"fire","09":"fire","10":["wind","doves"],"11":"night","12":"fire","13":"fire","card":"fire"},
+ "gain": {"doves": 3}}

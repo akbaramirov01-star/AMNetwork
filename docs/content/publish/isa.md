@@ -33,3 +33,10 @@ Settings: AI info — on.
 They accused his mother. She pointed at her newborn… and the baby spoke 😮 His first words: "I am the servant of Allah" (Quran 19:30). Prophet Isa (peace be upon him) — series finale. AI-animated · Retelling, not a fatwa.
 #ProphetIsa #IslamicStories #MuslimTikTok #Quran
 Settings: AI-generated content — on.
+
+## v3 (4 Dec 2026) — scene ambience + clean cover — USE THIS
+Video 1:37: https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/db342b2e-bbd3-4f8f-b189-335b538961f5.mp4
+Sound: desert wind in the village and footprint scenes, fireplace by the family, wind + doves taking off for the birds of clay
+(3:49), night wind for 4:157–158 (Epidemic Sound via amb.py; Whisper transcript 200/200 identical).
+Cover: isa-cover.jpg rebuilt from the clean frame (the old one showed a burned-in "HIS MOTHER." caption).
+Texts: unchanged from above. After posting: this is the series finale → next big step is the long video from episodes #8–#18.
