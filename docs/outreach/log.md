@@ -8,3 +8,26 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-03 | EG | Resala | contact_us@resala.org | ar | — |
 | 2026-12-03 | UZ | «Vaqf» xayriya jamoat fondi | info@vaqf.uz | uz + ru | — |
 | 2026-12-03 | UZ | Red Crescent Society of Uzbekistan | secretariat@redcrescent.uz | ru + uz | — |
+| 2026-12-04 | MA | SOS Villages d'Enfants Maroc | info@sos-maroc.org | fr | — |
+| 2026-12-04 | MA | Ana Wa Kafil el Yatim (Oujda) | contact@kafilelyatim.org | ar | — |
+| 2026-12-04 | DZ | Algerian Red Crescent | communication@cra.dz | fr | — |
+| 2026-12-04 | TR | Sadakataşı Derneği | sadakatasi@sadakatasi.org.tr | tr | — |
+| 2026-12-04 | NG | Zakat and Sadaqat Foundation | info@zakatandsadaqat.org.ng | en | — |
+
+## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
+1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)
+2. SD Sudanese Red Crescent — info@srcs.sd (ar)
+3. IN IndiaZakat.com — info@indiazakat.com (en)
+4. ID Rumah Zakat — welcome@rumahzakat.org (id)
+5. ID NU Care-LAZISNU — support@nucare.id (id)
+6. SO Zamzam Foundation — contact@zamzamsom.org (en)
+7. KZ Asar-Ume — help@asarume.kz (ru)
+8. KZ Kazakhstan Red Crescent — info@redcrescent.kz (ru)
+9. KG Red Crescent of Kyrgyzstan — info@redcrescent.kg (ru)
+10. AZ Azerbaijan Red Crescent — redcrescent@redcrescent.org.az (ru; send only the case idea, no "partnership" wording)
+11. TJ Ormon — ormon-tv@mail.ru (ru+tj)
+12. TJ Peshraft — info@peshraft.charity (ru)
+13. TJ Good Neighbors Tajikistan — gnt.info@goodneighbors.org (ru/en)
+14. EG Egyptian Food Bank — customer.experience@efb.eg (ar)
+15. IN Zakat Center India — contact@zakatcenterindia.org (en)
+16. NG Islamic Education Trust Welfare — ietwelfare@gmail.com (en)
