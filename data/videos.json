@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-04T04:17:01Z",
+ "updated": "2026-12-05T11:56:41Z",
  "playlists": [
   {
    "id": "latest",
    "title": "Latest",
    "count": 15,
    "videos": [
+    {
+     "id": "lS7CDzzB1G8",
+     "title": "They Accused His Mother… Then the Baby SPOKE | Prophet Isa | Stories of the Prophets #18",
+     "published": "2026-12-04T16:14:09+00:00"
+    },
     {
      "id": "tjjcF8pWyRU",
      "title": "\"Five More Minutes, Grandma!\" — She Waited the Whole Evening… | Heart Stories #1",
@@ -75,11 +80,6 @@
      "id": "mOX4RRqjOWs",
      "title": "Swallowed by a Whale… and Still Alive?! Prophet Yunus (peace be upon him) | #13",
      "published": "2026-11-16T14:47:22+00:00"
-    },
-    {
-     "id": "EN_ee3erivc",
-     "title": "Prophet Yunus (peace be upon him) in the Whale: The Dua That Saved Him #shorts",
-     "published": "2026-11-13T09:48:05+00:00"
     }
    ]
   },
@@ -88,6 +88,11 @@
    "title": "Stories of the Prophets | AM Academy",
    "count": 15,
    "videos": [
+    {
+     "id": "lS7CDzzB1G8",
+     "title": "They Accused His Mother… Then the Baby SPOKE | Prophet Isa | Stories of the Prophets #18",
+     "published": "2026-12-04T16:14:09+00:00"
+    },
     {
      "id": "IzcnJUIDg3E",
      "title": "He Never Stopped Asking… Then Allah Answered | Zakariya & Yahya | Stories of the Prophets #17",
@@ -157,11 +162,6 @@
      "id": "Cl-JK7MkIMg",
      "title": "A Mother, a Baby, and No Water... The Story of Zamzam | Hajar & Ismail | Stories of the Prophets #8",
      "published": "2026-11-01T13:37:04+00:00"
-    },
-    {
-     "id": "euz33sKftP0",
-     "title": "A Mother, a Baby, and No Water... The Story of Zamzam | Hajar & Ismail | Stories of the Prophets #8",
-     "published": "2026-11-01T13:35:28+00:00"
     }
    ]
   },
