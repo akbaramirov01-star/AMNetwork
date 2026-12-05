@@ -13,13 +13,18 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-04 | DZ | Algerian Red Crescent | communication@cra.dz | fr | — |
 | 2026-12-04 | TR | Sadakataşı Derneği | sadakatasi@sadakatasi.org.tr | tr | — |
 | 2026-12-04 | NG | Zakat and Sadaqat Foundation | info@zakatandsadaqat.org.ng | en | — |
+| 2026-12-05 | TN | Tunisian Red Crescent | contact@croissant-rouge.tn | fr | — |
+| 2026-12-05 | SD | Sudanese Red Crescent | info@srcs.sd | ar | — |
+| 2026-12-05 | IN | IndiaZakat.com | info@indiazakat.com | en | — |
+| 2026-12-05 | ID | Rumah Zakat | welcome@rumahzakat.org | id | — |
+| 2026-12-05 | ID | NU Care-LAZISNU | support@nucare.id | id | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
-1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)
-2. SD Sudanese Red Crescent — info@srcs.sd (ar)
-3. IN IndiaZakat.com — info@indiazakat.com (en)
-4. ID Rumah Zakat — welcome@rumahzakat.org (id)
-5. ID NU Care-LAZISNU — support@nucare.id (id)
+~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
+~~2. SD Sudanese Red Crescent — info@srcs.sd (ar)~~ sent 2026-12-05
+~~3. IN IndiaZakat.com — info@indiazakat.com (en)~~ sent 2026-12-05
+~~4. ID Rumah Zakat — welcome@rumahzakat.org (id)~~ sent 2026-12-05
+~~5. ID NU Care-LAZISNU — support@nucare.id (id)~~ sent 2026-12-05
 6. SO Zamzam Foundation — contact@zamzamsom.org (en)
 7. KZ Asar-Ume — help@asarume.kz (ru)
 8. KZ Kazakhstan Red Crescent — info@redcrescent.kz (ru)
