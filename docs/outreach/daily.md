@@ -1,5 +1,8 @@
 # Outreach routine (runs 08:47, 13:47, 19:47 Dushanbe; letters to charities only in the morning run)
 
+## Calls
+- Never offer a call, Zoom or meeting to anyone (founder, 7 Dec 2026). Only if they ask themselves — then ask the founder.
+
 ## Who signs (founder, 7 Dec 2026)
 - Letters to charities/organisations: in the founder's name — "Akbar Amirzoda, Founder, AM Network" + contact@amnetwork.io · amnetwork.io + LinkedIn https://www.linkedin.com/in/akbar-amirzoda-65845840b
 - Replies to applicants and other people writing to contact@: from the team — "AM Network Team" (never the founder's personal name). Templates: docs/outreach/replies.md.

@@ -58,7 +58,7 @@ We have received requests from [COUNTRY]. We would be glad to open a free accoun
 
 Demo: https://amnetwork.io/demo/ · How requests are checked: https://amnetwork.io/verification/
 
-If this is of interest, simply reply to this e-mail — a 15-minute call is enough to show everything.
+If this is of interest, simply reply to this e-mail.
 
 Kind regards,
 Akbar Amirzoda · AM Network · contact@amnetwork.io
