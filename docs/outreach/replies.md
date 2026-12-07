@@ -19,6 +19,7 @@ May Allah make it easy for you.
 
 AM Network Team
 contact@amnetwork.io · amnetwork.io
+News: youtube.com/@amnetwork_io · instagram.com/amnetwork.io · tiktok.com/@amnetwork.io · t.me/amnetwork_global
 
 ## Same in Arabic
 السلام عليكم ورحمة الله وبركاته،
@@ -36,6 +37,7 @@ contact@amnetwork.io · amnetwork.io
 
 فريق AM Network
 contact@amnetwork.io · amnetwork.io
+أخبارنا: youtube.com/@amnetwork_io · instagram.com/amnetwork.io · tiktok.com/@amnetwork.io · t.me/amnetwork_global
 
 ## Applicant who already has a reference (AMN-2026-xxxx)
 Thank you — your request <ref> is saved and has been read. Charities who join will see it; they decide whom to help, and we cannot promise when. There is no need to send it again. We never ask for any payment. — AM Network Team
