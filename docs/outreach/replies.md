@@ -41,3 +41,6 @@ contact@amnetwork.io · amnetwork.io
 
 ## Applicant who already has a reference (AMN-2026-xxxx)
 Thank you — your request <ref> is saved and has been read. Charities who join will see it; they decide whom to help, and we cannot promise when. There is no need to send it again. We never ask for any payment. — AM Network Team
+
+## Charity replied positively → cooperation proposal (founder's wording, 7 Dec 2026; sent to Azerbaijan Red Crescent)
+In the founder's name. Points: thanks; AM Network is a young technology project trying to make sure the voices of people in need reach those who can help; we pass requests (only with the applicant's consent), they decide and check by their own rules; free cabinet with anonymised requests (demo link); we take nothing — no money passes through us, no funding, no fees, no obligations; with their WRITTEN consent only, we would like to announce on the site and socials that they review requests coming through AM Network, because it builds trust; text, name and logo agreed with them first; offer a short call. Never say "the first".
