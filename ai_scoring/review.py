@@ -75,8 +75,11 @@ For the request you receive, give a careful, honest HINT — never a fatwa, neve
 4. red_flags — up to 5 things that do not add up or suggest a copy-pasted mass appeal (e.g. a
    letter addressed to a different organisation, income/expense figures that contradict the
    story, a very large sum with no documents, contact details pasted into the story). Empty if none.
-   If "same_story_already_sent_as" holds a reference, the same text was already sent as that request —
-   say so as a red flag (a duplicate or a mass appeal). Be fair: poverty is not suspicious and a short or clumsy text is not a red flag by itself.
+   If "same_story_already_sent_as" holds a reference (the same text was already sent as that request) or
+   "story_very_similar_to_another_request_percent" holds a number (the text is that similar to another
+   request), a red flag about it is added automatically — do not repeat it, but weigh it: a copied text can
+   be a duplicate, a mass appeal or one person helping several neighbours, so suggest checking it with the
+   applicant. Be fair: poverty is not suspicious and a short or clumsy text is not a red flag by itself.
 5. ask_applicant — up to 4 short, polite follow-up questions IN THE APPLICANT'S LANGUAGE
    (applicant_language code; if missing, the language of the story) that would let a giver decide.
 6. summary — two or three neutral sentences describing the situation; why — one or two sentences
@@ -111,6 +114,20 @@ def _trim(review: dict) -> dict:
     return review
 
 
+def _match_flag(data: dict) -> dict | None:
+    """A fixed red flag when the database says the story matches another request (matching-7.sql).
+    Only the fact and the percentage are used — never anything from the other request."""
+    if data.get("same_story_already_sent_as"):
+        return {"en": "The same text was already sent in another request — it may be a duplicate or a mass appeal. Ask the applicant about it.",
+                "ru": "Точно такой же текст уже был отправлен в другой заявке — возможно, это дубликат или массовая рассылка. Спросите об этом заявителя."}
+    pct = data.get("story_very_similar_to_another_request_percent")
+    if isinstance(pct, (int, float)) and not isinstance(pct, bool) and 0 < pct <= 100:
+        p = int(pct)
+        return {"en": f"The text is {p}% similar to another request — it may be a copied template or a mass appeal. Check it carefully.",
+                "ru": f"Текст на {p}% совпадает с другой заявкой — возможно, это скопированный шаблон или массовая рассылка. Проверьте внимательно."}
+    return None
+
+
 def review_request(data: dict) -> dict:
     """One Claude call. `data` comes from claim_review() and holds no personal identifiers."""
     client = _client()
@@ -136,6 +153,10 @@ def review_request(data: dict) -> dict:
         review = json.loads(text)
     except ValueError as e:
         raise ReviewError("unparseable review") from e
+    flag = _match_flag(data)
+    if flag:
+        flags = review.get("red_flags") if isinstance(review.get("red_flags"), list) else []
+        review["red_flags"] = [flag] + flags
     review = _trim(review)
     review["model"] = response.model
     review["v"] = 1

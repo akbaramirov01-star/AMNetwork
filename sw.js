@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v101-follow';
+const CACHE = 'amnetwork-v103-antifraud';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -31,7 +31,7 @@ const STATIC = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/zakat/currency.js?v=20260905',
-  '/apply/review.js?v=20260905',
+  '/apply/review.js?v=20261207',
   '/academy/progress-transfer.js?v=20260905',
   '/updates/',
   '/updates/index.html',

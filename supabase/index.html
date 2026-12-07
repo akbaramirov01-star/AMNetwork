@@ -146,6 +146,25 @@ alter sequence public.app_ref_seq restart with 1;</textarea>
 <p style="font-size:13px"><b>In English:</b> applicants tick what they can show a giver on request (nothing is uploaded); the admin marks an item “seen” with a date, and givers see either “says they can show it” or “seen by the AM Network admin on &lt;date&gt;”. Givers who checked a request can leave a short note for the next giver; it appears only after the admin approves it.</p>
 <button id="cm8">Скопировать скрипт части 8</button><div class="ok" id="om8"></div>
 <textarea id="m8sql" readonly>Загрузка…</textarea>
+<h2 id="part9">Платформа, часть 9: защита от обмана (код на почту, похожие тексты, одна сеть)</h2>
+<p>После частей 1–4, 7 и 8 (или после «Исправления»). SQL Editor → New query → вставить → Run. Заявки не удаляет, повторный запуск безопасен.</p>
+<ul>
+<li><b>Код на почту.</b> Если человек указал почту, перед отправкой заявки ему приходит 6-значный код (письмо от <code>no-reply@amnetwork.io</code> через Resend, на языке сайта, со строкой «AM Network никогда не просит денег»). Без верного кода заявка с почтой не принимается; заявка только с телефоном проходит как раньше. В базе хранится не код, а его солёный хэш; код живёт 15 минут, не больше 5 неверных попыток, не больше 3 кодов на почту за 15 минут и 10 в сутки. Включается переменными на Render (ниже); пока они не заданы, всё работает как сегодня.</li>
+<li><b>Похожие и одинаковые тексты.</b> Новая заявка сравнивается с заявками за 180 дней. Одинаковый текст — «⚠ = AMN-…», очень похожий (от 60 %, настройка <code>amn_settings.similar_threshold</code>) — «⚠ ≈ AMN-… · 87%» в списке и строка в карточке; событие пишется в историю. Дарители видят только нейтральное «текст совпадает / очень похож на другую заявку — проверьте внимательно», без номера и данных другой заявки. ИИ-разбор получает только процент и добавляет красный флаг.</li>
+<li><b>Одна сеть / одно устройство.</b> Бэкенд передаёт солёный хэш IP-адреса и хэш «IP + браузер» (сам IP не хранится, хэши удаляются через 180 дней). В кабинете: «⚠ 📶 / 📱 Отправлено из той же сети / с того же устройства, что и AMN-… (заявок за 30 дней: n)». Дарителям не показывается. Одна сеть бывает и у общего Wi-Fi или мобильного оператора — это повод спросить, а не доказательство.</li>
+</ul>
+<p style="font-size:13px"><b>In English:</b> (1) an applicant who gives an e-mail must type a 6-digit code sent to it (only a salted hash is stored; 15 minutes, 5 tries, 3 codes per 15 minutes / 10 a day per e-mail); phone-only requests pass as before. (2) New requests are compared (trigram similarity of the masked text) with the last 180 days: identical and ≥60 % similar texts are flagged for the admin, givers get a neutral warning, the AI review adds a red flag. (3) Salted hashes of the IP and of IP + browser show the admin requests sent from the same network or device within 30 days; never shown to givers, the raw IP is never stored.</p>
+<button id="cm9">Скопировать скрипт части 9</button><div class="ok" id="om9"></div>
+<textarea id="m9sql" readonly>Загрузка…</textarea>
+<p><b>Затем Render</b> → сервис <code>amnetwork</code> → Environment → Add Environment Variable (Render перезапустится сам):</p>
+<ul>
+<li><code>RESEND_API_KEY</code> — Resend → <a href="https://resend.com/api-keys" style="color:#E8C87A" rel="noopener">API Keys</a> → Create API Key → Permission: <b>Sending access</b>, Domain: <code>amnetwork.io</code> → скопировать ключ (показывается один раз). Домен уже подтверждён в Resend (он же отправляет письма Supabase).</li>
+<li><code>EMAIL_VERIFY_ENABLED</code> = <code>1</code> — включает код. <b>Сначала</b> запусти скрипт части 9 и убедись, что форма /apply/ умеет просить код, иначе люди с почтой не смогут отправить заявку. Выключить — удалить переменную или поставить <code>0</code>.</li>
+<li><code>MAIL_FROM</code> — необязательно; по умолчанию <code>AM Network &lt;no-reply@amnetwork.io&gt;</code>.</li>
+<li><code>FRAUD_SALT</code> — соль для хэшей сети/устройства (необязательно: без неё соль выводится из <code>AMN_SVC_SECRET</code>). Если задаёшь — один раз и больше не меняй, иначе старые и новые заявки перестанут сравниваться.</li>
+</ul>
+<button id="gfs">Создать FRAUD_SALT</button>
+<p style="margin-bottom:2px"><b>FRAUD_SALT</b> (секрет)</p><input id="fsalt" readonly placeholder="появится здесь"><button class="vcp" data-f="fsalt">Скопировать</button>
 <h2>Уведомления (пятница и перед сном)</h2>
 <p>Нужны три секрета. Они создаются здесь, на телефоне, и никуда не отправляются. Нажми кнопку и скопируй каждое значение по очереди.</p>
 <button id="gv">Создать ключи уведомлений</button><div class="ok" id="ov"></div>
@@ -186,6 +205,9 @@ fetch('/supabase/matching-5.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{
 $('#cm7').onclick=()=>copy($('#m7sql').value,'#om7');
 fetch('/supabase/matching-6.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m8sql').value=t}).catch(()=>{});
 $('#cm8').onclick=()=>copy($('#m8sql').value,'#om8');
+fetch('/supabase/matching-7.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m9sql').value=t}).catch(()=>{});
+$('#cm9').onclick=()=>copy($('#m9sql').value,'#om9');
+$('#gfs').onclick=()=>{const a=new Uint8Array(32);crypto.getRandomValues(a);$('#fsalt').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 fetch('/supabase/repair-2026-12.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#fixsql').value=t}).catch(()=>{});
 $('#cfix').onclick=()=>copy($('#fixsql').value,'#ofix');
 $('#gs').onclick=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);$('#sv').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};

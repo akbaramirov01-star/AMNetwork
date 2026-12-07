@@ -28,6 +28,7 @@ from push_store import store as push_store, VALID_KINDS as PUSH_KINDS
 from push_store import BEDTIME_MAX_TIMES, BEDTIME_HORIZON, BEDTIME_MIN_GAP
 import push_send
 import review as ai_review
+import antifraud
 
 app = Flask(__name__)
 ALLOWED_ORIGINS = [
@@ -540,6 +541,7 @@ _URL = re.compile(r"(https?://|www\.)\S+|\b[\w-]+\.(com|net|org|io|ru|xyz|top|in
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _REF = re.compile(r"^AMN-\d{4}-\d{1,8}$")
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_CODE = re.compile(r"^[0-9]{6}$")
 
 
 def _submit_allowed(client: str) -> bool:
@@ -555,6 +557,14 @@ def _submit_allowed(client: str) -> bool:
             for k in list(_submit_log)[:1000]:
                 _submit_log.pop(k, None)
         return True
+
+
+def _submit_refund(client: str) -> None:
+    """Give back the submit slot taken by an attempt that failed only on the e-mail code."""
+    with _submit_lock:
+        recent = _submit_log.get(client)
+        if recent:
+            recent.pop()
 
 
 def _why(msg: str) -> str:
@@ -622,6 +632,18 @@ def requests_submit():
     email = str(p.get("email") or "").strip()[:160]
     if email and not _EMAIL.match(email):
         return jsonify(error="email_invalid"), 400
+    # matching-7.sql: with EMAIL_VERIFY_ENABLED=1 a request that gives an e-mail needs the code
+    # from /requests/code. Phone-only requests need none. A missing or wrong code does not count
+    # against the sender's 3-a-day request limit (the database caps tries per code at 5).
+    email_code = None
+    if email and antifraud.email_verify_on():
+        email_code = str(p.get("email_code") or "").strip()
+        if not email_code:
+            _submit_refund(client_address())
+            return jsonify(error="email_code_required"), 400
+        if not _CODE.match(email_code):
+            _submit_refund(client_address())
+            return jsonify(error="email_code_invalid"), 400
     city = _CTRL.sub("", str(p.get("city") or "")).strip()[:80]
     if len(city) < 2:
         return jsonify(error="city_required"), 400
@@ -651,6 +673,13 @@ def requests_submit():
     for k in ("members", "children", "months"):
         if payload[k] is not None:
             payload[k] = int(payload[k])
+    if email_code is not None:
+        payload["email_verify"] = True
+        payload["email_code"] = email_code
+    # Same network / device check (matching-7.sql): only salted hashes, never the IP itself.
+    net_hash, dev_hash = antifraud.origin_hashes(client_address(), request.headers.get("User-Agent", ""))
+    if net_hash:
+        payload["net_hash"], payload["dev_hash"] = net_hash, dev_hash
     try:
         rows = ai_review.svc_rpc("intake_request", {"p": payload})
     except ai_review.ReviewError as e:
@@ -670,12 +699,57 @@ def requests_submit():
         return jsonify(error="duplicate_contact", ref=masked), 409
     if err == "daily_cap":
         return jsonify(error="intake_busy"), 503
+    if err in ("email_code_required", "email_code_invalid"):
+        _submit_refund(client_address())
+        return jsonify(error=err), 400
     if err or not row.get("id"):
         app.logger.error("requests/submit: unexpected intake answer %r", err)
         return jsonify(error="intake_unavailable", why="unexpected_answer"), 503
     if _ai_review_on():
         _review_in_background(row["id"])
     return jsonify(ref=row.get("ref"), reviewing=_ai_review_on())
+
+
+# E-mail confirmation code (matching-7.sql). Per sender: 5 codes in 15 minutes, 20 a day here;
+# the database adds 3 / 10 per e-mail and 5 / 20 per network, and keeps only a salted hash.
+CODE_LANGS = set(antifraud.TEXTS)
+
+
+@app.route("/requests/code", methods=["POST"])
+def requests_code():
+    if not antifraud.email_verify_on():
+        return jsonify(sent=False, reason="disabled")
+    ip = client_address()
+    if not cheap_limiter.allow(ip):
+        return jsonify(error="Too many requests. Please try again later."), 429
+    p = request.get_json(force=True, silent=True) or {}
+    email = str(p.get("email") or "").strip()[:160]
+    if not email or not _EMAIL.match(email) or _CTRL.search(email) or "," in email or ";" in email:
+        return jsonify(error="email_invalid"), 400
+    lang = str(p.get("lang") or "")[:2].lower()
+    lang = lang if lang in CODE_LANGS else "en"
+    if not antifraud.allow("ip:" + ip, 5, 20) or not antifraud.allow("em:" + email.lower(), 3, 10):
+        return jsonify(error="too_many_codes"), 429
+    code = antifraud.new_code()
+    net_hash, _ = antifraud.origin_hashes(ip, request.headers.get("User-Agent", ""))
+    try:
+        res = ai_review.svc_rpc("amn_code_put", {"p_email": email, "p_code": code, "p_ip": net_hash})
+    except ai_review.ReviewError as e:
+        app.logger.error("requests/code: %s", e)
+        return jsonify(error="code_unavailable", why=_why(str(e))), 503
+    if res == "email_invalid":
+        return jsonify(error="email_invalid"), 400
+    if res == "rate_limited":
+        return jsonify(error="too_many_codes"), 429
+    if res != "ok":
+        app.logger.error("requests/code: unexpected answer %r", res)
+        return jsonify(error="code_unavailable", why="unexpected_answer"), 503
+    try:
+        antifraud.send_code(email, code, lang)
+    except antifraud.MailError as e:
+        app.logger.error("requests/code: %s", e)
+        return jsonify(error="mail_unavailable"), 502
+    return jsonify(sent=True)
 
 
 @app.route("/requests/review", methods=["POST"])

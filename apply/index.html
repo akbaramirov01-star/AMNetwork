@@ -189,6 +189,145 @@ main{padding-top:64px;min-height:100vh}
 .ty-hadith span{font-style:italic;color:var(--gold)}.ty-hadith small{color:var(--text3);font-size:12px}
 .ty-share-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;margin:6px 0 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#E8C87A,#C9A84C);color:#1a1405;font:700 15px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(201,168,76,.35)}
 .ty-follow{font-size:13px!important;color:var(--text3)!important;margin:4px 0 12px!important}
+/* ── Easier form (7 Dec 2026): calm, phone-first, big targets, 16px inputs (no iOS zoom) ── */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero{padding:36px 16px 20px}
+.hero p{margin-bottom:18px}
+.dignity-badge{margin-bottom:12px}
+.ap-time{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--text2);line-height:1.5;max-width:520px;margin:0 auto}
+.ap-time svg{flex:none;color:var(--gold)}
+.ap-time span{text-align:start}
+.progress-wrap{max-width:680px;margin:0 auto 18px;padding:0 16px;scroll-margin-top:76px}
+.pg-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.pg-ic{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #C9A84C,0 0 0 5px rgba(201,168,76,.18),0 8px 20px rgba(0,0,0,.22)}
+.pg-count{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--gold)}
+.pg-name{font:700 24px/1.15 'Cormorant Garamond',serif;color:var(--text)}
+[lang="ar"] .pg-name,[lang="zh"] .pg-name{font-family:inherit;font-size:21px}
+.pg-seg{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0;padding:0}
+.pg-seg li{position:relative;font-size:12px;color:var(--text3);line-height:1.3;padding-top:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-seg li::before,.pg-seg li::after{content:'';position:absolute;top:0;inset-inline:0;height:5px;border-radius:5px;background:var(--border)}
+.pg-seg li::after{background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+[dir="rtl"] .pg-seg li::after{transform-origin:right}
+.pg-seg li.done::after,.pg-seg li.on::after{transform:scaleX(1)}
+.pg-seg li.on{color:var(--text);font-weight:600}
+@media(max-width:480px){.pg-seg li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.pg-seg li{padding-top:5px}}
+.form-wrap{padding:0 16px 96px}
+.step-card{padding:24px 18px;border-radius:22px;animation:stepIn .38s cubic-bezier(.2,.7,.2,1) both}
+.step-card[data-dir="back"]{animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+[dir="rtl"] .step-card{animation-name:stepBack}[dir="rtl"] .step-card[data-dir="back"]{animation-name:stepIn}
+@media(min-width:600px){.step-card{padding:34px}}
+.step-title{font-size:28px;line-height:1.2}
+.step-title:focus{outline:none}
+.step-sub{font-size:15px;margin-bottom:22px}
+.field{margin-bottom:24px}
+.field>label,.lbl-row>label{display:block;font-size:16px!important;font-weight:600;text-transform:none;letter-spacing:0;color:var(--text)!important;margin-bottom:9px;line-height:1.45}
+.lbl-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:9px}
+.lbl-row>label{margin-bottom:0}
+.tag{font-size:12px;font-weight:600;color:var(--text3);padding:2px 9px;border:1px solid var(--border);border-radius:999px;white-space:nowrap}
+.tag.req{color:var(--gold);border-color:rgba(201,168,76,.45)}
+.field input,.field select,.field textarea{font-size:16px;min-height:50px;padding:12px 14px;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.18)}
+.field [aria-invalid="true"]{border-color:#E07A7A!important}
+.f-err{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;color:#E07A7A;margin-top:8px;animation:errIn .25s ease both}
+[data-theme="light"] .f-err{color:#B23A3A}
+.f-err[hidden]{display:none}
+.f-err::before{content:'!';flex:none;width:20px;height:20px;border-radius:50%;background:currentColor;color:var(--bg1);font:700 13px/20px 'DM Sans',sans-serif;text-align:center}
+@keyframes errIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.field-hint{font-size:14px!important;color:var(--text2)!important;margin-top:8px;line-height:1.55}
+/* Choice chips: the real input stays (keyboard + screen readers), drawn bigger */
+.check-grid{gap:10px}
+.field label.check-item,.field label.radio-opt,label.check-item,label.radio-opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 14px;border-radius:14px;font-size:15px!important;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)!important;line-height:1.4;margin:0;background:var(--input-bg);border:1.5px solid var(--input-border);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background-color .2s,transform .12s}
+.check-item:active,.radio-opt:active{transform:scale(.985)}
+.check-item input,.radio-opt input,.field .check-item input,.field .radio-opt input{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;min-height:0;padding:0;box-shadow:none;margin:0!important;border:2px solid var(--input-border);border-radius:7px;background:transparent center/14px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+.radio-opt input{border-radius:50%}
+.check-item input:checked{background-color:var(--gold);border-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%230A1A11' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.radio-opt input:checked{border-color:var(--gold);background-image:radial-gradient(circle,var(--gold) 0 5px,transparent 6px)}
+.check-item input:focus-visible,.radio-opt input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.check-item.is-on,.radio-opt.is-on{border-color:var(--gold);background:var(--gold3)}
+.radio-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.radio-row{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px!important}
+.radio-row .radio-opt{padding:10px;gap:8px;font-size:14px!important;min-width:0}
+.radio-row .radio-opt span{min-width:0;overflow-wrap:anywhere}
+.radio-opt>div{min-width:0}
+/* − 1 + steppers for counts */
+.stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:8px}
+.stepper button{min-height:50px;border-radius:12px;border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--gold);font:600 24px/1 'DM Sans',sans-serif;cursor:pointer}
+.stepper button:active{transform:scale(.95)}
+.stepper input{text-align:center;font-weight:700;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* Story */
+.tips{background:var(--gold3);border:1px solid rgba(201,168,76,.25);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.55;color:var(--text)}
+.tips ul{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:4px}
+.tips li{display:flex;gap:8px}.tips li::before{content:'✓';color:var(--gold);font-weight:700}
+.tips small{color:var(--text2);font-size:13.5px}
+#a-desc{min-height:180px;line-height:1.6}
+.story-meter{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--text2)}
+.story-bar{flex:none;width:72px;height:6px;border-radius:6px;background:var(--border);overflow:hidden}
+.story-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transform:scaleX(0);transition:transform .3s}
+[dir="rtl"] .story-bar i{transform-origin:right}
+.story-meter.ok{color:var(--gold)}
+/* Evidence note */
+.soft-note{display:flex;gap:10px;background:var(--card);border:1px dashed rgba(201,168,76,.45);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--text);margin:0 0 12px}
+.soft-note+.soft-note{border-style:solid;border-color:var(--border);color:var(--text2)}
+/* Footer buttons */
+.step-footer{gap:10px;margin-top:24px;padding-top:18px}
+.step-footer>span{display:none}
+.step-footer>div:empty{display:none}
+.btn-prev,.btn-next{min-height:52px;font-size:16px;border-radius:14px;padding:0 20px}
+.btn-next{flex:1;box-shadow:0 8px 22px rgba(201,168,76,.28)}
+.btn-submit{min-height:56px;font-size:16px;border-radius:14px;box-shadow:0 10px 26px rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-submit:disabled{opacity:.75;cursor:default}
+.btn-submit[hidden]{display:none}
+.btn-submit.is-busy::before{content:'';width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(6,14,9,.25);border-top-color:#060E09;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.draft-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--gold3);border:1px solid rgba(201,168,76,.35);border-radius:14px;padding:10px 14px;margin:0 0 16px;font-size:14px;color:var(--text);line-height:1.45}
+.draft-note[hidden]{display:none}
+.draft-note button,.link-btn{min-height:44px;padding:0 12px;background:none;border:1px solid var(--border);border-radius:10px;color:var(--gold);font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.saved-flag{display:block;text-align:center;font-size:12.5px;color:var(--text3);margin-top:10px;opacity:0;transition:opacity .4s}
+.saved-flag.show{opacity:1}
+/* Honesty block + consents */
+.honest{border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:16px;margin:6px 0 18px;background:linear-gradient(135deg,rgba(201,168,76,.08),transparent)}
+.honest h3{font:700 21px/1.2 'Cormorant Garamond',serif;color:var(--text);margin-bottom:10px}
+.honest ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.honest li{display:flex;gap:10px;font-size:14.5px;line-height:1.55;color:var(--text)}
+.honest li svg{flex:none;margin-top:2px;color:var(--gold)}
+.consents label.check-item{align-items:flex-start}
+.consents label.check-item span{font-size:14.5px!important;color:var(--text)!important;line-height:1.55}
+.consents .f-err{margin:6px 2px 10px}
+.form-msg{display:block;border:1px solid rgba(224,122,122,.5);background:rgba(224,122,122,.1);color:var(--text);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.55;animation:errIn .25s ease both}
+.form-msg.info{border-color:rgba(201,168,76,.45);background:var(--gold3)}
+.form-msg[hidden]{display:none}
+#dup-box button{margin-top:10px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px 'DM Sans',sans-serif;cursor:pointer}
+/* E-mail code */
+.code-panel{border:1.5px solid var(--gold);border-radius:18px;padding:18px 16px;margin:0 0 16px;background:var(--gold3);animation:stepIn .35s cubic-bezier(.2,.7,.2,1) both}
+.code-panel[hidden]{display:none}
+.code-panel h3{font:700 22px/1.2 'Cormorant Garamond',serif;color:var(--text);margin-bottom:6px}
+.code-panel p{font-size:15px;line-height:1.55;color:var(--text);margin-bottom:12px;overflow-wrap:anywhere}
+.code-panel label{display:block;font-size:14px;font-weight:600;color:var(--text2);margin-bottom:6px}
+#a-code{width:100%;min-height:58px;font:700 28px/1 'DM Sans',monospace;letter-spacing:.35em;text-align:center;padding:10px;border-radius:14px;background:var(--input-bg);border:1.5px solid var(--input-border);color:var(--text);outline:none;direction:ltr}
+#a-code:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.2)}
+.code-panel .btn-submit{margin-top:14px}
+.code-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:12px}
+.code-row .link-btn:disabled{color:var(--text3);cursor:default}
+.code-panel small{display:block;margin-top:10px;color:var(--text2);font-size:13px;line-height:1.5}
+/* Review */
+.review-summary{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.review-summary h2{font:700 24px/1.2 'Cormorant Garamond',serif}
+.review-summary section:last-child{border-bottom:none}
+/* Thank-you: a calm drawn check */
+.ty-mark{width:96px;height:96px;margin:0 auto 18px;animation:tyPop .6s cubic-bezier(.2,.9,.25,1.2) both}
+.ty-mark svg{width:100%;height:100%;overflow:visible}
+.ty-ring{fill:rgba(201,168,76,.12);stroke:var(--gold);stroke-width:3;stroke-dasharray:227;stroke-dashoffset:227;animation:tyDraw .9s .15s ease-out forwards}
+.ty-check{fill:none;stroke:var(--gold2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:tyDraw .45s .85s ease-out forwards}
+.ty-glow{fill:none;stroke:rgba(201,168,76,.35);stroke-width:2;transform-origin:40px 40px;opacity:0;animation:tyGlow 1.4s 1s ease-out 1}
+@keyframes tyPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes tyDraw{to{stroke-dashoffset:0}}
+@keyframes tyGlow{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+.thankyou h2:focus{outline:none}
+.thankyou.show>*{animation:fadeIn .5s ease both}
+@media (prefers-reduced-motion:reduce){.ty-ring,.ty-check{stroke-dashoffset:0;animation:none}.ty-glow{display:none}.step-card,.code-panel,.f-err,.form-msg{animation:none}.pg-seg li::after,.story-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -245,35 +384,37 @@ main{padding-top:64px;min-height:100vh}
   <h1 data-t="ap_title">Apply for Zakat & Sadaqah</h1>
   <p data-t="ap_sub">Describe your situation — from any country. AI prepares a short summary for charities and donors: which Zakat category your request may fit and what they should check. Approved charities and donors see your request without your name, phone or address, verify it themselves and help directly. Applying does not guarantee help. AM Network never holds money and will never ask you for payment.</p>
   <div class="dignity-badge">🤲 <span data-t="ap_badge">Request for help · Confidential</span></div>
+  <p class="ap-time"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="ap_time">About 5 minutes. Your answers stay saved on this phone if the connection drops.</span></p>
 </div>
 
 <!-- PROGRESS -->
-<div class="progress-wrap">
-  <div class="steps-bar" id="steps-bar">
-    <div class="step-dot active" id="dot-1">1</div>
-    <div class="step-line" id="line-1"></div>
-    <div class="step-dot" id="dot-2">2</div>
-    <div class="step-line" id="line-2"></div>
-    <div class="step-dot" id="dot-3">3</div>
-    <div class="step-line" id="line-3"></div>
-    <div class="step-dot" id="dot-4">4</div>
-    <div class="step-line" id="line-4"></div>
-    <div class="step-dot" id="dot-5">5</div>
+<div class="progress-wrap" id="progress">
+  <div class="pg-head">
+    <img class="pg-ic" id="pg-ic" src="/icons/ui/s1.webp?v=2" alt="" width="52" height="52">
+    <div><div class="pg-count" id="pg-count">Step 1 of 5</div><div class="pg-name" id="pg-name">About you</div></div>
   </div>
+  <ol class="pg-seg" id="steps-bar" aria-label="Progress">
+    <li class="on" aria-current="step"><span data-t="pg_1">About you</span></li>
+    <li><span data-t="pg_2">Family</span></li>
+    <li><span data-t="pg_3">Your story</span></li>
+    <li><span data-t="pg_4">Needs</span></li>
+    <li><span data-t="pg_5">Check &amp; send</span></li>
+  </ol>
 </div>
 
 <!-- FORM -->
 <div class="form-wrap">
 
   <!-- STEP 1 -->
+  <div class="draft-note" id="draft-note" role="status" hidden><span data-t="draft_restored">Welcome back — we kept the answers you started earlier.</span><button type="button" id="draft-clear" data-t="draft_clear">Start over</button></div>
   <div class="step-card active" id="step-1">
     <div class="next-steps" id="dup-banner" role="status" style="display:none;margin-top:0;border-color:var(--gold)"></div>
     <div class="step-title" data-t="s1_title">Basic Information</div>
     <div class="step-sub" data-t="s1_sub">You may remain anonymous — only your city and situation category will be visible to donors.</div>
 
     <div class="field">
-      <label for="a-name" data-t="s1_name">Full name (or initials)</label>
-      <input type="text" id="a-name" placeholder="Ahmad K. / Anonymous" data-t="s1_name_ph">
+      <div class="lbl-row"><label for="a-name" data-t="s1_name">Full name (or initials)</label><span class="tag" data-t="tag_opt">optional</span></div>
+      <input type="text" id="a-name" placeholder="Ahmad K. / Anonymous" data-t="s1_name_ph" autocomplete="name" maxlength="120">
     </div>
     <input type="text" id="a-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none">
     <div class="field-row">
@@ -302,13 +443,13 @@ main{padding-top:64px;min-height:100vh}
         </select>
       </div>
       <div class="field">
-        <label for="a-city" data-t="s1_city">City / Region</label>
-        <input type="text" id="a-city" data-t="s1_city_ph" placeholder="e.g. Cairo">
+        <div class="lbl-row"><label for="a-city" data-t="s1_city">City / Region</label><span class="tag req" data-t="tag_req">required</span></div>
+        <input type="text" id="a-city" data-t="s1_city_ph" placeholder="e.g. Cairo" required maxlength="80" autocomplete="address-level2">
       </div>
     </div>
     <div class="field">
       <label for="a-email" data-t="s1_email">Email (for notifications, optional)</label>
-      <input type="email" id="a-email" placeholder="your@email.com" data-t="s1_email_ph">
+      <input type="email" id="a-email" placeholder="your@email.com" data-t="s1_email_ph" autocomplete="email" inputmode="email" maxlength="160">
     </div>
     <div class="field">
       <label for="a-phone" data-t="s1_phone">WhatsApp or Telegram number (optional)</label>
@@ -318,13 +459,13 @@ main{padding-top:64px;min-height:100vh}
         <label class="radio-opt"><input type="radio" name="channel" value="telegram"> <span>Telegram</span></label>
         <label class="radio-opt"><input type="radio" name="channel" value="email"> <span data-t="s1_ch_email">Email</span></label>
       </div>
-      <div style="font-size:12px;color:var(--text3);margin-top:6px;line-height:1.5" data-t="s1_phone_hint">Only AM Network sees it — to ask you a few questions. Charities never see your number.</div>
+      <div class="field-hint" data-t="s1_phone_hint">Only AM Network sees it — to ask you a few questions. Charities never see your number.</div>
     </div>
     <div class="note-box" data-t="s1_privacy">🔒 Your email is used only to notify you about your application status. It passes through our form-delivery provider (Web3Forms) to reach us — we never sell it or pass it to anyone else.</div>
     <div class="step-footer">
       <div></div>
       <span style="font-size:12px;color:var(--text3)" data-t="step_of_5">Step 1 of 5</span>
-      <button class="btn-next" onclick="goStep(2)"><span data-t="btn_next">Next →</span></button>
+      <button class="btn-next" onclick="nextStep(1)"><span data-t="btn_next">Next →</span></button>
     </div>
   </div>
 
@@ -343,11 +484,11 @@ main{padding-top:64px;min-height:100vh}
     <div class="field-row">
       <div class="field">
         <label for="a-members" data-t="s2_members">Household members (including you)</label>
-        <input type="number" id="a-members" min="1" max="20" value="1" oninput="liveScore()">
+        <div class="stepper"><button type="button" data-step="a-members:-1" aria-label="Less" data-t-aria="st_minus">−</button><input type="number" id="a-members" min="1" max="20" value="1" inputmode="numeric" oninput="liveScore()"><button type="button" data-step="a-members:1" aria-label="More" data-t-aria="st_plus">+</button></div>
       </div>
       <div class="field">
         <label for="a-children" data-t="s2_under18">Children under 18</label>
-        <input type="number" id="a-children" min="0" max="15" value="0" oninput="liveScore()">
+        <div class="stepper"><button type="button" data-step="a-children:-1" aria-label="Less" data-t-aria="st_minus">−</button><input type="number" id="a-children" min="0" max="15" value="0" inputmode="numeric" oninput="liveScore()"><button type="button" data-step="a-children:1" aria-label="More" data-t-aria="st_plus">+</button></div>
       </div>
     </div>
     <div class="field">
@@ -365,17 +506,17 @@ main{padding-top:64px;min-height:100vh}
     <div class="field-row">
       <div class="field">
         <label for="a-income" data-t="s2_income">Monthly income (approximate)</label>
-        <input type="number" id="a-income" min="0" value="0" placeholder="0" oninput="liveScore()">
+        <input type="number" id="a-income" min="0" step="any" value="0" placeholder="0" inputmode="decimal" oninput="liveScore()">
       </div>
       <div class="field">
         <label for="a-expenses" data-t="s2_expenses">Monthly essential expenses (rent, food, medicine)</label>
-        <input type="number" id="a-expenses" min="0" value="0" placeholder="0" oninput="liveScore()">
+        <input type="number" id="a-expenses" min="0" step="any" value="0" placeholder="0" inputmode="decimal" oninput="liveScore()">
       </div>
     </div>
     <div class="step-footer">
       <button class="btn-prev" onclick="goStep(1)"><span data-t="btn_back">← Back</span></button>
       <span style="font-size:12px;color:var(--text3)" data-t="step_2_of_5">Step 2 of 5</span>
-      <button class="btn-next" onclick="goStep(3)"><span data-t="btn_next">Next →</span></button>
+      <button class="btn-next" onclick="nextStep(2)"><span data-t="btn_next">Next →</span></button>
     </div>
   </div>
 
@@ -417,14 +558,19 @@ main{padding-top:64px;min-height:100vh}
     </div>
     <div class="field">
       <label for="a-desc" data-t="s3_desc">Describe your situation (required, at least 60 characters)</label>
-      <textarea id="a-desc" rows="6" maxlength="3000" required style="width:100%;padding:12px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;resize:vertical" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--input-border)'"></textarea>
-      <div style="font-size:12px;color:var(--text3);margin-top:8px;line-height:1.6" data-t="s3_desc_hint">Explain what happened, who is in the family, what you need and for how long. Do not write your phone number, address, ID numbers or medical documents here — we hide them anyway.</div>
-      <div id="a-desc-err" role="alert" style="display:none;font-size:13px;color:#FF8A8A;margin-top:8px;line-height:1.5"></div>
+      <div class="tips" id="story-tips"><span data-t="s3_tips_h">A few sentences are enough. It helps to say:</span>
+        <ul><li data-t="s3_tip1">what happened, and since when</li><li data-t="s3_tip2">who lives with you</li><li data-t="s3_tip3">what you need most, and for how long</li></ul>
+        <small data-t="s3_tip4">You can write in your own language.</small></div>
+      <textarea id="a-desc" rows="7" maxlength="3000" required aria-describedby="story-tips story-meter a-desc-err" data-t="s3_story_ph" placeholder="For example: My husband died last year. I live with my three children and my mother. I clean houses and earn about 80 dollars a month; the rent is 60. My son needs medicine for asthma. We need help with food and rent for a few months."></textarea>
+      <div class="story-meter" id="story-meter"><span class="story-bar" aria-hidden="true"><i id="story-bar"></i></span><span id="story-count"></span></div>
+      <span class="sr-only" id="story-live" aria-live="polite"></span>
+      <div class="field-hint" data-t="s3_desc_hint">Explain what happened, who is in the family, what you need and for how long. Do not write your phone number, address, ID numbers or medical documents here — we hide them anyway.</div>
+      <div id="a-desc-err" class="f-err" role="alert" style="display:none"></div>
     </div>
     <div class="step-footer">
       <button class="btn-prev" onclick="goStep(2)"><span data-t="btn_back">← Back</span></button>
       <span style="font-size:12px;color:var(--text3)" data-t="step_3_of_5">Step 3 of 5</span>
-      <button class="btn-next" onclick="if(checkStory())goStep(4)"><span data-t="btn_next">Next →</span></button>
+      <button class="btn-next" onclick="nextStep(3)"><span data-t="btn_next">Next →</span></button>
     </div>
   </div>
 
@@ -446,8 +592,9 @@ main{padding-top:64px;min-height:100vh}
       </div>
     </div>
     <div class="field">
-      <label data-t="s4_show">What can you show if a giver asks? (optional)</label>
-      <div style="font-size:12px;color:var(--text3);margin:-2px 0 10px;line-height:1.6" data-t="s4_show_hint">Tick only what you really have. Do not upload or send anything now — a giver who wants to help may ask to see it later, through AM Network. Never pay anyone to “check” your papers.</div>
+      <div class="lbl-row"><label data-t="s4_show_q" id="lbl-show">What can you show if a giver asks?</label><span class="tag" data-t="tag_notreq">* not required</span></div>
+      <p class="soft-note" data-t="s4_show_note">* Not required — but it raises your chances if you can show your situation. A charity will contact you directly and will check everything.</p>
+      <p class="soft-note" data-t="s4_show_noupload">Nothing is uploaded now — just tick what you have. Never pay anyone to “check” your papers.</p>
       <div class="check-grid">
         <label class="check-item"><input type="checkbox" name="can_show" value="id_doc"> <span data-t="ev_id_doc">Identity document</span></label>
         <label class="check-item"><input type="checkbox" name="can_show" value="income_proof"> <span data-t="ev_income_proof">Income, pension or unemployment paper</span></label>
@@ -475,13 +622,13 @@ main{padding-top:64px;min-height:100vh}
       <label data-t="s4_verify_consent">Do you agree that a charity or donor approved by AM Network may contact you (through us) to verify your request?</label>
       <div class="radio-group">
         <label class="radio-opt"><input type="radio" name="consent" value="yes" required> <span data-t="yes">Yes</span></label>
-        <label class="radio-opt"><input type="radio" name="consent" value="no"> <span data-t="s4_no_consent">No — not for now (without a visit we cannot approve help)</span></label>
+        <label class="radio-opt"><input type="radio" name="consent" value="no"> <span data-t="s4_no_consent">No — not for now (without verification help is unlikely)</span></label>
       </div>
     </div>
     <div class="step-footer">
       <button class="btn-prev" onclick="goStep(3)"><span data-t="btn_back">← Back</span></button>
       <span style="font-size:12px;color:var(--text3)" data-t="step_4_of_5">Step 4 of 5</span>
-      <button class="btn-next" onclick="goStep(5)"><span data-t="btn_next">Next →</span></button>
+      <button class="btn-next" onclick="nextStep(4)"><span data-t="btn_next">Next →</span></button>
     </div>
   </div>
 
@@ -507,37 +654,64 @@ main{padding-top:64px;min-height:100vh}
 
     <div class="note-box" style="margin:20px 0" data-t="s5_note">Applying does not guarantee help. Your request is labelled "Not verified by AM Network"; the giver verifies it and decides. Any help comes directly from the giver — AM Network will never ask you for money or a fee.</div>
 
-    <div style="margin-bottom:20px">
-      <label class="check-item" style="border-color:rgba(201,168,76,0.2)">
-        <input type="checkbox" id="a-agree" required style="accent-color:var(--gold)">
-        <span style="font-size:13px;color:var(--text2)" data-t="s5_agree">I confirm that the information I provided is truthful to the best of my knowledge. I understand that false information will disqualify my application.</span>
+    <section class="honest" aria-labelledby="hon-h">
+      <h3 id="hon-h" data-t="hon_h">Honest and safe for everyone</h3>
+      <ul>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="hon_1">One request per person. Requests sent again from other e-mails or phone numbers are detected and removed.</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="hon_2">Charities check every case directly before they help.</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><span data-t="hon_3">AM Network never asks you for money — not to apply, not to check, not for anything.</span></li>
+      </ul>
+    </section>
+
+    <div class="consents">
+      <label class="check-item">
+        <input type="checkbox" id="a-agree" required aria-describedby="err-a-agree">
+        <span data-t="s5_truth">I confirm that what I wrote is true.</span>
       </label>
-      <label class="check-item" style="border-color:rgba(201,168,76,0.2);margin-top:10px">
-        <input type="checkbox" id="a-data-consent" required style="accent-color:var(--gold)">
-        <span style="font-size:13px;color:var(--text2)" data-t="s5_data_consent" data-t-html>I agree that AM Network may process the information in this form to assess my application, and that it is delivered through our form provider (Web3Forms) and stored for up to 24 months. I can ask for it to be deleted at any time by writing to contact@amnetwork.io with my reference number. See the <a class="inline" href="/privacy/" target="_blank" rel="noopener" style="color:var(--gold)">Privacy Policy</a>.</span>
+      <div class="f-err" id="err-a-agree" role="alert" hidden></div>
+      <label class="check-item" style="margin-top:10px">
+        <input type="checkbox" id="a-data-consent" required aria-describedby="err-a-data-consent">
+        <span data-t="s5_data_consent" data-t-html>I agree that AM Network may process the information in this form to assess my application, and that it is delivered through our form provider (Web3Forms) and stored for up to 24 months. I can ask for it to be deleted at any time by writing to contact@amnetwork.io with my reference number. See the <a class="inline" href="/privacy/" target="_blank" rel="noopener" style="color:var(--gold)">Privacy Policy</a>.</span>
       </label>
+      <div class="f-err" id="err-a-data-consent" role="alert" hidden></div>
     </div>
 
-    <p style="font-size:11.5px;color:var(--text3);line-height:1.7;margin-bottom:18px" data-t="s5_privacy">Your request is stored securely by AM Network (servers in Europe) and a copy is emailed to our team. Givers see it without your name, phone, email or address, and AI reads it without them too. We never sell your data. You may request deletion at any time: contact@amnetwork.io</p>
+    <p style="font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:18px" data-t="s5_privacy">Your request is stored securely by AM Network (servers in Europe) and a copy is emailed to our team. Givers see it without your name, phone, email or address, and AI reads it without them too. We never sell your data. You may request deletion at any time: contact@amnetwork.io</p>
 
     <form id="apply-form" style="display:none"></form>
 
     <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-theme="dark" style="margin-bottom:16px"></div>
 
     <div class="next-steps" id="dup-box" role="alert" style="display:none;border-color:var(--gold)"></div>
+    <div class="form-msg" id="form-msg" role="alert" hidden></div>
 
-    <button class="btn-submit" onclick="submitApp()" data-t="s5_submit">Submit Application — بِسْمِ اللَّهِ</button>
+    <div class="code-panel" id="code-panel" hidden>
+      <h3 data-t="code_h">Confirm your e-mail</h3>
+      <p id="code-sent"></p>
+      <label for="a-code" data-t="code_label">6-digit code</label>
+      <input type="text" id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-describedby="code-err">
+      <div class="f-err" id="code-err" role="alert" hidden></div>
+      <button type="button" class="btn-submit" id="code-go" data-t="code_send">Confirm and send</button>
+      <div class="code-row">
+        <button type="button" class="link-btn" id="code-resend" data-t="code_resend">Resend code</button>
+        <button type="button" class="link-btn" id="code-change" data-t="code_change">Change e-mail</button>
+      </div>
+      <small data-t="code_spam">Not in your inbox? Please look in the Spam folder too.</small>
+    </div>
 
+    <button class="btn-submit" id="btn-submit" onclick="submitApp()" data-t="s5_submit">Submit Application — بِسْمِ اللَّهِ</button>
     <div class="step-footer" style="border-top:none;padding-top:8px">
       <button class="btn-prev" onclick="goStep(4)"><span data-t="btn_back">← Back</span></button>
       <span></span><span></span>
     </div>
   </div>
 
+  <span class="saved-flag" id="saved-flag" aria-hidden="true" data-t="draft_saved">Saved on this phone</span>
+
   <!-- THANK YOU -->
   <div class="thankyou" id="thankyou">
-    <div style="font-size:60px;margin-bottom:20px">🤲</div>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);margin-bottom:12px" data-t="ty_title">BaarakAllahu feek</h2>
+    <div class="ty-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><circle class="ty-glow" cx="40" cy="40" r="36"/><circle class="ty-ring" cx="40" cy="40" r="36"/><path class="ty-check" d="M25 41l10 10 20-22"/></svg></div>
+    <h2 id="ty-title" tabindex="-1" style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);margin-bottom:12px" data-t="ty_title">BaarakAllahu feek</h2>
     <p style="font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:20px" data-t="ty_sub">Thank you for your trust. Your application has been received. This does not confirm approval, a visit date, or financial help.</p>
     <div class="ref-box" id="ref-num">AM-00000000</div>
     <div class="next-steps"><h3 id="nextStepsTitle">What happens next</h3><p id="nextStepsText"></p><a id="applicationContact" href="mailto:contact@amnetwork.io">Contact the team</a></div>
@@ -583,6 +757,9 @@ Object.keys(T_DUP).forEach(l=>{T[l]=Object.assign(T[l]||{},T_DUP[l]);});
 // What the applicant can show if a giver asks (2 Dec 2026, matching-6.sql) — nothing is uploaded.
 const T_SHOW = {"en": {"s4_show": "What can you show if a giver asks? (optional)", "s4_show_hint": "Tick only what you really have. Do not upload or send anything now — a giver who wants to help may ask to see it later, through AM Network. Never pay anyone to “check” your papers.", "ev_id_doc": "Identity document", "ev_income_proof": "Income, pension or unemployment paper", "ev_household_proof": "Family papers (birth certificates, family composition)", "ev_medical": "Medical papers", "ev_debt_rent": "Debt, rent or bills papers", "ev_local_ref": "A local person who can confirm (mosque, mahalla, community leader, social worker)", "ev_photos": "Photos of the situation"}, "ru": {"s4_show": "Что вы можете показать, если даритель попросит? (необязательно)", "s4_show_hint": "Отметьте только то, что у вас действительно есть. Сейчас ничего не загружайте и не отправляйте — даритель, который захочет помочь, может попросить показать это позже, через AM Network. Никому не платите за «проверку» документов.", "ev_id_doc": "Документ, удостоверяющий личность", "ev_income_proof": "Справка о доходе, пенсии или безработице", "ev_household_proof": "Документы о семье (свидетельства о рождении, состав семьи)", "ev_medical": "Медицинские документы", "ev_debt_rent": "Документы о долге, аренде или счетах", "ev_local_ref": "Местный человек, который может подтвердить (мечеть, махалля, старейшина, соцработник)", "ev_photos": "Фото ситуации"}, "tj": {"s4_show": "Агар саховатманд пурсад, шумо чӣ нишон дода метавонед? (ихтиёрӣ)", "s4_show_hint": "Танҳо он чизеро қайд кунед, ки воқеан доред. Ҳоло ҳеҷ чиз бор накунед ва нафиристед — саховатманде, ки кӯмак кардан мехоҳад, метавонад баъдтар тавассути AM Network онро бинад. Ба ҳеҷ кас барои «санҷиши» ҳуҷҷатҳо пул надиҳед.", "ev_id_doc": "Ҳуҷҷати шахсият", "ev_income_proof": "Маълумотнома дар бораи даромад, нафақа ё бекорӣ", "ev_household_proof": "Ҳуҷҷатҳои оила (шаҳодатномаи таваллуд, ҳайати оила)", "ev_medical": "Ҳуҷҷатҳои тиббӣ", "ev_debt_rent": "Ҳуҷҷатҳои қарз, иҷора ё пардохтҳо", "ev_local_ref": "Шахси маҳаллӣ, ки тасдиқ карда метавонад (масҷид, маҳалла, мӯйсафед, корманди иҷтимоӣ)", "ev_photos": "Аксҳои вазъият"}, "ar": {"s4_show": "ما الذي يمكنك إظهاره إن طلب المانح؟ (اختياري)", "s4_show_hint": "حدّد فقط ما لديك فعلًا. لا ترفع ولا ترسل شيئًا الآن — قد يطلب المانح الذي يرغب في المساعدة رؤيته لاحقًا عبر AM Network. لا تدفع لأحد مقابل «التحقق» من أوراقك.", "ev_id_doc": "وثيقة هوية", "ev_income_proof": "إثبات دخل أو معاش أو بطالة", "ev_household_proof": "أوراق الأسرة (شهادات الميلاد، تكوين الأسرة)", "ev_medical": "أوراق طبية", "ev_debt_rent": "أوراق الدين أو الإيجار أو الفواتير", "ev_local_ref": "شخص محلي يمكنه التأكيد (مسجد، حيّ، وجيه المجتمع، أخصائي اجتماعي)", "ev_photos": "صور للوضع"}, "id": {"s4_show": "Apa yang dapat Anda tunjukkan jika pemberi meminta? (opsional)", "s4_show_hint": "Centang hanya yang benar-benar Anda miliki. Jangan unggah atau kirim apa pun sekarang — pemberi yang ingin membantu mungkin meminta melihatnya nanti melalui AM Network. Jangan pernah membayar siapa pun untuk “memeriksa” dokumen Anda.", "ev_id_doc": "Dokumen identitas", "ev_income_proof": "Bukti penghasilan, pensiun, atau pengangguran", "ev_household_proof": "Dokumen keluarga (akta kelahiran, kartu keluarga)", "ev_medical": "Dokumen medis", "ev_debt_rent": "Dokumen utang, sewa, atau tagihan", "ev_local_ref": "Orang setempat yang dapat memastikan (masjid, RT/RW, tokoh masyarakat, pekerja sosial)", "ev_photos": "Foto keadaan"}, "tr": {"s4_show": "Bir bağışçı isterse ne gösterebilirsiniz? (isteğe bağlı)", "s4_show_hint": "Yalnızca gerçekten sahip olduklarınızı işaretleyin. Şimdi hiçbir şey yüklemeyin veya göndermeyin — yardım etmek isteyen bir bağışçı daha sonra AM Network üzerinden görmek isteyebilir. Belgelerinizi “kontrol etmek” için kimseye para ödemeyin.", "ev_id_doc": "Kimlik belgesi", "ev_income_proof": "Gelir, emekli maaşı veya işsizlik belgesi", "ev_household_proof": "Aile belgeleri (doğum belgeleri, nüfus kayıt örneği)", "ev_medical": "Sağlık belgeleri", "ev_debt_rent": "Borç, kira veya fatura belgeleri", "ev_local_ref": "Doğrulayabilecek yerel bir kişi (cami, mahalle, toplum önderi, sosyal hizmet uzmanı)", "ev_photos": "Durumun fotoğrafları"}, "zh": {"s4_show": "如果捐助者要求，您能出示什么？（可选）", "s4_show_hint": "只勾选您确实拥有的材料。现在不要上传或发送任何东西——愿意帮助的捐助者之后可能会通过 AM Network 请您出示。不要为“核查”材料向任何人付钱。", "ev_id_doc": "身份证件", "ev_income_proof": "收入、养老金或失业证明", "ev_household_proof": "家庭证明（出生证明、家庭成员）", "ev_medical": "医疗材料", "ev_debt_rent": "债务、房租或账单材料", "ev_local_ref": "可作证的当地人（清真寺、社区、社区负责人、社工）", "ev_photos": "现状照片"}, "ms": {"s4_show": "Apa yang boleh anda tunjukkan jika pemberi meminta? (pilihan)", "s4_show_hint": "Tandakan hanya apa yang benar-benar anda ada. Jangan muat naik atau hantar apa-apa sekarang — pemberi yang ingin membantu mungkin meminta untuk melihatnya kemudian melalui AM Network. Jangan sekali-kali membayar sesiapa untuk “menyemak” dokumen anda.", "ev_id_doc": "Dokumen pengenalan diri", "ev_income_proof": "Bukti pendapatan, pencen atau pengangguran", "ev_household_proof": "Dokumen keluarga (sijil kelahiran, susunan keluarga)", "ev_medical": "Dokumen perubatan", "ev_debt_rent": "Dokumen hutang, sewa atau bil", "ev_local_ref": "Orang tempatan yang boleh mengesahkan (masjid, ketua kampung, pemimpin komuniti, pekerja sosial)", "ev_photos": "Gambar keadaan"}, "fr": {"s4_show": "Que pouvez-vous montrer si un donateur le demande ? (facultatif)", "s4_show_hint": "Cochez seulement ce que vous avez vraiment. N'envoyez et ne téléversez rien maintenant — un donateur qui souhaite aider pourra demander à le voir plus tard, via AM Network. Ne payez jamais personne pour « vérifier » vos papiers.", "ev_id_doc": "Pièce d'identité", "ev_income_proof": "Justificatif de revenu, de pension ou de chômage", "ev_household_proof": "Papiers de famille (actes de naissance, composition du foyer)", "ev_medical": "Documents médicaux", "ev_debt_rent": "Papiers de dette, de loyer ou de factures", "ev_local_ref": "Une personne locale qui peut confirmer (mosquée, quartier, responsable communautaire, travailleur social)", "ev_photos": "Photos de la situation"}, "de": {"s4_show": "Was können Sie zeigen, wenn ein Geber fragt? (freiwillig)", "s4_show_hint": "Kreuzen Sie nur an, was Sie wirklich haben. Laden Sie jetzt nichts hoch und senden Sie nichts — ein Geber, der helfen möchte, kann es später über AM Network sehen wollen. Zahlen Sie niemandem Geld, um Ihre Unterlagen zu „prüfen“.", "ev_id_doc": "Ausweisdokument", "ev_income_proof": "Nachweis über Einkommen, Rente oder Arbeitslosigkeit", "ev_household_proof": "Familiendokumente (Geburtsurkunden, Haushaltszusammensetzung)", "ev_medical": "Medizinische Unterlagen", "ev_debt_rent": "Unterlagen zu Schulden, Miete oder Rechnungen", "ev_local_ref": "Eine Person vor Ort, die bestätigen kann (Moschee, Nachbarschaft, Gemeindevertreter, Sozialarbeiter)", "ev_photos": "Fotos der Lage"}};
 Object.keys(T_SHOW).forEach(l=>{T[l]=Object.assign(T[l]||{},T_SHOW[l]);});
+// Easier form (7 Dec 2026): progress names, inline checks, story help, honesty block, draft, e-mail code.
+const T_EASY = {"en":{"ap_time":"About 5 minutes. Your answers stay saved on this phone if the connection drops.","pg_step":"Step {n} of 5","pg_1":"About you","pg_2":"Family","pg_3":"Your story","pg_4":"Needs","pg_5":"Check & send","tag_opt":"optional","tag_req":"required","tag_notreq":"* not required","v_required":"Please fill this in.","v_choose":"Please choose one answer.","v_email":"This e-mail address looks incomplete. Please check it — or leave the field empty.","v_city":"Please write your city or region.","v_number":"Please enter a number from {min} to {max}.","v_digits":"Please use digits only. Write 0 if there is none.","s3_tips_h":"A few sentences are enough. It helps to say:","s3_tip1":"what happened, and since when","s3_tip2":"who lives with you","s3_tip3":"what you need most, and for how long","s3_tip4":"You can write in your own language.","s3_story_ph":"For example: My husband died last year. I live with my three children and my mother. I clean houses and earn about 80 dollars a month; the rent is 60. My son needs medicine for asthma. We need help with food and rent for a few months.","s3_count_more":"{n} more characters, please","s3_count_ok":"Thank you — that is enough. You may add more if you wish.","s4_show_q":"What can you show if a giver asks?","s4_show_note":"* Not required — but it raises your chances if you can show your situation. A charity will contact you directly and will check everything.","s4_show_noupload":"Nothing is uploaded now — just tick what you have. Never pay anyone to “check” your papers.","hon_h":"Honest and safe for everyone","hon_1":"One request per person. Requests sent again from other e-mails or phone numbers are detected and removed.","hon_2":"Charities check every case directly before they help.","hon_3":"AM Network never asks you for money — not to apply, not to check, not for anything.","s5_truth":"I confirm that what I wrote is true.","v_truth":"Please tick the box to confirm that what you wrote is true.","s5_sending":"Sending…","s5_wait":"Still sending — on a slow connection this can take up to a minute. Please keep this page open.","err_send":"Your request could not be sent. Your answers are saved on this phone — please try again in a minute. If it keeps failing, write to contact@amnetwork.io.","err_offline":"No internet connection right now. Your answers are saved on this phone — try again when you are connected.","dup_send_anyway":"Send anyway","draft_restored":"Welcome back — we kept the answers you started earlier.","draft_clear":"Start over","draft_saved":"Saved on this phone","st_minus":"Less","st_plus":"More","code_h":"Confirm your e-mail","code_sent":"We sent a 6-digit code to {email} — enter it to send your request.","code_label":"6-digit code","code_send":"Confirm and send","code_resend":"Resend code","code_resend_in":"Resend code in {s} s","code_change":"Change e-mail","code_bad":"This code is wrong or has expired. Please check it, or ask for a new code.","code_need":"Please enter the 6-digit code from the e-mail.","code_wait":"Too many attempts. Please wait a few minutes and try again.","code_spam":"Not in your inbox? Please look in the Spam folder too.","code_sending":"Sending the code…"},"ru":{"ap_time":"Около 5 минут. Если связь пропадёт, ответы сохранятся на этом телефоне.","pg_step":"Шаг {n} из 5","pg_1":"О вас","pg_2":"Семья","pg_3":"Ваша история","pg_4":"Нужды","pg_5":"Проверка и отправка","tag_opt":"по желанию","tag_req":"обязательно","tag_notreq":"* не обязательно","v_required":"Пожалуйста, заполните это поле.","v_choose":"Пожалуйста, выберите один ответ.","v_email":"Адрес почты выглядит неполным. Проверьте его — или оставьте поле пустым.","v_city":"Пожалуйста, укажите ваш город или район.","v_number":"Введите число от {min} до {max}.","v_digits":"Пожалуйста, только цифры. Если нет — напишите 0.","s3_tips_h":"Достаточно нескольких предложений. Хорошо, если вы напишете:","s3_tip1":"что случилось и с какого времени","s3_tip2":"кто живёт с вами","s3_tip3":"что нужнее всего и на какой срок","s3_tip4":"Можно писать на своём языке.","s3_story_ph":"Например: В прошлом году умер муж. Я живу с тремя детьми и мамой. Убираю в домах и получаю около 80 долларов в месяц, аренда — 60. Сыну нужно лекарство от астмы. Нужна помощь с едой и арендой на несколько месяцев.","s3_count_more":"Ещё {n} знаков, пожалуйста","s3_count_ok":"Спасибо — этого достаточно. Можно добавить ещё, если хотите.","s4_show_q":"Что вы можете показать, если даритель попросит?","s4_show_note":"* Не обязательно — но шансы выше, если вы можете подтвердить своё положение. Благотворительная организация свяжется с вами напрямую и всё проверит.","s4_show_noupload":"Сейчас ничего не загружается — просто отметьте, что у вас есть. Никогда не платите никому за «проверку» документов.","hon_h":"Честно и безопасно для всех","hon_1":"Одна заявка на человека. Повторные заявки с других почт или номеров телефона обнаруживаются и удаляются.","hon_2":"Благотворительные организации проверяют каждый случай напрямую, прежде чем помочь.","hon_3":"AM Network никогда не просит у вас денег — ни за заявку, ни за проверку, ни за что-либо ещё.","s5_truth":"Подтверждаю, что всё написанное — правда.","v_truth":"Пожалуйста, отметьте, что всё написанное — правда.","s5_sending":"Отправляем…","s5_wait":"Ещё отправляем — при медленной связи это может занять до минуты. Пожалуйста, не закрывайте страницу.","err_send":"Не удалось отправить заявку. Ваши ответы сохранены на этом телефоне — попробуйте ещё раз через минуту. Если не получается, напишите на contact@amnetwork.io.","err_offline":"Сейчас нет интернета. Ваши ответы сохранены на этом телефоне — попробуйте снова, когда появится связь.","dup_send_anyway":"Всё равно отправить","draft_restored":"С возвращением — мы сохранили ответы, которые вы начали заполнять.","draft_clear":"Начать заново","draft_saved":"Сохранено на этом телефоне","st_minus":"Меньше","st_plus":"Больше","code_h":"Подтвердите почту","code_sent":"Мы отправили 6-значный код на {email} — введите его, чтобы отправить заявку.","code_label":"Код из 6 цифр","code_send":"Подтвердить и отправить","code_resend":"Отправить код ещё раз","code_resend_in":"Повторно через {s} с","code_change":"Изменить почту","code_bad":"Код неверный или устарел. Проверьте его или запросите новый.","code_need":"Пожалуйста, введите 6-значный код из письма.","code_wait":"Слишком много попыток. Подождите несколько минут и попробуйте снова.","code_spam":"Нет во «Входящих»? Загляните, пожалуйста, в папку «Спам».","code_sending":"Отправляем код…"},"tj":{"ap_time":"Тақрибан 5 дақиқа. Агар алоқа қатъ шавад, ҷавобҳоятон дар ҳамин телефон нигоҳ дошта мешаванд.","pg_step":"Қадами {n} аз 5","pg_1":"Дар бораи шумо","pg_2":"Оила","pg_3":"Ҳолати шумо","pg_4":"Ниёзҳо","pg_5":"Санҷиш ва фиристодан","tag_opt":"ихтиёрӣ","tag_req":"ҳатмӣ","tag_notreq":"* ҳатмӣ нест","v_required":"Лутфан, ин ҷойро пур кунед.","v_choose":"Лутфан, як ҷавобро интихоб кунед.","v_email":"Суроғаи почта нопурра ба назар мерасад. Онро санҷед — ё холӣ гузоред.","v_city":"Лутфан, шаҳр ё ноҳияи худро нависед.","v_number":"Лутфан, рақамеро аз {min} то {max} нависед.","v_digits":"Лутфан, танҳо рақам нависед. Агар набошад, 0 нависед.","s3_tips_h":"Чанд ҷумла кифоя аст. Хуб мешавад, агар нависед:","s3_tip1":"чӣ ҳодиса рӯй дод ва аз кай","s3_tip2":"кӣ бо шумо зиндагӣ мекунад","s3_tip3":"ба чӣ бештар ниёз доред ва ба кадом муддат","s3_tip4":"Метавонед бо забони худ нависед.","s3_story_ph":"Масалан: Соли гузашта шавҳарам вафот кард. Ман бо се фарзанд ва модарам зиндагӣ мекунам. Хонаҳоро тоза мекунам ва моҳе тақрибан 80 доллар мегирам, иҷора 60 доллар аст. Писарам ба доруи астма ниёз дорад. Барои чанд моҳ ба хӯрок ва иҷора кӯмак лозим аст.","s3_count_more":"Лутфан, боз {n} аломат","s3_count_ok":"Ташаккур — ҳамин кифоя аст. Агар хоҳед, метавонед боз илова кунед.","s4_show_q":"Агар хайрхоҳ пурсад, чӣ нишон дода метавонед?","s4_show_note":"* Ҳатмӣ нест — аммо агар вазъи худро нишон дода тавонед, имконияти шумо зиёдтар мешавад. Ташкилоти хайрия бо шумо бевосита тамос мегирад ва ҳамаашро месанҷад.","s4_show_noupload":"Ҳоло ҳеҷ чиз бор карда намешавад — танҳо он чиро, ки доред, қайд кунед. Ҳеҷ гоҳ ба касе барои «санҷиши» ҳуҷҷатҳо пул надиҳед.","hon_h":"Ростқавлона ва бехатар барои ҳама","hon_1":"Ба ҳар нафар як дархост. Дархостҳои такрорӣ аз почта ё рақамҳои телефони дигар муайян ва нест карда мешаванд.","hon_2":"Ташкилотҳои хайрия пеш аз кӯмак ҳар як ҳолатро бевосита месанҷанд.","hon_3":"AM Network ҳеҷ гоҳ аз шумо пул намепурсад — на барои дархост, на барои санҷиш, на барои чизи дигар.","s5_truth":"Тасдиқ мекунам, ки он чи навиштам, рост аст.","v_truth":"Лутфан, қайд кунед, ки он чи навиштед, рост аст.","s5_sending":"Фиристода истодаем…","s5_wait":"Ҳанӯз фиристода истодаем — бо интернети суст ин то як дақиқа вақт мегирад. Лутфан, саҳифаро набандед.","err_send":"Дархост фиристода нашуд. Ҷавобҳоятон дар ҳамин телефон нигоҳ дошта шудаанд — баъд аз як дақиқа боз кӯшиш кунед. Агар нашавад, ба contact@amnetwork.io нависед.","err_offline":"Ҳоло интернет нест. Ҷавобҳоятон дар ҳамин телефон нигоҳ дошта шудаанд — вақте ки алоқа пайдо шавад, боз кӯшиш кунед.","dup_send_anyway":"Бо вуҷуди ин фиристодан","draft_restored":"Хуш омадед — ҷавобҳоеро, ки пештар сар карда будед, нигоҳ доштем.","draft_clear":"Аз нав оғоз кардан","draft_saved":"Дар ҳамин телефон нигоҳ дошта шуд","st_minus":"Камтар","st_plus":"Бештар","code_h":"Почтаи худро тасдиқ кунед","code_sent":"Мо ба {email} рамзи 6-рақама фиристодем — барои фиристодани дархост онро ворид кунед.","code_label":"Рамзи 6-рақама","code_send":"Тасдиқ ва фиристодан","code_resend":"Рамзро боз фиристодан","code_resend_in":"Пас аз {s} сония боз фиристодан","code_change":"Почтаро иваз кардан","code_bad":"Рамз нодуруст аст ё мӯҳлаташ гузаштааст. Онро санҷед ё рамзи нав пурсед.","code_need":"Лутфан, рамзи 6-рақамаро аз мактуб ворид кунед.","code_wait":"Кӯшишҳо аз ҳад зиёд шуданд. Лутфан, чанд дақиқа сабр кунед ва боз кӯшиш кунед.","code_spam":"Дар «Воридшуда» нест? Лутфан, ҷузвдони «Спам»-ро низ бинед.","code_sending":"Рамзро фиристода истодаем…"},"ar":{"ap_time":"نحو 5 دقائق. إذا انقطع الاتصال تبقى إجاباتك محفوظة على هذا الهاتف.","pg_step":"الخطوة {n} من 5","pg_1":"عنك","pg_2":"الأسرة","pg_3":"قصتك","pg_4":"الاحتياجات","pg_5":"المراجعة والإرسال","tag_opt":"اختياري","tag_req":"مطلوب","tag_notreq":"* غير مطلوب","v_required":"يُرجى تعبئة هذا الحقل.","v_choose":"يُرجى اختيار إجابة واحدة.","v_email":"يبدو عنوان البريد ناقصًا. يُرجى التحقق منه — أو ترك الحقل فارغًا.","v_city":"يُرجى كتابة مدينتك أو منطقتك.","v_number":"يُرجى إدخال رقم من {min} إلى {max}.","v_digits":"يُرجى استخدام الأرقام فقط. اكتب 0 إن لم يوجد.","s3_tips_h":"تكفي بضع جمل. من المفيد أن تذكر:","s3_tip1":"ماذا حدث، ومنذ متى","s3_tip2":"من يعيش معك","s3_tip3":"ما الذي تحتاجه أكثر، ولأي مدة","s3_tip4":"يمكنك الكتابة بلغتك.","s3_story_ph":"مثال: توفي زوجي العام الماضي. أعيش مع أطفالي الثلاثة وأمي. أعمل في تنظيف البيوت وأكسب نحو 80 دولارًا في الشهر، والإيجار 60. يحتاج ابني إلى دواء للربو. نحتاج مساعدة في الطعام والإيجار لبضعة أشهر.","s3_count_more":"أضف قليلًا من فضلك — باقٍ {n}","s3_count_ok":"شكرًا — هذا يكفي. يمكنك إضافة المزيد إن شئت.","s4_show_q":"ماذا يمكنك أن تُظهر إذا طلب المتبرع؟","s4_show_note":"* غير مطلوب — لكنه يزيد فرصك إذا استطعت إظهار وضعك. ستتواصل معك جهة خيرية مباشرة وستتحقق من كل شيء.","s4_show_noupload":"لا يُرفع أي شيء الآن — فقط ضع علامة على ما لديك. لا تدفع لأحد أبدًا مقابل «التحقق» من أوراقك.","hon_h":"الصدق والأمان للجميع","hon_1":"طلب واحد لكل شخص. الطلبات المُرسلة مرة أخرى من بريد إلكتروني أو أرقام هاتف أخرى تُكتشف وتُحذف.","hon_2":"تتحقق الجهات الخيرية من كل حالة مباشرة قبل أن تساعد.","hon_3":"لا تطلب AM Network منك مالًا أبدًا — لا للتقديم ولا للتحقق ولا لأي شيء.","s5_truth":"أؤكد أن ما كتبته صحيح.","v_truth":"يُرجى وضع علامة لتأكيد أن ما كتبته صحيح.","s5_sending":"جارٍ الإرسال…","s5_wait":"ما زال الإرسال جاريًا — مع الاتصال البطيء قد يستغرق ذلك حتى دقيقة. يُرجى إبقاء الصفحة مفتوحة.","err_send":"تعذّر إرسال طلبك. إجاباتك محفوظة على هذا الهاتف — حاول مرة أخرى بعد دقيقة. إن تكرر ذلك، راسلنا على contact@amnetwork.io.","err_offline":"لا يوجد اتصال بالإنترنت الآن. إجاباتك محفوظة على هذا الهاتف — حاول مجددًا عند عودة الاتصال.","dup_send_anyway":"أرسل على أي حال","draft_restored":"أهلًا بعودتك — احتفظنا بالإجابات التي بدأتها سابقًا.","draft_clear":"ابدأ من جديد","draft_saved":"محفوظ على هذا الهاتف","st_minus":"أقل","st_plus":"أكثر","code_h":"أكّد بريدك الإلكتروني","code_sent":"أرسلنا رمزًا من 6 أرقام إلى {email} — أدخله لإرسال طلبك.","code_label":"رمز من 6 أرقام","code_send":"تأكيد وإرسال","code_resend":"أعد إرسال الرمز","code_resend_in":"إعادة الإرسال بعد {s} ث","code_change":"تغيير البريد","code_bad":"هذا الرمز غير صحيح أو انتهت صلاحيته. تحقّق منه أو اطلب رمزًا جديدًا.","code_need":"يُرجى إدخال الرمز المكوّن من 6 أرقام من الرسالة.","code_wait":"محاولات كثيرة. يُرجى الانتظار بضع دقائق ثم المحاولة مجددًا.","code_spam":"لم تجده في البريد الوارد؟ يُرجى النظر في مجلد الرسائل غير المرغوب فيها أيضًا.","code_sending":"جارٍ إرسال الرمز…"},"id":{"ap_time":"Sekitar 5 menit. Jika koneksi terputus, jawaban Anda tetap tersimpan di ponsel ini.","pg_step":"Langkah {n} dari 5","pg_1":"Tentang Anda","pg_2":"Keluarga","pg_3":"Cerita Anda","pg_4":"Kebutuhan","pg_5":"Periksa & kirim","tag_opt":"opsional","tag_req":"wajib","tag_notreq":"* tidak wajib","v_required":"Mohon isi bagian ini.","v_choose":"Mohon pilih satu jawaban.","v_email":"Alamat e-mail ini tampaknya belum lengkap. Mohon periksa — atau kosongkan.","v_city":"Mohon tulis kota atau daerah Anda.","v_number":"Mohon masukkan angka dari {min} sampai {max}.","v_digits":"Mohon gunakan angka saja. Tulis 0 jika tidak ada.","s3_tips_h":"Beberapa kalimat sudah cukup. Akan membantu jika Anda menulis:","s3_tip1":"apa yang terjadi, dan sejak kapan","s3_tip2":"siapa yang tinggal bersama Anda","s3_tip3":"apa yang paling dibutuhkan, dan untuk berapa lama","s3_tip4":"Anda boleh menulis dalam bahasa Anda sendiri.","s3_story_ph":"Contoh: Suami saya meninggal tahun lalu. Saya tinggal bersama tiga anak dan ibu saya. Saya membersihkan rumah orang dan mendapat sekitar 80 dolar sebulan; sewa rumah 60. Anak saya butuh obat asma. Kami butuh bantuan makanan dan sewa untuk beberapa bulan.","s3_count_more":"Mohon tambah {n} karakter lagi","s3_count_ok":"Terima kasih — ini sudah cukup. Anda boleh menambahkan lagi jika mau.","s4_show_q":"Apa yang dapat Anda tunjukkan jika pemberi bantuan meminta?","s4_show_note":"* Tidak wajib — tetapi peluang Anda lebih besar jika Anda dapat menunjukkan keadaan Anda. Lembaga amal akan menghubungi Anda langsung dan memeriksa semuanya.","s4_show_noupload":"Tidak ada yang diunggah sekarang — cukup centang yang Anda miliki. Jangan pernah membayar siapa pun untuk “memeriksa” dokumen Anda.","hon_h":"Jujur dan aman bagi semua","hon_1":"Satu permohonan per orang. Permohonan yang dikirim lagi dari e-mail atau nomor telepon lain akan terdeteksi dan dihapus.","hon_2":"Lembaga amal memeriksa setiap kasus secara langsung sebelum membantu.","hon_3":"AM Network tidak pernah meminta uang dari Anda — tidak untuk mendaftar, tidak untuk pemeriksaan, tidak untuk apa pun.","s5_truth":"Saya menyatakan bahwa yang saya tulis adalah benar.","v_truth":"Mohon centang kotak untuk menyatakan bahwa yang Anda tulis benar.","s5_sending":"Mengirim…","s5_wait":"Masih mengirim — dengan koneksi lambat ini bisa sampai satu menit. Mohon jangan tutup halaman ini.","err_send":"Permohonan Anda belum terkirim. Jawaban Anda tersimpan di ponsel ini — coba lagi dalam satu menit. Jika tetap gagal, tulis ke contact@amnetwork.io.","err_offline":"Saat ini tidak ada koneksi internet. Jawaban Anda tersimpan di ponsel ini — coba lagi saat sudah terhubung.","dup_send_anyway":"Tetap kirim","draft_restored":"Selamat datang kembali — kami menyimpan jawaban yang sudah Anda mulai.","draft_clear":"Mulai dari awal","draft_saved":"Tersimpan di ponsel ini","st_minus":"Kurangi","st_plus":"Tambah","code_h":"Konfirmasi e-mail Anda","code_sent":"Kami mengirim kode 6 angka ke {email} — masukkan kode itu untuk mengirim permohonan Anda.","code_label":"Kode 6 angka","code_send":"Konfirmasi dan kirim","code_resend":"Kirim ulang kode","code_resend_in":"Kirim ulang dalam {s} dtk","code_change":"Ganti e-mail","code_bad":"Kode ini salah atau sudah kedaluwarsa. Mohon periksa, atau minta kode baru.","code_need":"Mohon masukkan kode 6 angka dari e-mail.","code_wait":"Terlalu banyak percobaan. Mohon tunggu beberapa menit lalu coba lagi.","code_spam":"Tidak ada di Kotak Masuk? Mohon periksa juga folder Spam.","code_sending":"Mengirim kode…"},"tr":{"ap_time":"Yaklaşık 5 dakika. Bağlantı koparsa cevaplarınız bu telefonda kayıtlı kalır.","pg_step":"Adım {n} / 5","pg_1":"Hakkınızda","pg_2":"Aile","pg_3":"Durumunuz","pg_4":"İhtiyaçlar","pg_5":"Kontrol ve gönder","tag_opt":"isteğe bağlı","tag_req":"zorunlu","tag_notreq":"* zorunlu değil","v_required":"Lütfen burayı doldurun.","v_choose":"Lütfen bir cevap seçin.","v_email":"Bu e-posta adresi eksik görünüyor. Lütfen kontrol edin — ya da boş bırakın.","v_city":"Lütfen şehrinizi veya bölgenizi yazın.","v_number":"Lütfen {min} ile {max} arasında bir sayı girin.","v_digits":"Lütfen yalnızca rakam kullanın. Yoksa 0 yazın.","s3_tips_h":"Birkaç cümle yeterli. Şunları yazmanız yardımcı olur:","s3_tip1":"ne oldu ve ne zamandan beri","s3_tip2":"sizinle kimler yaşıyor","s3_tip3":"en çok neye, ne kadar süre ihtiyacınız var","s3_tip4":"Kendi dilinizde yazabilirsiniz.","s3_story_ph":"Örnek: Eşim geçen yıl vefat etti. Üç çocuğum ve annemle yaşıyorum. Evlerde temizlik yapıyorum, ayda yaklaşık 80 dolar kazanıyorum; kira 60. Oğlumun astım ilacına ihtiyacı var. Birkaç ay için yiyecek ve kira desteğine ihtiyacımız var.","s3_count_more":"Lütfen {n} karakter daha","s3_count_ok":"Teşekkürler — bu yeterli. İsterseniz daha fazla ekleyebilirsiniz.","s4_show_q":"Bir bağışçı isterse ne gösterebilirsiniz?","s4_show_note":"* Zorunlu değil — ancak durumunuzu gösterebilirseniz şansınız artar. Bir yardım kuruluşu sizinle doğrudan iletişime geçecek ve her şeyi kontrol edecektir.","s4_show_noupload":"Şu anda hiçbir şey yüklenmiyor — sadece elinizde olanı işaretleyin. Belgelerinizi “kontrol etmek” için kimseye asla para ödemeyin.","hon_h":"Herkes için dürüst ve güvenli","hon_1":"Kişi başına bir başvuru. Başka e-posta veya telefon numaralarından tekrar gönderilen başvurular tespit edilip silinir.","hon_2":"Yardım kuruluşları yardım etmeden önce her durumu doğrudan kontrol eder.","hon_3":"AM Network sizden asla para istemez — ne başvuru için, ne kontrol için, ne de başka bir şey için.","s5_truth":"Yazdıklarımın doğru olduğunu onaylıyorum.","v_truth":"Lütfen yazdıklarınızın doğru olduğunu onaylamak için kutuyu işaretleyin.","s5_sending":"Gönderiliyor…","s5_wait":"Hâlâ gönderiliyor — yavaş bağlantıda bu bir dakikayı bulabilir. Lütfen sayfayı kapatmayın.","err_send":"Başvurunuz gönderilemedi. Cevaplarınız bu telefonda kayıtlı — bir dakika sonra tekrar deneyin. Sorun sürerse contact@amnetwork.io adresine yazın.","err_offline":"Şu anda internet bağlantısı yok. Cevaplarınız bu telefonda kayıtlı — bağlandığınızda tekrar deneyin.","dup_send_anyway":"Yine de gönder","draft_restored":"Tekrar hoş geldiniz — daha önce başladığınız cevapları sakladık.","draft_clear":"Baştan başla","draft_saved":"Bu telefonda kaydedildi","st_minus":"Azalt","st_plus":"Artır","code_h":"E-postanızı onaylayın","code_sent":"{email} adresine 6 haneli bir kod gönderdik — başvurunuzu göndermek için kodu girin.","code_label":"6 haneli kod","code_send":"Onayla ve gönder","code_resend":"Kodu tekrar gönder","code_resend_in":"{s} sn sonra tekrar gönder","code_change":"E-postayı değiştir","code_bad":"Bu kod yanlış veya süresi dolmuş. Lütfen kontrol edin ya da yeni bir kod isteyin.","code_need":"Lütfen e-postadaki 6 haneli kodu girin.","code_wait":"Çok fazla deneme. Lütfen birkaç dakika bekleyip tekrar deneyin.","code_spam":"Gelen kutusunda yok mu? Lütfen Spam klasörüne de bakın.","code_sending":"Kod gönderiliyor…"},"zh":{"ap_time":"大约需要5分钟。如果网络中断，您的回答会保存在这部手机上。","pg_step":"第{n}步，共5步","pg_1":"关于您","pg_2":"家庭","pg_3":"您的情况","pg_4":"需求","pg_5":"检查并提交","tag_opt":"选填","tag_req":"必填","tag_notreq":"* 非必填","v_required":"请填写此项。","v_choose":"请选择一个答案。","v_email":"这个电子邮箱地址似乎不完整。请检查一下——或者留空。","v_city":"请填写您所在的城市或地区。","v_number":"请输入{min}到{max}之间的数字。","v_digits":"请只填写数字。如果没有，请填0。","s3_tips_h":"几句话就够了。最好写明：","s3_tip1":"发生了什么，从什么时候开始","s3_tip2":"谁和您住在一起","s3_tip3":"最需要什么，需要多长时间","s3_tip4":"您可以用自己的语言书写。","s3_story_ph":"例如：我丈夫去年去世了。我和三个孩子以及母亲住在一起。我帮人打扫房子，每月大约挣80美元，房租是60美元。我儿子需要治疗哮喘的药。我们需要几个月的食物和房租帮助。","s3_count_more":"请再写{n}个字符","s3_count_ok":"谢谢——这样就够了。如果愿意，您可以再补充。","s4_show_q":"如果捐助者询问，您能出示什么？","s4_show_note":"* 非必填——但如果您能证明自己的情况，获得帮助的机会会更大。慈善机构会直接联系您，并核实所有情况。","s4_show_noupload":"现在不需要上传任何东西——只需勾选您拥有的材料。绝不要为“核查”文件向任何人付钱。","hon_h":"对每个人都诚实、安全","hon_1":"每人只能提交一份申请。用其他邮箱或电话号码重复提交的申请会被识别并删除。","hon_2":"慈善机构在提供帮助前会直接核实每一个案例。","hon_3":"AM Network 从不向您要钱——申请不收费，核实不收费，任何事情都不收费。","s5_truth":"我确认我所写的内容属实。","v_truth":"请勾选，确认您所写的内容属实。","s5_sending":"正在提交…","s5_wait":"仍在提交——网络较慢时可能需要一分钟。请不要关闭此页面。","err_send":"您的申请未能提交。您的回答已保存在这部手机上——请一分钟后再试。如果仍然失败，请发邮件至 contact@amnetwork.io。","err_offline":"目前没有网络连接。您的回答已保存在这部手机上——联网后请再试一次。","dup_send_anyway":"仍然提交","draft_restored":"欢迎回来——我们保存了您之前填写的回答。","draft_clear":"重新开始","draft_saved":"已保存在这部手机上","st_minus":"减少","st_plus":"增加","code_h":"确认您的电子邮箱","code_sent":"我们已向 {email} 发送了一个6位数验证码——输入后即可提交申请。","code_label":"6位数验证码","code_send":"确认并提交","code_resend":"重新发送验证码","code_resend_in":"{s} 秒后可重新发送","code_change":"更改邮箱","code_bad":"验证码错误或已过期。请检查，或重新获取验证码。","code_need":"请输入邮件中的6位数验证码。","code_wait":"尝试次数过多。请等几分钟后再试。","code_spam":"收件箱里没有？请也看看垃圾邮件文件夹。","code_sending":"正在发送验证码…"},"ms":{"ap_time":"Kira-kira 5 minit. Jika sambungan terputus, jawapan anda kekal tersimpan dalam telefon ini.","pg_step":"Langkah {n} daripada 5","pg_1":"Tentang anda","pg_2":"Keluarga","pg_3":"Kisah anda","pg_4":"Keperluan","pg_5":"Semak & hantar","tag_opt":"pilihan","tag_req":"wajib","tag_notreq":"* tidak wajib","v_required":"Sila isi ruangan ini.","v_choose":"Sila pilih satu jawapan.","v_email":"Alamat e-mel ini kelihatan tidak lengkap. Sila semak — atau biarkan kosong.","v_city":"Sila tulis bandar atau kawasan anda.","v_number":"Sila masukkan nombor dari {min} hingga {max}.","v_digits":"Sila gunakan angka sahaja. Tulis 0 jika tiada.","s3_tips_h":"Beberapa ayat sudah memadai. Lebih baik jika anda menyebut:","s3_tip1":"apa yang berlaku, dan sejak bila","s3_tip2":"siapa yang tinggal bersama anda","s3_tip3":"apa yang paling diperlukan, dan untuk berapa lama","s3_tip4":"Anda boleh menulis dalam bahasa anda sendiri.","s3_story_ph":"Contoh: Suami saya meninggal dunia tahun lalu. Saya tinggal bersama tiga orang anak dan ibu saya. Saya membersihkan rumah orang dan mendapat kira-kira 80 dolar sebulan; sewa rumah 60. Anak lelaki saya memerlukan ubat asma. Kami memerlukan bantuan makanan dan sewa untuk beberapa bulan.","s3_count_more":"Sila tambah {n} aksara lagi","s3_count_ok":"Terima kasih — ini sudah memadai. Anda boleh menambah lagi jika mahu.","s4_show_q":"Apakah yang boleh anda tunjukkan jika pemberi meminta?","s4_show_note":"* Tidak wajib — tetapi peluang anda lebih tinggi jika anda dapat menunjukkan keadaan anda. Badan amal akan menghubungi anda secara terus dan akan menyemak segala-galanya.","s4_show_noupload":"Tiada apa-apa dimuat naik sekarang — tandakan sahaja apa yang anda ada. Jangan sekali-kali membayar sesiapa untuk “menyemak” dokumen anda.","hon_h":"Jujur dan selamat untuk semua","hon_1":"Satu permohonan bagi setiap orang. Permohonan yang dihantar semula daripada e-mel atau nombor telefon lain akan dikesan dan dipadam.","hon_2":"Badan amal menyemak setiap kes secara terus sebelum membantu.","hon_3":"AM Network tidak pernah meminta wang daripada anda — bukan untuk memohon, bukan untuk semakan, bukan untuk apa-apa pun.","s5_truth":"Saya mengesahkan bahawa apa yang saya tulis adalah benar.","v_truth":"Sila tandakan kotak untuk mengesahkan bahawa apa yang anda tulis adalah benar.","s5_sending":"Sedang menghantar…","s5_wait":"Masih menghantar — dengan sambungan perlahan ini boleh mengambil masa sehingga seminit. Sila jangan tutup halaman ini.","err_send":"Permohonan anda tidak dapat dihantar. Jawapan anda tersimpan dalam telefon ini — cuba lagi selepas seminit. Jika masih gagal, tulis ke contact@amnetwork.io.","err_offline":"Tiada sambungan internet sekarang. Jawapan anda tersimpan dalam telefon ini — cuba lagi apabila sudah bersambung.","dup_send_anyway":"Hantar juga","draft_restored":"Selamat kembali — kami simpan jawapan yang anda mulakan sebelum ini.","draft_clear":"Mula semula","draft_saved":"Tersimpan dalam telefon ini","st_minus":"Kurang","st_plus":"Tambah","code_h":"Sahkan e-mel anda","code_sent":"Kami telah menghantar kod 6 digit ke {email} — masukkan kod itu untuk menghantar permohonan anda.","code_label":"Kod 6 digit","code_send":"Sahkan dan hantar","code_resend":"Hantar semula kod","code_resend_in":"Hantar semula dalam {s} saat","code_change":"Tukar e-mel","code_bad":"Kod ini salah atau telah tamat tempoh. Sila semak, atau minta kod baharu.","code_need":"Sila masukkan kod 6 digit daripada e-mel.","code_wait":"Terlalu banyak cubaan. Sila tunggu beberapa minit dan cuba lagi.","code_spam":"Tiada dalam Peti Masuk? Sila semak folder Spam juga.","code_sending":"Sedang menghantar kod…"},"fr":{"ap_time":"Environ 5 minutes. Si la connexion coupe, vos réponses restent enregistrées sur ce téléphone.","pg_step":"Étape {n} sur 5","pg_1":"Vous","pg_2":"Famille","pg_3":"Votre histoire","pg_4":"Besoins","pg_5":"Vérifier et envoyer","tag_opt":"facultatif","tag_req":"obligatoire","tag_notreq":"* pas obligatoire","v_required":"Merci de remplir ce champ.","v_choose":"Merci de choisir une réponse.","v_email":"Cette adresse e-mail semble incomplète. Vérifiez-la — ou laissez le champ vide.","v_city":"Merci d'indiquer votre ville ou votre région.","v_number":"Merci d'indiquer un nombre de {min} à {max}.","v_digits":"Merci d'utiliser uniquement des chiffres. Écrivez 0 s'il n'y en a pas.","s3_tips_h":"Quelques phrases suffisent. Il est utile de dire :","s3_tip1":"ce qui s'est passé, et depuis quand","s3_tip2":"qui vit avec vous","s3_tip3":"ce dont vous avez le plus besoin, et pour combien de temps","s3_tip4":"Vous pouvez écrire dans votre propre langue.","s3_story_ph":"Par exemple : Mon mari est décédé l'an dernier. Je vis avec mes trois enfants et ma mère. Je fais des ménages et gagne environ 80 dollars par mois ; le loyer est de 60. Mon fils a besoin d'un médicament contre l'asthme. Nous avons besoin d'aide pour la nourriture et le loyer pendant quelques mois.","s3_count_more":"Encore {n} caractères, s'il vous plaît","s3_count_ok":"Merci — c'est suffisant. Vous pouvez en ajouter si vous le souhaitez.","s4_show_q":"Que pouvez-vous montrer si un donateur le demande ?","s4_show_note":"* Pas obligatoire — mais vos chances augmentent si vous pouvez montrer votre situation. Une association vous contactera directement et vérifiera tout.","s4_show_noupload":"Rien n'est envoyé maintenant — cochez simplement ce que vous avez. Ne payez jamais personne pour « vérifier » vos papiers.","hon_h":"Honnête et sûr pour tous","hon_1":"Une seule demande par personne. Les demandes envoyées à nouveau depuis d'autres e-mails ou numéros de téléphone sont détectées et supprimées.","hon_2":"Les associations vérifient chaque situation directement avant d'aider.","hon_3":"AM Network ne vous demande jamais d'argent — ni pour la demande, ni pour la vérification, ni pour quoi que ce soit.","s5_truth":"Je confirme que ce que j'ai écrit est vrai.","v_truth":"Merci de cocher la case pour confirmer que ce que vous avez écrit est vrai.","s5_sending":"Envoi…","s5_wait":"Envoi en cours — avec une connexion lente, cela peut prendre jusqu'à une minute. Merci de garder cette page ouverte.","err_send":"Votre demande n'a pas pu être envoyée. Vos réponses sont enregistrées sur ce téléphone — réessayez dans une minute. Si cela ne marche toujours pas, écrivez à contact@amnetwork.io.","err_offline":"Pas de connexion Internet pour le moment. Vos réponses sont enregistrées sur ce téléphone — réessayez une fois connecté.","dup_send_anyway":"Envoyer quand même","draft_restored":"Bon retour — nous avons gardé les réponses que vous aviez commencées.","draft_clear":"Recommencer","draft_saved":"Enregistré sur ce téléphone","st_minus":"Moins","st_plus":"Plus","code_h":"Confirmez votre e-mail","code_sent":"Nous avons envoyé un code à 6 chiffres à {email} — saisissez-le pour envoyer votre demande.","code_label":"Code à 6 chiffres","code_send":"Confirmer et envoyer","code_resend":"Renvoyer le code","code_resend_in":"Renvoyer dans {s} s","code_change":"Changer d'e-mail","code_bad":"Ce code est faux ou a expiré. Vérifiez-le, ou demandez un nouveau code.","code_need":"Merci de saisir le code à 6 chiffres reçu par e-mail.","code_wait":"Trop de tentatives. Merci d'attendre quelques minutes avant de réessayer.","code_spam":"Pas dans votre boîte de réception ? Regardez aussi dans les spams.","code_sending":"Envoi du code…"},"de":{"ap_time":"Etwa 5 Minuten. Bricht die Verbindung ab, bleiben Ihre Antworten auf diesem Handy gespeichert.","pg_step":"Schritt {n} von 5","pg_1":"Über Sie","pg_2":"Familie","pg_3":"Ihre Lage","pg_4":"Bedarf","pg_5":"Prüfen & senden","tag_opt":"freiwillig","tag_req":"Pflichtfeld","tag_notreq":"* nicht erforderlich","v_required":"Bitte füllen Sie dieses Feld aus.","v_choose":"Bitte wählen Sie eine Antwort.","v_email":"Diese E-Mail-Adresse scheint unvollständig. Bitte prüfen — oder das Feld leer lassen.","v_city":"Bitte nennen Sie Ihre Stadt oder Region.","v_number":"Bitte eine Zahl von {min} bis {max} eingeben.","v_digits":"Bitte nur Ziffern verwenden. Schreiben Sie 0, wenn es keine gibt.","s3_tips_h":"Ein paar Sätze genügen. Hilfreich ist:","s3_tip1":"was passiert ist, und seit wann","s3_tip2":"wer mit Ihnen lebt","s3_tip3":"was Sie am dringendsten brauchen, und wie lange","s3_tip4":"Sie können in Ihrer eigenen Sprache schreiben.","s3_story_ph":"Zum Beispiel: Mein Mann ist letztes Jahr gestorben. Ich lebe mit meinen drei Kindern und meiner Mutter. Ich putze Häuser und verdiene etwa 80 Dollar im Monat; die Miete beträgt 60. Mein Sohn braucht Asthma-Medikamente. Wir brauchen für einige Monate Hilfe bei Essen und Miete.","s3_count_more":"Bitte noch {n} Zeichen","s3_count_ok":"Danke — das genügt. Sie können gern noch mehr schreiben.","s4_show_q":"Was können Sie zeigen, wenn ein Spender fragt?","s4_show_note":"* Nicht erforderlich — aber Ihre Chancen steigen, wenn Sie Ihre Lage zeigen können. Eine Hilfsorganisation meldet sich direkt bei Ihnen und prüft alles.","s4_show_noupload":"Jetzt wird nichts hochgeladen — kreuzen Sie nur an, was Sie haben. Zahlen Sie niemals jemandem Geld, um Ihre Unterlagen zu „prüfen“.","hon_h":"Ehrlich und sicher für alle","hon_1":"Ein Antrag pro Person. Anträge, die erneut von anderen E-Mail-Adressen oder Telefonnummern gesendet werden, werden erkannt und entfernt.","hon_2":"Hilfsorganisationen prüfen jeden Fall direkt, bevor sie helfen.","hon_3":"AM Network verlangt nie Geld von Ihnen — nicht für den Antrag, nicht für die Prüfung, für gar nichts.","s5_truth":"Ich bestätige, dass das, was ich geschrieben habe, wahr ist.","v_truth":"Bitte setzen Sie das Häkchen, um zu bestätigen, dass Ihre Angaben wahr sind.","s5_sending":"Wird gesendet…","s5_wait":"Wird noch gesendet — bei langsamer Verbindung kann das bis zu einer Minute dauern. Bitte lassen Sie die Seite offen.","err_send":"Ihr Antrag konnte nicht gesendet werden. Ihre Antworten sind auf diesem Handy gespeichert — bitte in einer Minute erneut versuchen. Klappt es weiterhin nicht, schreiben Sie an contact@amnetwork.io.","err_offline":"Gerade keine Internetverbindung. Ihre Antworten sind auf diesem Handy gespeichert — versuchen Sie es erneut, sobald Sie verbunden sind.","dup_send_anyway":"Trotzdem senden","draft_restored":"Willkommen zurück — wir haben Ihre begonnenen Antworten aufbewahrt.","draft_clear":"Neu beginnen","draft_saved":"Auf diesem Handy gespeichert","st_minus":"Weniger","st_plus":"Mehr","code_h":"E-Mail bestätigen","code_sent":"Wir haben einen 6-stelligen Code an {email} gesendet — geben Sie ihn ein, um Ihren Antrag abzusenden.","code_label":"6-stelliger Code","code_send":"Bestätigen und senden","code_resend":"Code erneut senden","code_resend_in":"Erneut senden in {s} s","code_change":"E-Mail ändern","code_bad":"Dieser Code ist falsch oder abgelaufen. Bitte prüfen oder einen neuen Code anfordern.","code_need":"Bitte geben Sie den 6-stelligen Code aus der E-Mail ein.","code_wait":"Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.","code_spam":"Nicht im Posteingang? Bitte schauen Sie auch im Spam-Ordner nach.","code_sending":"Code wird gesendet…"}};
+Object.keys(T_EASY).forEach(l=>{T[l]=Object.assign(T[l]||{},T_EASY[l]);});
 let currentLang='en', currentStep=1;
 function t(k){return(T[currentLang]||T.en)[k]||T.en[k]||k}
 // Country names were hardcoded in English in the <option> list, so the
@@ -628,8 +805,10 @@ function setLang(l){
     else{el.textContent=t(k);}
   });
   localiseCountries(l);
-  localStorage.setItem('amn_lang',l);
+  try{localStorage.setItem('amn_lang',l);}catch(_){}
   if(typeof AMApplyReview!=='undefined')AMApplyReview.render();
+  if(typeof updateProgress==='function'){updateProgress();storyMeter();
+    if(codeState.sent&&!document.getElementById('code-panel').hidden)document.getElementById('code-sent').textContent=t('code_sent').replace('{email}',codeState.email);}
 }
 function toggleLangDrop(){
   const d=document.getElementById('langDrop');
@@ -649,22 +828,94 @@ function toggleTheme(){
   document.querySelector('.theme-btn').textContent=th==='dark'?'🌙':'☀️';
   localStorage.setItem('amn_theme',th);
 }
-function goStep(n){
-  document.getElementById('step-'+currentStep).classList.remove('active');
-  document.getElementById('dot-'+currentStep).classList.remove('active');
-  document.getElementById('dot-'+currentStep).classList.add('done');
-  if(currentStep<5){
-    const line=document.getElementById('line-'+currentStep);
-    if(line)line.classList.add('done');
-  }
+const STEP_ICONS=['s1','s2','s5','s4','s3'];
+const REDUCED_MOTION=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function updateProgress(){
+  const n=currentStep;
+  document.querySelectorAll('#steps-bar li').forEach((li,i)=>{
+    li.classList.toggle('done',i+1<n);li.classList.toggle('on',i+1===n);
+    if(i+1===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+  });
+  const c=document.getElementById('pg-count'),nm=document.getElementById('pg-name'),ic=document.getElementById('pg-ic');
+  if(c)c.textContent=t('pg_step').replace('{n}',n);
+  if(nm)nm.textContent=t('pg_'+n);
+  if(ic&&STEP_ICONS[n-1])ic.src='/icons/ui/'+STEP_ICONS[n-1]+'.webp?v=2';
+}
+// quiet: restoring a draft on load — no scroll, no focus jump.
+function goStep(n,quiet){
+  const from=currentStep;
+  document.getElementById('step-'+from).classList.remove('active');
   currentStep=n;
   if(n===5 && typeof AMApplyReview!=="undefined")AMApplyReview.render();
-  document.getElementById('step-'+n).classList.add('active');
-  const dot=document.getElementById('dot-'+n);
-  dot.classList.remove('done');
-  dot.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  const card=document.getElementById('step-'+n);
+  card.dataset.dir=n<from?'back':'fwd';
+  card.classList.add('active');
+  updateProgress();
+  if(!quiet){
+    const top=document.getElementById('progress');
+    if(top)window.scrollTo({top:Math.max(0,top.getBoundingClientRect().top+window.scrollY-76),behavior:REDUCED_MOTION?'auto':'smooth'});
+    const title=card.querySelector('.step-title');
+    if(title){title.tabIndex=-1;try{title.focus({preventScroll:true});}catch(_){}}
+  }
   liveScore();
+  if(typeof saveDraftSoon==='function')saveDraftSoon();
+}
+// ── Inline checks (no alert()): one calm message under the field, in the visitor's language.
+function fieldErrBox(el){
+  const id='err-'+(el.id||el.name);let box=document.getElementById(id);
+  if(!box){
+    box=document.createElement('div');box.className='f-err';box.id=id;box.setAttribute('role','alert');box.hidden=true;
+    const anchor=el.closest('.stepper')||el.closest('.radio-group')||el.closest('.radio-row')||el.closest('label.check-item')||el;
+    anchor.insertAdjacentElement('afterend',box);
+  }
+  return box;
+}
+function showFieldErr(el,msg){
+  const box=fieldErrBox(el);box.textContent=msg;box.hidden=false;
+  el.setAttribute('aria-invalid','true');
+  const d=(el.getAttribute('aria-describedby')||'').split(' ').filter(Boolean);
+  if(!d.includes(box.id)){d.push(box.id);el.setAttribute('aria-describedby',d.join(' '));}
+}
+function clearFieldErr(el){
+  if(!el)return;const box=document.getElementById('err-'+(el.id||el.name));
+  if(box){box.hidden=true;box.textContent='';}
+  if(el.name&&el.type==='radio')document.querySelectorAll('input[name="'+el.name+'"]').forEach(r=>r.removeAttribute('aria-invalid'));
+  el.removeAttribute('aria-invalid');
+}
+function fieldMessage(el){
+  const v=el.validity||{};
+  if(el.id==='a-city')return t('v_city');
+  if(el.type==='radio')return t('v_choose');
+  if(el.type==='email'||v.typeMismatch)return t('v_email');
+  if(el.type==='number'){
+    if(el.max!=='')return t('v_number').replace('{min}',el.min||0).replace('{max}',el.max);
+    return t('v_digits');
+  }
+  return t('v_required');
+}
+function controlInvalid(el){
+  if(el.id==='a-city')return (el.value||'').trim().length<2;
+  if(el.type==='text'||el.tagName==='TEXTAREA'){if(el.required&&!(el.value||'').trim())return true;}
+  return typeof el.checkValidity==='function'&&!el.checkValidity();
+}
+// Returns true when step n is fine. silent: only check, show nothing.
+function validateStep(n,silent){
+  const seen=new Set();let first=null;
+  for(const el of document.querySelectorAll('#step-'+n+' input, #step-'+n+' select, #step-'+n+' textarea')){
+    if(el.id==='a-website'||el.id==='a-desc'||el.closest('#mosque-detail'))continue;
+    if(el.type==='radio'){if(seen.has(el.name))continue;seen.add(el.name);}
+    if(controlInvalid(el)){
+      if(silent)return false;
+      showFieldErr(el,fieldMessage(el));if(!first)first=el;
+    }else if(!silent)clearFieldErr(el);
+  }
+  if(first){try{first.focus({preventScroll:true});first.scrollIntoView({block:'center',behavior:REDUCED_MOTION?'auto':'smooth'});}catch(_){}return false;}
+  return true;
+}
+function nextStep(n){
+  if(n===3&&!checkStory())return;
+  if(!validateStep(n))return;
+  goStep(n+1);
 }
 function liveScore(){
   const members=parseInt(document.getElementById('a-members')?.value)||1;
@@ -690,11 +941,11 @@ function liveScore(){
   cats.forEach(c=>{score+=catScores[c]||4;});
   score=Math.min(100,Math.round(score));
   
-  ['','−3'].forEach(suf=>{
+  ['','-3'].forEach(suf=>{
     const el=document.getElementById('live-score'+suf);
     if(el)el.textContent=score;
   });
-  ['','−3'].forEach(suf=>{
+  ['','-3'].forEach(suf=>{
     const el=document.getElementById('score-fill'+suf);
     if(el)el.style.width=score+'%';
   });
@@ -708,9 +959,24 @@ function checkStory(){
   if(v.length<STORY_MIN)msg=t('err_story_short');
   else if(STORY_CONTACT.test(v))msg=t('err_phone');
   else if(v.replace(STORY_URL,' ').replace(/\s+/g,' ').trim().length<STORY_MIN)msg=t('err_links');
-  err.textContent=msg;err.style.display=msg?'block':'none';
-  if(msg){el.focus();el.style.borderColor='#FF8A8A';}
+  err.textContent=msg;err.style.display=msg?'flex':'none';
+  if(msg){el.setAttribute('aria-invalid','true');try{el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:REDUCED_MOTION?'auto':'smooth'});}catch(_){}}
+  else el.removeAttribute('aria-invalid');
   return !msg;
+}
+// Kind counter: how many characters are still needed, then a thank-you. The live region
+// speaks only when the 60-character line is crossed, not on every key.
+let storyWasOk=null;
+function storyMeter(){
+  const el=document.getElementById('a-desc');if(!el)return;
+  const len=(el.value||'').trim().length,ok=len>=STORY_MIN;
+  const meter=document.getElementById('story-meter'),cnt=document.getElementById('story-count'),bar=document.getElementById('story-bar');
+  if(cnt)cnt.textContent=ok?t('s3_count_ok'):t('s3_count_more').replace('{n}',STORY_MIN-len);
+  if(bar)bar.style.transform='scaleX('+Math.min(1,len/STORY_MIN)+')';
+  if(meter)meter.classList.toggle('ok',ok);
+  if(storyWasOk!==null&&ok!==storyWasOk){const live=document.getElementById('story-live');if(live)live.textContent=cnt?cnt.textContent:'';}
+  storyWasOk=ok;
+  if(ok){const err=document.getElementById('a-desc-err');if(err&&err.textContent===t('err_story_short')){err.style.display='none';err.textContent='';el.removeAttribute('aria-invalid');}}
 }
 const CUR_BY_COUNTRY={EG:'EGP',SA:'SAR',AE:'AED',JO:'JOD',IQ:'IQD',SY:'SYP',YE:'YER',PS:'USD',LB:'LBP',MA:'MAD',TN:'TND',DZ:'DZD',SD:'SDG',SO:'SOS',NG:'NGN',SN:'XOF',ML:'XOF',ET:'ETB',PK:'PKR',BD:'BDT',AF:'AFN',IN:'INR',ID:'IDR',MY:'MYR',TR:'TRY',TJ:'TJS',UZ:'UZS',KZ:'KZT',KG:'KGS',AZ:'AZN',RU:'RUB',DE:'EUR',FR:'EUR',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD'};
 function syncCurrency(){const c=document.getElementById('a-country'),cu=document.getElementById('a-currency');if(c&&cu&&CUR_BY_COUNTRY[c.value])cu.value=CUR_BY_COUNTRY[c.value];}
@@ -718,7 +984,7 @@ document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementByI
   // Wake the free-tier backend now, so it is up by the time the form is sent.
   try{fetch(AMN_API+'/health',{mode:'cors'}).catch(()=>{});}catch(_){}});
 const AMN_API='https://amnetwork.onrender.com';
-const AMN_T0=Date.now();   // time-to-fill: the backend drops forms "filled" in a few seconds
+let AMN_T0=Date.now();   // time-to-fill: the backend drops forms "filled" in a few seconds
 // The last request sent from this device (only its AMN-… number and the date), for a warning
 // before a second one. The database is what really enforces one open request per person.
 const AMN_LAST_KEY='amn_apply_ref';
@@ -735,8 +1001,11 @@ function fillDupBox(el,key,ref){
 }
 function showDeviceBanner(){const r=lastRef(),b=document.getElementById('dup-banner');if(b&&r)fillDupBox(b,'dup_banner',r);}
 document.addEventListener('DOMContentLoaded',showDeviceBanner);
-async function sendToPlatform(){
-  const body={name:document.getElementById('a-name').value||'',email:document.getElementById('a-email').value||'',
+// Errors the backend can name, mapped to the step and field the visitor can fix.
+const SUBMIT_ERRORS={story_too_short:[3,'a-desc','err_story_short'],story_links:[3,'a-desc','err_links'],
+  email_invalid:[1,'a-email','v_email'],city_required:[1,'a-city','v_city']};
+async function sendToPlatform(emailCode){
+  const body={name:document.getElementById('a-name').value||'',email:(document.getElementById('a-email').value||'').trim(),
     country:document.getElementById('a-country').value,city:document.getElementById('a-city').value,
     currency:document.getElementById('a-currency').value,
     members:document.getElementById('a-members').value,children:document.getElementById('a-children').value,
@@ -746,47 +1015,157 @@ async function sendToPlatform(){
     can_show:[...document.querySelectorAll('input[name="can_show"]:checked')].map(c=>c.value),
     months:document.getElementById('a-duration').value,story:document.getElementById('a-desc').value.trim(),
     show_first_name:(document.querySelector('input[name="anon"]:checked')?.value)==='partial',contact_consent:(document.querySelector('input[name="consent"]:checked')?.value)==='yes',phone:(document.getElementById('a-phone')?.value||'').trim(),channel:document.querySelector('input[name="channel"]:checked')?.value||'whatsapp',lang:currentLang,
+    truth_confirmed:true,
     website:document.getElementById('a-website')?.value||'',fill_ms:Date.now()-AMN_T0};
+  if(emailCode)body.email_code=emailCode;
   const ac=new AbortController();const to=setTimeout(()=>ac.abort(),45000);
   try{const r=await fetch(AMN_API+'/requests/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
       const j=await r.json().catch(()=>({}));
       if(r.status===409&&j.error==='duplicate_contact')return {dup:/^AMN-\d{4}-(\d{1,8}|••\d{2})$/.test(j.ref||'')?j.ref:'AMN-…'};
-      if(r.status===400&&j.error==='story_links')return {err:'err_links'};
+      if(r.status===400&&(j.error==='email_code_required'||j.error==='email_code_invalid'))return {code:j.error};
+      if(r.status===400&&SUBMIT_ERRORS[j.error])return {err:SUBMIT_ERRORS[j.error]};
       return r.ok&&j.ref?{ref:j.ref}:null;}
   catch(_){return null;}finally{clearTimeout(to);}
 }
+// ── Messages near the submit button (instead of alert()).
+function formMsg(text,kind){
+  const m=document.getElementById('form-msg');if(!m)return;
+  if(!text){m.hidden=true;m.textContent='';return;}
+  m.textContent=text;m.className='form-msg'+(kind==='info'?' info':'');m.hidden=false;
+  try{m.scrollIntoView({block:'center',behavior:REDUCED_MOTION?'auto':'smooth'});}catch(_){}
+}
+let busyTimer=null;
+function setBusy(btn,on,key){
+  clearTimeout(busyTimer);
+  if(on){
+    btn.disabled=true;btn.classList.add('is-busy');btn.textContent=t(key||'s5_sending');btn.setAttribute('aria-busy','true');
+    // A sleeping free-tier server or a 2G line can take a while: say so calmly after a few seconds.
+    busyTimer=setTimeout(()=>formMsg(t('s5_wait'),'info'),7000);
+  }else{
+    btn.classList.remove('is-busy');btn.removeAttribute('aria-busy');
+    btn.textContent=t(btn.id==='code-go'?'code_send':'s5_submit');
+    const m=document.getElementById('form-msg');if(m&&m.classList.contains('info'))formMsg('');
+  }
+}
+// ── E-mail confirmation code (only when an e-mail was given; phone-only requests go straight through).
+const CODE_COOLDOWN=60;
+let codeState={email:'',sent:false,off:false},codeTimer=null;
+function codeErr(text){const e=document.getElementById('code-err');if(!e)return;e.textContent=text||'';e.hidden=!text;
+  const i=document.getElementById('a-code');if(i){if(text)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');}}
+function codeCountdown(){
+  const b=document.getElementById('code-resend');if(!b)return;
+  clearInterval(codeTimer);let left=CODE_COOLDOWN;
+  const tick=()=>{if(left<=0){clearInterval(codeTimer);b.disabled=false;b.textContent=t('code_resend');return;}
+    b.disabled=true;b.textContent=t('code_resend_in').replace('{s}',left);left--;};
+  tick();codeTimer=setInterval(tick,1000);
+}
+function showCodePanel(email){
+  const p=document.getElementById('code-panel');
+  document.getElementById('code-sent').textContent=t('code_sent').replace('{email}',email);
+  p.hidden=false;document.getElementById('btn-submit').hidden=true;
+  const i=document.getElementById('a-code');i.value='';codeErr('');
+  try{p.scrollIntoView({block:'center',behavior:REDUCED_MOTION?'auto':'smooth'});i.focus({preventScroll:true});}catch(_){}
+  codeCountdown();
+}
+function hideCodePanel(){
+  const p=document.getElementById('code-panel');if(p)p.hidden=true;
+  const b=document.getElementById('btn-submit');if(b){b.hidden=false;b.disabled=false;}
+  clearInterval(codeTimer);
+}
+// Returns 'sent' | 'off' | 'go' (server unreachable: try the request without a code) | 'stop'.
+async function requestCode(email,btn){
+  setBusy(btn,true,'code_sending');formMsg('');
+  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),45000);
+  try{
+    const r=await fetch(AMN_API+'/requests/code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,lang:currentLang}),signal:ac.signal});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===429){formMsg(t('code_wait'));return 'stop';}
+    if(r.status===400&&j.error==='email_invalid'){goStep(1);showFieldErr(document.getElementById('a-email'),t('v_email'));document.getElementById('a-email').focus();return 'stop';}
+    if(r.ok&&j.sent===true){codeState={email,sent:true,off:false};return 'sent';}
+    if(r.ok&&j.sent===false){codeState={email,sent:false,off:true};return 'off';}
+    return 'go';
+  }catch(_){return 'go';}
+  finally{clearTimeout(to);setBusy(btn,false);btn.disabled=false;}
+}
+function normDigits(s){return String(s||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[０-９]/g,d=>d.charCodeAt(0)-0xFF10).replace(/\D/g,'').slice(0,6);}
+let dupAck=false;
+function showDeviceDup(prev){
+  const box=document.getElementById('dup-box');
+  fillDupBox(box,'dup_device',prev);
+  const b=document.createElement('button');b.type='button';b.textContent=t('dup_send_anyway');
+  b.addEventListener('click',()=>{dupAck=true;box.style.display='none';submitApp();});
+  box.appendChild(b);
+  try{box.scrollIntoView({block:'center',behavior:REDUCED_MOTION?'auto':'smooth'});}catch(_){}
+}
 async function submitApp(){
-  if(!checkStory()){goStep(3);return;}
+  formMsg('');
+  if(!checkStory()){goStep(3);checkStory();return;}
+  for(let n=1;n<=4;n++)if(!validateStep(n,true)){goStep(n);validateStep(n);return;}
   if(typeof AMApplyReview!=="undefined" && !AMApplyReview.validate(document,goStep))return;
   const agree=document.getElementById('a-agree');
-  if(!agree.checked){alert(t('s5_agree'));return;}
+  if(!agree.checked){showFieldErr(agree,t('v_truth'));agree.focus();return;}
+  clearFieldErr(agree);
   const dataConsent=document.getElementById('a-data-consent');
-  if(!dataConsent.checked){alert(t('s5_data_consent_alert'));return;}
-  const btn=document.querySelector('.btn-submit');
-  if(btn.disabled)return;
+  if(!dataConsent.checked){showFieldErr(dataConsent,t('s5_data_consent_alert'));dataConsent.focus();return;}
+  clearFieldErr(dataConsent);
+  const btn=document.getElementById('btn-submit');
+  const codeBtn=document.getElementById('code-go');
+  if(btn.disabled||codeBtn.disabled)return;
   const prev=lastRef();
-  if(prev&&!confirm(t('dup_device').replace('{ref}',prev)))return;
-  btn.textContent='...';btn.disabled=true;
-  
+  if(prev&&!dupAck){showDeviceDup(prev);return;}
+
   // Honeypot: real users never see/fill this field; if a bot did, drop silently
   const hp=document.getElementById('a-website');
-  if(hp&&hp.value){btn.textContent=t('s5_submit');btn.disabled=false;return;}
+  if(hp&&hp.value)return;
 
   const cap=document.querySelector('textarea[name="h-captcha-response"]');
-  if(!cap||!cap.value){alert(t('s5_captcha')||'Please complete the captcha verification.');btn.textContent=t('s5_submit');btn.disabled=false;return;}
+  if(!cap||!cap.value){formMsg(t('s5_captcha')||'Please complete the captcha verification.');return;}
+  if(navigator.onLine===false){formMsg(t('err_offline'));return;}
 
-  const sent=await sendToPlatform();
+  // E-mail given → confirm it with a 6-digit code first (unless this server has it turned off).
+  const email=(document.getElementById('a-email').value||'').trim();
+  let emailCode='';
+  const panelOpen=!document.getElementById('code-panel').hidden;
+  if(email&&!codeState.off){
+    if(!panelOpen||codeState.email!==email){
+      const r=await requestCode(email,btn);
+      if(r==='sent'){showCodePanel(email);return;}
+      if(r==='stop')return;
+      // 'off' or 'go': send without a code.
+    }else{
+      emailCode=normDigits(document.getElementById('a-code').value);
+      if(emailCode.length!==6){codeErr(t('code_need'));document.getElementById('a-code').focus();return;}
+      codeErr('');
+    }
+  }
+  const active=emailCode?codeBtn:btn;
+  setBusy(active,true);
+
+  const sent=await sendToPlatform(emailCode);
+  if(sent&&sent.code){
+    setBusy(active,false);active.disabled=false;
+    if(sent.code==='email_code_invalid'&&emailCode){codeErr(t('code_bad'));document.getElementById('a-code').focus();return;}
+    // The server wants a code we did not send: ask for one now.
+    if(email){const r=await requestCode(email,btn);if(r==='sent')showCodePanel(email);else if(r!=='stop')formMsg(t('err_send'));}
+    else formMsg(t('err_send'));
+    return;
+  }
   if(sent&&sent.dup){
     // One open request per person: nothing new is stored and no e-mail copy is sent.
     if(sent.dup!=='AMN-…')rememberRef(sent.dup);
+    setBusy(active,false);active.disabled=true;hideCodePanel();btn.disabled=true;
     fillDupBox(document.getElementById('dup-box'),'dup_msg',sent.dup);
     document.getElementById('dup-box').scrollIntoView({behavior:'smooth',block:'center'});
-    btn.textContent=t('s5_submit');
     try{if(window.hcaptcha)hcaptcha.reset();}catch(_){}
     return;
   }
-  if(sent&&sent.err){btn.textContent=t('s5_submit');btn.disabled=false;goStep(3);
-    const e=document.getElementById('a-desc-err');if(e){e.textContent=t(sent.err);e.style.display='block';}return;}
+  if(sent&&sent.err){
+    setBusy(active,false);active.disabled=false;hideCodePanel();
+    const [step,fid,key]=sent.err;goStep(step);
+    if(fid==='a-desc'){const e=document.getElementById('a-desc-err');if(e){e.textContent=t(key);e.style.display='flex';}}
+    else{const f=document.getElementById(fid);showFieldErr(f,t(key));try{f.focus();}catch(_){}}
+    return;
+  }
   const platformRef=sent&&sent.ref||null;
   if(platformRef)rememberRef(platformRef);
   const ref=platformRef||('AM-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substr(2,4).toUpperCase());
@@ -819,6 +1198,8 @@ async function submitApp(){
   // Audit trail: which consent was actually given, and when.
   data.append('data_processing_consent','yes @ '+new Date().toISOString());
   data.append('privacy_level',document.querySelector('input[name="anon"]:checked')?.value||'anon');
+  data.append('truth_confirmed','yes');
+  data.append('email_verified',emailCode?'yes (code)':'no');
   data.append('has_local_mosque',document.querySelector('input[name="mosque"]:checked')?.value||'no');
   if(cap&&cap.value)data.append('h-captcha-response',cap.value);
   
@@ -835,15 +1216,105 @@ async function submitApp(){
     }finally{clearTimeout(to);}
   }catch(_){}
   if(mailed||platformRef){
+    submitted=true;clearDraft();
+    setBusy(active,false);hideCodePanel();
     document.getElementById('ref-num').textContent=ref;
     document.getElementById('step-5').classList.remove('active');
+    const pg=document.getElementById('progress');if(pg)pg.hidden=true;
+    const hero=document.querySelector('.hero');if(hero)hero.hidden=true;
+    const dn=document.getElementById('draft-note');if(dn)dn.hidden=true;
     document.getElementById('thankyou').classList.add('show');
     setLang(currentLang);
+    window.scrollTo({top:0,behavior:'auto'});
+    const h2=document.getElementById('ty-title');if(h2)try{h2.focus({preventScroll:true});}catch(_){}
   }else{
-    btn.textContent=t('s5_submit');btn.disabled=false;
-    alert('Error. Please try again or contact contact@amnetwork.io');
+    setBusy(active,false);active.disabled=false;
+    formMsg(t('err_send'));
+    try{if(window.hcaptcha)hcaptcha.reset();}catch(_){}
   }
 }
+// ── Draft: the answers stay on this phone (only here, never sent anywhere) until the request
+// is sent, so a lost connection or a reload does not lose the story. Consents, the captcha and
+// the e-mail code are not kept. Every storage call is wrapped: private mode may refuse it.
+const DRAFT_KEY='amn_apply_draft_v1';
+const DRAFT_IDS=['a-name','a-country','a-city','a-email','a-phone','a-members','a-children','a-currency','a-income','a-expenses','a-duration','a-desc','a-mosque'];
+const DRAFT_GROUPS=['channel','breadwinner','mosque','consent','anon','cat','need','can_show'];
+let submitted=false,draftTimer=null,savedFlagTimer=null;
+function collectDraft(){
+  const d={v:1,at:Date.now(),step:currentStep,elapsed:Date.now()-AMN_T0,f:{},g:{}};
+  for(const id of DRAFT_IDS){const el=document.getElementById(id);if(el)d.f[id]=el.value;}
+  for(const g of DRAFT_GROUPS)d.g[g]=[...document.querySelectorAll('input[name="'+g+'"]:checked')].map(i=>i.value);
+  return d;
+}
+function saveDraft(){
+  if(submitted)return;
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify(collectDraft()));}catch(_){return;}
+  const f=document.getElementById('saved-flag');
+  if(f){f.classList.add('show');clearTimeout(savedFlagTimer);savedFlagTimer=setTimeout(()=>f.classList.remove('show'),1600);}
+}
+function saveDraftSoon(){if(submitted)return;clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,500);}
+function clearDraft(){clearTimeout(draftTimer);try{localStorage.removeItem(DRAFT_KEY);}catch(_){}}
+function syncChips(){document.querySelectorAll('.check-item input,.radio-opt input').forEach(i=>{const l=i.closest('label');if(l)l.classList.toggle('is-on',i.checked);});}
+function syncMosque(){const d=document.getElementById('mosque-detail');if(d)d.style.display=(document.querySelector('input[name="mosque"]:checked')?.value==='yes')?'block':'none';}
+function restoreDraft(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch(_){return;}
+  if(!d||d.v!==1||!d.f||Date.now()-(+d.at||0)>30*864e5)return;
+  const f=d.f;if(!((f['a-desc']||'').trim()||(f['a-city']||'').trim()||(f['a-name']||'').trim()))return;
+  for(const id of DRAFT_IDS){
+    const el=document.getElementById(id);if(!el||typeof f[id]!=='string')continue;
+    if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===f[id]))continue;
+    el.value=f[id].slice(0,3000);
+  }
+  for(const g of DRAFT_GROUPS){const vals=d.g&&d.g[g];if(!Array.isArray(vals))continue;
+    document.querySelectorAll('input[name="'+g+'"]').forEach(i=>{i.checked=vals.includes(i.value);});}
+  // Time already spent counts: a restored form sent quickly is still a person, not a bot.
+  const el=Math.max(0,Math.min(+d.elapsed||0,7*864e5));AMN_T0=Date.now()-el;
+  syncMosque();syncChips();liveScore();storyMeter();
+  const note=document.getElementById('draft-note');if(note)note.hidden=false;
+  const step=Math.min(Math.max(parseInt(d.step)||1,1),5);if(step>1)goStep(step,true);
+}
+(function wireForm(){
+  const wrap=document.querySelector('.form-wrap');if(!wrap)return;
+  const onEdit=e=>{
+    const el=e.target;if(!el||!el.matches||!el.matches('input,select,textarea'))return;
+    if(el.id==='a-website'||el.id==='a-code'||el.name==='h-captcha-response')return;
+    if(el.matches('.check-item input,.radio-opt input'))syncChips();
+    if(el.getAttribute('aria-invalid')==='true'&&!controlInvalid(el))clearFieldErr(el);
+    if(el.id==='a-desc'){storyMeter();}
+    if(el.id==='a-email'&&codeState.email&&el.value.trim()!==codeState.email){codeState={email:'',sent:false,off:false};hideCodePanel();}
+    saveDraftSoon();
+  };
+  wrap.addEventListener('input',onEdit);wrap.addEventListener('change',onEdit);
+  // − / + buttons for counts.
+  wrap.addEventListener('click',e=>{
+    const b=e.target.closest('[data-step]');if(!b)return;
+    const [id,d]=b.dataset.step.split(':');const i=document.getElementById(id);if(!i)return;
+    const min=+i.min||0,max=+i.max||99,v=Math.min(max,Math.max(min,(parseInt(i.value)||0)+(+d)));
+    i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  // Typing into "0" should replace it, not make "05".
+  ['a-income','a-expenses','a-members','a-children'].forEach(id=>{const i=document.getElementById(id);
+    if(i)i.addEventListener('focus',()=>{try{if(i.value==='0'||i.value==='1')i.select();}catch(_){}});});
+  const code=document.getElementById('a-code');
+  if(code){code.addEventListener('input',()=>{const v=normDigits(code.value);if(v!==code.value)code.value=v;codeErr('');if(v.length===6)document.getElementById('code-go').focus();});
+    code.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitApp();}});}
+  document.getElementById('code-go')?.addEventListener('click',submitApp);
+  document.getElementById('code-resend')?.addEventListener('click',async()=>{
+    const email=(document.getElementById('a-email').value||'').trim();if(!email)return;
+    const r=await requestCode(email,document.getElementById('code-go'));
+    if(r==='sent'){codeErr('');formMsg(t('code_sent').replace('{email}',email),'info');codeCountdown();}
+    else if(r==='off'){hideCodePanel();submitApp();}
+    else if(r==='go')formMsg(t('err_send'));
+  });
+  document.getElementById('code-change')?.addEventListener('click',()=>{
+    codeState={email:'',sent:false,off:false};hideCodePanel();goStep(1);
+    const e=document.getElementById('a-email');if(e){try{e.focus();e.select();}catch(_){}}
+  });
+  document.getElementById('draft-clear')?.addEventListener('click',()=>{clearDraft();submitted=true;location.reload();});
+  document.querySelectorAll('input[name="mosque"]').forEach(r=>r.addEventListener('change',syncMosque));
+  syncChips();storyMeter();updateProgress();
+})();
+document.addEventListener('DOMContentLoaded',restoreDraft);
 document.addEventListener('click',e=>{if(!e.target.closest('.lang-wrap'))document.getElementById('langDrop').style.display='none';});
 document.addEventListener('click', function(e){
   const tl = document.getElementById('toolLinksDetails');
@@ -965,7 +1436,7 @@ document.getElementById('asstCloseBtn').addEventListener('click', toggleAssistan
 document.getElementById('asstSendBtn').addEventListener('click', sendAssistantMessage);
 document.getElementById('asstInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendAssistantMessage(); });
 </script>
-<script src="/apply/review.js?v=20260905"></script>
+<script src="/apply/review.js?v=20261207"></script>
 <script>AMApplyReview.init({document,getLanguage:()=>currentLang,goStep});</script>
 <script>
 // Registered on every page, not just the homepage: someone who lands
