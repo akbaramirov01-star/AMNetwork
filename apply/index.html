@@ -251,6 +251,7 @@ main{padding-top:64px;min-height:100vh}
 .radio-row .radio-opt{padding:10px;gap:8px;font-size:14px!important;min-width:0}
 .radio-row .radio-opt span{min-width:0;overflow-wrap:anywhere}
 .radio-opt>div{min-width:0}
+.radio-group.stack{grid-template-columns:1fr}
 /* − 1 + steppers for counts */
 .stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:8px}
 .stepper button{min-height:50px;border-radius:12px;border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--gold);font:600 24px/1 'DM Sans',sans-serif;cursor:pointer}
@@ -620,7 +621,7 @@ main{padding-top:64px;min-height:100vh}
     </div>
     <div class="field">
       <label data-t="s4_verify_consent">Do you agree that a charity or donor approved by AM Network may contact you (through us) to verify your request?</label>
-      <div class="radio-group">
+      <div class="radio-group stack">
         <label class="radio-opt"><input type="radio" name="consent" value="yes" required> <span data-t="yes">Yes</span></label>
         <label class="radio-opt"><input type="radio" name="consent" value="no"> <span data-t="s4_no_consent">No — not for now (without verification help is unlikely)</span></label>
       </div>
