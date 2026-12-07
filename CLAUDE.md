@@ -231,16 +231,16 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
-- 3329811 Media: Signs #1 event-first cover and v2 title
-- fe8570f Sprint: shared builder tools/core (regression-tested on Heart #3 and Dawud), auto-dub script rules, YPP baseline (1 qualifying hour)
-- e11082f Sprint: baseline from YouTube Studio 90/30-day export; metrics filled
-- 7e24612 Sprint (brief 26 Nov): audit, process map, gap analysis, minimal plan; metrics template; experiment matrix
-- b94dfc3 Media: decisions 26 Nov — wait for top-up, keep channel name, long-form lessons
+- 35178b2 Media: Heart #2 v3 with scene ambience and event-first cover; Isa marked published
+- a3069cd Media: Isa #18 v3 with scene ambience and clean cover; Heart #1 marked published
+- d65119b Media: Heart #1 v3 with scene ambience and event-first cover; amb.py layers several sounds per scene; Dua #1 marked published
+- 200e308 Media: Dua #1 v3 with scene ambience and clean cover; Zakariya marked published
+- 22d2032 Media: Zakariya v3 texts and event-first cover; sound rule in briefing
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-11-30 15:10:49 UTC
+**Hook generated:** 2026-12-07 14:32:52 UTC
 <!-- post-compact-recovery-end -->
