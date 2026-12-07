@@ -34,3 +34,15 @@ Settings: AI info — on.
 "I don't need anyone controlling me" … 11 missed calls from Mom 💔 It wasn't control. It was love. Quran 31:14 · Bukhari 5971. Call your mom back 🤍 AI-animated · Not a fatwa.
 #Mother #Parents #Islam #MuslimTikTok #IslamicStories
 Settings: AI-generated content — on.
+
+## v3 (7 Dec 2026) — scene ambience + event-first cover — USE THIS
+Video 1:19: https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/df7f77e7-5154-4492-a2cc-2ecc8fcab723.mp4
+Sound: quiet cafe (cups, coffee machine, low chatter) for Maryam; living room + ticking clock while Mom and Grandma wait;
+car through the city at night with Uncle Idris (Epidemic Sound via amb.py). Whole-file Whisper turned "Alhamdulillah, you're
+safe" into "thank you for watching" — scene 08 transcribed alone is identical before/after, so it is a Whisper drift, not masking.
+Cover: heart-2-cover.jpg rebuilt (old one had a burned-in "US" and no headline): Maryam with her phone in the cafe,
+"11 MISSED CALLS FROM MOM… …and she didn't pick up".
+Sources re-checked 7 Dec: Quran 31:14 (api.quran.com), Sahih al-Bukhari 5971 (fawazahmed0 eng-bukhari).
+
+YouTube title:
+11 Missed Calls From Mom… "She Just Wants to Control Me" | Heart Stories #2
