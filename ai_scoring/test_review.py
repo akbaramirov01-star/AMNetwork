@@ -1,6 +1,6 @@
 """Requests for help: intake + AI review routes, with Supabase and Claude mocked.
 Run: python test_review.py"""
-import os, time
+import os, time, re, json
 os.environ["AI_REVIEW_ENABLED"] = "1"
 import api, review
 
@@ -20,6 +20,7 @@ def fake_rpc(fn, args, user_jwt=None):
     return fake_svc(fn, args)
 review.svc_rpc = fake_svc
 review.rpc = fake_rpc
+_real_review_request = review.review_request
 review.review_request = lambda data: {"category": "gharimin"}
 
 c = api.app.test_client()
@@ -125,6 +126,182 @@ review.rpc = lambda fn, args, user_jwt=None: True if fn == "may_translate" else 
 r = c.post("/requests/translate", json={"id": app_id, "lang": "ru"}, headers={"Authorization": "Bearer good"})
 assert r.status_code == 200 and r.json["text"] == "перевод", r.json
 assert c.post("/requests/translate", json={"id": app_id, "lang": "xx"}, headers={"Authorization": "Bearer good"}).status_code == 400
+
+# ══ anti-fraud (matching-7.sql): e-mail code, network/device hashes, similar-text red flag ══
+import antifraud, hashlib, hmac as _hmac
+fresh(); antifraud.reset_limits()
+for k in ("EMAIL_VERIFY_ENABLED", "RESEND_API_KEY", "FRAUD_SALT", "AMN_SVC_SECRET", "TRUSTED_PROXY_HOPS"):
+    os.environ.pop(k, None)
+os.environ["AI_REVIEW_ENABLED"] = ""          # no background review threads below
+
+# flag off: /requests/code says so, /requests/submit works as before (no code needed)
+r = c.post("/requests/code", json={"email": "a@b.co", "lang": "ru"})
+assert r.status_code == 200 and r.json == {"sent": False, "reason": "disabled"}, r.json
+os.environ["EMAIL_VERIFY_ENABLED"] = "1"      # still off without a Resend key
+r = c.post("/requests/code", json={"email": "a@b.co"})
+assert r.json == {"sent": False, "reason": "disabled"}, r.json
+fresh(); r = c.post("/requests/submit", json={**base, "email": "a@b.co"})
+assert r.status_code == 200, r.json
+last = [a for f, a in calls if f == "intake_request"][-1]["p"]
+assert "email_code" not in last and "email_verify" not in last and "net_hash" not in last, last
+
+# flag on
+os.environ["RESEND_API_KEY"] = "re_test_key"
+sent_mail, code_rpc = [], {"answer": "ok"}
+def fake_svc3(fn, args):
+    calls.append((fn, args))
+    if fn == "amn_code_put":
+        return code_rpc["answer"]
+    return fake_svc2(fn, args)
+review.svc_rpc = fake_svc3
+class FakeResp:
+    def __init__(self, status, text=""):
+        self.status_code, self.text = status, text
+resend = {"status": 200}
+def fake_post(url, json=None, headers=None, timeout=None):
+    sent_mail.append((url, json, headers))
+    return FakeResp(resend["status"], '{"message":"domain not verified"}')
+antifraud.requests.post = fake_post
+
+r = c.post("/requests/code", json={"email": "not an email"})
+assert r.status_code == 400 and r.json["error"] == "email_invalid", r.json
+r = c.post("/requests/code", json={"email": "a@b.co,c@d.co"})
+assert r.status_code == 400 and r.json["error"] == "email_invalid", r.json
+r = c.post("/requests/code", json={"email": "Ali@Example.com", "lang": "tj"},
+           headers={"User-Agent": "UA-1"})
+assert r.status_code == 200 and r.json == {"sent": True}, r.json
+put = [a for f, a in calls if f == "amn_code_put"][-1]
+assert put["p_email"] == "Ali@Example.com" and re.fullmatch(r"\d{6}", put["p_code"]), put
+assert put["p_ip"] is None    # no FRAUD_SALT and no AMN_SVC_SECRET → no hash at all, never the raw IP
+url, body, hdr = sent_mail[-1]
+assert url == "https://api.resend.com/emails" and hdr["Authorization"] == "Bearer re_test_key", (url, hdr)
+assert body["from"] == "AM Network <no-reply@amnetwork.io>" and body["to"] == ["Ali@Example.com"], body
+assert put["p_code"] in body["text"] and put["p_code"] in body["html"] and put["p_code"] in body["subject"], body
+assert "Рамз" in body["subject"] and "пул" in body["text"], body           # Tajik text, "never asks for money"
+assert "127.0.0.1" not in json.dumps(body), body
+for lang, (subj, *_rest) in antifraud.TEXTS.items():   # all 10 languages, each mentions money/никогда etc.
+    m = antifraud.code_email("123456", lang)
+    assert "123456" in m["subject"] and "123456" in m["text"] and len(_rest) == 4, lang
+assert set(antifraud.TEXTS) == {"en", "ru", "tj", "ar", "id", "tr", "zh", "ms", "fr", "de"}
+assert 'dir="rtl"' in antifraud.code_email("123456", "ar")["html"]
+os.environ["MAIL_FROM"] = "AM Network <codes@amnetwork.io>"
+antifraud.reset_limits()
+r = c.post("/requests/code", json={"email": "b@b.co", "lang": "xx"})
+assert r.status_code == 200 and sent_mail[-1][1]["from"] == "AM Network <codes@amnetwork.io>", r.json
+assert sent_mail[-1][1]["subject"].startswith("Your AM Network code"), sent_mail[-1][1]
+os.environ.pop("MAIL_FROM")
+# per e-mail: 3 in 15 minutes here (the database also counts)
+antifraud.reset_limits()
+codes = [c.post("/requests/code", json={"email": "same@b.co"}).status_code for _ in range(4)]
+assert codes == [200, 200, 200, 429], codes
+# per sender: 5 in 15 minutes whatever the e-mail
+antifraud.reset_limits()
+codes = [c.post("/requests/code", json={"email": f"p{i}@b.co"}).status_code for i in range(6)]
+assert codes == [200] * 5 + [429], codes
+# database answers
+antifraud.reset_limits(); code_rpc["answer"] = "rate_limited"
+r = c.post("/requests/code", json={"email": "c@b.co"})
+assert r.status_code == 429, r.json
+code_rpc["answer"] = "email_invalid"
+r = c.post("/requests/code", json={"email": "c@b.co"})
+assert r.status_code == 400 and r.json["error"] == "email_invalid", r.json
+code_rpc["answer"] = "ok"
+# Resend refuses → 502, no secret in the answer
+resend["status"] = 403
+r = c.post("/requests/code", json={"email": "d@b.co"})
+assert r.status_code == 502 and r.json == {"error": "mail_unavailable"}, r.json
+resend["status"] = 200
+# Supabase down → 503
+def boom2(fn, args):
+    raise review.ReviewError("amn_code_put: HTTP 404: x")
+review.svc_rpc = boom2
+r = c.post("/requests/code", json={"email": "e@b.co"})
+assert r.status_code == 503 and r.json["error"] == "code_unavailable", r.json
+review.svc_rpc = fake_svc3
+
+# submit with the flag on
+fresh(); r = c.post("/requests/submit", json={**base, "email": "a@b.co"})
+assert r.status_code == 400 and r.json == {"error": "email_code_required"}, r.json
+fresh(); r = c.post("/requests/submit", json={**base, "email": "a@b.co", "email_code": "12ab56"})
+assert r.status_code == 400 and r.json == {"error": "email_code_invalid"}, r.json
+assert api._submit_log.get("127.0.0.1") == [], api._submit_log     # a missing/wrong code costs no slot
+fresh(); intake_answer["row"] = [{"id": None, "ref": None, "error": "email_code_invalid"}]
+r = c.post("/requests/submit", json={**base, "email": "a@b.co", "email_code": "123456"})
+assert r.status_code == 400 and r.json == {"error": "email_code_invalid"}, r.json
+assert api._submit_log.get("127.0.0.1") == [], api._submit_log
+fresh(); intake_answer["row"] = None
+r = c.post("/requests/submit", json={**base, "email": "a@b.co", "email_code": " 123456 "})
+assert r.status_code == 200 and r.json["ref"] == "AMN-2026-0007", r.json
+last = [a for f, a in calls if f == "intake_request"][-1]["p"]
+assert last["email_verify"] is True and last["email_code"] == "123456", last
+# phone only: no code needed
+fresh(); r = c.post("/requests/submit", json={**base, "phone": "+992 93 123 45 67"})
+assert r.status_code == 200, r.json
+last = [a for f, a in calls if f == "intake_request"][-1]["p"]
+assert "email_code" not in last, last
+# duplicate contact still answered with the flag on
+fresh(); intake_answer["row"] = [{"id": None, "ref": "AMN-2026-0042", "error": "duplicate_contact"}]
+r = c.post("/requests/submit", json={**base, "email": "a@b.co", "email_code": "123456"})
+assert r.status_code == 409 and r.json["ref"] == "AMN-2026-••42", r.json
+intake_answer["row"] = None
+
+# network / device hashes: salted, never the raw IP; respects TRUSTED_PROXY_HOPS like client_address()
+os.environ["FRAUD_SALT"] = "salt-for-tests"
+os.environ.pop("EMAIL_VERIFY_ENABLED")
+def submit_from(remote, xff=None, ua="UA-1"):
+    fresh()
+    h = {"User-Agent": ua}
+    if xff:
+        h["X-Forwarded-For"] = xff
+    c.post("/requests/submit", json=base, headers=h, environ_base={"REMOTE_ADDR": remote})
+    return [a for f, a in calls if f == "intake_request"][-1]["p"]
+p1 = submit_from("203.0.113.5")
+exp = _hmac.new(b"salt-for-tests", b"net:203.0.113.5", hashlib.sha256).hexdigest()
+assert p1["net_hash"] == exp and re.fullmatch(r"[0-9a-f]{64}", p1["dev_hash"]), p1
+assert "203.0.113.5" not in json.dumps(p1), p1
+p2 = submit_from("203.0.113.5", ua="UA-2")
+assert p2["net_hash"] == p1["net_hash"] and p2["dev_hash"] != p1["dev_hash"], (p1, p2)
+p3 = submit_from("10.0.0.1", xff="198.51.100.7")          # hops=0: X-Forwarded-For is ignored
+assert p3["net_hash"] == _hmac.new(b"salt-for-tests", b"net:10.0.0.1", hashlib.sha256).hexdigest()
+os.environ["TRUSTED_PROXY_HOPS"] = "1"
+p4 = submit_from("10.0.0.1", xff="1.2.3.4, 198.51.100.7")  # behind Render: the hop the proxy wrote
+assert p4["net_hash"] == _hmac.new(b"salt-for-tests", b"net:198.51.100.7", hashlib.sha256).hexdigest()
+os.environ.pop("TRUSTED_PROXY_HOPS")
+# IPv6: one /64 = one network
+a6 = antifraud.origin_hashes("2001:db8:1:2::1", "x")[0]
+assert a6 == antifraud.origin_hashes("2001:db8:1:2:ffff::9", "x")[0] != antifraud.origin_hashes("2001:db8:1:3::1", "x")[0]
+# no FRAUD_SALT: derived from AMN_SVC_SECRET (and different from it)
+os.environ.pop("FRAUD_SALT"); os.environ["AMN_SVC_SECRET"] = "s" * 32
+n1 = antifraud.origin_hashes("203.0.113.5", "x")[0]
+assert n1 and n1 != exp, n1
+os.environ.pop("AMN_SVC_SECRET")
+assert antifraud.origin_hashes("203.0.113.5", "x") == (None, None)
+
+# AI review: a fixed red flag when the story matches another request (percentage only)
+assert review._match_flag({"story_very_similar_to_another_request_percent": 87})["en"].startswith("The text is 87% similar")
+assert "уже был" in review._match_flag({"same_story_already_sent_as": "AMN-2026-0001"})["ru"]
+assert review._match_flag({"story_very_similar_to_another_request_percent": None}) is None
+assert review._match_flag({"story_very_similar_to_another_request_percent": True}) is None
+assert review._match_flag({}) is None
+import types
+class _Msgs:
+    def __init__(self, payload): self.payload = payload
+    def create(self, **kw):
+        self.kw = kw
+        return types.SimpleNamespace(stop_reason="end_turn", model="m",
+            content=[types.SimpleNamespace(type="text", text=json.dumps(self.payload))])
+_payload = {"category": "fuqara", "red_flags": [{"en": "a", "ru": "б"}] * 5, "verify": [], "also_possible": [], "ask_applicant": []}
+_fake_client = types.SimpleNamespace(beta=types.SimpleNamespace(messages=_Msgs(_payload)), messages=_Msgs(_payload))
+_orig_client = review._client
+review._client = lambda: _fake_client
+out = _real_review_request({"story": "x", "story_very_similar_to_another_request_percent": 91})
+assert out["red_flags"][0]["en"].startswith("The text is 91% similar") and len(out["red_flags"]) == 5, out["red_flags"]
+sent = json.loads(_fake_client.beta.messages.kw["messages"][0]["content"].split("\n", 1)[1])
+assert sent == {"story": "x", "story_very_similar_to_another_request_percent": 91}, sent
+out = _real_review_request({"story": "x"})
+assert out["red_flags"] == [{"en": "a", "ru": "б"}] * 5, out["red_flags"]
+review._client = _orig_client
+print("OK — anti-fraud: e-mail code, network/device hashes, similar-text red flag")
 
 os.environ["AI_REVIEW_ENABLED"] = ""
 assert c.post("/requests/review", json={"id": app_id}, headers={"Authorization": "Bearer good"}).status_code == 410

@@ -9,6 +9,7 @@ const AMApplyReview = (() => {
     id:['Tinjau permohonan','Ubah','Tidak diisi','Langkah berikutnya','Ini mencatat minat atas bantuan mendatang. Tanggal peninjauan dan pendanaan tidak dijanjikan. Simpan nomor referensi dan sebutkan saat menghubungi tim.','Hubungi tim'],
     tr:['Başvuruyu gözden geçirin','Düzenle','Belirtilmedi','Sonraki adım','Bu, gelecekteki yardıma ilginizi kaydeder. İnceleme tarihi ve finansman vaat edilmez. Referans numaranızı saklayın ve ekiple iletişimde belirtin.','Ekiple iletişim'],
     zh:['检查申请','修改','未填写','下一步','这仅登记对未来援助的意向，不承诺审核日期或资金。请保存申请编号，并在联系团队时提供。','联系团队'],
+    fr:['Vérifiez votre demande','Modifier','Non renseigné','Et ensuite','Ceci enregistre votre intérêt pour une aide future. Aucune date d’examen ni aucun financement ne sont promis. Gardez votre numéro de référence et indiquez-le si vous contactez l’équipe.','Contacter l’équipe'],
     ms:['Semak permohonan','Sunting','Tidak diisi','Langkah seterusnya','Ini merekod minat terhadap bantuan akan datang. Tarikh semakan dan pembiayaan tidak dijanjikan. Simpan nombor rujukan dan nyatakannya semasa menghubungi pasukan.','Hubungi pasukan']
   };
   let config;
