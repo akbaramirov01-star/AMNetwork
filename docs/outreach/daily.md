@@ -1,4 +1,4 @@
-# Daily outreach routine (run every morning)
+# Outreach routine (runs 08:47, 13:47, 19:47 Dushanbe; letters to charities only in the morning run)
 
 ## Who signs (founder, 7 Dec 2026)
 - Letters to charities/organisations: in the founder's name — "Akbar Amirzoda, Founder, AM Network" + contact@amnetwork.io · amnetwork.io + LinkedIn https://www.linkedin.com/in/akbar-amirzoda-65845840b

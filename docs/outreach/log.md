@@ -22,7 +22,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-07 | KZ | Asar-Ume | help@asarume.kz | ru | — |
 | 2026-12-07 | KZ | Kazakhstan Red Crescent | info@redcrescent.kz | ru | — |
 | 2026-12-07 | KG | Red Crescent of Kyrgyzstan | info@redcrescent.kg | ru | — |
-| 2026-12-07 | AZ | Azerbaijan Red Crescent | redcrescent@redcrescent.org.az | ru | — |
+| 2026-12-07 | AZ | Azerbaijan Red Crescent | redcrescent@redcrescent.org.az | ru | ✅ 7 Dec: the family may write to them directly (redcrescent@redcrescent.org.az, hotline 8116). Thanked. Not a partner. |
 | 2026-12-07 | TJ | Ormon | ormon-tv@mail.ru | ru+tj | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
@@ -42,3 +42,8 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 14. EG Egyptian Food Bank — customer.experience@efb.eg (ar)
 15. IN Zakat Center India — contact@zakatcenterindia.org (en)
 16. NG Islamic Education Trust Welfare — ietwelfare@gmail.com (en)
+
+## Notes
+- 2026-12-07: gulchiroy5575@icloud.com bounced (address does not exist) — together with an identical "USD 5,000" text from aazizmuha@gmail.com: likely fraud.
+- 2026-12-07: mazizkhanofficial@gmail.com sent a template with "[Your Full Name]" left in — treat with care.
+- Push notifications: postponed by the founder (7 Dec 2026).
