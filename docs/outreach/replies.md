@@ -1,0 +1,41 @@
+# Reply templates — signed "AM Network Team"
+
+## Applicant who wrote by e-mail (en)
+Subject: Re: <their subject>
+
+Assalamu alaykum,
+
+Thank you for writing to AM Network. We have read your message.
+
+To be considered, please send your request through our form: https://amnetwork.io/apply/
+(requests sent only by e-mail cannot be shown to charities). If you have already used the form, there is no need to send it again.
+
+Please know how we work:
+- AM Network is a free platform. We do not collect, hold or send money, and we never ask applicants for any payment.
+- Charities and donors who have joined read requests and decide themselves whom to help. We cannot promise that help will come or when.
+- Your name and contacts are shared only with an approved organisation, and only if you agree.
+
+May Allah make it easy for you.
+
+AM Network Team
+contact@amnetwork.io · amnetwork.io
+
+## Same in Arabic
+السلام عليكم ورحمة الله وبركاته،
+
+شكراً لتواصلكم مع AM Network، لقد قرأنا رسالتكم.
+
+لكي يُنظر في طلبكم، يُرجى إرساله عبر النموذج: https://amnetwork.io/apply/
+(الطلبات المرسلة بالبريد فقط لا يمكن عرضها على الجمعيات). إن كنتم قد استخدمتم النموذج من قبل فلا حاجة لإرساله مرة أخرى.
+
+- AM Network منصة مجانية: لا نجمع الأموال ولا نحتفظ بها ولا نرسلها، ولا نطلب من أصحاب الطلبات أي مبلغ.
+- الجمعيات والمحسنون المشاركون يقرؤون الطلبات ويقرّرون بأنفسهم من يساعدون، ولا نستطيع أن نعد بالمساعدة أو بموعدها.
+- لا تُعطى بياناتكم إلا لجهة معتمدة، وبموافقتكم فقط.
+
+يسّر الله أمركم.
+
+فريق AM Network
+contact@amnetwork.io · amnetwork.io
+
+## Applicant who already has a reference (AMN-2026-xxxx)
+Thank you — your request <ref> is saved and has been read. Charities who join will see it; they decide whom to help, and we cannot promise when. There is no need to send it again. We never ask for any payment. — AM Network Team

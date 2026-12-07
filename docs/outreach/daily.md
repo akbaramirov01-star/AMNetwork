@@ -1,10 +1,14 @@
 # Daily outreach routine (run every morning)
 
+## Who signs (founder, 7 Dec 2026)
+- Letters to charities/organisations: in the founder's name — "Akbar Amirzoda, Founder, AM Network" + contact@amnetwork.io · amnetwork.io + LinkedIn https://www.linkedin.com/in/akbar-amirzoda-65845840b
+- Replies to applicants and other people writing to contact@: from the team — "AM Network Team" (never the founder's personal name). Templates: docs/outreach/replies.md.
+
 1. Inbox (akbar.amirzoda01@amnetwork.io, incl. contact@): read new mail since the last run.
    - Replies from organisations → summarise for the founder; answer simple questions (how it works, it is free, money never passes through us, demo link). Anything that needs a decision (call, agreement, logo use, public announcement) → ask the founder first.
    - Bounces → mark in log.md, try the next verified contact of that organisation.
    - Bug reports from visitors → reproduce, fix, publish, reply briefly.
-   - Applicants writing by e-mail → do not promise help; do not reply to requests from 2 Dec (founder's decision); list them for the founder.
+   - Applicants writing by e-mail → reply once from "AM Network Team" with the template in replies.md (in their language): submit via the form, nothing promised, money never passes through us. No reply to the people whose requests were lost on 2 Dec (founder's decision). Flag identical texts from different senders as possible fraud.
 2. Send the next 4–6 letters from the queue in log.md (texts in countries-2026-12.md; adapt country). Never claim partners. Never say "the first".
 3. Check live: match_stats (requests/listed/givers), /health of the backend, one test of /requests/submit only if something looks broken.
 4. Update log.md (sent, answers) and commit.
