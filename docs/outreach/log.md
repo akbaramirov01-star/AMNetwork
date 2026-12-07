@@ -18,6 +18,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-05 | IN | IndiaZakat.com | info@indiazakat.com | en | — |
 | 2026-12-05 | ID | Rumah Zakat | welcome@rumahzakat.org | id | — |
 | 2026-12-05 | ID | NU Care-LAZISNU | support@nucare.id | id | — |
+| 2026-12-07 | SO | Zamzam Foundation | contact@zamzamsom.org | en | — |
+| 2026-12-07 | KZ | Asar-Ume | help@asarume.kz | ru | — |
+| 2026-12-07 | KZ | Kazakhstan Red Crescent | info@redcrescent.kz | ru | — |
+| 2026-12-07 | KG | Red Crescent of Kyrgyzstan | info@redcrescent.kg | ru | — |
+| 2026-12-07 | AZ | Azerbaijan Red Crescent | redcrescent@redcrescent.org.az | ru | — |
+| 2026-12-07 | TJ | Ormon | ormon-tv@mail.ru | ru+tj | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -25,12 +31,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~3. IN IndiaZakat.com — info@indiazakat.com (en)~~ sent 2026-12-05
 ~~4. ID Rumah Zakat — welcome@rumahzakat.org (id)~~ sent 2026-12-05
 ~~5. ID NU Care-LAZISNU — support@nucare.id (id)~~ sent 2026-12-05
-6. SO Zamzam Foundation — contact@zamzamsom.org (en)
-7. KZ Asar-Ume — help@asarume.kz (ru)
-8. KZ Kazakhstan Red Crescent — info@redcrescent.kz (ru)
-9. KG Red Crescent of Kyrgyzstan — info@redcrescent.kg (ru)
-10. AZ Azerbaijan Red Crescent — redcrescent@redcrescent.org.az (ru; send only the case idea, no "partnership" wording)
-11. TJ Ormon — ormon-tv@mail.ru (ru+tj)
+~~6. SO Zamzam Foundation — contact@zamzamsom.org (en)~~ sent 2026-12-07
+~~7. KZ Asar-Ume — help@asarume.kz (ru)~~ sent 2026-12-07
+~~8. KZ Kazakhstan Red Crescent — info@redcrescent.kz (ru)~~ sent 2026-12-07
+~~9. KG Red Crescent of Kyrgyzstan — info@redcrescent.kg (ru)~~ sent 2026-12-07
+~~10. AZ Azerbaijan Red Crescent — redcrescent@redcrescent.org.az (ru; send only the case idea, no "partnership" wording)~~ sent 2026-12-07
+~~11. TJ Ormon — ormon-tv@mail.ru (ru+tj)~~ sent 2026-12-07
 12. TJ Peshraft — info@peshraft.charity (ru)
 13. TJ Good Neighbors Tajikistan — gnt.info@goodneighbors.org (ru/en)
 14. EG Egyptian Food Bank — customer.experience@efb.eg (ar)
