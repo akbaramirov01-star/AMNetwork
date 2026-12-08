@@ -30,6 +30,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-08 | IN | Zakat Center India | contact@zakatcenterindia.org | en | — |
 | 2026-12-08 | NG | Islamic Education Trust Welfare | ietwelfare@gmail.com | en | — |
 | 2026-12-08 | TJ | Saliheen (international charity, Dushanbe) | info@saliheen.tj (site saliheen.tj; Telegram/Instagram @saliheenofficial) | ru + tj | — (cooperation proposal, founder asked) |
+| 2026-12-09 | QA | Qatar Charity (donor) | info@qcharity.org | ar | — |
+| 2026-12-09 | KW | IICO (donor) | info@iico.org | ar | — |
+| 2026-12-09 | AE | Emirates Red Crescent (donor) | hilal@rcuae.ae | ar | — |
+| 2026-12-09 | SA | KSrelief (donor) | info@ksrelief.org | ar+en | — |
+| 2026-12-09 | MY | Global Peace Mission (donor) | salam@gpm.com.my | en | — |
+| 2026-12-09 | BH | Royal Humanitarian Foundation (donor) | info@rhf.gov.bh | ar | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -79,6 +85,43 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 44. ET Ethiopian Red Cross Society — ercsinfo@redcrosseth.org (en)
 45. AF Afghanaid — afg.info@afghanaid.org.uk (en)
 (Skip: As-Sunnah Foundation — no one-off cases; @monarelief.org — domain lost. Details: countries-2026-12-part2.md)
+
+### Donor queue (rich countries; send 3 per morning alongside 3 from the main queue; template: "Donor-side" in replies.md; research: donors-2026-12.md; skip iirosa.org — domain lost)
+D1. GB Ummah Welfare Trust — projects@uwt.org (en)
+D2. TR IHH — info@ihh.org.tr (en/tr)
+D3. US Helping Hand for Relief and Development — info@hhrd.org (en)
+D4. GB Islamic Relief Worldwide — IslamicReliefWorldwide@irworldwide.org (en)
+D5. KW Direct Aid — info@direct-aid.org (ar)
+D6. US LaunchGood — partnerships@launchgood.com (en)
+D7. ZA Gift of the Givers — info@giftofthegivers.org (en)
+D8. GB Muslim Hands — mail@muslimhands.org.uk (en)
+D9. GB Human Appeal — customercare@humanappeal.org.uk (en)
+D10. CA Human Concern International — info@humanconcern.org (en)
+D11. CA Islamic Relief Canada — info@islamicreliefcanada.org (en)
+D12. QA Qatar Red Crescent — info@qrcs.org.qa (ar)
+D13. GB Islamic Relief UK — info@islamic-relief.org.uk (en)
+D14. AU Human Appeal Australia — info@humanappeal.org.au (en)
+D15. DE Islamic Relief Deutschland — info@islamicrelief.de (de)
+D16. US Mercy-USA — info@mercyusa.org (en)
+D17. TR Deniz Feneri — fener@denizfeneri.org.tr (tr)
+D18. GB Penny Appeal — info@pennyappeal.org (en)
+D19. KW Kuwait Red Crescent — info@krcs.org.kw (ar)
+D20. AE Dar Al Ber — ask@daralber.ae (ar)
+D21. AE Dubai Charity Association — info@dubaicharity.ae (ar)
+D22. MY MyCARE — admin@mycare.org.my (en)
+D23. MY Muslim Aid Malaysia — mail@muslimaid.org.my (en)
+D24. AU MAA International — care@maainternational.org.au (en)
+D25. DE Muslime Helfen — info@muslimehelfen.org (de)
+D26. ZA Muslim Hands SA — mail@muslimhands.org.za (en)
+D27. US MATW Project USA — info@matwprojectusa.org (en)
+D28. KW Zakat House — CSD@zakathouse.org.kw (ar)
+D29. OM Oman Charitable Organization — charity@oco.org.om (ar)
+D30. TR Türkiye Diyanet Vakfı — tdv@tdv.org (tr)
+D31. SA Muslim World League — info@themwl.org (ar/en)
+D32. SA WAMY — info@wamy.org (ar/en)
+D33. ZA Africa Muslims Agency — amasa@iafrica.com (en)
+D34. SG Rahmatan Lil Alamin Foundation — rlaf@rlafoundation.org.sg (en)
+D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 
 ## Notes
 - 2026-12-07: gulchiroy5575@icloud.com bounced (address does not exist) — together with an identical "USD 5,000" text from aazizmuha@gmail.com: likely fraud.
