@@ -440,7 +440,7 @@ main{padding-top:64px;min-height:100vh}
           <option value="RU">🇷🇺 Russia</option><option value="DE">🇩🇪 Germany</option>
           <option value="FR">🇫🇷 France</option><option value="GB">🇬🇧 United Kingdom</option>
           <option value="US">🇺🇸 United States</option><option value="CA">🇨🇦 Canada</option>
-          <option value="AU">🇦🇺 Australia</option><option value="OTHER">🌍 Other</option>
+          <option value="AU">🇦🇺 Australia</option>
         </select>
       </div>
       <div class="field">
@@ -784,6 +784,7 @@ function localiseCountries(l){
     try { name = names.of(opt.value); } catch (e) { name = null; }
     opt.textContent = opt.dataset.flag + (name && name !== opt.value ? name : opt.dataset.en);
   }
+  if (window.AMN_SORT_EXTRA) window.AMN_SORT_EXTRA(l);
 }
 
 function setLang(l){
@@ -981,6 +982,28 @@ function storyMeter(){
 }
 const CUR_BY_COUNTRY={EG:'EGP',SA:'SAR',AE:'AED',JO:'JOD',IQ:'IQD',SY:'SYP',YE:'YER',PS:'USD',LB:'LBP',MA:'MAD',TN:'TND',DZ:'DZD',SD:'SDG',SO:'SOS',NG:'NGN',SN:'XOF',ML:'XOF',ET:'ETB',PK:'PKR',BD:'BDT',AF:'AFN',IN:'INR',ID:'IDR',MY:'MYR',TR:'TRY',TJ:'TJS',UZ:'UZS',KZ:'KZT',KG:'KGS',AZ:'AZN',RU:'RUB',DE:'EUR',FR:'EUR',GB:'GBP',US:'USD',CA:'CAD',AU:'AUD'};
 function syncCurrency(){const c=document.getElementById('a-country'),cu=document.getElementById('a-currency');if(c&&cu&&CUR_BY_COUNTRY[c.value])cu.value=CUR_BY_COUNTRY[c.value];}
+
+// All countries (founder, 8 Dec 2026: "open to any country" — Ukraine and others were missing, and
+// the old "Other" value was rejected by the backend, which needs an ISO code). The common countries
+// stay on top; every other ISO region is appended after a separator, sorted by its local name.
+(function(){
+  const sel=document.getElementById('a-country'); if(!sel) return;
+  const have=new Set([...sel.options].map(o=>o.value));
+  const all="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(' ').filter(c=>!have.has(c));
+  const flag=c=>String.fromCodePoint(...[...c].map(ch=>0x1F1E6+ch.charCodeAt(0)-65))+' ';
+  const sep=document.createElement('option'); sep.disabled=true; sep.textContent='──────────'; sel.appendChild(sep);
+  all.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=flag(c)+c;o.dataset.extra='1';sel.appendChild(o);});
+  window.AMN_SORT_EXTRA=function(l){
+    let n; try{n=new Intl.DisplayNames([l==='tj'?'tg':l],{type:'region'});}catch(e){return;}
+    const ex=[...sel.querySelectorAll('option[data-extra]')];
+    ex.sort((a,b)=>(n.of(a.value)||a.value).localeCompare(n.of(b.value)||b.value,l)); ex.forEach(o=>sel.appendChild(o));
+  };
+  const cu=document.getElementById('a-currency');
+  if(cu){const hv=new Set([...cu.options].map(o=>o.value));
+    const more={UA:'UAH',BG:'EUR',IR:'IRR',PH:'PHP',KE:'KES',GH:'GHS',TZ:'TZS',UG:'UGX',NE:'XOF',BF:'XOF',CI:'XOF',BJ:'XOF',TG:'XOF',GW:'XOF',TD:'XAF',CM:'XAF',CF:'XAF',CG:'XAF',GA:'XAF',GQ:'XAF',LY:'LYD',MR:'MRU',OM:'OMR',KW:'KWD',QA:'QAR',BH:'BHD',LK:'LKR',NP:'NPR',MM:'MMK',TH:'THB',CN:'CNY',BR:'BRL',GE:'GEL',AM:'AMD',TM:'TMT',MV:'MVR',BA:'BAM',AL:'ALL',XK:'EUR',MK:'MKD',GM:'GMD',GN:'GNF',SL:'SLE',LR:'LRD',KM:'KMF',DJ:'DJF',ER:'ERN',MZ:'MZN',ZA:'ZAR',BN:'BND',SG:'SGD',MX:'MXN',AR:'ARS',CO:'COP',PE:'PEN',CL:'CLP',VE:'VES',RW:'RWF',BI:'BIF',CD:'CDF',ZM:'ZMW',ZW:'USD',MW:'MWK',MG:'MGA',AO:'AOA',NA:'NAD',BW:'BWP',SS:'SSP',RS:'RSD',ME:'EUR',RO:'RON',PL:'PLN',HU:'HUF',CZ:'CZK',SE:'SEK',NO:'NOK',DK:'DKK',CH:'CHF',IL:'ILS',JP:'JPY',KR:'KRW',VN:'VND',KH:'KHR',LA:'LAK',MN:'MNT',BY:'BYN',MD:'MDL',BT:'BTN',FJ:'FJD',NZ:'NZD',IE:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',IT:'EUR',ES:'EUR',PT:'EUR',GR:'EUR',FI:'EUR',SK:'EUR',SI:'EUR',EE:'EUR',LV:'EUR',LT:'EUR',LU:'EUR',MT:'EUR',CY:'EUR',HR:'EUR'};
+    Object.values(more).forEach(v=>{if(!hv.has(v)){hv.add(v);const o=document.createElement('option');o.value=v;o.textContent=v;cu.appendChild(o);}});
+    Object.assign(CUR_BY_COUNTRY,more);}
+})();
 document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('a-country');if(c){c.addEventListener('change',syncCurrency);syncCurrency();}
   // Wake the free-tier backend now, so it is up by the time the form is sent.
   try{fetch(AMN_API+'/health',{mode:'cors'}).catch(()=>{});}catch(_){}});
