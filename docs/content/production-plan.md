@@ -260,3 +260,14 @@ Next after the Higgsfield reset: What Would You Do? #3, Heart Stories #4.
   masked word ("gentle") was fixed by lowering the village bed by 4 dB.
 - pdn.epidemicsound.com is blocked by the container proxy → import the signed URL with Higgsfield media_import_url, then fetch
   it from the cloudfront URL that show_medias returns.
+
+## Viewer feedback 8 Dec 2026 → change of approach
+A friend of the founder: sound problems, "too monotonous", "needs a different AI", "needs emotion". Founder: stories must feel
+familiar and close to the heart, light to watch; better scripts; maybe other models.
+- Cause: every voice so far is `seed_audio` 1.0 — no emotion control; the video model is `seedance_2_0_mini`.
+- Voice test 8 Dec (Mom's voicemail line, Khadija element voice, blind A/B/C sent to founder): A = seed_audio (current, 18.8 s,
+  pitch range ~7.5 semitones), B = elevenlabs_v4 stability 0.3 (8.5 s, ~10.4 st), C = qwen_audio_tts with an emotion
+  instruction (10.2 s, ~10.4 st). All three transcribe correctly. seed_audio_1_5 refused the element voice ("not ready").
+  Cost ≈ 0.7 cr per line. Waiting for the founder's / friend's pick.
+- Next: one scene re-made in `seedance_2_5` lip-synced to the chosen voice vs the old pipeline; then the new format —
+  everyday family moments (light, warm, sometimes funny), one clear feeling per Short, a real hook in the first 2 s.
