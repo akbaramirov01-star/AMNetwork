@@ -24,6 +24,11 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-07 | KG | Red Crescent of Kyrgyzstan | info@redcrescent.kg | ru | — |
 | 2026-12-07 | AZ | Azerbaijan Red Crescent | redcrescent@redcrescent.org.az | ru | ✅ 7 Dec: the family may write to them directly (redcrescent@redcrescent.org.az, hotline 8116). Thanked. Not a partner. |
 | 2026-12-07 | TJ | Ormon | ormon-tv@mail.ru | ru+tj | — |
+| 2026-12-08 | TJ | Peshraft | info@peshraft.charity | ru | — |
+| 2026-12-08 | TJ | Good Neighbors Tajikistan | gnt.info@goodneighbors.org | en (+ru note) | — |
+| 2026-12-08 | EG | Egyptian Food Bank | customer.experience@efb.eg | ar | — |
+| 2026-12-08 | IN | Zakat Center India | contact@zakatcenterindia.org | en | — |
+| 2026-12-08 | NG | Islamic Education Trust Welfare | ietwelfare@gmail.com | en | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -37,11 +42,11 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~9. KG Red Crescent of Kyrgyzstan — info@redcrescent.kg (ru)~~ sent 2026-12-07
 ~~10. AZ Azerbaijan Red Crescent — redcrescent@redcrescent.org.az (ru; send only the case idea, no "partnership" wording)~~ sent 2026-12-07
 ~~11. TJ Ormon — ormon-tv@mail.ru (ru+tj)~~ sent 2026-12-07
-12. TJ Peshraft — info@peshraft.charity (ru)
-13. TJ Good Neighbors Tajikistan — gnt.info@goodneighbors.org (ru/en)
-14. EG Egyptian Food Bank — customer.experience@efb.eg (ar)
-15. IN Zakat Center India — contact@zakatcenterindia.org (en)
-16. NG Islamic Education Trust Welfare — ietwelfare@gmail.com (en)
+~~12. TJ Peshraft — info@peshraft.charity (ru)~~ sent 2026-12-08
+~~13. TJ Good Neighbors Tajikistan — gnt.info@goodneighbors.org (ru/en)~~ sent 2026-12-08
+~~14. EG Egyptian Food Bank — customer.experience@efb.eg (ar)~~ sent 2026-12-08
+~~15. IN Zakat Center India — contact@zakatcenterindia.org (en)~~ sent 2026-12-08
+~~16. NG Islamic Education Trust Welfare — ietwelfare@gmail.com (en)~~ sent 2026-12-08
 
 ## Notes
 - 2026-12-07: gulchiroy5575@icloud.com bounced (address does not exist) — together with an identical "USD 5,000" text from aazizmuha@gmail.com: likely fraud.
