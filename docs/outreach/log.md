@@ -29,6 +29,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-08 | EG | Egyptian Food Bank | customer.experience@efb.eg | ar | — |
 | 2026-12-08 | IN | Zakat Center India | contact@zakatcenterindia.org | en | — |
 | 2026-12-08 | NG | Islamic Education Trust Welfare | ietwelfare@gmail.com | en | — |
+| 2026-12-08 | TJ | Saliheen (international charity, Dushanbe) | info@saliheen.tj (site saliheen.tj; Telegram/Instagram @saliheenofficial) | ru + tj | — (cooperation proposal, founder asked) |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
