@@ -48,6 +48,37 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~15. IN Zakat Center India — contact@zakatcenterindia.org (en)~~ sent 2026-12-08
 ~~16. NG Islamic Education Trust Welfare — ietwelfare@gmail.com (en)~~ sent 2026-12-08
 
+17. AF Aseel (DirectAid) — support@aseelapp.com (en)
+18. PK Saylani Welfare International Trust — info@saylaniwelfare.com (en)
+19. SY Molham Volunteering Team — info@molhamteam.com (ar)
+20. LB Zakat Fund Lebanon — info@zakat.org.lb (ar)
+21. JO Jordan Zakat Fund — Zakat@zakatfund.gov.jo (ar)
+22. ET Mekedonia Humanitarian Association — info@mekedonia.org (en)
+23. PK Edhi Foundation — info@edhi.org (en)
+24. LB Food Blessed — info@foodblessed.org (en)
+25. JO Tkiyet Um Ali — info@tua.jo (ar)
+26. YE Yemen Aid — contact@yemenaid.org (en)
+27. PS Palestine Children's Relief Fund — pcrf1@pcrf.net (en)
+28. BD Center for Zakat Management — info@czm-bd.org (en)
+29. IQ Al-Ayn Social Care Foundation — info@al-ayn.org (ar/en)
+30. PK Alkhidmat Foundation — info@alkhidmat.org (en)
+31. YE Yemen Family Care Association — info@yfca.org (ar)
+32. PS Anera — anera@anera.org (en)
+33. LB Beit El Baraka — info@beitelbaraka.org (en)
+34. AF Afghan Red Crescent Society — info@arcs.af (en)
+35. IQ Barzani Charity Foundation — info@bcf.krd (en)
+36. SY Violet Organization — info@violetsyria.org (ar)
+37. YE Tamdeen Youth Foundation — info@tamdeen-ye.org (ar)
+38. PS Palestine Red Crescent Society — info@palestinercs.org (ar)
+39. JO Al Aman Fund for the Future of Orphans — info@alamanfund.jo (ar)
+40. SY Syrian Arab Red Crescent — sarchq@sarc-sy.org (ar)
+41. IQ Iraqi Red Crescent Society — relations.dept@ircs.org.iq (ar)
+42. IQ Mercy Hands — info@mercyhands.org (ar)
+43. BD Islamic Relief Bangladesh — info@islamicrelief-bd.org (en)
+44. ET Ethiopian Red Cross Society — ercsinfo@redcrosseth.org (en)
+45. AF Afghanaid — afg.info@afghanaid.org.uk (en)
+(Skip: As-Sunnah Foundation — no one-off cases; @monarelief.org — domain lost. Details: countries-2026-12-part2.md)
+
 ## Notes
 - 2026-12-07: gulchiroy5575@icloud.com bounced (address does not exist) — together with an identical "USD 5,000" text from aazizmuha@gmail.com: likely fraud.
 - 2026-12-07: mazizkhanofficial@gmail.com sent a template with "[Your Full Name]" left in — treat with care.
