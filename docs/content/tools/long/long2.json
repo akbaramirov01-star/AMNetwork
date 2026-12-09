@@ -1,0 +1,118 @@
+{
+ "fonts": "FONTS",
+ "sfx": "SFX",
+ "intro": {
+  "video": "SRC/intro/v2.mp4",
+  "narration": "SRC/intro/n2.mp3",
+  "beds": [
+   "river",
+   "mountain",
+   "mountain",
+   "campfire"
+  ],
+  "title": "STORIES OF THE PROPHETS",
+  "subtitle": "Musa · Dawud · Sulayman · Zakariya · Isa",
+  "small": "(peace be upon them) · Episodes 14–18 · series finale"
+ },
+ "chapters": [
+  {
+   "video": "SRC/src/14a.mp4",
+   "cut": 73.71,
+   "bed": "river",
+   "label": "CHAPTER 1 · PART 1 OF 5",
+   "name": "Prophet Musa",
+   "pbuh": "(peace be upon him)",
+   "theme": "",
+   "sources": "Quran, Al-Qasas 28:4–8",
+   "credit": ""
+  },
+  {
+   "video": "SRC/src/14b.mp4",
+   "cut": 83.68,
+   "bed": "river",
+   "label": "CHAPTER 1 · PART 2 OF 5",
+   "name": "Prophet Musa",
+   "pbuh": "(peace be upon him)",
+   "theme": "",
+   "sources": "Quran, Al-Qasas 28:9–13",
+   "credit": ""
+  },
+  {
+   "video": "SRC/src/14c.mp4",
+   "cut": 86.71,
+   "bed": "fountain",
+   "label": "CHAPTER 1 · PART 3 OF 5",
+   "name": "Prophet Musa",
+   "pbuh": "(peace be upon him)",
+   "theme": "",
+   "sources": "Quran, Al-Qasas 28:15–24",
+   "credit": "Recitation: Atcovi (CC0, Wikimedia Commons)"
+  },
+  {
+   "video": "SRC/src/14d.mp4",
+   "cut": 107.61,
+   "bed": "campfire",
+   "label": "CHAPTER 1 · PART 4 OF 5",
+   "name": "Prophet Musa",
+   "pbuh": "(peace be upon him)",
+   "theme": "",
+   "sources": "Quran, Al-Qasas 28:25–29",
+   "credit": "Recitation: Atcovi (CC0, Wikimedia Commons)"
+  },
+  {
+   "video": "SRC/src/14e.mp4",
+   "cut": 111.34,
+   "bed": "sea",
+   "label": "CHAPTER 1 · PART 5 OF 5",
+   "name": "Prophet Musa",
+   "pbuh": "(peace be upon him)",
+   "theme": "“Indeed, with me is my Lord.” (26:62)",
+   "sources": "Quran, Al-Qasas 28:29–39 · Ash-Shu'ara 26:52–66",
+   "credit": "Recitation: Atcovi (CC0, Wikimedia Commons)"
+  },
+  {
+   "video": "SRC/src/15.mp4",
+   "cut": 98.44,
+   "bed": "mountain",
+   "label": "CHAPTER 2 · EPISODE 15",
+   "name": "Prophet Dawud",
+   "pbuh": "(peace be upon him)",
+   "theme": "Work with gratitude",
+   "sources": "Quran 2:249–251 · 34:10–13 · 38:18–19 · Sahih al-Bukhari 2072, 1131"
+  },
+  {
+   "video": "SRC/src/16.mp4",
+   "cut": 85.34,
+   "bed": "mountain",
+   "label": "CHAPTER 3 · EPISODE 16",
+   "name": "Prophet Sulayman",
+   "pbuh": "(peace be upon him)",
+   "theme": "“My Lord, make me grateful”",
+   "sources": "Quran 27:15–19 · 34:12 · 21:81"
+  },
+  {
+   "video": "SRC/src/17.mp4",
+   "cut": 67.64,
+   "label": "CHAPTER 4 · EPISODE 17",
+   "name": "Prophets Zakariya & Yahya",
+   "pbuh": "(peace be upon them)",
+   "theme": "Never stop asking",
+   "sources": "Quran 19:3–14 · 21:89–90"
+  },
+  {
+   "video": "SRC/src/18.mp4",
+   "cut": 93.01,
+   "label": "CHAPTER 5 · EPISODE 18",
+   "name": "Prophet Isa",
+   "pbuh": "(peace be upon him)",
+   "theme": "“I am the servant of Allah” (19:30)",
+   "sources": "Quran 19:27–30 · 3:49 · 4:157–158 · Sahih Muslim, Book 54, Hadith 51"
+  }
+ ],
+ "end": {
+  "line1": "From Adam to Isa",
+  "line2": "peace be upon them all",
+  "line3": "Next on the channel: Signs of the Last Day · Subscribe",
+  "bed": "sea"
+ }
+}
