@@ -47,3 +47,17 @@ In the founder's name. Points: thanks; AM Network is a young technology project 
 
 ## Donor-side organisations in rich countries (founder, 8 Dec 2026)
 Founder's name + LinkedIn; Arabic for Gulf, English elsewhere (German/Turkish where native). Points: young technology project, voices of people in need; requests every day from 20+ countries (list); AI structures each (what to verify, red flags), duplicates flagged; proposal: free account to see anonymised requests and pick those fitting their programmes per country; verification and decision theirs, help directly; we take nothing (no money, no fees, no obligations); applicant details only to them and only with consent; with written consent we would announce the cooperation (text/name/logo agreed). Demo + verification links. No call offers. Sent examples: Qatar Charity (ar), KSrelief (ar+en), Global Peace Mission (en), 9 Dec 2026.
+
+## Decision table for incoming mail (founder asked, 9 Dec 2026)
+| Who writes | Answer |
+|---|---|
+| Person in need, no request yet | Template "Applicant who wrote by e-mail": use the form; we give no money ourselves; no promises; we never ask for payment. |
+| Has a reference AMN-… | Template "already has a reference": saved and read, no need to resend, givers decide, no dates. |
+| Got a reference starting "AM-" (not AMN-) | It was saved only as an e-mail copy: close the old page, send again via the form. |
+| Asks a specific big amount | Same as above + "we cannot promise any amount". |
+| "How does it work" questions (legal entity, anonymity, givers) | Honest: no legal entity yet (founder's project), no approved givers yet, no money through us, deletion by e-mail. |
+| Asks for a loan / repayable arrangement | We do not lend or arrange loans; only free help from charities/donors. |
+| Non-Muslim / any religion | Every request is read regardless of religion; each giver decides by its own rules. Never state a ruling on who may receive Zakat. |
+| Likely fraud (identical texts from different senders, bouncing address, unfilled template) | One neutral template reply, then no more replies; note it in log.md and in the founder's summary. |
+| Repeated follow-ups from the same person | Answer once more briefly only if they ask something new; otherwise no reply. |
+| Charity / organisation | Founder's name + LinkedIn; thanks, terms, no call offers; agreements, announcements, logos → ask the founder first. |
