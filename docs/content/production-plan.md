@@ -271,3 +271,12 @@ familiar and close to the heart, light to watch; better scripts; maybe other mod
   Cost ≈ 0.7 cr per line. Waiting for the founder's / friend's pick.
 - Next: one scene re-made in `seedance_2_5` lip-synced to the chosen voice vs the old pipeline; then the new format —
   everyday family moments (light, warm, sometimes funny), one clear feeling per Short, a real hook in the first 2 s.
+- **9 Dec — founder picked voice B (elevenlabs_v4, stability 0.3)** for all new voice work. Already-built episodes keep their
+  voices (lips = voice).
+- **Focus reminder (founder, 9 Dec): long-form is the main format now** (decision 1 Dec). Sources checked 9 Dec with ffprobe —
+  all 720×1280: #9 Lut 154.8 s (6dcbf2fe… captions / 5476a37f… clean), #10 Yusuf 153.7 s (689a423b…), #11 Shuayb 114.8 s
+  (6ab0a48c…), #12 Ayyub v3 179.3 s (ff05c758…), #13 Yunus 169.6 s (3443b202…) → Long #1 ≈ 12.9 min (+ #8 Ismail & Hajar,
+  16:9, link not in this repo). Musa 1–5 76.4/86.4/89.4/110.3/114.2 s, #15 Dawud 101.3 s, #16 Sulayman 88.2 s,
+  #17 Zakariya 70.7 s, #18 Isa 96.9 s → Long #2 ≈ 13.9 min.
+  Build: 16:9 with blurred pillarbox, trim each episode's "Part N tomorrow" card, chapter cards, one new native 16:9 intro
+  (~30 cr) narrated with voice B, scene ambience per amb.py.
