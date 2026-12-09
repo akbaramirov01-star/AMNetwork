@@ -663,6 +663,8 @@ def requests_submit():
         "months": _num(p.get("months"), 0, 601), "story": story,
         "show_first_name": bool(p.get("show_first_name")),
         "contact_consent": bool(p.get("contact_consent")),
+        # matching-8.sql: optional "my story may be shared anonymously after help is given".
+        "story_consent": p.get("story_consent") is True,
         "phone": re.sub(r"[^0-9+]", "", str(p.get("phone") or ""))[:20],
         "channel": str(p.get("channel") or "") if p.get("channel") in ("whatsapp", "telegram", "email") else None,
         "lang": str(p.get("lang") or "")[:2].lower() if re.match(r"^[a-z]{2}$", str(p.get("lang") or "")[:2]) else None,
@@ -750,6 +752,47 @@ def requests_code():
         app.logger.error("requests/code: %s", e)
         return jsonify(error="mail_unavailable"), 502
     return jsonify(sent=True)
+
+
+# Status check for applicants (matching-8.sql, amnetwork.io/status/). The answer is one word —
+# received / read / listed / offer / connected / closed — or not_found, the same for a wrong
+# number and a wrong e-mail/phone. Per sender: 10 checks in 15 minutes, 40 a day; the database
+# adds 10 tries per reference number an hour. Every answer takes at least STATUS_MIN_S, so the
+# timing does not tell a real number from a made-up one.
+STATUS_STAGES = ("received", "read", "listed", "offer", "connected", "closed")
+STATUS_MIN_S = 0.35
+_REF_ANY = re.compile(r"^AMN-\d{4}-\d{1,8}$", re.I)
+
+
+@app.route("/requests/status", methods=["POST"])
+def requests_status():
+    started = _time.monotonic()
+
+    def answer(body, code=200):
+        wait = STATUS_MIN_S - (_time.monotonic() - started)
+        if wait > 0:
+            _time.sleep(wait)
+        return jsonify(body), code
+
+    ip = client_address()
+    if not cheap_limiter.allow(ip) or not antifraud.allow("status:" + ip, 10, 40):
+        return answer({"error": "too_many"}, 429)
+    p = request.get_json(force=True, silent=True) or {}
+    ref = _CTRL.sub("", str(p.get("ref") or "")).strip().upper()[:20]
+    contact = _CTRL.sub("", str(p.get("contact") or "")).strip()[:160]
+    if not _REF_ANY.match(ref) or len(contact) < 5:
+        return answer({"stage": "not_found"})
+    try:
+        res = ai_review.svc_rpc("request_status", {"p_ref": ref, "p_contact": contact})
+    except ai_review.ReviewError as e:
+        app.logger.error("requests/status: %s", e)
+        return answer({"error": "status_unavailable", "why": _why(str(e))}, 503)
+    except Exception as e:
+        app.logger.exception("requests/status: unhandled")
+        return answer({"error": "status_unavailable", "why": type(e).__name__}, 503)
+    if res == "rate_limited":
+        return answer({"error": "too_many"}, 429)
+    return answer({"stage": res if res in STATUS_STAGES else "not_found"})
 
 
 @app.route("/requests/review", methods=["POST"])

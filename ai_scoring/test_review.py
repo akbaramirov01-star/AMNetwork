@@ -303,6 +303,58 @@ assert out["red_flags"] == [{"en": "a", "ru": "б"}] * 5, out["red_flags"]
 review._client = _orig_client
 print("OK — anti-fraud: e-mail code, network/device hashes, similar-text red flag")
 
+# ══ matching-8.sql: story consent + status check ══
+fresh(); antifraud.reset_limits(); api.cheap_limiter._buckets.clear()
+r = c.post("/requests/submit", json={**base, "story_consent": True})
+assert [a for f, a in calls if f == "intake_request"][-1]["p"]["story_consent"] is True
+for v in ("yes", 1, None, "true"):
+    fresh(); c.post("/requests/submit", json={**base, "story_consent": v})
+    assert [a for f, a in calls if f == "intake_request"][-1]["p"]["story_consent"] is False, v
+fresh(); c.post("/requests/submit", json=base)
+assert [a for f, a in calls if f == "intake_request"][-1]["p"]["story_consent"] is False
+
+status_answer = {"v": "listed"}
+_prev_svc = review.svc_rpc
+def fake_svc_status(fn, args):
+    if fn == "request_status":
+        calls.append((fn, args))
+        if isinstance(status_answer["v"], Exception):
+            raise status_answer["v"]
+        return status_answer["v"]
+    return _prev_svc(fn, args)
+review.svc_rpc = fake_svc_status
+api.STATUS_MIN_S = 0.05
+t0 = time.monotonic()
+r = c.post("/requests/status", json={"ref": " amn-2026-0007 ", "contact": "a@b.co"})
+assert r.status_code == 200 and r.json == {"stage": "listed"}, r.json
+assert time.monotonic() - t0 >= 0.05
+assert calls[-1] == ("request_status", {"p_ref": "AMN-2026-0007", "p_contact": "a@b.co"}), calls[-1]
+for bad in ({"ref": "AMN-2026-0007", "contact": ""}, {"ref": "AM-1234", "contact": "a@b.co"}, {"ref": "<x>", "contact": "a@b.co"}, {}):
+    n = len(calls); r = c.post("/requests/status", json=bad)
+    assert r.status_code == 200 and r.json == {"stage": "not_found"} and len(calls) == n, (bad, r.json)
+antifraud.reset_limits()
+for v in ("not_found", "secret stuff", None, {"stage": "x"}):
+    status_answer["v"] = v
+    r = c.post("/requests/status", json={"ref": "AMN-2026-0007", "contact": "a@b.co"})
+    assert r.json == {"stage": "not_found"}, (v, r.json)
+antifraud.reset_limits()
+for v in ("received", "read", "offer", "connected", "closed"):
+    status_answer["v"] = v
+    assert c.post("/requests/status", json={"ref": "AMN-2026-0007", "contact": "+992 90 111 22 33"}).json == {"stage": v}
+status_answer["v"] = "rate_limited"
+assert c.post("/requests/status", json={"ref": "AMN-2026-0007", "contact": "a@b.co"}).status_code == 429
+status_answer["v"] = review.ReviewError("request_status: HTTP 404: x")
+r = c.post("/requests/status", json={"ref": "AMN-2026-0007", "contact": "a@b.co"})
+assert r.status_code == 503 and r.json["error"] == "status_unavailable" and "x" not in r.json["why"], r.json
+# per sender: 10 in 15 minutes
+antifraud.reset_limits(); api.cheap_limiter._buckets.clear(); status_answer["v"] = "read"
+codes = [c.post("/requests/status", json={"ref": "AMN-2026-0007", "contact": "a@b.co"}, environ_base={"REMOTE_ADDR": "198.51.100.9"}).status_code for _ in range(12)]
+assert codes[:10] == [200] * 10 and codes[10:] == [429, 429], codes
+assert c.post("/requests/status", json={"ref": "AMN-2026-0007", "contact": "a@b.co"}, environ_base={"REMOTE_ADDR": "198.51.100.10"}).status_code == 200
+review.svc_rpc = _prev_svc
+antifraud.reset_limits()
+print("OK — story consent and status check")
+
 os.environ["AI_REVIEW_ENABLED"] = ""
 assert c.post("/requests/review", json={"id": app_id}, headers={"Authorization": "Bearer good"}).status_code == 410
 print("OK — request intake and AI review routes")

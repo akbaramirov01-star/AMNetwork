@@ -1,0 +1,656 @@
+{
+ "updated": "2026-12-09",
+ "note": "Organisations independent of AM Network that, by our research, accept requests from individuals (yes or partly). Contacts were read on each organisation's official site on the 'checked' date. Not partners. Sources: docs/outreach/countries-2026-12.md, countries-2026-12-part2.md, tajikistan-2026-12.md.",
+ "orgs": [
+  {
+   "country": "EG",
+   "name": "Bayt al-Zakat wa al-Sadaqat (Egyptian House of Zakat & Charity)",
+   "what": "State Zakat house at al-Azhar: monthly Zakat support for poor families, widows, orphans; medical and debt help. You apply yourself (ID, certificates, income paper).",
+   "how": {
+    "web": "https://www.baitzakat.org.eg/",
+    "phone": "15111",
+    "email": "info@baitzakat.org.eg"
+   },
+   "source": "https://www.baitzakat.org.eg/ar/contact-us",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "EG",
+   "name": "Resala Charity Organization",
+   "what": "Help for families, orphans, medicine and food through branches across Egypt; they check each family themselves.",
+   "how": {
+    "web": "https://resala.org/",
+    "phone": "19450",
+    "email": "contact_us@resala.org"
+   },
+   "source": "https://resala.org/contact-us/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "EG",
+   "name": "Dar Al Orman (Orman Charity Association)",
+   "what": "Orphans, poor families, operations, housing and food; works with family 'cases' after a social study.",
+   "how": {
+    "web": "https://www.dar-alorman.com/",
+    "phone": "19455"
+   },
+   "source": "https://www.dar-alorman.com/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "MA",
+   "name": "Association Ana Wa Kafil el Yatim (Oujda)",
+   "what": "Monthly support for orphans living with their families in eastern Morocco: housing, food, school, medicine.",
+   "how": {
+    "web": "https://kafilelyatim.org/",
+    "phone": "+212 5366-81578",
+    "email": "contact@kafilelyatim.org"
+   },
+   "source": "https://kafilelyatim.org/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "MA",
+   "name": "SOS Villages d'Enfants Maroc",
+   "what": "Support for vulnerable families and single mothers near their villages (Casablanca, Marrakech, El Jadida, Agadir, Imzouren, Dakhla).",
+   "how": {
+    "web": "https://www.sos-maroc.org/",
+    "phone": "+212 5 22 80 10 81",
+    "email": "info@sos-maroc.org"
+   },
+   "source": "https://www.sos-maroc.org/contacts/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "MA",
+   "name": "INSAF (Casablanca)",
+   "what": "Single mothers and their children only.",
+   "how": {
+    "web": "https://insaf.ma/",
+    "phone": "+212 522 907 430"
+   },
+   "source": "https://insaf.ma/contact/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "DZ",
+   "name": "Kafil El Yatim Charity (Blida office)",
+   "what": "Orphans and widows: social, medical and school support; other provinces can be referred to their local office.",
+   "how": {
+    "web": "https://www.kafil-elyatim.org/blida",
+    "phone": "0780 80 37 24"
+   },
+   "source": "https://www.kafil-elyatim.org/blida",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "DZ",
+   "name": "Algerian Red Crescent (Croissant-Rouge Algérien)",
+   "what": "Food parcels and help for families in need, through the committee of your province.",
+   "how": {
+    "web": "https://cra.dz/",
+    "phone": "021 63 31 55",
+    "email": "communication@cra.dz"
+   },
+   "source": "https://cra.dz/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "TN",
+   "name": "Union Tunisienne de Solidarité Sociale (UTSS)",
+   "what": "Help for low-income families with the Ministry of Social Affairs, through regional offices. Their e-mail may be outdated — prefer the phone.",
+   "how": {
+    "web": "http://utss.org.tn/",
+    "phone": "+216 71 80 77 07",
+    "email": "utss@planet.tn"
+   },
+   "source": "http://utss.org.tn/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "TN",
+   "name": "Tunisian Red Crescent (Croissant-Rouge Tunisien)",
+   "what": "Help for poor families through local committees.",
+   "how": {
+    "web": "https://www.croissant-rouge.tn/",
+    "phone": "+216 71 325 572",
+    "email": "contact@croissant-rouge.tn"
+   },
+   "source": "https://www.croissant-rouge.tn/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "SD",
+   "name": "Sudan Zakat Chamber (Diwan al-Zakat)",
+   "what": "State Zakat chamber: Zakat for poor and displaced families in government-held states. Online help request form.",
+   "how": {
+    "web": "https://zakat-chamber.gov.sd/",
+    "form": "https://zakat-chamber.gov.sd/helps"
+   },
+   "source": "https://zakat-chamber.gov.sd/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "SD",
+   "name": "Sudanese Red Crescent Society",
+   "what": "Help for displaced people and distributions, through the office of your state.",
+   "how": {
+    "web": "https://www.srcs.sd/en",
+    "phone": "+249 183 772011",
+    "email": "info@srcs.sd",
+    "telegram": "https://t.me/SRCSSD"
+   },
+   "source": "https://www.srcs.sd/en",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "UZ",
+   "name": "Vaqf charity foundation (Vaqf xayriya jamoat fondi)",
+   "what": "Collects and distributes Zakat: help for orphans, poor and sick people, food and medicine. No online form — write or call; often through the mahalla and imams.",
+   "how": {
+    "web": "https://vaqf.uz/",
+    "phone": "+998 95 195-16-10",
+    "email": "info@vaqf.uz",
+    "telegram": "https://t.me/vaqfuz"
+   },
+   "source": "https://vaqf.uz/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "UZ",
+   "name": "Red Crescent Society of Uzbekistan",
+   "what": "Help for lonely elderly, sick and disabled people and families after disasters, through the regional office where you live.",
+   "how": {
+    "web": "https://redcrescent.uz/ru",
+    "phone": "+998 78 150-81-11",
+    "email": "secretariat@redcrescent.uz"
+   },
+   "source": "https://redcrescent.uz/ru",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "TR",
+   "name": "Sadakataşı Derneği",
+   "what": "Aid in Türkiye: Ramadan, Qurban, winter help, food bank. Online help request form (Yardım Talep Formu).",
+   "how": {
+    "web": "https://www.sadakatasi.org.tr/",
+    "form": "https://www.sadakatasi.org.tr/page/yardim-talep-formu/423",
+    "phone": "+90 216 614 04 61",
+    "email": "sadakatasi@sadakatasi.org.tr"
+   },
+   "source": "https://www.sadakatasi.org.tr/page/yardim-talep-formu/423",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "TR",
+   "name": "Türkiye Diyanet Vakfı (TDV)",
+   "what": "Zakat and social help through the local TDV office or müftülük.",
+   "how": {
+    "web": "https://tdv.org/",
+    "phone": "444 62 64",
+    "whatsapp": "+90 530 918 19 75",
+    "email": "tdv@tdv.org"
+   },
+   "source": "https://tdv.org/tr-TR/iletisim/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "TR",
+   "name": "Türk Kızılay",
+   "what": "Social help after a social assessment (unemployed, low-income, widows), through local branches.",
+   "how": {
+    "web": "https://www.kizilay.org.tr/",
+    "phone": "168",
+    "email": "info@kizilay.org.tr"
+   },
+   "source": "https://www.kizilay.org.tr/iletisim",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "KZ",
+   "name": "Red Crescent Society of Kazakhstan",
+   "what": "Social help for low-income large and single-parent families, lonely pensioners, people with disabilities. Online application form.",
+   "how": {
+    "web": "https://redcrescent.kz/",
+    "form": "https://redcrescent.kz/usluga/socialnaya-pomoshch-uyazvimym-sloyam-naseleniya",
+    "phone": "+7 727 236-76-23",
+    "email": "info@redcrescent.kz"
+   },
+   "source": "https://redcrescent.kz/usluga/socialnaya-pomoshch-uyazvimym-sloyam-naseleniya",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "KZ",
+   "name": "Asar-Ume charity foundation (Almaty)",
+   "what": "Low-income and large families: housing programme and help to get out of poverty (not one-off cash). Application form on their site.",
+   "how": {
+    "web": "https://asarume.kz/contacts",
+    "email": "help@asarume.kz"
+   },
+   "source": "https://asarume.kz/contacts",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "KZ",
+   "name": "Zeket zhane qaiyrymdylyq foundation",
+   "what": "Zakat and Sadaqah: food baskets, housing for large families. Online applications are paused for now; WhatsApp or via your mosque.",
+   "how": {
+    "web": "https://zeket.online/",
+    "whatsapp": "+7 778 407 08 50"
+   },
+   "source": "https://zeket.online/help.html",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "KG",
+   "name": "Red Crescent Society of Kyrgyzstan",
+   "what": "Public reception where anyone in need can ask for help: food, shelter, large families, single mothers, elderly. Beware of scammers using their name.",
+   "how": {
+    "web": "https://redcrescent.kg/",
+    "phone": "+996 312 300 190",
+    "email": "info@redcrescent.kg"
+   },
+   "source": "https://redcrescent.kg/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "KG",
+   "name": "Babushka Adoption Foundation",
+   "what": "Monthly support for lonely elderly people with a small pension and no relatives.",
+   "how": {
+    "web": "https://babushkaadoption.org/",
+    "phone": "+996 312 48 64 90",
+    "email": "info@babushkaadoption.org"
+   },
+   "source": "https://babushkaadoption.org/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "AZ",
+   "name": "Azerbaijan Red Crescent Society",
+   "what": "Cash and voucher help for vulnerable families; contact the head office or your district branch.",
+   "how": {
+    "web": "https://redcrescent.org.az/",
+    "phone": "+994 12 493 84 81",
+    "email": "redcrescent@redcrescent.org.az"
+   },
+   "source": "https://redcrescent.org.az/contact",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "ID",
+   "name": "Rumah Zakat",
+   "what": "Zakat and Sadaqah: food, health, education, debts (gharimin), orphans. Online application portal with a tracking code.",
+   "how": {
+    "web": "https://www.rumahzakat.org/",
+    "form": "https://pengajuan.rumahzakat.org/",
+    "whatsapp": "+62 815 7300 1555",
+    "email": "welcome@rumahzakat.org"
+   },
+   "source": "https://www.rumahzakat.org/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "ID",
+   "name": "NU Care-LAZISNU",
+   "what": "Zakat, infaq, sadaqah: education, health, economic and emergency help. 'Ajukan Bantuan' form for individuals (KTP, family card, letter from the village). Free.",
+   "how": {
+    "web": "https://nucare.id/",
+    "form": "https://nucare.id/ajukan-bantuan",
+    "whatsapp": "+62 813 9800 9800",
+    "email": "support@nucare.id"
+   },
+   "source": "https://nucare.id/ajukan-bantuan",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "ID",
+   "name": "BAZNAS (National Zakat Agency)",
+   "what": "State Zakat agency: money and food for those in need (mustahik), health, education. Applications by WhatsApp, usually passed to BAZNAS where you live.",
+   "how": {
+    "web": "https://baznas.go.id/",
+    "phone": "14047",
+    "whatsapp": "+62 813 8099 0456"
+   },
+   "source": "https://baznas.go.id/kontak-baznas",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "IN",
+   "name": "IndiaZakat.com (Association of Muslim Professionals)",
+   "what": "Zakat for checked individual cases: treatment, school fees, debts, food. 'Raise a Cause' form; volunteers check every case.",
+   "how": {
+    "web": "https://www.indiazakat.com/",
+    "form": "https://www.indiazakat.com/HowItWorks/Index?showCauseContent=true",
+    "phone": "+91 86575 06906",
+    "email": "info@indiazakat.com"
+   },
+   "source": "https://www.indiazakat.com/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "IN",
+   "name": "Zakat Center India",
+   "what": "Food, medicine, clothes, housing, pensions, scholarships; 30+ branches — contact the branch in your city.",
+   "how": {
+    "web": "https://zakatcenterindia.org/contact-us/",
+    "email": "contact@zakatcenterindia.org"
+   },
+   "source": "https://zakatcenterindia.org/contact-us/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "IN",
+   "name": "Helping Hand Foundation (Hyderabad)",
+   "what": "Free treatment, operations and dialysis for patients in Telangana; patient help desks in government hospitals.",
+   "how": {
+    "web": "https://www.helpinghandf.org/",
+    "phone": "+91 97047 64906",
+    "whatsapp": "+91 97047 64906",
+    "email": "info@helpinghandf.org"
+   },
+   "source": "https://www.helpinghandf.org/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "NG",
+   "name": "Zakat and Sadaqat Foundation (ZSF)",
+   "what": "Zakat for widows, orphans, treatment, education, small business in 28 states. 'Support, Assistance & Complaints' form with a tracking code; a vetting team checks it.",
+   "how": {
+    "web": "https://www.zakatandsadaqat.org.ng/",
+    "form": "https://www.zakatandsadaqat.org.ng/contact",
+    "phone": "0802 948 7023",
+    "whatsapp": "+234 906 700 0083",
+    "email": "info@zakatandsadaqat.org.ng"
+   },
+   "source": "https://www.zakatandsadaqat.org.ng/contact",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "NG",
+   "name": "Islamic Education Trust — Welfare Department (Minna)",
+   "what": "Accepts and checks applications (e.g. from widows): scholarships for orphans, loans for widows, medical and cash help.",
+   "how": {
+    "web": "https://ietonline.org/?p=4443",
+    "phone": "+234 816 876 2426",
+    "email": "ietwelfare@gmail.com"
+   },
+   "source": "https://ietonline.org/?p=4443",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "NG",
+   "name": "Al-Habibiyyah Islamic Society (Abuja)",
+   "what": "Food bank and Zakat distribution; direct contact, best for Abuja and central Nigeria.",
+   "how": {
+    "web": "https://alhabibiyyah.org",
+    "phone": "+234 803 314 7828",
+    "email": "info@al-habibiyyah.org"
+   },
+   "source": "https://alhabibiyyah.org",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "SO",
+   "name": "Zamzam Foundation (Mogadishu)",
+   "what": "Food aid, orphan care, mother-and-child clinic, eye operations, water. No form — e-mail or phone.",
+   "how": {
+    "web": "https://zamzamsom.org",
+    "phone": "+252 61 858009",
+    "email": "contact@zamzamsom.org"
+   },
+   "source": "https://zamzamsom.org",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "SO",
+   "name": "Hormuud Salaam Foundation (Mogadishu)",
+   "what": "Ramadan food, cash for vulnerable women, orphanages, health, scholarships. Contact form on their site.",
+   "how": {
+    "web": "https://hormuudsalaamfoundation.org/contact/",
+    "phone": "+252 1 859259",
+    "email": "info@hormuudsalaamfoundation.org"
+   },
+   "source": "https://hormuudsalaamfoundation.org/contact/",
+   "checked": "2026-12-02"
+  },
+  {
+   "country": "YE",
+   "name": "Yemen Aid",
+   "what": "Food baskets, water, medicine, winter help; Zakat goes to families in Yemen through their field team, which decides.",
+   "how": {
+    "web": "https://yemenaid.org/",
+    "email": "contact@yemenaid.org"
+   },
+   "source": "https://yemenaid.org/contact-us/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "YE",
+   "name": "Yemen Family Care Association (Aden)",
+   "what": "Local NGO since 1976: health, nutrition, food, water, shelter; offices in Aden, Marib, Hadramawt, Al-Dhale, Shabwa.",
+   "how": {
+    "web": "https://web.yfca.org/",
+    "email": "info@yfca.org"
+   },
+   "source": "https://web.yfca.org/contact",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "BD",
+   "name": "Center for Zakat Management (CZM)",
+   "what": "Zakat programmes with their own checks: livelihoods, education, health.",
+   "how": {
+    "web": "https://czm-bd.org/",
+    "phone": "+880 1729 296 296",
+    "email": "info@czm-bd.org"
+   },
+   "source": "https://czm-bd.org/contact-us",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "AF",
+   "name": "Aseel (DirectAid)",
+   "what": "Direct help to a person or family in Afghanistan after an Omid ID check; food, children's and winter packs.",
+   "how": {
+    "web": "https://aseelapp.com/",
+    "email": "support@aseelapp.com"
+   },
+   "source": "https://aseelapp.com/help-center-faq/direct-aid-beta",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "AF",
+   "name": "Afghan Red Crescent Society",
+   "what": "Humanitarian aid and Marastoon shelters for homeless and needy people; contact form with 'Humanitarian Aid'.",
+   "how": {
+    "web": "https://arcs.org.af/",
+    "form": "https://arcs.org.af/contact/",
+    "phone": "+93 70 825 5854",
+    "email": "info@arcs.af"
+   },
+   "source": "https://arcs.org.af/contact/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "ET",
+   "name": "Mekedonia Humanitarian Association (Addis Ababa)",
+   "what": "Shelter, food and care for abandoned elderly, mentally ill and disabled people; short number for emergencies.",
+   "how": {
+    "web": "https://www.mekedonia.org/",
+    "phone": "8131",
+    "whatsapp": "+251 979 797979",
+    "email": "info@mekedonia.org"
+   },
+   "source": "https://www.mekedonia.org/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "ET",
+   "name": "Ethiopian Red Cross Society",
+   "what": "Emergency and relief help through local branches.",
+   "how": {
+    "web": "https://redcrosseth.org/",
+    "phone": "+251 115 18 01 81",
+    "email": "ercsinfo@redcrosseth.org"
+   },
+   "source": "https://redcrosseth.org/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "LB",
+   "name": "Zakat Fund Lebanon (Sandouk al-Zakat)",
+   "what": "Monthly help for families, orphans and sick people; families apply through its branches.",
+   "how": {
+    "web": "https://zakat.org.lb/",
+    "phone": "+961 1 770770",
+    "email": "info@zakat.org.lb"
+   },
+   "source": "https://zakat.org.lb/contact",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "LB",
+   "name": "Food Blessed (Beirut)",
+   "what": "Food help for families; separate WhatsApp line for food assistance.",
+   "how": {
+    "web": "https://foodblessed.org/",
+    "whatsapp": "+961 81 038 801",
+    "email": "info@foodblessed.org"
+   },
+   "source": "https://foodblessed.org/contact/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "PK",
+   "name": "Saylani Welfare International Trust",
+   "what": "Free meals, rations, medicine, help for widows, education, Zakat; individual requests through their centres.",
+   "how": {
+    "web": "https://saylaniwelfare.com/",
+    "phone": "+92 21 111-729-526",
+    "whatsapp": "+92 311 1729526",
+    "email": "info@saylaniwelfare.com"
+   },
+   "source": "https://saylaniwelfare.com/contact-us",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "PK",
+   "name": "Edhi Foundation",
+   "what": "Shelters, orphans, widows, rations; centres take people in need directly.",
+   "how": {
+    "web": "https://www.edhi.org/",
+    "phone": "+92 21 3241 3232",
+    "email": "info@edhi.org"
+   },
+   "source": "https://www.edhi.org/contact-us",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "PK",
+   "name": "Alkhidmat Foundation Pakistan",
+   "what": "Orphans, family support, medical help, clean water; through regional offices with their own checks.",
+   "how": {
+    "web": "https://alkhidmat.org/",
+    "phone": "0800-44448",
+    "email": "info@alkhidmat.org"
+   },
+   "source": "https://alkhidmat.org/about-us/get-in-touch/contact-us",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "JO",
+   "name": "Jordan Zakat Fund (Ministry of Awqaf)",
+   "what": "Official Zakat fund: monthly help for families, orphans, sick people; apply through your local Zakat committee.",
+   "how": {
+    "web": "https://www.zakatfund.gov.jo/",
+    "phone": "06 567 4744",
+    "email": "Zakat@zakatfund.gov.jo"
+   },
+   "source": "https://www.zakatfund.gov.jo/AR/Pages/اتصل_بنا",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "JO",
+   "name": "Tkiyet Um Ali",
+   "what": "Monthly food parcels for families in all governorates, after their eligibility check.",
+   "how": {
+    "web": "https://www.tua.jo/",
+    "phone": "+962 6 490 0900",
+    "email": "info@tua.jo"
+   },
+   "source": "https://www.tua.jo/ar/contact-us",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "PS",
+   "name": "Palestine Children's Relief Fund (PCRF)",
+   "what": "Treatment and operations for children, prostheses, orphan sponsorship in Gaza; the fund reviews each case.",
+   "how": {
+    "web": "https://www.pcrf.net/",
+    "phone": "+970 2 298 9293",
+    "email": "pcrf1@pcrf.net"
+   },
+   "source": "https://www.pcrf.net/contact-us",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "SY",
+   "name": "Molham Volunteering Team",
+   "what": "Publishes individual humanitarian and medical cases, housing instead of tents, orphans, education. Ask through their support chat.",
+   "how": {
+    "web": "https://molhamteam.com/en/help/contact-us",
+    "email": "info@molhamteam.com"
+   },
+   "source": "https://molhamteam.com/en/help/contact-us",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "SY",
+   "name": "Syrian Arab Red Crescent",
+   "what": "Food, medicine, water and help for displaced people through local branches.",
+   "how": {
+    "web": "https://sarc.sy/",
+    "phone": "+963 11 4041",
+    "email": "sarchq@sarc-sy.org"
+   },
+   "source": "https://sarc.sy/contact-us/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "IQ",
+   "name": "Al-Ayn Social Care Foundation",
+   "what": "Monthly sponsorship of orphans and their families, winter help; orphans are registered through its offices in Iraq.",
+   "how": {
+    "web": "https://al-ayn.org/",
+    "email": "info@al-ayn.org"
+   },
+   "source": "https://al-ayn.org/about-us/contact-al-ayn/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "IQ",
+   "name": "Barzani Charity Foundation (Erbil)",
+   "what": "Help for displaced people, refugees and families, medical help (Kurdistan region).",
+   "how": {
+    "web": "https://bcf.krd/",
+    "phone": "+964 751 501 9400",
+    "email": "info@bcf.krd"
+   },
+   "source": "https://bcf.krd/",
+   "checked": "2026-12-08"
+  },
+  {
+   "country": "TJ",
+   "name": "Ormon charity foundation (Khujand)",
+   "what": "Families with orphans, people with disabilities, people in hard situations; receives people in person (Fridays from 09:00).",
+   "how": {
+    "web": "https://fond-ormon.tj/",
+    "phone": "+992 92 720-51-00",
+    "email": "ormon-tv@mail.ru"
+   },
+   "source": "https://fond-ormon.tj/",
+   "checked": "2026-12-02"
+  }
+ ]
+}
