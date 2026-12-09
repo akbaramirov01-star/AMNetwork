@@ -133,3 +133,14 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 - 2026-12-07: gulchiroy5575@icloud.com bounced (address does not exist) — together with an identical "USD 5,000" text from aazizmuha@gmail.com: likely fraud.
 - 2026-12-07: mazizkhanofficial@gmail.com sent a template with "[Your Full Name]" left in — treat with care.
 - Push notifications: postponed by the founder (7 Dec 2026).
+
+## Sharia advisors (founder approved 9 Dec 2026; letter text in docs/legal-sharia-2026-12.md)
+| Date | Who | Address | Answer |
+|---|---|---|---|
+| 2026-12-09 | Amanah Advisors (Mufti Faraz Adam) — 2nd channel | info@amanahadvisors.com | — |
+| 2026-12-09 | Utrujj Foundation | info@utrujj.org | — |
+| 2026-12-09 | IndiaZakat Shariah & Advisory Board | info@indiazakat.com | — |
+| 2026-12-09 | UKIFC (recommendation) | info@ukifc.com | — |
+| 2026-12-09 | Amanie Advisors (Astana) | edige@amanieadvisors.com | — |
+| 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | — |
+Not sent: Shariyah Review Bureau — no verified e-mail (phones only on their site).
