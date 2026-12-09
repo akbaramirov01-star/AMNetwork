@@ -68,7 +68,8 @@
    "pbuh": "(peace be upon him)",
    "theme": "“Indeed, with me is my Lord.” (26:62)",
    "sources": "Quran, Al-Qasas 28:29–39 · Ash-Shu'ara 26:52–66",
-   "credit": "Recitation: Atcovi (CC0, Wikimedia Commons)"
+   "credit": "Recitation: Atcovi (CC0, Wikimedia Commons)",
+   "bed_lufs": -30
   },
   {
    "video": "SRC/src/15.mp4",
@@ -78,7 +79,8 @@
    "name": "Prophet Dawud",
    "pbuh": "(peace be upon him)",
    "theme": "Work with gratitude",
-   "sources": "Quran 2:249–251 · 34:10–13 · 38:18–19 · Sahih al-Bukhari 2072, 1131"
+   "sources": "Quran 2:249–251 · 34:10–13 · 38:18–19 · Sahih al-Bukhari 2072, 1131",
+   "bed_lufs": -30
   },
   {
    "video": "SRC/src/16.mp4",

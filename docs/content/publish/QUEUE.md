@@ -16,12 +16,18 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | 3–4 Dec 2026 | Heart Stories #1 — Five More Minutes v3 (scene ambience, cover heart-1-cover.jpg) | founder (asked for the next one on 4 Dec) |
 | 4–7 Dec 2026 | Stories of the Prophets #18 — Isa, series finale v3 (scene ambience, cover isa-cover.jpg) | founder (asked for the next one on 7 Dec) |
 
+## LONG-FORM FIRST (founder 9 Dec: long videos are the main format)
+| # | Planned | Video | Length | Link | Texts |
+|---|---|---|---|---|---|
+| L1 | 10 Dec 20:00 | Stories of the Prophets 9–13 (Lut, Yusuf, Shuayb, Ayyub, Yunus) — 16:9 | 13:13 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/69832c41-ac20-4b03-86fe-a87b61244332.mp4 | long-1.md (cover long-1-cover.jpg) |
+| L2 | 12–13 Dec | Stories of the Prophets 14–18 (Musa 1–5 … Isa), finale — 16:9 | 13:56 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/194c6546-d423-45a4-b418-4ca9a9d8db42.mp4 | long-2.md (cover long-2-cover.jpg) |
+
 ## Ready to publish — in this order
 | # | Planned date | Video | Length | Link | Texts |
 |---|---|---|---|---|---|
 | 3 | 26 Nov | What Would You Do? #2 — Copy my homework | 0:30 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/80f3d4b9-a8ea-46d3-87d3-daf58d9d4e9d.mp4 | what-would-you-do-1-2.md |
 | 4 | 27 Nov | Signs of the Last Day #1 — Tall buildings | 0:52 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/aa58c7c6-4c0f-4eed-b290-61780ad9773e.mp4 | signs-1.md |
-| 8 | next | Heart Stories #2 — Eleven Missed Calls — **v3 with scene ambience** (cafe, car at night, home + clock) | 1:19 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/df7f77e7-5154-4492-a2cc-2ecc8fcab723.mp4 | heart-2.md v3 (new cover heart-2-cover.jpg) |
+| 8 | published 8 Dec | Heart Stories #2 — Eleven Missed Calls — **v3 with scene ambience** (cafe, car at night, home + clock) | 1:19 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/df7f77e7-5154-4492-a2cc-2ecc8fcab723.mp4 | heart-2.md v3 (new cover heart-2-cover.jpg) |
 | 10 | 3 Dec | Signs of the Last Day #2 — Every prophet warned about him | 0:53 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/532c3bf4-4965-404b-987d-d6ca96b266bb.mp4 | signs-2.md (cover signs-2-cover.jpg) |
 | 11 | 5 Dec | Signs of the Last Day #3 — The Dajjal decoded (one day like a year) | 1:42 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/f8afb286-476d-48ae-bc37-f19953e3f046.mp4 | signs-3.md (cover signs-3-cover.jpg) |
 | 12 | 4 Dec | Heart Stories #3 — The Phone at the Table | 0:56 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/627193d5-ab9d-411c-9394-330efa1a9e5e.mp4 | heart-3.md (cover heart-3-cover.jpg) |
