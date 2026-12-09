@@ -1,5 +1,9 @@
 # Outreach routine (runs 08:47, 13:47, 19:47 Dushanbe; letters to charities only in the morning run)
 
+## Focus (founder, 9 Dec 2026)
+- Work with charities of ALL countries (Islamic and secular, local and international) — every request deserves a channel.
+- But the emphasis stays on Zakat, Sadaqah and Islamic giving: Islamic charities and zakat bodies come first in each queue and in wording; secular ones (Red Crescent/Cross, national NGOs) are added for countries and cases where Islamic givers are missing (e.g. Ukraine, Bulgaria, non-Muslim applicants).
+
 ## Calls
 - Never offer a call, Zoom or meeting to anyone (founder, 7 Dec 2026). Only if they ask themselves — then ask the founder.
 
