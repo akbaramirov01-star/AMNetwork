@@ -165,6 +165,17 @@ alter sequence public.app_ref_seq restart with 1;</textarea>
 </ul>
 <button id="gfs">Создать FRAUD_SALT</button>
 <p style="margin-bottom:2px"><b>FRAUD_SALT</b> (секрет)</p><input id="fsalt" readonly placeholder="появится здесь"><button class="vcp" data-f="fsalt">Скопировать</button>
+<h2 id="part10">Платформа, часть 10: статус заявки, согласие на историю, «прочитана», массовые действия</h2>
+<p>После части 9. SQL Editor → New query → вставить → Run. Заявки не удаляет, повторный запуск безопасен. Новых переменных на Render не нужно — достаточно, чтобы бэкенд был обновлён (там новый адрес <code>/requests/status</code>).</p>
+<ul>
+<li><b>Статус заявки.</b> Новая страница <a href="/status/" style="color:#E8C87A">amnetwork.io/status/</a>: человек вводит номер AMN-… и почту или телефон из заявки и видит только этап — «получена», «прочитана командой», «показана фондам», «фонд откликнулся», «связаны», «закрыта». Больше ничего: ни имени, ни текста, ни дат, ни дарителя. Неверный номер и неверная почта дают одинаковый ответ «не найдено». Не больше 10 проверок одного номера в час (в базе хранится только хэш номера) и 10 проверок с одного адреса за 15 минут (на бэкенде).</li>
+<li><b>«Прочитана командой».</b> Когда ты впервые открываешь карточку заявки в кабинете, в историю пишется «Прочитана командой · админ», и статус у заявителя меняется на «прочитана».</li>
+<li><b>Согласие на историю.</b> В форме /apply/ (шаг 5) есть необязательная галочка: «После того как помощь будет оказана, AM Network может рассказать мою историю анонимно (без имени, фото и контактов)». Ты видишь «да/нет» в карточке заявки → вкладка «Контакт». Без этой галочки историю не публикуем.</li>
+<li><b>Массовые действия.</b> Во вкладке «Все заявки» у каждой заявки галочка, сверху «Выбрать все показанные» (с учётом фильтра) и кнопки «Показать дарителям», «Скрыть от дарителей», «Отклонить». Каждое изменение пишется в историю заявки «· админ», как и по одной. Оплаченные и отклонённые пропускаются. До запуска этого скрипта кнопки тоже работают — по одной заявке подряд.</li>
+</ul>
+<p style="font-size:13px"><b>In English:</b> (1) <code>/status/</code> lets an applicant see only the stage of their request (received · read · shown to charities · a charity responded · connected · closed) with the reference number and the e-mail or phone from the form; the same “not found” for a wrong number or contact; 10 tries per number an hour (only a hash of the number is stored) plus a per-IP limit on the backend. (2) Opening a request card in the cabinet logs “read by the team · admin”. (3) Optional consent tick on /apply/: the story may be shared anonymously after help is given — <code>applications.story_consent</code>, shown in the request card. (4) Bulk “show to givers / hide from givers / reject” in the admin inbox via <code>admin_bulk()</code> (admin only, max 200 per call, every change logged “by admin”).</p>
+<button id="cm10">Скопировать скрипт части 10</button><div class="ok" id="om10"></div>
+<textarea id="m10sql" readonly>Загрузка…</textarea>
 <h2>Уведомления (пятница и перед сном)</h2>
 <p>Нужны три секрета. Они создаются здесь, на телефоне, и никуда не отправляются. Нажми кнопку и скопируй каждое значение по очереди.</p>
 <button id="gv">Создать ключи уведомлений</button><div class="ok" id="ov"></div>
@@ -207,6 +218,8 @@ fetch('/supabase/matching-6.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{
 $('#cm8').onclick=()=>copy($('#m8sql').value,'#om8');
 fetch('/supabase/matching-7.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m9sql').value=t}).catch(()=>{});
 $('#cm9').onclick=()=>copy($('#m9sql').value,'#om9');
+fetch('/supabase/matching-8.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m10sql').value=t}).catch(()=>{});
+$('#cm10').onclick=()=>copy($('#m10sql').value,'#om10');
 $('#gfs').onclick=()=>{const a=new Uint8Array(32);crypto.getRandomValues(a);$('#fsalt').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 fetch('/supabase/repair-2026-12.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#fixsql').value=t}).catch(()=>{});
 $('#cfix').onclick=()=>copy($('#fixsql').value,'#ofix');
