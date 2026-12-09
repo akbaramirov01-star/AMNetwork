@@ -31,7 +31,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-08 | NG | Islamic Education Trust Welfare | ietwelfare@gmail.com | en | — |
 | 2026-12-08 | TJ | Saliheen (international charity, Dushanbe) | info@saliheen.tj (site saliheen.tj; Telegram/Instagram @saliheenofficial) | ru + tj | — (cooperation proposal, founder asked) |
 | 2026-12-09 | QA | Qatar Charity (donor) | info@qcharity.org | ar | — |
-| 2026-12-09 | KW | IICO (donor) | info@iico.org | ar | — |
+| 2026-12-09 | KW | IICO (donor) | info@iico.org | ar | ❌ 9 Dec: politely declined — they only run projects (mosques, wells, orphan sponsorship) via MFA-approved partners. Thanked, door left open. |
 | 2026-12-09 | AE | Emirates Red Crescent (donor) | hilal@rcuae.ae | ar | — |
 | 2026-12-09 | SA | KSrelief (donor) | info@ksrelief.org | ar+en | — |
 | 2026-12-09 | MY | Global Peace Mission (donor) | salam@gpm.com.my | en | — |
