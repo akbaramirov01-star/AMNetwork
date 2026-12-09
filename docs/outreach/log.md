@@ -36,6 +36,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-09 | SA | KSrelief (donor) | info@ksrelief.org | ar+en | — |
 | 2026-12-09 | MY | Global Peace Mission (donor) | salam@gpm.com.my | en | — |
 | 2026-12-09 | BH | Royal Humanitarian Foundation (donor) | info@rhf.gov.bh | ar | — |
+| 2026-12-09 | GB | Ummah Welfare Trust (donor) | projects@uwt.org | en | — |
+| 2026-12-09 | TR | IHH (donor) | info@ihh.org.tr | tr+en | — |
+| 2026-12-09 | US | Helping Hand for Relief and Development (donor) | info@hhrd.org | en | — |
+| 2026-12-09 | AF | Aseel (DirectAid) | support@aseelapp.com | en | — |
+| 2026-12-09 | PK | Saylani Welfare International Trust | info@saylaniwelfare.com | en | — |
+| 2026-12-09 | SY | Molham Volunteering Team | info@molhamteam.com | ar | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -55,9 +61,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~15. IN Zakat Center India — contact@zakatcenterindia.org (en)~~ sent 2026-12-08
 ~~16. NG Islamic Education Trust Welfare — ietwelfare@gmail.com (en)~~ sent 2026-12-08
 
-17. AF Aseel (DirectAid) — support@aseelapp.com (en)
-18. PK Saylani Welfare International Trust — info@saylaniwelfare.com (en)
-19. SY Molham Volunteering Team — info@molhamteam.com (ar)
+~~17. AF Aseel (DirectAid) — support@aseelapp.com (en)~~ sent 2026-12-09
+~~18. PK Saylani Welfare International Trust — info@saylaniwelfare.com (en)~~ sent 2026-12-09
+~~19. SY Molham Volunteering Team — info@molhamteam.com (ar)~~ sent 2026-12-09
 20. LB Zakat Fund Lebanon — info@zakat.org.lb (ar)
 21. JO Jordan Zakat Fund — Zakat@zakatfund.gov.jo (ar)
 22. ET Mekedonia Humanitarian Association — info@mekedonia.org (en)
@@ -87,9 +93,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 (Skip: As-Sunnah Foundation — no one-off cases; @monarelief.org — domain lost. Details: countries-2026-12-part2.md)
 
 ### Donor queue (rich countries; send 3 per morning alongside 3 from the main queue; template: "Donor-side" in replies.md; research: donors-2026-12.md; skip iirosa.org — domain lost)
-D1. GB Ummah Welfare Trust — projects@uwt.org (en)
-D2. TR IHH — info@ihh.org.tr (en/tr)
-D3. US Helping Hand for Relief and Development — info@hhrd.org (en)
+~~D1. GB Ummah Welfare Trust — projects@uwt.org (en)~~ sent 2026-12-09
+~~D2. TR IHH — info@ihh.org.tr (en/tr)~~ sent 2026-12-09
+~~D3. US Helping Hand for Relief and Development — info@hhrd.org (en)~~ sent 2026-12-09
 D4. GB Islamic Relief Worldwide — IslamicReliefWorldwide@irworldwide.org (en)
 D5. KW Direct Aid — info@direct-aid.org (ar)
 D6. US LaunchGood — partnerships@launchgood.com (en)
