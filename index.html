@@ -718,9 +718,11 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 .door-give{background:linear-gradient(135deg,#E8C87A,#B8963E);border:0;color:#1a1405;box-shadow:0 14px 34px rgba(201,168,76,.3)}
 .door-give .door-t small{color:rgba(26,20,5,.75)}.door-give i{color:#1a1405}.door-give img{box-shadow:0 0 0 2px #1a1405,0 0 0 5px rgba(26,20,5,.15)}
 [data-theme="light"] .door:not(.door-give){background:rgba(255,255,255,.78)}
+.hs-wait{grid-column:1/-1;flex-basis:100%;text-align:center;margin-top:6px;color:var(--gold);font-weight:600;font-size:14px;text-decoration:none}.hs-wait:hover{text-decoration:underline}
 .hstats{display:flex;justify-content:space-around;gap:8px;width:100%;max-width:520px;margin:16px auto 0;padding:14px 10px;border-radius:18px;background:rgba(10,26,17,.45);border:1px solid var(--border);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:center}
 .hstats b{display:block;font:700 26px/1 'Cormorant Garamond',serif;color:var(--gold2)}.hstats span{font-size:11.5px;color:var(--text3)}
 [data-theme="light"] .hstats{background:rgba(255,255,255,.7)}
+.hstats{flex-wrap:wrap}
 .hstats[hidden]{display:none}
 .hero-trust,.hero-calc,.hero-cta{display:none!important}
 .pb{display:block!important}.pb-one{max-width:720px}
@@ -1017,10 +1019,10 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
   <p class="hero-sub" data-t="hero_sub">Anyone, in any country, describes their situation. AI suggests which Zakat category it may fall under and what to check. A charity or donor verifies it themselves and helps directly — the money never passes through us.</p>
 
   <div class="doors">
-    <a class="door door-give" href="/cabinet/"><img src="/icons/ui/s4.webp?v=2" alt="" width="58" height="58"><span class="door-t"><b data-t="how_cta_give">I want to help</b><small data-t="door_give_sub">For charities and donors — free</small></span><i aria-hidden="true">→</i></a>
+    <a class="door door-give" href="/givers/"><img src="/icons/ui/s4.webp?v=2" alt="" width="58" height="58"><span class="door-t"><b data-t="how_cta_give">I want to help</b><small data-t="door_give_sub">For charities and donors — free</small></span><i aria-hidden="true">→</i></a>
     <a class="door" href="/apply/"><img src="/icons/ui/s1.webp?v=2" alt="" width="58" height="58"><span class="door-t"><b data-t="how_cta_help">I need help — apply</b><small data-t="door_help_sub">A request in 3 minutes, from any country</small></span><i aria-hidden="true">→</i></a>
   </div>
-  <div class="hstats" id="hstats" hidden><div><b id="hsReq">–</b><span data-t="stat_requests">requests</span></div><div><b id="hsCty">–</b><span data-t="stat_countries">countries</span></div><div><b>0%</b><span data-t="stat_fee">taken from Zakat</span></div></div>
+  <div class="hstats" id="hstats" hidden><div><b id="hsReq">–</b><span data-t="stat_requests">requests</span></div><div><b id="hsCty">–</b><span data-t="stat_countries">countries</span></div><div><b>0%</b><span data-t="stat_fee">taken from Zakat</span></div><a class="hs-wait" href="/givers/" data-t="hs_wait">Requests are waiting for givers — see how to help →</a></div>
 </section>
 
 <!-- PROBLEM -->
@@ -1297,7 +1299,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 <!-- Bump ?v= whenever i18n-data.js content changes — this file is cached
      separately from the HTML on purpose, so without a version bump browsers
      silently keep serving stale translations after an update. -->
-<script src="/i18n-data.js?v=cb0637b911"></script>
+<script src="/i18n-data.js?v=fd3166ac1b"></script>
 <script>
 // <!--AMNET_DATA_START-->
 // (T, C, CURR now load from /i18n-data.js so this ~190KB payload is cached separately from the HTML)
