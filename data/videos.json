@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-09T16:42:56Z",
+ "updated": "2026-12-10T18:10:01Z",
  "playlists": [
   {
    "id": "latest",
    "title": "Latest",
    "count": 15,
    "videos": [
+    {
+     "id": "P9VcqzbgHDs",
+     "title": "Thrown Into a Well, Swallowed by a Fish… 5 Prophets, 5 Tests | Stories of the Prophets 9–13",
+     "published": "2026-12-10T08:52:04+00:00"
+    },
     {
      "id": "1gD145kvXOQ",
      "title": "11 Missed Calls From Mom… \"She Just Wants to Control Me\" | Heart Stories #2",
@@ -75,11 +80,6 @@
      "id": "ymzzuq5gEO8",
      "title": "They Wanted Him Gone… She Said: Don't Kill Him! | Prophet Musa (peace be upon him) Part 2",
      "published": "2026-11-18T16:09:02+00:00"
-    },
-    {
-     "id": "RtWWLRmoZLc",
-     "title": "A Mother Put Her Baby in the River… On Purpose?! | Prophet Musa (peace be upon him) Part 1",
-     "published": "2026-11-17T18:05:44+00:00"
     }
    ]
   },
@@ -88,6 +88,11 @@
    "title": "Stories of the Prophets | AM Academy",
    "count": 15,
    "videos": [
+    {
+     "id": "P9VcqzbgHDs",
+     "title": "Thrown Into a Well, Swallowed by a Fish… 5 Prophets, 5 Tests | Stories of the Prophets 9–13",
+     "published": "2026-12-10T08:52:04+00:00"
+    },
     {
      "id": "lS7CDzzB1G8",
      "title": "They Accused His Mother… Then the Baby SPOKE | Prophet Isa | Stories of the Prophets #18",
@@ -157,11 +162,6 @@
      "id": "vhxQNjbtKGk",
      "title": "Only ONE house was good… 😳 Prophet Lut (peace be upon him) | Stories of the Prophets #9",
      "published": "2026-11-02T08:38:12+00:00"
-    },
-    {
-     "id": "Cl-JK7MkIMg",
-     "title": "A Mother, a Baby, and No Water... The Story of Zamzam | Hajar & Ismail | Stories of the Prophets #8",
-     "published": "2026-11-01T13:37:04+00:00"
     }
    ]
   },
