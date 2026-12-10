@@ -43,6 +43,17 @@ Full text: `docs/strategy-2026-11.md`, wording rules: `docs/messaging-2026-11.md
 ## 5. Series rules (founder's, all still in force)
 - Never show prophets, angels, jinn, Iblis; story scenes have **no people**, no hands/feet; no domes/minarets symbolism issues,
   no crosses or idols (a "shepherd's staff" once rendered as a cross — never ask for sticks/staffs in empty landscapes).
+- **Sharia frame check (founder, 10 Dec 2026 — every frame of every film, before any video is generated):**
+  no photos, portraits or pictures of people/animals anywhere — not in frames on walls, not in a box, not on a desk, not
+  children's drawings on a fridge, no posters, no toys with faces; plain walls or geometric/calligraphy-free patterns only.
+  Women and girls: hijab covering hair, neck and chest, loose long clothes, **no makeup, no lipstick**; men: modest clothes,
+  no jewellery. Ask "no makeup, no pictures on walls" in every image prompt and look at every frame at full size.
+- **Character continuity:** each hero has a fixed face and an outfit sheet per day (Hamza: work = charcoal suit, white shirt,
+  navy tie, job `dfe1b54b-1616-4338-82fd-b4dbc2342844`; home = white shirt rolled sleeves, navy trousers, job
+  `fa9112d0-5250-4b70-8a7b-cd6706be2342`). Same day = same clothes in every scene; every frame is made from the sheet, then
+  compared side by side before animation. No extra people (e.g. a stranger with glasses at the edge of a family table).
+- **Arabic phrases in English voice lines:** "In shaa Allah" must sound as three clear words, never "Inshallah" —
+  write it `In... shaa... Allah` in the TTS text and check the take with Whisper (word split) before lip-sync.
 - "peace be upon him" after **every** prophet name (dialogue and narration); use "he" in between.
 - English only (YouTube auto-dub). No music. Sources on screen (surah:ayah) and in captions.
 - **Every scene has its own real sound (founder approved 1 Dec: "very beautiful and clean — film like this from now on").**
