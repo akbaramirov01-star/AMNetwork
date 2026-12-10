@@ -148,5 +148,5 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 | 2026-12-09 | IndiaZakat Shariah & Advisory Board | info@indiazakat.com | — |
 | 2026-12-09 | UKIFC (recommendation) | info@ukifc.com | — |
 | 2026-12-09 | Amanie Advisors (Astana) | edige@amanieadvisors.com | ❌ bounced — resent 10 Dec to info@amanieadvisors.com |
-| 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | 🟡 10 Dec: Muhammad Asif Khan (shariah@alhudacibe.com) — sent a Need Assessment Form; will make a paid proposal. Waiting for founder: budget / fill the form? |
+| 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | 🟡 10 Dec: Muhammad Asif Khan (shariah@alhudacibe.com) — sent a Need Assessment Form; will make a paid proposal. Form filled and sent 10 Dec (budget: limited, up to USD 500, non-profit). Waiting for their proposal. |
 Not sent: Shariyah Review Bureau — no verified e-mail (phones only on their site).
