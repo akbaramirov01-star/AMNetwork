@@ -48,3 +48,10 @@ yet, so we never say "download the app".
 - ~24 clips × ~6 s ≈ 145 cr (seedance_2_0_mini ≈ 1 cr/s, quote 15 cr per 15 s on 10 Dec);
   ~22 voice lines ≈ 15 cr; ~20 start frames × 0.75 cr ≈ 15 cr; reshoots +30% ≈ 50 cr → **≈ 225 cr (≈ €7 at the Ultra plan rate)**.
 - The long version of the same story (16:9, ~10–11 min, `long-family-1.md` plus the AI motive) ≈ 850 cr.
+
+## Short A — built 10 Dec 2026 (awaiting the founder's review, not published)
+- File (scratchpad, not in repo): `fam/a/replaced_by_ai_short.mp4` — 9:16, 2:03, −16.0 LUFS, no 0.5 s window below −42 dB.
+- App moments are the real pages from `main`, rendered locally: `/dua/` "Distress & worry" — the English words light up with Hamza's whisper; `/quran/` At-Talaq — Khadija taps ▶ on 65:2, the page's own `qword-active` gold highlight follows the recitation word by word, scrolls into 65:3.
+- Recitation 65:2 (end)–65:3 cut from Atcovi's CC0 "Chapter 65, At-Talaq (Murattal)" (Wikimedia Commons), 106.25–119.35 s; word times from Whisper + energy dips.
+- Fixes: manager take repeated "from Monday" → cutaway to Hamza drops the repeat; Yusuf's park take said "Papa" → recorded line laid over; one take refused by the model for "copyright" → regenerated without the character sheet.
+- Spend ≈131 credits (budget 225). Build: `tools/short_ai/build.py` (+ screen-state scripts).
