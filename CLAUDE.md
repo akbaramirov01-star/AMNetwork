@@ -231,16 +231,16 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
-- 35178b2 Media: Heart #2 v3 with scene ambience and event-first cover; Isa marked published
-- a3069cd Media: Isa #18 v3 with scene ambience and clean cover; Heart #1 marked published
-- d65119b Media: Heart #1 v3 with scene ambience and event-first cover; amb.py layers several sounds per scene; Dua #1 marked published
-- 200e308 Media: Dua #1 v3 with scene ambience and clean cover; Zakariya marked published
-- 22d2032 Media: Zakariya v3 texts and event-first cover; sound rule in briefing
+- 1209fce Media: long-form 9–13 and 14–18 built and uploaded; chapters, queue (long-form first), segment reuse in builder
+- f1478e7 Media: long-form builder, configs, covers and texts for Stories of the Prophets 9–13 and 14–18
+- 6d54ca6 Media: voice B chosen; long-form #1 (#9–#13) and #2 (#14–#18) sources checked
+- 088afc0 Media: viewer feedback 8 Dec, voice engine A/B/C test, new approach
+- fa0d680 Session recovery block refreshed by hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-07 14:32:52 UTC
+**Hook generated:** 2026-12-10 08:53:29 UTC
 <!-- post-compact-recovery-end -->
