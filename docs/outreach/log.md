@@ -39,7 +39,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-09 | GB | Ummah Welfare Trust (donor) | projects@uwt.org | en | — |
 | 2026-12-09 | TR | IHH (donor) | info@ihh.org.tr | tr+en | — |
 | 2026-12-09 | US | Helping Hand for Relief and Development (donor) | info@hhrd.org | en | — |
-| 2026-12-09 | AF | Aseel (DirectAid) | support@aseelapp.com | en | — |
+| 2026-12-09 | AF | Aseel (DirectAid) | support@aseelapp.com | en | 🟡 10 Dec: support passed our proposal to the relevant team for review. |
 | 2026-12-09 | PK | Saylani Welfare International Trust | info@saylaniwelfare.com | en | — |
 | 2026-12-09 | SY | Molham Volunteering Team | info@molhamteam.com | ar | — |
 | 2026-12-10 | GB | Islamic Relief Worldwide (donor) | IslamicReliefWorldwide@irworldwide.org | en | — |
@@ -148,5 +148,5 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 | 2026-12-09 | IndiaZakat Shariah & Advisory Board | info@indiazakat.com | — |
 | 2026-12-09 | UKIFC (recommendation) | info@ukifc.com | — |
 | 2026-12-09 | Amanie Advisors (Astana) | edige@amanieadvisors.com | ❌ bounced — resent 10 Dec to info@amanieadvisors.com |
-| 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | — |
+| 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | 🟡 10 Dec: Muhammad Asif Khan (shariah@alhudacibe.com) — sent a Need Assessment Form; will make a paid proposal. Waiting for founder: budget / fill the form? |
 Not sent: Shariyah Review Bureau — no verified e-mail (phones only on their site).
