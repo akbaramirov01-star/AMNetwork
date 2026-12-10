@@ -42,6 +42,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-09 | AF | Aseel (DirectAid) | support@aseelapp.com | en | — |
 | 2026-12-09 | PK | Saylani Welfare International Trust | info@saylaniwelfare.com | en | — |
 | 2026-12-09 | SY | Molham Volunteering Team | info@molhamteam.com | ar | — |
+| 2026-12-10 | GB | Islamic Relief Worldwide (donor) | IslamicReliefWorldwide@irworldwide.org | en | — |
+| 2026-12-10 | KW | Direct Aid (donor) | info@direct-aid.org | ar | — |
+| 2026-12-10 | US | LaunchGood (donor platform) | partnerships@launchgood.com | en | — |
+| 2026-12-10 | LB | Zakat Fund Lebanon | info@zakat.org.lb | ar | — |
+| 2026-12-10 | JO | Jordan Zakat Fund | Zakat@zakatfund.gov.jo | ar | — |
+| 2026-12-10 | ET | Mekedonia Humanitarian Association | info@mekedonia.org | en | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -64,9 +70,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~17. AF Aseel (DirectAid) — support@aseelapp.com (en)~~ sent 2026-12-09
 ~~18. PK Saylani Welfare International Trust — info@saylaniwelfare.com (en)~~ sent 2026-12-09
 ~~19. SY Molham Volunteering Team — info@molhamteam.com (ar)~~ sent 2026-12-09
-20. LB Zakat Fund Lebanon — info@zakat.org.lb (ar)
-21. JO Jordan Zakat Fund — Zakat@zakatfund.gov.jo (ar)
-22. ET Mekedonia Humanitarian Association — info@mekedonia.org (en)
+~~20. LB Zakat Fund Lebanon — info@zakat.org.lb (ar)~~ sent 2026-12-10
+~~21. JO Jordan Zakat Fund — Zakat@zakatfund.gov.jo (ar)~~ sent 2026-12-10
+~~22. ET Mekedonia Humanitarian Association — info@mekedonia.org (en)~~ sent 2026-12-10
 23. PK Edhi Foundation — info@edhi.org (en)
 24. LB Food Blessed — info@foodblessed.org (en)
 25. JO Tkiyet Um Ali — info@tua.jo (ar)
@@ -96,9 +102,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D1. GB Ummah Welfare Trust — projects@uwt.org (en)~~ sent 2026-12-09
 ~~D2. TR IHH — info@ihh.org.tr (en/tr)~~ sent 2026-12-09
 ~~D3. US Helping Hand for Relief and Development — info@hhrd.org (en)~~ sent 2026-12-09
-D4. GB Islamic Relief Worldwide — IslamicReliefWorldwide@irworldwide.org (en)
-D5. KW Direct Aid — info@direct-aid.org (ar)
-D6. US LaunchGood — partnerships@launchgood.com (en)
+~~D4. GB Islamic Relief Worldwide — IslamicReliefWorldwide@irworldwide.org (en)~~ sent 2026-12-10
+~~D5. KW Direct Aid — info@direct-aid.org (ar)~~ sent 2026-12-10
+~~D6. US LaunchGood — partnerships@launchgood.com (en)~~ sent 2026-12-10
 D7. ZA Gift of the Givers — info@giftofthegivers.org (en)
 D8. GB Muslim Hands — mail@muslimhands.org.uk (en)
 D9. GB Human Appeal — customercare@humanappeal.org.uk (en)
@@ -141,6 +147,6 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 | 2026-12-09 | Utrujj Foundation | info@utrujj.org | — |
 | 2026-12-09 | IndiaZakat Shariah & Advisory Board | info@indiazakat.com | — |
 | 2026-12-09 | UKIFC (recommendation) | info@ukifc.com | — |
-| 2026-12-09 | Amanie Advisors (Astana) | edige@amanieadvisors.com | — |
+| 2026-12-09 | Amanie Advisors (Astana) | edige@amanieadvisors.com | ❌ bounced — resent 10 Dec to info@amanieadvisors.com |
 | 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | — |
 Not sent: Shariyah Review Bureau — no verified e-mail (phones only on their site).
