@@ -231,16 +231,16 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
+- b74193b Media: December family ideas (AI layoff, neighbour, BNPL) and short script A with real app screens
+- 5179f03 Media: analysis of Quranly reference reels (structure, pace, sound)
+- 6fc4311 Media: draft script for long-form family #1 (Dad's lost job), sources checked
+- 34490f0 Session recovery block refreshed by hook
 - 1209fce Media: long-form 9–13 and 14–18 built and uploaded; chapters, queue (long-form first), segment reuse in builder
-- f1478e7 Media: long-form builder, configs, covers and texts for Stories of the Prophets 9–13 and 14–18
-- 6d54ca6 Media: voice B chosen; long-form #1 (#9–#13) and #2 (#14–#18) sources checked
-- 088afc0 Media: viewer feedback 8 Dec, voice engine A/B/C test, new approach
-- fa0d680 Session recovery block refreshed by hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 08:53:29 UTC
+**Hook generated:** 2026-12-10 15:50:15 UTC
 <!-- post-compact-recovery-end -->
