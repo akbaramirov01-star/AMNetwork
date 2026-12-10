@@ -231,16 +231,16 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
+- f71e48d Media: founder's frame rules — no pictures of living beings, no makeup, outfit continuity, clear In shaa Allah
+- b71e457 Media: short A 'Replaced by AI' built — real Dua/Quran screens with word highlight, build script
+- 63833f8 Session recovery block refreshed by hook
 - b74193b Media: December family ideas (AI layoff, neighbour, BNPL) and short script A with real app screens
 - 5179f03 Media: analysis of Quranly reference reels (structure, pace, sound)
-- 6fc4311 Media: draft script for long-form family #1 (Dad's lost job), sources checked
-- 34490f0 Session recovery block refreshed by hook
-- 1209fce Media: long-form 9–13 and 14–18 built and uploaded; chapters, queue (long-form first), segment reuse in builder
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 15:50:15 UTC
+**Hook generated:** 2026-12-10 17:44:38 UTC
 <!-- post-compact-recovery-end -->
