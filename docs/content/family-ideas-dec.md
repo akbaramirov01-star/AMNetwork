@@ -55,3 +55,11 @@ yet, so we never say "download the app".
 - Recitation 65:2 (end)–65:3 cut from Atcovi's CC0 "Chapter 65, At-Talaq (Murattal)" (Wikimedia Commons), 106.25–119.35 s; word times from Whisper + energy dips.
 - Fixes: manager take repeated "from Monday" → cutaway to Hamza drops the repeat; Yusuf's park take said "Papa" → recorded line laid over; one take refused by the model for "copyright" → regenerated without the character sheet.
 - Spend ≈131 credits (budget 225). Build: `tools/short_ai/build.py` (+ screen-state scripts).
+
+### v2 — after the founder's review (10 Dec 2026, not published)
+- Hamza in two fixed outfits from outfit sheets: work suit + navy tie (office, street, morning, bench, park), home white shirt (evening, night). Maryam keeps one beige coat in the park.
+- Removed every picture of a living being: the family photo in the box, wall frames, fridge drawings. Extra man removed from the office.
+- "In shaa Allah, I'll handle it": new voice take, re-animated clip, said once and clearly. Whisper check: `Inshallah, I'll handle it` [proof: local Whisper transcript of the final file, 10 Dec]
+- Smooth transitions: a dissolve inside a scene, a dip to black between days, a zoom into the phone screens, a slight push-in on the screens. Sound crossfades with the picture.
+- Final: 1:54.5, −15.9 LUFS integrated, no silent gaps below −42 dB [proof: ffmpeg ebur128 + silencedetect on the final file, 10 Dec]
+- Extra spend ≈ 215 credits of the approved 225 {unverified}

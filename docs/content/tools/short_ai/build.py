@@ -51,7 +51,7 @@ def n_inputs(cmd_inputs): return cmd_inputs.count("-i ")
 def clip(k, f, a=None, b=None, text=None, big=None, bed=None, audio="clip", voice_gain=0.0):
     w = WJ.get(f, {}).get("w"); D0 = dur(f"c/{f}.mp4")
     if a is None: a = max(0.0, w[0][1] - 0.25) if w and w[0][1] > 0.3 else 0.0
-    if b is None: b = min(D0, w[-1][2] + 0.45) if w else D0
+    if b is None: b = min(D0, w[-1][2] + 0.6) if w else D0
     D = round((b - a) * FPS) / FPS
     vin = f"-ss {a} -t {D} -i c/{f}.mp4"
     vf = f"[0:v]scale={W}:{H},setsar=1,setpts=PTS-STARTPTS[v]"
@@ -75,7 +75,7 @@ def screen_video(out, D, states, tap=None, scale_from=780):
         return cache[p]
     pr = subprocess.Popen(f"ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p {out}", shell=True, stdin=subprocess.PIPE)
     for i in range(int(round(D * FPS))):
-        t = i / FPS; p = [s for s in states if s[0] <= t][-1][1]; im = base(p).copy()
+        t = i / FPS; p = [s for s in states if s[0] <= t][-1][1]; im = base(p).copy(); z = 1 + 0.035 * t / D; cw, ch = int(W / z), int(H / z); im = im.crop(((W - cw) // 2, (H - ch) // 4, (W - cw) // 2 + cw, (H - ch) // 4 + ch)).resize((W, H), Image.BILINEAR)
         if tap and tap[0] <= t < tap[0] + 0.55:
             u = (t - tap[0]) / 0.55; x, y = tap[1] * W / 390, tap[2] * W / 390
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov); r = 26 + 40 * u; al = int(200 * (1 - u))
@@ -111,8 +111,8 @@ add("01", custom("01", "-i c/C01_v2.mp4 -loop 1 -t 0.8 -i f/S02.png",
 add("02", clip("02", "C02", 0.0, None, "Fourteen years… and a program takes my desk?", None, "office"))
 add("03", clip("03", "C03", 0.3, 4.3, None, None, "rain", audio="none"))
 add("04", clip("04", "C04", None, None, "Baba, look! AI wrote my whole essay in ten seconds!", None, "home"))
-add("05", clip("05", "C05", None, None, "And Baba… the school trip money is due on Friday.", None, "dinner"))
-add("06", clip("06", "C06", None, None, "In sha Allah… I'll handle it.", None, "home"))
+add("05", clip("05", "C05", 1.3, None, "Baba… the school trip money is due on Friday.", None, "dinner"))
+add("06", clip("06", "C06", None, None, "In shaa Allah… I'll handle it.", None, "home"))
 add("07", clip("07", "C07", None, None, "Have a good day at work, Baba.", None, "home"))
 add("08", clip("08", "CBENCH", 0.5, 5.0, None, "THERE WAS\nNO WORK.", "park", audio="none"))
 # 9 — rejection emails on his phone
@@ -137,10 +137,7 @@ add("13", clip("13", "C12", 0.5, 4.0, None, None, "night", audio="none"))
 add("14", clip("14", "C13", None, None, "Yusuf… wake up. Baba lost his job. To an AI.", None, "night"))
 add("15", clip("15", "C14", 0.0, None, "…To an AI?", None, "night"))
 add("16", clip("16", "C15", 0.0, None, "Baba… you don't have to pretend for us.", None, "park"))
-# 17 — Yusuf's question; clean recorded line laid over the take (take said "Papa")
-add("17", custom("17", "-ss 0.85 -t 5.2 -i c/C16.mp4 -i v/L12.mp3", f"[0:v]scale={W}:{H},setsar=1,setpts=PTS-STARTPTS[v]",
-    f"[1:a]asplit=2[y0][y1];[y0]atrim=0:0.95,asetpts=PTS-STARTPTS,adelay=270:all=1[b1];[y1]atrim=1.1:4.0,asetpts=PTS-STARTPTS,adelay=1750:all=1[b2];[b1][b2]amix=inputs=2:normalize=0,aresample={SR},apad=whole_dur=5.2[a]",
-    5.2, "Baba… will AI take my job too, one day?", None, "park"))
+add("17", clip("17", "C16", None, None, "Baba… will AI take my job too, one day?", None, "park"))
 add("18", clip("18", "C17", 0.0, None, "A machine can take a desk. It can't take your rizq. Your rizq is written by Allah.", None, "park"))
 # 19 — Khadija taps play on the real /quran/ page: recitation 65:2 (end)–65:3 with word highlight
 add("19", clip("19", "C18", 0.0, 1.2, None, None, "park", audio="none"))
@@ -170,9 +167,21 @@ def card(path):
 LOGO = "/tmp/claude-0/-home-user-AMNetwork/5a54353c-5638-5e28-af38-5ec0d6ccca98/scratchpad/site/icons/icon-512.png"
 card("png/card.png")
 add("24", custom("24", f"-loop 1 -t 4.5 -i png/card.png -f lavfi -t 4.5 -i anullsrc=r={SR}:cl=stereo", f"[0:v]fps={FPS},fade=t=in:d=0.4,setsar=1[v]", "[1:a]anull[a]", 4.5, None, None, "bakery"))
-# ---- concat + loudness ----
-open("seg/list.txt", "w").write("".join(f"file '{k}.mov'\n" for k, _ in segs))
-sh("ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy seg/all.mov")
+# ---- transitions: dissolve inside a scene, dip to black between days, zoom into phone screens ----
+TR = {"02": ("fade", .25), "03": ("fade", .5), "04": ("fadeblack", .6), "05": ("fade", .3), "06": ("fade", .3),
+      "07": ("fadeblack", .55), "08": ("fade", .5), "09": ("slideup", .4), "10": ("fadeblack", .6), "11": ("zoomin", .45),
+      "12": ("fade", .4), "13": ("fade", .4), "14": ("fade", .35), "15": ("fade", .3), "16": ("fadeblack", .55),
+      "17": ("fade", .3), "18": ("fade", .3), "19": ("fade", .3), "20": ("zoomin", .4), "21": ("fade", .35),
+      "22": ("fadeblack", .6), "23": ("fade", .25), "24": ("fade", .6)}
+ks = [k for k, _ in segs]; ds = [dur(f"seg/{k}.mov") for k in ks]
+inp = " ".join(f"-i seg/{k}.mov" for k in ks); fc = ""; lv, la_, acc = "[0:v]", "[0:a]", ds[0]
+for i in range(1, len(ks)):
+    t, d = TR.get(ks[i], ("fade", .3)); off = acc - d
+    fc += f"{lv}[{i}:v]xfade=transition={t}:duration={d}:offset={off:.3f}[xv{i}];{la_}[{i}:a]acrossfade=d={d}:c1=tri:c2=tri[xa{i}];"
+    lv, la_, acc = f"[xv{i}]", f"[xa{i}]", acc + ds[i] - d
+fc += f"{lv}format=yuv420p[vo];{la_}anull[ao]"
+open("seg/xf.txt", "w").write(fc)
+sh(f"ffmpeg -v error -y {inp} -filter_complex_script seg/xf.txt -map '[vo]' -map '[ao]' -c:v libx264 -preset veryfast -crf 16 -c:a pcm_s16le seg/all.mov")
 import re
 m = sh("ffmpeg -v info -i seg/all.mov -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 || true") if False else subprocess.run("ffmpeg -i seg/all.mov -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null -", shell=True, capture_output=True, text=True).stderr
 j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
