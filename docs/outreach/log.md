@@ -48,7 +48,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-10 | LB | Zakat Fund Lebanon | info@zakat.org.lb | ar | — |
 | 2026-12-10 | JO | Jordan Zakat Fund | Zakat@zakatfund.gov.jo | ar | — |
 | 2026-12-10 | ET | Mekedonia Humanitarian Association | info@mekedonia.org | en | — |
-| 2026-12-11 | ZA | Gift of the Givers (donor) | info@giftofthegivers.org | en | — |
+| 2026-12-11 | ZA | Gift of the Givers (donor) | info@giftofthegivers.org | en | ❌ 11 Dec: politely declined ("unable to pursue at this time"). |
 | 2026-12-11 | GB | Muslim Hands (donor) | mail@muslimhands.org.uk | en | — |
 | 2026-12-11 | GB | Human Appeal (donor) | customercare@humanappeal.org.uk | en | — |
 | 2026-12-11 | PK | Edhi Foundation | info@edhi.org | en | — |
@@ -154,5 +154,5 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 | 2026-12-09 | IndiaZakat Shariah & Advisory Board | info@indiazakat.com | — |
 | 2026-12-09 | UKIFC (recommendation) | info@ukifc.com | — |
 | 2026-12-09 | Amanie Advisors (Astana) | edige@amanieadvisors.com | ❌ bounced — resent 10 Dec to info@amanieadvisors.com |
-| 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | 🟡 10 Dec: Muhammad Asif Khan (shariah@alhudacibe.com) — sent a Need Assessment Form; will make a paid proposal. Form filled and sent 10 Dec (budget: limited, up to USD 500, non-profit). Waiting for their proposal. |
+| 2026-12-09 | AlHuda CIBE | info@alhudacibe.com | 🟡 10 Dec: Muhammad Asif Khan (shariah@alhudacibe.com) — sent a Need Assessment Form; will make a paid proposal. Form sent 10 Dec (budget ≤ USD 500). 11 Dec: proposal USD 4,500 (14 working days, 50/50) — far above budget; founder to decide. Proposal: docs/outreach/alhuda-proposal-2026-12-11.pdf |
 Not sent: Shariyah Review Bureau — no verified e-mail (phones only on their site).
