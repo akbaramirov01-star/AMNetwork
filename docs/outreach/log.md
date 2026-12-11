@@ -48,6 +48,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-10 | LB | Zakat Fund Lebanon | info@zakat.org.lb | ar | — |
 | 2026-12-10 | JO | Jordan Zakat Fund | Zakat@zakatfund.gov.jo | ar | — |
 | 2026-12-10 | ET | Mekedonia Humanitarian Association | info@mekedonia.org | en | — |
+| 2026-12-11 | ZA | Gift of the Givers (donor) | info@giftofthegivers.org | en | — |
+| 2026-12-11 | GB | Muslim Hands (donor) | mail@muslimhands.org.uk | en | — |
+| 2026-12-11 | GB | Human Appeal (donor) | customercare@humanappeal.org.uk | en | — |
+| 2026-12-11 | PK | Edhi Foundation | info@edhi.org | en | — |
+| 2026-12-11 | LB | FoodBlessed | info@foodblessed.org | en | — |
+| 2026-12-11 | JO | Tkiyet Um Ali | info@tua.jo | ar | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -73,9 +79,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~20. LB Zakat Fund Lebanon — info@zakat.org.lb (ar)~~ sent 2026-12-10
 ~~21. JO Jordan Zakat Fund — Zakat@zakatfund.gov.jo (ar)~~ sent 2026-12-10
 ~~22. ET Mekedonia Humanitarian Association — info@mekedonia.org (en)~~ sent 2026-12-10
-23. PK Edhi Foundation — info@edhi.org (en)
-24. LB Food Blessed — info@foodblessed.org (en)
-25. JO Tkiyet Um Ali — info@tua.jo (ar)
+~~23. PK Edhi Foundation — info@edhi.org (en)~~ sent 2026-12-11
+~~24. LB Food Blessed — info@foodblessed.org (en)~~ sent 2026-12-11
+~~25. JO Tkiyet Um Ali — info@tua.jo (ar)~~ sent 2026-12-11
 26. YE Yemen Aid — contact@yemenaid.org (en)
 27. PS Palestine Children's Relief Fund — pcrf1@pcrf.net (en)
 28. BD Center for Zakat Management — info@czm-bd.org (en)
@@ -105,9 +111,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D4. GB Islamic Relief Worldwide — IslamicReliefWorldwide@irworldwide.org (en)~~ sent 2026-12-10
 ~~D5. KW Direct Aid — info@direct-aid.org (ar)~~ sent 2026-12-10
 ~~D6. US LaunchGood — partnerships@launchgood.com (en)~~ sent 2026-12-10
-D7. ZA Gift of the Givers — info@giftofthegivers.org (en)
-D8. GB Muslim Hands — mail@muslimhands.org.uk (en)
-D9. GB Human Appeal — customercare@humanappeal.org.uk (en)
+~~D7. ZA Gift of the Givers — info@giftofthegivers.org (en)~~ sent 2026-12-11
+~~D8. GB Muslim Hands — mail@muslimhands.org.uk (en)~~ sent 2026-12-11
+~~D9. GB Human Appeal — customercare@humanappeal.org.uk (en)~~ sent 2026-12-11
 D10. CA Human Concern International — info@humanconcern.org (en)
 D11. CA Islamic Relief Canada — info@islamicreliefcanada.org (en)
 D12. QA Qatar Red Crescent — info@qrcs.org.qa (ar)
