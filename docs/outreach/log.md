@@ -54,6 +54,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-11 | PK | Edhi Foundation | info@edhi.org | en | — |
 | 2026-12-11 | LB | FoodBlessed | info@foodblessed.org | en | — |
 | 2026-12-11 | JO | Tkiyet Um Ali | info@tua.jo | ar | — |
+| 2026-12-12 | CA | Human Concern International (donor) | info@humanconcern.org | en | — |
+| 2026-12-12 | CA | Islamic Relief Canada (donor) | info@islamicreliefcanada.org | en | — |
+| 2026-12-12 | QA | Qatar Red Crescent (donor) | info@qrcs.org.qa | ar | — |
+| 2026-12-12 | YE | Yemen Aid | contact@yemenaid.org | en | — |
+| 2026-12-12 | PS | Palestine Children's Relief Fund | pcrf1@pcrf.net | en | — |
+| 2026-12-12 | BD | Center for Zakat Management | info@czm-bd.org | en | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -82,9 +88,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~23. PK Edhi Foundation — info@edhi.org (en)~~ sent 2026-12-11
 ~~24. LB Food Blessed — info@foodblessed.org (en)~~ sent 2026-12-11
 ~~25. JO Tkiyet Um Ali — info@tua.jo (ar)~~ sent 2026-12-11
-26. YE Yemen Aid — contact@yemenaid.org (en)
-27. PS Palestine Children's Relief Fund — pcrf1@pcrf.net (en)
-28. BD Center for Zakat Management — info@czm-bd.org (en)
+~~26. YE Yemen Aid — contact@yemenaid.org (en)~~ sent 2026-12-12
+~~27. PS Palestine Children's Relief Fund — pcrf1@pcrf.net (en)~~ sent 2026-12-12
+~~28. BD Center for Zakat Management — info@czm-bd.org (en)~~ sent 2026-12-12
 29. IQ Al-Ayn Social Care Foundation — info@al-ayn.org (ar/en)
 30. PK Alkhidmat Foundation — info@alkhidmat.org (en)
 31. YE Yemen Family Care Association — info@yfca.org (ar)
@@ -114,9 +120,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D7. ZA Gift of the Givers — info@giftofthegivers.org (en)~~ sent 2026-12-11
 ~~D8. GB Muslim Hands — mail@muslimhands.org.uk (en)~~ sent 2026-12-11
 ~~D9. GB Human Appeal — customercare@humanappeal.org.uk (en)~~ sent 2026-12-11
-D10. CA Human Concern International — info@humanconcern.org (en)
-D11. CA Islamic Relief Canada — info@islamicreliefcanada.org (en)
-D12. QA Qatar Red Crescent — info@qrcs.org.qa (ar)
+~~D10. CA Human Concern International — info@humanconcern.org (en)~~ sent 2026-12-12
+~~D11. CA Islamic Relief Canada — info@islamicreliefcanada.org (en)~~ sent 2026-12-12
+~~D12. QA Qatar Red Crescent — info@qrcs.org.qa (ar)~~ sent 2026-12-12
 D13. GB Islamic Relief UK — info@islamic-relief.org.uk (en)
 D14. AU Human Appeal Australia — info@humanappeal.org.au (en)
 D15. DE Islamic Relief Deutschland — info@islamicrelief.de (de)
