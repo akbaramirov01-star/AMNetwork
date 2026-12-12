@@ -15,12 +15,14 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | 2–3 Dec 2026 | Duas for Every Day #1 — Exam in 10 minutes v3 (scene ambience, cover dua-1-cover.jpg) | founder (asked for the next one on 3 Dec) |
 | 3–4 Dec 2026 | Heart Stories #1 — Five More Minutes v3 (scene ambience, cover heart-1-cover.jpg) | founder (asked for the next one on 4 Dec) |
 | 4–7 Dec 2026 | Stories of the Prophets #18 — Isa, series finale v3 (scene ambience, cover isa-cover.jpg) | founder (asked for the next one on 7 Dec) |
+| by 12 Dec 2026 | Long #1 — Stories of the Prophets 9–13 (16:9, 13:13) | founder (asked for the second long one on 12 Dec) |
+| 12 Dec 2026 (planned 20:00 Berlin) | Long #2 — Stories of the Prophets 14–18, finale (16:9, 13:56), covers long-2-cover.jpg + long-2-cover-vertical.jpg | texts handed over 12 Dec |
 
 ## LONG-FORM FIRST (founder 9 Dec: long videos are the main format)
 | # | Planned | Video | Length | Link | Texts |
 |---|---|---|---|---|---|
 | L1 | 10 Dec 20:00 | Stories of the Prophets 9–13 (Lut, Yusuf, Shuayb, Ayyub, Yunus) — 16:9 | 13:13 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/69832c41-ac20-4b03-86fe-a87b61244332.mp4 | long-1.md (cover long-1-cover.jpg) |
-| L2 | 12–13 Dec | Stories of the Prophets 14–18 (Musa 1–5 … Isa), finale — 16:9 | 13:56 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/194c6546-d423-45a4-b418-4ca9a9d8db42.mp4 | long-2.md (cover long-2-cover.jpg) |
+| L2 | 12 Dec 20:00 (handed over) | Stories of the Prophets 14–18 (Musa 1–5 … Isa), finale — 16:9 | 13:56 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/194c6546-d423-45a4-b418-4ca9a9d8db42.mp4 | long-2.md (cover long-2-cover.jpg) |
 
 ## Ready to publish — in this order
 | # | Planned date | Video | Length | Link | Texts |
