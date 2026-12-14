@@ -177,3 +177,89 @@ def send_code(to: str, code: str, lang: str) -> None:
     if r.status_code >= 400:
         # Resend's answer names the problem (unverified domain, bad key); never the key itself.
         raise MailError(f"resend: HTTP {r.status_code}: {r.text[:200]}")
+
+
+# ── receipt after a request is saved (founder, 14 Dec 2026: applicants could not tell if it went through) ──
+# subject, lead, "keep this number", status line, "no promise", money warning
+RECEIPT = {
+    "en": ("Your AM Network request {ref} is received", "Your request to AM Network has been received. Your reference number:",
+           "Keep this number. There is no need to send the request again.",
+           "Check its stage at any time: https://amnetwork.io/status/ (reference + this e-mail).",
+           "Charities and donors decide themselves whom to help; we cannot promise help or a date.",
+           "AM Network never asks for money. If someone asks for payment in our name, it is a scam."),
+    "ru": ("Ваша заявка {ref} в AM Network получена", "Ваша заявка в AM Network получена. Номер заявки:",
+           "Сохраните этот номер. Отправлять заявку повторно не нужно.",
+           "Этап заявки можно посмотреть в любое время: https://amnetwork.io/status/ (номер + эта почта).",
+           "Фонды и дарители сами решают, кому помочь; мы не можем обещать помощь или сроки.",
+           "AM Network никогда не просит денег. Если кто-то просит оплату от нашего имени — это обман."),
+    "tj": ("Дархости шумо {ref} дар AM Network қабул шуд", "Дархости шумо ба AM Network қабул шуд. Рақами дархост:",
+           "Ин рақамро нигоҳ доред. Дархостро дубора фиристодан лозим нест.",
+           "Марҳилаи дархостро ҳар вақт бинед: https://amnetwork.io/status/ (рақам + ҳамин почта).",
+           "Фондҳо ва хайрхоҳон худашон қарор медиҳанд; мо кумак ё мӯҳлатро ваъда дода наметавонем.",
+           "AM Network ҳеҷ гоҳ пул намепурсад. Агар касе аз номи мо пул талабад — ин фиреб аст."),
+    "ar": ("تم استلام طلبكم {ref} في AM Network", "تم استلام طلبكم إلى AM Network. رقم الطلب:",
+           "احتفظوا بهذا الرقم، ولا حاجة لإرسال الطلب مرة أخرى.",
+           "يمكنكم متابعة حالة الطلب في أي وقت: https://amnetwork.io/status/ (الرقم + هذا البريد).",
+           "الجمعيات والمحسنون يقرّرون بأنفسهم من يساعدون، ولا نستطيع أن نعد بالمساعدة أو بموعدها.",
+           "AM Network لا تطلب أي مال أبدًا. إن طلب أحد مالًا باسمنا فهو احتيال."),
+    "id": ("Permohonan AM Network Anda {ref} telah diterima", "Permohonan Anda ke AM Network telah diterima. Nomor permohonan:",
+           "Simpan nomor ini. Tidak perlu mengirim permohonan lagi.",
+           "Cek tahapnya kapan saja: https://amnetwork.io/status/ (nomor + email ini).",
+           "Lembaga dan dermawan memutuskan sendiri siapa yang dibantu; kami tidak bisa menjanjikan bantuan atau waktunya.",
+           "AM Network tidak pernah meminta uang. Jika ada yang meminta pembayaran atas nama kami, itu penipuan."),
+    "tr": ("AM Network talebiniz {ref} alındı", "AM Network'e talebiniz alındı. Talep numaranız:",
+           "Bu numarayı saklayın. Talebi tekrar göndermenize gerek yok.",
+           "Durumunu istediğiniz zaman görün: https://amnetwork.io/status/ (numara + bu e-posta).",
+           "Dernekler ve hayırseverler kime yardım edeceklerine kendileri karar verir; yardım veya zaman vaat edemeyiz.",
+           "AM Network asla para istemez. Bizim adımıza ödeme isteyen olursa bu dolandırıcılıktır."),
+    "zh": ("您的 AM Network 申请 {ref} 已收到", "您向 AM Network 提交的申请已收到。申请编号：",
+           "请保存此编号，无需重复提交。",
+           "可随时查看进度：https://amnetwork.io/status/（编号 + 此邮箱）。",
+           "慈善机构和捐助者自行决定帮助谁；我们无法承诺帮助或时间。",
+           "AM Network 从不索要钱款。若有人以我们的名义要求付款，那是诈骗。"),
+    "ms": ("Permohonan AM Network anda {ref} telah diterima", "Permohonan anda kepada AM Network telah diterima. Nombor permohonan:",
+           "Simpan nombor ini. Tidak perlu menghantar permohonan sekali lagi.",
+           "Semak peringkatnya bila-bila masa: https://amnetwork.io/status/ (nombor + e-mel ini).",
+           "Badan kebajikan dan penderma memutuskan sendiri siapa yang dibantu; kami tidak boleh menjanjikan bantuan atau masa.",
+           "AM Network tidak pernah meminta wang. Jika ada yang meminta bayaran atas nama kami, itu penipuan."),
+    "fr": ("Votre demande AM Network {ref} est bien reçue", "Votre demande à AM Network est bien reçue. Votre numéro de référence :",
+           "Gardez ce numéro. Inutile d'envoyer la demande à nouveau.",
+           "Suivez son étape à tout moment : https://amnetwork.io/status/ (numéro + cet e-mail).",
+           "Les associations et donateurs décident eux-mêmes qui aider ; nous ne pouvons promettre ni aide ni délai.",
+           "AM Network ne demande jamais d'argent. Si quelqu'un exige un paiement en notre nom, c'est une arnaque."),
+    "de": ("Ihre AM-Network-Anfrage {ref} ist eingegangen", "Ihre Anfrage an AM Network ist eingegangen. Ihre Nummer:",
+           "Bewahren Sie diese Nummer auf. Sie müssen die Anfrage nicht erneut senden.",
+           "Den Stand sehen Sie jederzeit: https://amnetwork.io/status/ (Nummer + diese E-Mail).",
+           "Organisationen und Spender entscheiden selbst, wem sie helfen; Hilfe oder Termine können wir nicht versprechen.",
+           "AM Network verlangt niemals Geld. Wer in unserem Namen Zahlungen fordert, ist ein Betrüger."),
+}
+
+
+def receipt_email(ref: str, lang: str) -> dict:
+    subj, lead, keep, status, nopromise, money = RECEIPT.get(lang) or RECEIPT["en"]
+    rtl = lang == "ar"
+    text = f"{lead}\n\n{ref}\n\n{keep}\n{status}\n{nopromise}\n\n{money}\n\nAM Network · amnetwork.io"
+    html = (f'<div dir="{"rtl" if rtl else "ltr"}" style="font-family:Arial,sans-serif;font-size:15px;'
+            f'color:#1b2a22;max-width:480px;margin:0 auto;padding:16px">'
+            f"<p>{lead}</p>"
+            f'<p style="font-size:24px;font-weight:bold;letter-spacing:2px;margin:16px 0" dir="ltr">{ref}</p>'
+            f"<p>{keep}<br>{status}</p><p>{nopromise}</p>"
+            f'<p style="font-weight:bold">{money}</p>'
+            f'<p style="color:#6b7a72;font-size:12px">AM Network · amnetwork.io</p></div>')
+    return {"subject": subj.format(ref=ref), "text": text, "html": html}
+
+
+def send_receipt(to: str, ref: str, lang: str) -> None:
+    key = os.environ.get("RESEND_API_KEY", "").strip()
+    if not key:
+        raise MailError("RESEND_API_KEY not configured")
+    msg = receipt_email(ref, lang)
+    body = {"from": os.environ.get("MAIL_FROM", "").strip() or DEFAULT_FROM, "to": [to],
+            "subject": msg["subject"], "text": msg["text"], "html": msg["html"]}
+    try:
+        r = requests.post(RESEND_URL, json=body, timeout=15,
+                          headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    except Exception as e:
+        raise MailError(f"resend: {type(e).__name__}") from e
+    if r.status_code >= 400:
+        raise MailError(f"resend: HTTP {r.status_code}: {r.text[:200]}")

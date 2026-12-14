@@ -709,6 +709,15 @@ def requests_submit():
         return jsonify(error="intake_unavailable", why="unexpected_answer"), 503
     if _ai_review_on():
         _review_in_background(row["id"])
+    # A short receipt with the reference number (only to an e-mail the person typed in; failures are
+    # logged and never block the answer). Applicants wrote that they could not tell if it went through.
+    if payload.get("email") and row.get("ref") and os.environ.get("RESEND_API_KEY", "").strip():
+        def _receipt(to=payload["email"], ref=row["ref"], lang=payload.get("lang") or "en"):
+            try:
+                antifraud.send_receipt(to, ref, lang)
+            except Exception as e:  # noqa: BLE001
+                app.logger.warning("requests/submit: receipt not sent: %s", str(e)[:120])
+        threading.Thread(target=_receipt, daemon=True).start()
     return jsonify(ref=row.get("ref"), reviewing=_ai_review_on())
 
 
