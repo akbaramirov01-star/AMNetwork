@@ -1204,7 +1204,9 @@ async function submitApp(){
   if(hp&&hp.value)return;
 
   const cap=document.querySelector('textarea[name="h-captcha-response"]');
-  if(!cap||!cap.value){formMsg(t('s5_captcha')||'Please complete the captcha verification.');return;}
+  // If the captcha script could not load at all (blocked network, old phone), don't trap the person:
+  // the backend still rate-limits, checks duplicates and can require an e-mail code.
+  if(window.hcaptcha&&(!cap||!cap.value)){formMsg(t('s5_captcha')||'Please complete the captcha verification.');return;}
   if(navigator.onLine===false){formMsg(t('err_offline'));return;}
 
   // E-mail given → confirm it with a 6-digit code first (unless this server has it turned off).
