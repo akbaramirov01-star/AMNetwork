@@ -60,6 +60,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-12 | YE | Yemen Aid | contact@yemenaid.org | en | — |
 | 2026-12-12 | PS | Palestine Children's Relief Fund | pcrf1@pcrf.net | en | — |
 | 2026-12-12 | BD | Center for Zakat Management | info@czm-bd.org | en | — |
+| 2026-12-14 | GB | Islamic Relief UK (donor) | info@islamic-relief.org.uk | en | — |
+| 2026-12-14 | AU | Human Appeal Australia (donor) | info@humanappeal.org.au | en | — |
+| 2026-12-14 | DE | Islamic Relief Deutschland (donor) | info@islamicrelief.de | de | — |
+| 2026-12-14 | IQ | Al-Ayn Social Care Foundation | info@al-ayn.org | ar | — |
+| 2026-12-14 | PK | Alkhidmat Foundation | info@alkhidmat.org | en | — |
+| 2026-12-14 | YE | Yemen Family Care Association | info@yfca.org | ar | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -91,9 +97,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~26. YE Yemen Aid — contact@yemenaid.org (en)~~ sent 2026-12-12
 ~~27. PS Palestine Children's Relief Fund — pcrf1@pcrf.net (en)~~ sent 2026-12-12
 ~~28. BD Center for Zakat Management — info@czm-bd.org (en)~~ sent 2026-12-12
-29. IQ Al-Ayn Social Care Foundation — info@al-ayn.org (ar/en)
-30. PK Alkhidmat Foundation — info@alkhidmat.org (en)
-31. YE Yemen Family Care Association — info@yfca.org (ar)
+~~29. IQ Al-Ayn Social Care Foundation — info@al-ayn.org (ar/en)~~ sent 2026-12-14
+~~30. PK Alkhidmat Foundation — info@alkhidmat.org (en)~~ sent 2026-12-14
+~~31. YE Yemen Family Care Association — info@yfca.org (ar)~~ sent 2026-12-14
 32. PS Anera — anera@anera.org (en)
 33. LB Beit El Baraka — info@beitelbaraka.org (en)
 34. AF Afghan Red Crescent Society — info@arcs.af (en)
@@ -123,9 +129,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D10. CA Human Concern International — info@humanconcern.org (en)~~ sent 2026-12-12
 ~~D11. CA Islamic Relief Canada — info@islamicreliefcanada.org (en)~~ sent 2026-12-12
 ~~D12. QA Qatar Red Crescent — info@qrcs.org.qa (ar)~~ sent 2026-12-12
-D13. GB Islamic Relief UK — info@islamic-relief.org.uk (en)
-D14. AU Human Appeal Australia — info@humanappeal.org.au (en)
-D15. DE Islamic Relief Deutschland — info@islamicrelief.de (de)
+~~D13. GB Islamic Relief UK — info@islamic-relief.org.uk (en)~~ sent 2026-12-14
+~~D14. AU Human Appeal Australia — info@humanappeal.org.au (en)~~ sent 2026-12-14
+~~D15. DE Islamic Relief Deutschland — info@islamicrelief.de (de)~~ sent 2026-12-14
 D16. US Mercy-USA — info@mercyusa.org (en)
 D17. TR Deniz Feneri — fener@denizfeneri.org.tr (tr)
 D18. GB Penny Appeal — info@pennyappeal.org (en)
