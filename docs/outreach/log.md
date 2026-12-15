@@ -54,7 +54,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-11 | PK | Edhi Foundation | info@edhi.org | en | — |
 | 2026-12-11 | LB | FoodBlessed | info@foodblessed.org | en | — |
 | 2026-12-11 | JO | Tkiyet Um Ali | info@tua.jo | ar | — |
-| 2026-12-12 | CA | Human Concern International (donor) | info@humanconcern.org | en | — |
+| 2026-12-12 | CA | Human Concern International (donor) | info@humanconcern.org | en | 🟡 14 Dec: shared with the concerned team; will reach out if they need new partnerships. |
 | 2026-12-12 | CA | Islamic Relief Canada (donor) | info@islamicreliefcanada.org | en | — |
 | 2026-12-12 | QA | Qatar Red Crescent (donor) | info@qrcs.org.qa | ar | — |
 | 2026-12-12 | YE | Yemen Aid | contact@yemenaid.org | en | — |
@@ -66,6 +66,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-14 | IQ | Al-Ayn Social Care Foundation | info@al-ayn.org | ar | — |
 | 2026-12-14 | PK | Alkhidmat Foundation | info@alkhidmat.org | en | — |
 | 2026-12-14 | YE | Yemen Family Care Association | info@yfca.org | ar | — |
+| 2026-12-15 | US | Mercy-USA (donor) | info@mercyusa.org | en | — |
+| 2026-12-15 | TR | Deniz Feneri (donor) | fener@denizfeneri.org.tr | tr | — |
+| 2026-12-15 | GB | Penny Appeal (donor) | info@pennyappeal.org | en | — |
+| 2026-12-15 | PS | Anera | anera@anera.org | en | — |
+| 2026-12-15 | LB | Beit El Baraka | info@beitelbaraka.org | en | — |
+| 2026-12-15 | AF | Afghan Red Crescent Society | info@arcs.af | en | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -100,9 +106,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~29. IQ Al-Ayn Social Care Foundation — info@al-ayn.org (ar/en)~~ sent 2026-12-14
 ~~30. PK Alkhidmat Foundation — info@alkhidmat.org (en)~~ sent 2026-12-14
 ~~31. YE Yemen Family Care Association — info@yfca.org (ar)~~ sent 2026-12-14
-32. PS Anera — anera@anera.org (en)
-33. LB Beit El Baraka — info@beitelbaraka.org (en)
-34. AF Afghan Red Crescent Society — info@arcs.af (en)
+~~32. PS Anera — anera@anera.org (en)~~ sent 2026-12-15
+~~33. LB Beit El Baraka — info@beitelbaraka.org (en)~~ sent 2026-12-15
+~~34. AF Afghan Red Crescent Society — info@arcs.af (en)~~ sent 2026-12-15
 35. IQ Barzani Charity Foundation — info@bcf.krd (en)
 36. SY Violet Organization — info@violetsyria.org (ar)
 37. YE Tamdeen Youth Foundation — info@tamdeen-ye.org (ar)
@@ -132,9 +138,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D13. GB Islamic Relief UK — info@islamic-relief.org.uk (en)~~ sent 2026-12-14
 ~~D14. AU Human Appeal Australia — info@humanappeal.org.au (en)~~ sent 2026-12-14
 ~~D15. DE Islamic Relief Deutschland — info@islamicrelief.de (de)~~ sent 2026-12-14
-D16. US Mercy-USA — info@mercyusa.org (en)
-D17. TR Deniz Feneri — fener@denizfeneri.org.tr (tr)
-D18. GB Penny Appeal — info@pennyappeal.org (en)
+~~D16. US Mercy-USA — info@mercyusa.org (en)~~ sent 2026-12-15
+~~D17. TR Deniz Feneri — fener@denizfeneri.org.tr (tr)~~ sent 2026-12-15
+~~D18. GB Penny Appeal — info@pennyappeal.org (en)~~ sent 2026-12-15
 D19. KW Kuwait Red Crescent — info@krcs.org.kw (ar)
 D20. AE Dar Al Ber — ask@daralber.ae (ar)
 D21. AE Dubai Charity Association — info@dubaicharity.ae (ar)
@@ -156,6 +162,7 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 ## Notes
 - 2026-12-07: gulchiroy5575@icloud.com bounced (address does not exist) — together with an identical "USD 5,000" text from aazizmuha@gmail.com: likely fraud.
 - 2026-12-07: mazizkhanofficial@gmail.com sent a template with "[Your Full Name]" left in — treat with care.
+- 2026-12-14: polina.koleva2003@gmail.com — second urgent request with a different amount (£3500 → €1400 "in 10 hours"); typical pressure pattern, not answered again.
 - Push notifications: postponed by the founder (7 Dec 2026).
 
 ## Sharia advisors (founder approved 9 Dec 2026; letter text in docs/legal-sharia-2026-12.md)
