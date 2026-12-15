@@ -355,6 +355,134 @@ review.svc_rpc = _prev_svc
 antifraud.reset_limits()
 print("OK — story consent and status check")
 
+# ── part 11: letters to applicants, reference reminders, requests on behalf of someone else ──
+fresh(); antifraud.reset_limits(); api.cheap_limiter._buckets.clear()
+os.environ["RESEND_API_KEY"] = "re_test_key"
+sent_mail = []
+def fake_post11(url, json=None, headers=None, timeout=None):
+    sent_mail.append(json)
+    class R: status_code = 200; text = "{}"
+    return R()
+antifraud.requests.post = fake_post11
+api.NOTIFY_GAP_S = 0
+calls11 = []
+notices = {}
+admin_ok = {"v": True}
+A1, A2, A3 = "11111111-2222-3333-4444-555555555501", "11111111-2222-3333-4444-555555555502", "11111111-2222-3333-4444-555555555503"
+def svc11(fn, args):
+    calls11.append((fn, args))
+    if fn == "intake_request":
+        p = args["p"]
+        if p.get("story", "").startswith("dup"):
+            return [{"id": None, "ref": "AMN-2026-0042", "error": "duplicate_contact"}]
+        if p.get("story", "").startswith("lim"):
+            return [{"id": None, "ref": None, "error": "helper_limit"}]
+        return [{"id": "11111111-2222-3333-4444-555555555555", "ref": "AMN-2026-0043"}]
+    if fn == "notify_claim":
+        k = (args["p_id"], args["p_kind"])
+        if args["p_id"] == A3: return {"skip": "no_email"}
+        if k in notices: return {"skip": "already"}
+        notices[k] = "sending"
+        return {"email": "fa@x.test", "lang": "ar", "ref": "AMN-2026-0012", "reason": args.get("p_reason")}
+    if fn == "notify_done":
+        k = (args["p_id"], args["p_kind"])
+        if args["p_ok"]: notices[k] = "sent"
+        else: notices.pop(k, None)
+        return True
+    if fn == "ref_remind_claim":
+        return {"email": "stored@x.test", "lang": "ru", "refs": [args["p_ref"]]}
+    if fn == "ref_remind_by_email":
+        return {"email": "Stored@X.test", "lang": "tj", "refs": ["AMN-2026-0012", "AMN-2026-0013"]} if args["p_email"] == "me@x.test" else None
+    return None
+def rpc11(fn, args, user_jwt=None):
+    if fn == "is_admin":
+        return user_jwt == "adm" and admin_ok["v"]
+    return svc11(fn, args)
+review.svc_rpc = svc11; review.rpc = rpc11
+def wait_for(pred, t=3.0):
+    end = time.time() + t
+    while time.time() < end and not pred(): time.sleep(0.02)
+    return pred()
+H = {"Authorization": "Bearer adm"}
+# admin check, bad input
+assert c.post("/admin/notify", json={"id": A1, "kind": "listed"}).status_code == 400
+assert c.post("/admin/notify", json={"id": A1, "kind": "listed"}, headers={"Authorization": "Bearer nope"}).status_code == 403
+assert c.post("/admin/notify", json={"id": A1, "kind": "paid"}, headers=H).status_code == 400
+assert c.post("/admin/notify", json={"id": "1; drop", "kind": "listed"}, headers=H).status_code == 400
+assert c.post("/admin/notify", json={"ids": [A1] * 0, "kind": "listed"}, headers=H).status_code == 400
+assert not [f for f, _ in calls11 if f == "notify_claim"]
+# one card: sent, then never twice
+r = c.post("/admin/notify", json={"id": A1, "kind": "rejected", "reason": " We could not reach you.\x07 "}, headers=H)
+assert r.status_code == 200 and r.json == {"result": "sent"}, r.json
+assert ("notify_claim", {"p_id": A1, "p_kind": "rejected", "p_reason": "We could not reach you."}) in calls11, calls11
+m = sent_mail[-1]
+assert m["to"] == ["fa@x.test"] and "AMN-2026-0012" in m["subject"] and "We could not reach you." in m["text"] and 'dir="rtl"' in m["html"], m
+assert "AM Network" in m["text"] and "contact@amnetwork.io" in m["text"]
+assert c.post("/admin/notify", json={"id": A1, "kind": "rejected"}, headers=H).json == {"result": "already"}
+assert c.post("/admin/notify", json={"id": A3, "kind": "listed"}, headers=H).json == {"result": "no_email"}
+# a failed send frees the slot
+def bad_post(url, json=None, headers=None, timeout=None):
+    class R: status_code = 500; text = "down"
+    return R()
+antifraud.requests.post = bad_post
+assert c.post("/admin/notify", json={"id": A2, "kind": "listed"}, headers=H).json == {"result": "failed"}
+assert (A2, "listed") not in notices
+antifraud.requests.post = fake_post11
+# listed letters carry no reason; bulk goes to the background
+n0 = len(sent_mail)
+r = c.post("/admin/notify", json={"ids": [A1, A2, A2.upper(), A3], "kind": "listed", "reason": "ignored"}, headers=H)
+assert r.status_code == 200 and r.json == {"queued": 3}, r.json
+assert wait_for(lambda: notices.get((A2, "listed")) == "sent" and notices.get((A1, "listed")) == "sent")
+assert len(sent_mail) == n0 + 2 and all("ignored" not in x["text"] for x in sent_mail[n0:])
+assert all(a.get("p_reason") is None for f, a in calls11 if f == "notify_claim" and a["p_kind"] == "listed")
+assert c.post("/admin/notify", json={"ids": [A1] * 1 + ["11111111-2222-3333-4444-5555555555%02d" % i for i in range(200)], "kind": "listed"}, headers=H).status_code == 400
+os.environ.pop("RESEND_API_KEY")
+assert c.post("/admin/notify", json={"id": A1, "kind": "connected"}, headers=H).json["error"] == "mail_off"
+os.environ["RESEND_API_KEY"] = "re_test_key"
+# every language has every text; the letters never promise help and always carry the money warning
+for lang in antifraud.NOTICE:
+    assert set(antifraud.NOTICE[lang]) == set(antifraud.NOTICE["en"]), lang
+    for k in antifraud.NOTICE_KINDS:
+        e = antifraud.notice_email(k, "AMN-2026-0001", lang, "<script>x</script>")
+        assert "AMN-2026-0001" in e["subject"] and "amnetwork.io/status/" in e["text"] and "<script>" not in e["html"], (lang, k)
+    assert antifraud.NOTICE[lang]["checked"] in antifraud.receipt_email("AMN-2026-0001", lang)["text"]
+assert "<script>" not in antifraud.notice_email("listed", "AMN-2026-0001", "en", "<script>")["text"]
+# duplicate → masked on screen, full number e-mailed to the stored address
+n0 = len(sent_mail)
+r = c.post("/requests/submit", json={**base, "story": "dup " + "s" * 80, "email": "typed@x.test"})
+assert r.status_code == 409 and r.json == {"error": "duplicate_contact", "ref": "AMN-2026-••42"}, r.json
+assert wait_for(lambda: len(sent_mail) == n0 + 1)
+assert sent_mail[-1]["to"] == ["stored@x.test"] and "AMN-2026-0042" in sent_mail[-1]["text"], sent_mail[-1]
+assert ("ref_remind_claim", {"p_ref": "AMN-2026-0042"}) in calls11
+# forgot reference: same answer for known and unknown addresses, sent to the stored address
+fresh(); api.cheap_limiter._buckets.clear()
+n0 = len(sent_mail)
+r1 = c.post("/requests/remind", json={"email": "me@x.test"}); r2 = c.post("/requests/remind", json={"email": "nobody@x.test"})
+assert r1.status_code == r2.status_code == 200 and r1.json == r2.json == {"ok": True}
+assert wait_for(lambda: len(sent_mail) == n0 + 1)
+assert sent_mail[-1]["to"] == ["Stored@X.test"] and "AMN-2026-0013" in sent_mail[-1]["text"]
+assert c.post("/requests/remind", json={"email": "bad"}).status_code == 400
+assert c.post("/requests/remind", json={"email": "me@x.test"}).status_code == 429   # 3 per 15 min per sender
+# on behalf of someone else
+fresh(); antifraud.reset_limits(); api.cheap_limiter._buckets.clear(); calls11.clear()
+ob = {**base, "on_behalf": True, "name": "Bibi", "helper_name": "Karim", "helper_relation": "imam",
+      "beneficiary_age": "84", "cannot_apply_reasons": ["very_old", "no_phone", "<x>"], "beneficiary_agrees": True}
+assert c.post("/requests/submit", json=ob).json["error"] == "helper_contact_required"
+assert c.post("/requests/submit", json={**ob, "phone": "+992 90 111 22 33", "beneficiary_agrees": "yes"}).json["error"] == "beneficiary_agrees_required"
+r = c.post("/requests/submit", json={**ob, "phone": "+992 90 111 22 33", "helper_relation": "boss"})
+assert r.status_code == 200, r.json
+p = [a for f, a in calls11 if f == "intake_request"][-1]["p"]
+assert p["on_behalf"] is True and p["helper_relation"] == "other" and p["beneficiary_age"] == "84" \
+    and p["cannot_apply_reasons"] == ["very_old", "no_phone"] and p["helper_name"] == "Karim" and p["name"] == "Bibi", p
+fresh()
+r = c.post("/requests/submit", json={**ob, "phone": "+992901112233", "story": "lim " + "s" * 80})
+assert r.status_code == 409 and r.json == {"error": "helper_limit"}, r.json
+r = c.post("/requests/submit", json={**base, "on_behalf": "true", "helper_name": "X"})
+p = [a for f, a in calls11 if f == "intake_request"][-1]["p"]
+assert "on_behalf" not in p and "helper_name" not in p, p
+review.svc_rpc = fake_svc; review.rpc = fake_rpc
+print("OK — letters to applicants, reference reminders, requests on behalf")
+
 os.environ["AI_REVIEW_ENABLED"] = ""
 assert c.post("/requests/review", json={"id": app_id}, headers={"Authorization": "Bearer good"}).status_code == 410
 print("OK — request intake and AI review routes")

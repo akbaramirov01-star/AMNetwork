@@ -29,6 +29,7 @@ const AMApplyReview = (() => {
       for(const field of step.querySelectorAll('.field')){
         const label=field.querySelector('label'), controls=[...field.querySelectorAll('input,select,textarea')].filter(i=>i.id!=='a-website');
         if(!label||!controls.length)continue;
+        if(field.closest('[hidden]'))continue;   // e.g. the 'for someone else' block when the request is for oneself
         if(field.closest('#mosque-detail')&&document.querySelector('input[name="mosque"]:checked')?.value!=='yes')continue;
         let values=controls.filter(i=>!['checkbox','radio'].includes(i.type)||i.checked).map(i=>{
           if(['checkbox','radio'].includes(i.type))return i.closest('label').textContent.trim();

@@ -238,12 +238,13 @@ RECEIPT = {
 def receipt_email(ref: str, lang: str) -> dict:
     subj, lead, keep, status, nopromise, money = RECEIPT.get(lang) or RECEIPT["en"]
     rtl = lang == "ar"
-    text = f"{lead}\n\n{ref}\n\n{keep}\n{status}\n{nopromise}\n\n{money}\n\nAM Network · amnetwork.io"
+    checked = (NOTICE.get(lang) or NOTICE["en"])["checked"]   # anti-fraud line (founder, 14 Dec 2026)
+    text = f"{lead}\n\n{ref}\n\n{keep}\n{status}\n{nopromise}\n{checked}\n\n{money}\n\nAM Network · amnetwork.io"
     html = (f'<div dir="{"rtl" if rtl else "ltr"}" style="font-family:Arial,sans-serif;font-size:15px;'
             f'color:#1b2a22;max-width:480px;margin:0 auto;padding:16px">'
             f"<p>{lead}</p>"
             f'<p style="font-size:24px;font-weight:bold;letter-spacing:2px;margin:16px 0" dir="ltr">{ref}</p>'
-            f"<p>{keep}<br>{status}</p><p>{nopromise}</p>"
+            f"<p>{keep}<br>{status}</p><p>{nopromise}</p><p>{checked}</p>"
             f'<p style="font-weight:bold">{money}</p>'
             f'<p style="color:#6b7a72;font-size:12px">AM Network · amnetwork.io</p></div>')
     return {"subject": subj.format(ref=ref), "text": text, "html": html}
@@ -263,3 +264,220 @@ def send_receipt(to: str, ref: str, lang: str) -> None:
         raise MailError(f"resend: {type(e).__name__}") from e
     if r.status_code >= 400:
         raise MailError(f"resend: HTTP {r.status_code}: {r.text[:200]}")
+
+
+# ── letters to applicants (founder, 14 Dec 2026: "more open communication") ─────────────────────
+# Sent by /admin/notify (rejected · listed · connected), and by the reference reminder (a repeated
+# request, or "Forgot your reference?" on /status/). Kind, short, no promises; always the
+# "never asks for money" line. Signed "AM Network Team".
+NOTICE = {
+    "en": {
+        "hello": "Assalamu alaikum,",
+        "rej_s": "Your AM Network request {ref}", "rej_b": "Thank you for trusting us with your request {ref}. We read it carefully, and at this time we are not able to show it to charities. This is not a judgement of you.",
+        "rej_reason": "A note from the team:", "rej_contact": "If something has changed, or you think we misunderstood, you may write to contact@amnetwork.io with your reference number. May Allah make things easy for you.",
+        "lst_s": "Your request {ref} is now shown to charities", "lst_b": "Your request {ref} is now shown to charities and donors who work with AM Network. Each of them decides for themselves whom to help, so this is not yet a promise of help. A charity that wants to help may contact you to check your situation (documents, a call or a visit).",
+        "con_s": "A giver wants to help with your request {ref}", "con_b": "A charity or donor wants to help with your request {ref}. As you agreed, we have passed them your contact details. They will contact you directly and check your situation themselves. Please answer them honestly.",
+        "status": "You can check the stage at any time: https://amnetwork.io/status/",
+        "money": "AM Network never asks for money. If someone asks for payment in our name, it is a scam.",
+        "team": "AM Network Team",
+        "rem_s": "Your AM Network reference number", "rem_b": "You asked for the number of your request to AM Network (or a request was sent again with this e-mail). Your reference number:",
+        "rem_again": "Please do not send the request again — repeated requests do not speed anything up and may be marked as duplicates. To add information, write to contact@amnetwork.io with this number.",
+        "rem_notyou": "If you did not ask for this, you can ignore this e-mail.",
+        "checked": "Every request is checked by the charity before any help: documents, a call or a visit. Requests with false information or sent many times from different addresses are found and removed.",
+    },
+    "ru": {
+        "hello": "Ассаляму алейкум!",
+        "rej_s": "Ваша заявка {ref} в AM Network", "rej_b": "Спасибо, что доверили нам свою заявку {ref}. Мы внимательно её прочитали, но сейчас не можем показать её фондам. Это не оценка вас как человека.",
+        "rej_reason": "Пояснение от команды:", "rej_contact": "Если что-то изменилось или вам кажется, что мы что-то поняли неверно, напишите на contact@amnetwork.io и укажите номер заявки. Пусть Аллах облегчит вам ваши дела.",
+        "lst_s": "Ваша заявка {ref} показана фондам", "lst_b": "Ваша заявка {ref} теперь показана фондам и дарителям, которые работают с AM Network. Каждый из них сам решает, кому помочь, поэтому это ещё не обещание помощи. Фонд, который захочет помочь, может связаться с вами, чтобы проверить ситуацию (документы, звонок или визит).",
+        "con_s": "Даритель хочет помочь по заявке {ref}", "con_b": "Фонд или даритель хочет помочь по вашей заявке {ref}. Как вы согласились, мы передали ему ваши контакты. Он свяжется с вами напрямую и сам проверит ситуацию. Пожалуйста, отвечайте честно.",
+        "status": "Этап заявки можно посмотреть в любое время: https://amnetwork.io/status/",
+        "money": "AM Network никогда не просит денег. Если кто-то просит оплату от нашего имени — это обман.",
+        "team": "Команда AM Network",
+        "rem_s": "Номер вашей заявки в AM Network", "rem_b": "Вы запросили номер своей заявки в AM Network (или заявку отправили повторно с этой почты). Номер заявки:",
+        "rem_again": "Пожалуйста, не отправляйте заявку повторно — повторные заявки ничего не ускоряют и могут быть отмечены как дубликаты. Чтобы что-то добавить, напишите на contact@amnetwork.io и укажите этот номер.",
+        "rem_notyou": "Если вы этого не запрашивали, просто проигнорируйте письмо.",
+        "checked": "Каждую заявку фонд проверяет до любой помощи: документы, звонок или визит. Заявки с ложными сведениями или отправленные много раз с разных адресов обнаруживаются и удаляются.",
+    },
+    "tj": {
+        "hello": "Ассалому алайкум!",
+        "rej_s": "Дархости шумо {ref} дар AM Network", "rej_b": "Ташаккур, ки дархости {ref}-ро ба мо бовар кардед. Мо онро бодиққат хондем, вале ҳоло наметавонем онро ба фондҳо нишон диҳем. Ин баҳо ба шахсияти шумо нест.",
+        "rej_reason": "Шарҳ аз даста:", "rej_contact": "Агар чизе тағйир ёфта бошад ё ба назаратон мо чизеро нодуруст фаҳмида бошем, ба contact@amnetwork.io бо рақами дархост нависед. Аллоҳ корҳоятонро осон гардонад.",
+        "lst_s": "Дархости шумо {ref} ба фондҳо нишон дода шуд", "lst_b": "Дархости шумо {ref} акнун ба фондҳо ва хайрхоҳоне, ки бо AM Network кор мекунанд, нишон дода мешавад. Ҳар кадоми онҳо худаш қарор медиҳад, ки ба кӣ кумак кунад, бинобар ин ин ҳанӯз ваъдаи кумак нест. Фонде, ки кумак кардан мехоҳад, метавонад барои санҷиши вазъ бо шумо тамос гирад (ҳуҷҷатҳо, занг ё ташриф).",
+        "con_s": "Хайрхоҳ мехоҳад ба дархости {ref} кумак кунад", "con_b": "Фонд ё хайрхоҳ мехоҳад ба дархости шумо {ref} кумак кунад. Чунон ки шумо розӣ шудед, мо тамоси шуморо ба ӯ додем. Ӯ бевосита бо шумо тамос мегирад ва вазъро худаш месанҷад. Лутфан ростқавлона ҷавоб диҳед.",
+        "status": "Марҳилаи дархостро ҳар вақт бинед: https://amnetwork.io/status/",
+        "money": "AM Network ҳеҷ гоҳ пул намепурсад. Агар касе аз номи мо пул талабад — ин фиреб аст.",
+        "team": "Дастаи AM Network",
+        "rem_s": "Рақами дархости шумо дар AM Network", "rem_b": "Шумо рақами дархости худро дар AM Network пурсидед (ё дархост аз ҳамин почта дубора фиристода шуд). Рақами дархост:",
+        "rem_again": "Лутфан дархостро дубора нафиристед — дархостҳои такрорӣ ҳеҷ чизро тез намекунанд ва метавонанд ҳамчун такрорӣ қайд шаванд. Барои илова кардани маълумот ба contact@amnetwork.io бо ҳамин рақам нависед.",
+        "rem_notyou": "Агар шумо инро напурсида бошед, ин мактубро нодида гиред.",
+        "checked": "Ҳар дархостро фонд пеш аз ҳар гуна кумак месанҷад: ҳуҷҷатҳо, занг ё ташриф. Дархостҳое, ки маълумоти дурӯғ доранд ё борҳо аз суроғаҳои гуногун фиристода шудаанд, ошкор ва нест карда мешаванд.",
+    },
+    "ar": {
+        "hello": "السلام عليكم،",
+        "rej_s": "طلبكم {ref} في AM Network", "rej_b": "شكرًا لثقتكم بنا في طلبكم {ref}. قرأناه بعناية، ولا نستطيع في الوقت الحالي عرضه على الجمعيات. وهذا ليس حكمًا عليكم.",
+        "rej_reason": "ملاحظة من الفريق:", "rej_contact": "إن تغيّر شيء، أو رأيتم أننا لم نفهم وضعكم جيدًا، يمكنكم الكتابة إلى contact@amnetwork.io مع رقم الطلب. يسّر الله أموركم.",
+        "lst_s": "طلبكم {ref} معروض الآن على الجمعيات", "lst_b": "طلبكم {ref} معروض الآن على الجمعيات والمحسنين الذين يعملون مع AM Network. كلٌّ منهم يقرّر بنفسه من يساعد، لذلك هذا ليس وعدًا بالمساعدة بعد. قد تتواصل معكم الجمعية التي تريد المساعدة للتحقق من وضعكم (وثائق أو اتصال أو زيارة).",
+        "con_s": "محسن يريد المساعدة في طلبكم {ref}", "con_b": "جمعية أو محسن يريد المساعدة في طلبكم {ref}. وكما وافقتم، أرسلنا إليه بيانات التواصل معكم. سيتواصل معكم مباشرة ويتحقق من وضعكم بنفسه. نرجو أن تجيبوه بصدق.",
+        "status": "يمكنكم متابعة مرحلة الطلب في أي وقت: https://amnetwork.io/status/",
+        "money": "AM Network لا تطلب أي مال أبدًا. إن طلب أحد مالًا باسمنا فهو احتيال.",
+        "team": "فريق AM Network",
+        "rem_s": "رقم طلبكم في AM Network", "rem_b": "طلبتم رقم طلبكم في AM Network (أو أُرسل الطلب مرة أخرى بهذا البريد). رقم الطلب:",
+        "rem_again": "نرجو عدم إرسال الطلب مرة أخرى — فالطلبات المكررة لا تسرّع شيئًا وقد تُعلَّم كطلبات مكررة. لإضافة معلومات اكتبوا إلى contact@amnetwork.io مع هذا الرقم.",
+        "rem_notyou": "إن لم تطلبوا ذلك فتجاهلوا هذه الرسالة.",
+        "checked": "تتحقق الجمعية من كل طلب قبل أي مساعدة: وثائق أو اتصال أو زيارة. الطلبات التي فيها معلومات غير صحيحة أو التي تُرسل مرات كثيرة من عناوين مختلفة تُكتشف وتُحذف.",
+    },
+    "id": {
+        "hello": "Assalamu'alaikum,",
+        "rej_s": "Permohonan AM Network Anda {ref}", "rej_b": "Terima kasih telah memercayakan permohonan {ref} kepada kami. Kami sudah membacanya dengan saksama, namun saat ini kami belum dapat menampilkannya kepada lembaga amal. Ini bukan penilaian atas diri Anda.",
+        "rej_reason": "Catatan dari tim:", "rej_contact": "Jika ada yang berubah, atau menurut Anda kami salah memahami, silakan menulis ke contact@amnetwork.io dengan nomor permohonan Anda. Semoga Allah memudahkan urusan Anda.",
+        "lst_s": "Permohonan Anda {ref} kini ditampilkan kepada lembaga amal", "lst_b": "Permohonan Anda {ref} kini ditampilkan kepada lembaga amal dan dermawan yang bekerja sama dengan AM Network. Masing-masing memutuskan sendiri siapa yang dibantu, jadi ini belum janji bantuan. Lembaga yang ingin membantu dapat menghubungi Anda untuk memeriksa keadaan Anda (dokumen, telepon, atau kunjungan).",
+        "con_s": "Seorang pemberi ingin membantu permohonan {ref}", "con_b": "Sebuah lembaga atau dermawan ingin membantu permohonan Anda {ref}. Sesuai persetujuan Anda, kami telah memberikan kontak Anda kepada mereka. Mereka akan menghubungi Anda langsung dan memeriksa keadaan Anda sendiri. Mohon jawab dengan jujur.",
+        "status": "Cek tahap permohonan kapan saja: https://amnetwork.io/status/",
+        "money": "AM Network tidak pernah meminta uang. Jika ada yang meminta pembayaran atas nama kami, itu penipuan.",
+        "team": "Tim AM Network",
+        "rem_s": "Nomor permohonan AM Network Anda", "rem_b": "Anda meminta nomor permohonan Anda di AM Network (atau permohonan dikirim lagi dengan email ini). Nomor permohonan Anda:",
+        "rem_again": "Mohon jangan mengirim permohonan lagi — permohonan berulang tidak mempercepat apa pun dan dapat ditandai sebagai duplikat. Untuk menambah informasi, tulis ke contact@amnetwork.io dengan nomor ini.",
+        "rem_notyou": "Jika Anda tidak memintanya, abaikan email ini.",
+        "checked": "Setiap permohonan diperiksa oleh lembaga amal sebelum bantuan apa pun: dokumen, telepon, atau kunjungan. Permohonan dengan informasi palsu atau yang dikirim berkali-kali dari alamat berbeda akan ditemukan dan dihapus.",
+    },
+    "tr": {
+        "hello": "Esselamü aleyküm,",
+        "rej_s": "AM Network talebiniz {ref}", "rej_b": "{ref} numaralı talebinizle bize güvendiğiniz için teşekkür ederiz. Talebinizi dikkatle okuduk; ancak şu anda onu derneklere gösteremiyoruz. Bu, şahsınız hakkında bir yargı değildir.",
+        "rej_reason": "Ekipten bir not:", "rej_contact": "Bir şey değiştiyse veya sizi yanlış anladığımızı düşünüyorsanız, talep numaranızla contact@amnetwork.io adresine yazabilirsiniz. Allah işlerinizi kolaylaştırsın.",
+        "lst_s": "{ref} numaralı talebiniz artık derneklere gösteriliyor", "lst_b": "{ref} numaralı talebiniz artık AM Network ile çalışan dernek ve hayırseverlere gösteriliyor. Her biri kime yardım edeceğine kendisi karar verir; bu henüz bir yardım vaadi değildir. Yardım etmek isteyen bir dernek durumunuzu kontrol etmek için sizinle iletişime geçebilir (belgeler, bir arama veya ziyaret).",
+        "con_s": "Bir hayırsever {ref} numaralı talebinize yardım etmek istiyor", "con_b": "Bir dernek veya hayırsever {ref} numaralı talebinize yardım etmek istiyor. Onay verdiğiniz gibi iletişim bilgilerinizi kendisine ilettik. Sizinle doğrudan iletişime geçecek ve durumunuzu kendisi kontrol edecek. Lütfen dürüstçe cevap verin.",
+        "status": "Talebinizin aşamasını istediğiniz zaman görebilirsiniz: https://amnetwork.io/status/",
+        "money": "AM Network asla para istemez. Bizim adımıza ödeme isteyen olursa bu dolandırıcılıktır.",
+        "team": "AM Network Ekibi",
+        "rem_s": "AM Network talep numaranız", "rem_b": "AM Network'teki talebinizin numarasını istediniz (veya bu e-postayla talep tekrar gönderildi). Talep numaranız:",
+        "rem_again": "Lütfen talebi tekrar göndermeyin — tekrarlanan talepler hiçbir şeyi hızlandırmaz ve mükerrer olarak işaretlenebilir. Bilgi eklemek için bu numarayla contact@amnetwork.io adresine yazın.",
+        "rem_notyou": "Bunu siz istemediyseniz bu e-postayı dikkate almayın.",
+        "checked": "Her talep, herhangi bir yardımdan önce dernek tarafından kontrol edilir: belgeler, bir arama veya ziyaret. Yanlış bilgi içeren ya da farklı adreslerden defalarca gönderilen talepler tespit edilir ve kaldırılır.",
+    },
+    "zh": {
+        "hello": "愿您平安（Assalamu alaikum）：",
+        "rej_s": "您的 AM Network 申请 {ref}", "rej_b": "感谢您信任我们并提交申请 {ref}。我们已认真阅读，但目前暂时无法将其展示给慈善机构。这并不是对您个人的评判。",
+        "rej_reason": "团队说明：", "rej_contact": "如果情况有变化，或您认为我们有所误解，可以写信至 contact@amnetwork.io 并注明申请编号。愿真主使您的事情顺利。",
+        "lst_s": "您的申请 {ref} 已展示给慈善机构", "lst_b": "您的申请 {ref} 现已展示给与 AM Network 合作的慈善机构和捐助者。他们各自决定帮助谁，因此这还不是帮助的承诺。愿意帮助的机构可能会联系您，核实您的情况（文件、电话或家访）。",
+        "con_s": "有捐助者愿意帮助您的申请 {ref}", "con_b": "有慈善机构或捐助者愿意帮助您的申请 {ref}。按照您的同意，我们已将您的联系方式转交给对方。对方会直接联系您并亲自核实情况。请如实回答。",
+        "status": "可随时查看申请进度：https://amnetwork.io/status/",
+        "money": "AM Network 从不索要钱款。若有人以我们的名义要求付款，那是诈骗。",
+        "team": "AM Network 团队",
+        "rem_s": "您的 AM Network 申请编号", "rem_b": "您查询了在 AM Network 的申请编号（或有人用此邮箱再次提交了申请）。您的申请编号：",
+        "rem_again": "请不要重复提交申请——重复申请不会加快任何进度，并可能被标记为重复。如需补充信息，请写信至 contact@amnetwork.io 并注明此编号。",
+        "rem_notyou": "如果这不是您本人的操作，请忽略此邮件。",
+        "checked": "在提供任何帮助之前，慈善机构都会核实每一份申请：文件、电话或家访。含有虚假信息或从不同地址多次发送的申请会被发现并删除。",
+    },
+    "ms": {
+        "hello": "Assalamualaikum,",
+        "rej_s": "Permohonan AM Network anda {ref}", "rej_b": "Terima kasih kerana mempercayai kami dengan permohonan {ref}. Kami telah membacanya dengan teliti, tetapi buat masa ini kami belum dapat menunjukkannya kepada badan kebajikan. Ini bukan penilaian terhadap diri anda.",
+        "rej_reason": "Nota daripada pasukan:", "rej_contact": "Jika ada perubahan, atau anda rasa kami tersalah faham, anda boleh menulis ke contact@amnetwork.io bersama nombor permohonan anda. Semoga Allah memudahkan urusan anda.",
+        "lst_s": "Permohonan anda {ref} kini ditunjukkan kepada badan kebajikan", "lst_b": "Permohonan anda {ref} kini ditunjukkan kepada badan kebajikan dan penderma yang bekerjasama dengan AM Network. Setiap mereka memutuskan sendiri siapa yang dibantu, jadi ini belum lagi janji bantuan. Badan yang ingin membantu mungkin menghubungi anda untuk menyemak keadaan anda (dokumen, panggilan atau lawatan).",
+        "con_s": "Seorang pemberi ingin membantu permohonan {ref}", "con_b": "Sebuah badan kebajikan atau penderma ingin membantu permohonan anda {ref}. Seperti yang anda setujui, kami telah memberikan maklumat hubungan anda kepada mereka. Mereka akan menghubungi anda terus dan menyemak keadaan anda sendiri. Sila jawab dengan jujur.",
+        "status": "Semak peringkat permohonan bila-bila masa: https://amnetwork.io/status/",
+        "money": "AM Network tidak pernah meminta wang. Jika ada yang meminta bayaran atas nama kami, itu penipuan.",
+        "team": "Pasukan AM Network",
+        "rem_s": "Nombor permohonan AM Network anda", "rem_b": "Anda meminta nombor permohonan anda di AM Network (atau permohonan dihantar sekali lagi dengan e-mel ini). Nombor permohonan anda:",
+        "rem_again": "Sila jangan hantar permohonan sekali lagi — permohonan berulang tidak mempercepatkan apa-apa dan mungkin ditanda sebagai pendua. Untuk menambah maklumat, tulis ke contact@amnetwork.io bersama nombor ini.",
+        "rem_notyou": "Jika anda tidak memintanya, abaikan e-mel ini.",
+        "checked": "Setiap permohonan disemak oleh badan kebajikan sebelum sebarang bantuan: dokumen, panggilan atau lawatan. Permohonan dengan maklumat palsu atau yang dihantar berkali-kali dari alamat berbeza akan dikesan dan dibuang.",
+    },
+    "fr": {
+        "hello": "Assalamu alaikum,",
+        "rej_s": "Votre demande AM Network {ref}", "rej_b": "Merci de nous avoir confié votre demande {ref}. Nous l'avons lue attentivement, mais pour le moment nous ne pouvons pas la présenter aux associations. Ce n'est pas un jugement sur vous.",
+        "rej_reason": "Un mot de l'équipe :", "rej_contact": "Si quelque chose a changé, ou si vous pensez que nous avons mal compris, vous pouvez écrire à contact@amnetwork.io en indiquant votre numéro de référence. Qu'Allah vous facilite les choses.",
+        "lst_s": "Votre demande {ref} est maintenant présentée aux associations", "lst_b": "Votre demande {ref} est maintenant présentée aux associations et donateurs qui travaillent avec AM Network. Chacun décide lui-même qui aider : ce n'est donc pas encore une promesse d'aide. Une association qui souhaite aider peut vous contacter pour vérifier votre situation (documents, appel ou visite).",
+        "con_s": "Un donateur souhaite aider pour votre demande {ref}", "con_b": "Une association ou un donateur souhaite aider pour votre demande {ref}. Comme vous l'avez accepté, nous lui avons transmis vos coordonnées. Il vous contactera directement et vérifiera votre situation lui-même. Merci de lui répondre honnêtement.",
+        "status": "Suivez l'étape de votre demande à tout moment : https://amnetwork.io/status/",
+        "money": "AM Network ne demande jamais d'argent. Si quelqu'un exige un paiement en notre nom, c'est une arnaque.",
+        "team": "L'équipe AM Network",
+        "rem_s": "Votre numéro de référence AM Network", "rem_b": "Vous avez demandé le numéro de votre demande à AM Network (ou une demande a été renvoyée avec cet e-mail). Votre numéro de référence :",
+        "rem_again": "Merci de ne pas renvoyer la demande : les demandes répétées n'accélèrent rien et peuvent être marquées comme doublons. Pour ajouter des informations, écrivez à contact@amnetwork.io avec ce numéro.",
+        "rem_notyou": "Si vous n'avez rien demandé, ignorez cet e-mail.",
+        "checked": "Chaque demande est vérifiée par l'association avant toute aide : documents, appel ou visite. Les demandes contenant de fausses informations ou envoyées de nombreuses fois depuis différentes adresses sont repérées et supprimées.",
+    },
+    "de": {
+        "hello": "Assalamu alaikum,",
+        "rej_s": "Ihre AM-Network-Anfrage {ref}", "rej_b": "Danke, dass Sie uns Ihre Anfrage {ref} anvertraut haben. Wir haben sie sorgfältig gelesen, können sie aber derzeit nicht an Organisationen weitergeben. Das ist kein Urteil über Sie.",
+        "rej_reason": "Eine Anmerkung des Teams:", "rej_contact": "Wenn sich etwas geändert hat oder Sie meinen, dass wir etwas falsch verstanden haben, schreiben Sie bitte mit Ihrer Nummer an contact@amnetwork.io. Möge Allah es Ihnen leicht machen.",
+        "lst_s": "Ihre Anfrage {ref} wird jetzt Organisationen gezeigt", "lst_b": "Ihre Anfrage {ref} wird jetzt Organisationen und Spendern gezeigt, die mit AM Network arbeiten. Jeder entscheidet selbst, wem er hilft — das ist also noch kein Versprechen von Hilfe. Eine Organisation, die helfen möchte, kann Sie kontaktieren, um Ihre Lage zu prüfen (Unterlagen, ein Anruf oder ein Besuch).",
+        "con_s": "Ein Spender möchte bei Ihrer Anfrage {ref} helfen", "con_b": "Eine Organisation oder ein Spender möchte bei Ihrer Anfrage {ref} helfen. Wie von Ihnen erlaubt, haben wir Ihre Kontaktdaten weitergegeben. Man wird Sie direkt kontaktieren und Ihre Lage selbst prüfen. Bitte antworten Sie ehrlich.",
+        "status": "Den Stand sehen Sie jederzeit: https://amnetwork.io/status/",
+        "money": "AM Network verlangt niemals Geld. Wer in unserem Namen Zahlungen fordert, ist ein Betrüger.",
+        "team": "Ihr AM-Network-Team",
+        "rem_s": "Ihre AM-Network-Nummer", "rem_b": "Sie haben die Nummer Ihrer Anfrage bei AM Network angefordert (oder eine Anfrage wurde mit dieser E-Mail erneut gesendet). Ihre Nummer:",
+        "rem_again": "Bitte senden Sie die Anfrage nicht erneut — wiederholte Anfragen beschleunigen nichts und können als Duplikate markiert werden. Um etwas zu ergänzen, schreiben Sie mit dieser Nummer an contact@amnetwork.io.",
+        "rem_notyou": "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail.",
+        "checked": "Jede Anfrage wird vor jeder Hilfe von der Organisation geprüft: Unterlagen, ein Anruf oder ein Besuch. Anfragen mit falschen Angaben oder vielfach von verschiedenen Adressen gesendete Anfragen werden erkannt und entfernt.",
+    },
+}
+NOTICE_KINDS = ("rejected", "listed", "connected")
+
+
+def _wrap(lang: str, paras: list[str], big: str | None = None, after_big: int = 1) -> str:
+    """Simple HTML: paragraphs (already escaped), with an optional big line (the reference) after `after_big`."""
+    rtl = lang == "ar"
+    out = []
+    for i, p in enumerate(paras):
+        out.append(p)
+        if big is not None and i + 1 == after_big:
+            out.append(f'<span style="display:block;font-size:22px;font-weight:bold;letter-spacing:1px;margin:8px 0" dir="ltr">{big}</span>')
+    body = "".join(f"<p>{p}</p>" if not p.startswith("<span") else p for p in out)
+    return (f'<div dir="{"rtl" if rtl else "ltr"}" style="font-family:Arial,sans-serif;font-size:15px;'
+            f'color:#1b2a22;max-width:520px;margin:0 auto;padding:16px">{body}'
+            f'<p style="color:#6b7a72;font-size:12px">AM Network · amnetwork.io</p></div>')
+
+
+def notice_email(kind: str, ref: str, lang: str, reason: str | None = None) -> dict:
+    """Subject, text and HTML of a letter to the applicant: rejected · listed · connected."""
+    import html as _h
+    T = NOTICE.get(lang) or NOTICE["en"]
+    k = {"rejected": "rej", "listed": "lst", "connected": "con"}[kind]
+    paras = [T["hello"], T[k + "_b"].format(ref=ref)]
+    reason = " ".join(str(reason or "").split())[:300]
+    if kind == "rejected":
+        if reason:
+            paras.append(T["rej_reason"] + " " + reason)
+        paras.append(T["rej_contact"])
+    paras += [T["status"], T["money"], T["team"]]
+    text = "\n\n".join(paras) + "\n\nAM Network · amnetwork.io"
+    esc = [_h.escape(p) for p in paras]
+    esc[-2] = f"<b>{esc[-2]}</b>"
+    return {"subject": T[k + "_s"].format(ref=ref), "text": text, "html": _wrap(lang, esc)}
+
+
+def reminder_email(refs: list[str], lang: str) -> dict:
+    """The reference number(s) of the requests sent with this e-mail."""
+    import html as _h
+    T = NOTICE.get(lang) or NOTICE["en"]
+    refs = [r for r in refs if isinstance(r, str)][:3]
+    paras = [T["hello"], T["rem_b"], T["rem_again"], T["status"], T["rem_notyou"], T["money"], T["team"]]
+    text = (f"{paras[0]}\n\n{paras[1]}\n\n" + "\n".join(refs) + "\n\n" + "\n\n".join(paras[2:])
+            + "\n\nAM Network · amnetwork.io")
+    esc = [_h.escape(p) for p in paras]
+    esc[5] = f"<b>{esc[5]}</b>"
+    return {"subject": T["rem_s"], "text": text, "html": _wrap(lang, esc, big=_h.escape("  ·  ".join(refs)), after_big=2)}
+
+
+def _send(to: str, msg: dict) -> None:
+    key = os.environ.get("RESEND_API_KEY", "").strip()
+    if not key:
+        raise MailError("RESEND_API_KEY not configured")
+    body = {"from": os.environ.get("MAIL_FROM", "").strip() or DEFAULT_FROM, "to": [to],
+            "subject": msg["subject"], "text": msg["text"], "html": msg["html"]}
+    try:
+        r = requests.post(RESEND_URL, json=body, timeout=15,
+                          headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    except Exception as e:
+        raise MailError(f"resend: {type(e).__name__}") from e
+    if r.status_code >= 400:
+        raise MailError(f"resend: HTTP {r.status_code}: {r.text[:200]}")
+
+
+def send_notice(to: str, kind: str, ref: str, lang: str, reason: str | None = None) -> None:
+    _send(to, notice_email(kind, ref, lang, reason))
+
+
+def send_reminder(to: str, refs: list[str], lang: str) -> None:
+    _send(to, reminder_email(refs, lang))
