@@ -606,6 +606,8 @@ def _num(v, lo=0, hi=10**8):
 
 # matching-6.sql: evidence an applicant can show on request (same list, same order as the database).
 CAN_SHOW_KEYS = ("id_doc", "income_proof", "household_proof", "medical", "debt_rent", "local_ref", "photos")
+HELPER_RELATIONS = ("neighbour", "relative", "friend", "imam", "social_worker", "other")
+CANNOT_APPLY_KEYS = ("very_old", "no_phone", "illness", "cannot_read", "other")
 
 
 @app.route("/requests/submit", methods=["POST"])
@@ -672,6 +674,22 @@ def requests_submit():
         "can_show": [k for k in CAN_SHOW_KEYS
                      if isinstance(p.get("can_show"), list) and k in p.get("can_show")],
     }
+    # matching-9.sql: a request a helper sends for someone who cannot apply themselves. The helper's
+    # e-mail/phone are the contact; "name" is the person's first name. The AI never sees either name.
+    if p.get("on_behalf") is True:
+        if not payload["email"] and len(re.sub(r"\D", "", payload["phone"])) < 7:
+            return jsonify(error="helper_contact_required"), 400
+        if p.get("beneficiary_agrees") is not True:
+            return jsonify(error="beneficiary_agrees_required"), 400
+        age = _num(p.get("beneficiary_age"), 0, 121)
+        payload.update({
+            "on_behalf": True, "beneficiary_agrees": True,
+            "helper_name": _CTRL.sub("", str(p.get("helper_name") or "")).strip()[:120],
+            "helper_relation": p.get("helper_relation") if p.get("helper_relation") in HELPER_RELATIONS else "other",
+            "beneficiary_age": str(int(age)) if age is not None else None,
+            "cannot_apply_reasons": [k for k in CANNOT_APPLY_KEYS
+                                     if isinstance(p.get("cannot_apply_reasons"), list) and k in p.get("cannot_apply_reasons")],
+        })
     for k in ("members", "children", "months"):
         if payload[k] is not None:
             payload[k] = int(payload[k])
@@ -698,7 +716,15 @@ def requests_submit():
         # Only the last two digits are shown: whoever types someone else's e-mail or phone
         # must not learn that person's full reference number.
         masked = (ref[:9] + "••" + ref[-2:]) if _REF.match(ref) else None
+        # The full number goes only to the e-mail stored in THAT request (once a day at most,
+        # matching-9.sql), so its real owner can recover it; nothing about it is shown here.
+        if _REF.match(ref):
+            _remind_in_background("ref_remind_claim", {"p_ref": ref})
         return jsonify(error="duplicate_contact", ref=masked), 409
+    if err == "helper_limit":
+        return jsonify(error="helper_limit"), 409
+    if err in ("helper_contact_required", "beneficiary_agrees_required"):
+        return jsonify(error=err), 400
     if err == "daily_cap":
         return jsonify(error="intake_busy"), 503
     if err in ("email_code_required", "email_code_invalid"):
@@ -802,6 +828,120 @@ def requests_status():
     if res == "rate_limited":
         return answer({"error": "too_many"}, 429)
     return answer({"stage": res if res in STATUS_STAGES else "not_found"})
+
+
+# ── Reference reminders (matching-9.sql) ──
+# The number(s) always go to the e-mail stored in the request, never to an address typed on a page;
+# the database allows one reminder per request a day and 3 lookups per address a day.
+def _remind_in_background(fn: str, args: dict) -> None:
+    if not os.environ.get("RESEND_API_KEY", "").strip():
+        return
+
+    def work():
+        try:
+            res = ai_review.svc_rpc(fn, args)
+            if isinstance(res, dict) and res.get("email") and isinstance(res.get("refs"), list) and res["refs"]:
+                antifraud.send_reminder(res["email"], res["refs"], str(res.get("lang") or "en"))
+        except Exception as e:  # noqa: BLE001 — logged, never shown
+            app.logger.warning("reference reminder not sent: %s", str(e)[:160])
+    threading.Thread(target=work, daemon=True).start()
+
+
+@app.route("/requests/remind", methods=["POST"])
+def requests_remind():
+    """ "Forgot your reference?" on /status/. The answer is the same whether a request exists or not."""
+    started = _time.monotonic()
+    ip = client_address()
+    if not cheap_limiter.allow(ip) or not antifraud.allow("remind:" + ip, 3, 10):
+        return jsonify(error="too_many"), 429
+    p = request.get_json(force=True, silent=True) or {}
+    email = str(p.get("email") or "").strip()[:160]
+    if not email or not _EMAIL.match(email) or _CTRL.search(email) or "," in email or ";" in email:
+        return jsonify(error="email_invalid"), 400
+    if not os.environ.get("RESEND_API_KEY", "").strip():
+        return jsonify(error="unavailable"), 503
+    _remind_in_background("ref_remind_by_email", {"p_email": email})
+    wait = STATUS_MIN_S - (_time.monotonic() - started)
+    if wait > 0:
+        _time.sleep(wait)
+    return jsonify(ok=True)
+
+
+# ── Letters to applicants when the admin acts (matching-9.sql, founder 14 Dec 2026) ──
+# The cabinet calls this with the admin's own login. We check is_admin() with that login, then the
+# database (shared secret) gives the applicant's e-mail, language and number for that one request —
+# only when the request really is in that state and no letter of that kind was ever sent for it.
+NOTIFY_MAX_IDS = 200
+_UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+NOTIFY_GAP_S = 0.6   # Resend allows about 2 e-mails a second
+
+
+def _notify_one(app_id: str, kind: str, reason: str | None) -> str:
+    """'sent', a reason it was skipped (no_email, already, state, not_found), or 'failed'."""
+    claim = ai_review.svc_rpc("notify_claim", {"p_id": app_id, "p_kind": kind, "p_reason": reason})
+    if not isinstance(claim, dict):
+        return "failed"
+    if claim.get("skip"):
+        return str(claim["skip"])[:20]
+    try:
+        antifraud.send_notice(str(claim["email"]), kind, str(claim["ref"]), str(claim.get("lang") or "en"),
+                              claim.get("reason"))
+    except Exception as e:  # noqa: BLE001
+        app.logger.warning("admin/notify: %s not sent: %s", kind, str(e)[:160])
+        try:
+            ai_review.svc_rpc("notify_done", {"p_id": app_id, "p_kind": kind, "p_ok": False})
+        except Exception:  # noqa: BLE001
+            pass
+        return "failed"
+    ai_review.svc_rpc("notify_done", {"p_id": app_id, "p_kind": kind, "p_ok": True})
+    return "sent"
+
+
+@app.route("/admin/notify", methods=["POST"])
+def admin_notify():
+    ip = client_address()
+    if not cheap_limiter.allow(ip) or not antifraud.allow("notify:" + ip, 30, 200):
+        return jsonify(error="too_many"), 429
+    auth = request.headers.get("Authorization", "")
+    jwt = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+    p = request.get_json(force=True, silent=True) or {}
+    kind = str(p.get("kind") or "")
+    ids = p.get("ids") if isinstance(p.get("ids"), list) else [p.get("id")]
+    ids = list(dict.fromkeys(str(x).lower() for x in ids if isinstance(x, str)))
+    if not jwt or kind not in antifraud.NOTICE_KINDS or not ids or len(ids) > NOTIFY_MAX_IDS \
+            or not all(_UUID.match(x) for x in ids):
+        return jsonify(error="bad_request"), 400
+    reason = (_CTRL.sub("", str(p.get("reason") or "")).strip()[:300] or None) if kind == "rejected" else None
+    try:
+        if ai_review.rpc("is_admin", {}, user_jwt=jwt) is not True:
+            return jsonify(error="forbidden"), 403
+    except ai_review.ReviewError as e:
+        app.logger.error("admin/notify: %s", e)
+        return jsonify(error="unavailable", why=_why(str(e))), 503
+    if not os.environ.get("RESEND_API_KEY", "").strip():
+        return jsonify(error="mail_off"), 503
+    if len(ids) == 1:   # one request card: answer what happened
+        try:
+            res = _notify_one(ids[0], kind, reason)
+        except ai_review.ReviewError as e:
+            app.logger.error("admin/notify: %s", e)
+            return jsonify(error="unavailable", why=_why(str(e))), 503
+        return jsonify(result=res)
+
+    def work(ids=ids):
+        n = {}
+        for i in ids:
+            try:
+                r = _notify_one(i, kind, reason)
+            except Exception as e:  # noqa: BLE001
+                app.logger.warning("admin/notify: %s", str(e)[:160])
+                r = "failed"
+            n[r] = n.get(r, 0) + 1
+            if r == "sent":
+                _time.sleep(NOTIFY_GAP_S)
+        app.logger.info("admin/notify %s: %s", kind, n)
+    threading.Thread(target=work, daemon=True).start()
+    return jsonify(queued=len(ids))
 
 
 @app.route("/requests/review", methods=["POST"])
