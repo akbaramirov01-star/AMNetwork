@@ -73,7 +73,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-15 | LB | Beit El Baraka | info@beitelbaraka.org | en | — |
 | 2026-12-15 | AF | Afghan Red Crescent Society | info@arcs.af | en | — |
 | 2026-12-16 | KW | Kuwait Red Crescent (donor) | info@krcs.org.kw | ar | — |
-| 2026-12-16 | AE | Dar Al Ber (donor) | ask@daralber.ae | ar | — |
+| 2026-12-16 | AE | Dar Al Ber (donor) | ask@daralber.ae | ar | ❌ blocked by their mail server (bounce) — need another channel (contact form on daralber.ae). |
 | 2026-12-16 | AE | Dubai Charity Association (donor) | info@dubaicharity.ae | ar | — |
 | 2026-12-16 | IQ | Barzani Charity Foundation | info@bcf.krd | en | — |
 | 2026-12-16 | SY | Violet Organization | info@violetsyria.org | ar | — |
