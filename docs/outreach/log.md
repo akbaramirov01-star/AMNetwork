@@ -72,6 +72,12 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 | 2026-12-15 | PS | Anera | anera@anera.org | en | — |
 | 2026-12-15 | LB | Beit El Baraka | info@beitelbaraka.org | en | — |
 | 2026-12-15 | AF | Afghan Red Crescent Society | info@arcs.af | en | — |
+| 2026-12-16 | KW | Kuwait Red Crescent (donor) | info@krcs.org.kw | ar | — |
+| 2026-12-16 | AE | Dar Al Ber (donor) | ask@daralber.ae | ar | — |
+| 2026-12-16 | AE | Dubai Charity Association (donor) | info@dubaicharity.ae | ar | — |
+| 2026-12-16 | IQ | Barzani Charity Foundation | info@bcf.krd | en | — |
+| 2026-12-16 | SY | Violet Organization | info@violetsyria.org | ar | — |
+| 2026-12-16 | YE | Tamdeen Youth Foundation | info@tamdeen-ye.org | ar | — |
 
 ## Queue (next, in order; 4–6 per day; contacts from countries-2026-12.md / tajikistan-2026-12.md)
 ~~1. TN Tunisian Red Crescent — contact@croissant-rouge.tn (fr)~~ sent 2026-12-05
@@ -109,9 +115,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~32. PS Anera — anera@anera.org (en)~~ sent 2026-12-15
 ~~33. LB Beit El Baraka — info@beitelbaraka.org (en)~~ sent 2026-12-15
 ~~34. AF Afghan Red Crescent Society — info@arcs.af (en)~~ sent 2026-12-15
-35. IQ Barzani Charity Foundation — info@bcf.krd (en)
-36. SY Violet Organization — info@violetsyria.org (ar)
-37. YE Tamdeen Youth Foundation — info@tamdeen-ye.org (ar)
+~~35. IQ Barzani Charity Foundation — info@bcf.krd (en)~~ sent 2026-12-16
+~~36. SY Violet Organization — info@violetsyria.org (ar)~~ sent 2026-12-16
+~~37. YE Tamdeen Youth Foundation — info@tamdeen-ye.org (ar)~~ sent 2026-12-16
 38. PS Palestine Red Crescent Society — info@palestinercs.org (ar)
 39. JO Al Aman Fund for the Future of Orphans — info@alamanfund.jo (ar)
 40. SY Syrian Arab Red Crescent — sarchq@sarc-sy.org (ar)
@@ -141,9 +147,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D16. US Mercy-USA — info@mercyusa.org (en)~~ sent 2026-12-15
 ~~D17. TR Deniz Feneri — fener@denizfeneri.org.tr (tr)~~ sent 2026-12-15
 ~~D18. GB Penny Appeal — info@pennyappeal.org (en)~~ sent 2026-12-15
-D19. KW Kuwait Red Crescent — info@krcs.org.kw (ar)
-D20. AE Dar Al Ber — ask@daralber.ae (ar)
-D21. AE Dubai Charity Association — info@dubaicharity.ae (ar)
+~~D19. KW Kuwait Red Crescent — info@krcs.org.kw (ar)~~ sent 2026-12-16
+~~D20. AE Dar Al Ber — ask@daralber.ae (ar)~~ sent 2026-12-16
+~~D21. AE Dubai Charity Association — info@dubaicharity.ae (ar)~~ sent 2026-12-16
 D22. MY MyCARE — admin@mycare.org.my (en)
 D23. MY Muslim Aid Malaysia — mail@muslimaid.org.my (en)
 D24. AU MAA International — care@maainternational.org.au (en)
