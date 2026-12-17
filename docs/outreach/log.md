@@ -119,7 +119,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~36. SY Violet Organization — info@violetsyria.org (ar)~~ sent 2026-12-16
 ~~37. YE Tamdeen Youth Foundation — info@tamdeen-ye.org (ar)~~ sent 2026-12-16
 ~~38. PS Palestine Red Crescent Society — info@palestinercs.org (ar)~~ sent 2026-12-17
-~~39. JO Al Aman Fund for the Future of Orphans — info@alamanfund.jo (ar)~~ sent 2026-12-17
+~~39. JO Al Aman Fund for the Future of Orphans — info@alamanfund.jo (ar)~~ sent 2026-12-17 — ⚠️ their internal forward (kaizen365-tech.com) rejected it; delivery to info@ uncertain, try their site contact form
 ~~40. SY Syrian Arab Red Crescent — sarchq@sarc-sy.org (ar)~~ sent 2026-12-17
 41. IQ Iraqi Red Crescent Society — relations.dept@ircs.org.iq (ar)
 42. IQ Mercy Hands — info@mercyhands.org (ar)
