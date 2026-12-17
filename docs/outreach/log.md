@@ -171,7 +171,7 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 - 2026-12-14: polina.koleva2003@gmail.com — second urgent request with a different amount (£3500 → €1400 "in 10 hours"); typical pressure pattern, not answered again.
 - 2026-12-17 (morning): 4 applicant replies sent (AM Network Team): two reference questions (BD, one asking €6,000 for family debt), one son applying for his father (TR, pointed to the on-behalf option), one from Syria asking how to skip e-mail verification (random-looking address, template-like style — treat with care). Stats: 147 requests, 48 countries, 118 listed, 0 givers. /health ok.
 - Push notifications: postponed by the founder (7 Dec 2026).
-- 2026-12-16 (evening): AMN-2026-0093 (asgsafaa) asked whether private donors see her request — replied honestly (all approved givers see listed requests, no promises, /status/). karakus48ozturk@gmail.com: temporary delivery delay only. Dar Al Ber ask@ blocked again — use their site form.
+- 2026-12-16 (evening): an applicant asked whether private donors see her request — replied honestly (all approved givers see listed requests, no promises, /status/). one applicant reply: temporary delivery delay only. Dar Al Ber ask@ blocked again — use their site form.
 
 ## Sharia advisors (founder approved 9 Dec 2026; letter text in docs/legal-sharia-2026-12.md)
 | Date | Who | Address | Answer |
