@@ -17,6 +17,7 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | 4–7 Dec 2026 | Stories of the Prophets #18 — Isa, series finale v3 (scene ambience, cover isa-cover.jpg) | founder (asked for the next one on 7 Dec) |
 | by 12 Dec 2026 | Long #1 — Stories of the Prophets 9–13 (16:9, 13:13) | founder (asked for the second long one on 12 Dec) |
 | 12 Dec 2026 (planned 20:00 Berlin) | Long #2 — Stories of the Prophets 14–18, finale (16:9, 13:56), covers long-2-cover.jpg + long-2-cover-vertical.jpg | texts handed over 12 Dec |
+| 17 Dec 2026 (planned 20:00 Berlin) | Heart Stories #4 — Replaced by AI v2 (9:16, 1:54), cover replaced-ai-cover.jpg | texts handed over 17 Dec (replaced-ai.md) |
 
 ## LONG-FORM FIRST (founder 9 Dec: long videos are the main format)
 | # | Planned | Video | Length | Link | Texts |
