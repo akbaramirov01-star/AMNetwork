@@ -118,9 +118,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~35. IQ Barzani Charity Foundation — info@bcf.krd (en)~~ sent 2026-12-16
 ~~36. SY Violet Organization — info@violetsyria.org (ar)~~ sent 2026-12-16
 ~~37. YE Tamdeen Youth Foundation — info@tamdeen-ye.org (ar)~~ sent 2026-12-16
-38. PS Palestine Red Crescent Society — info@palestinercs.org (ar)
-39. JO Al Aman Fund for the Future of Orphans — info@alamanfund.jo (ar)
-40. SY Syrian Arab Red Crescent — sarchq@sarc-sy.org (ar)
+~~38. PS Palestine Red Crescent Society — info@palestinercs.org (ar)~~ sent 2026-12-17
+~~39. JO Al Aman Fund for the Future of Orphans — info@alamanfund.jo (ar)~~ sent 2026-12-17
+~~40. SY Syrian Arab Red Crescent — sarchq@sarc-sy.org (ar)~~ sent 2026-12-17
 41. IQ Iraqi Red Crescent Society — relations.dept@ircs.org.iq (ar)
 42. IQ Mercy Hands — info@mercyhands.org (ar)
 43. BD Islamic Relief Bangladesh — info@islamicrelief-bd.org (en)
@@ -150,9 +150,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D19. KW Kuwait Red Crescent — info@krcs.org.kw (ar)~~ sent 2026-12-16
 ~~D20. AE Dar Al Ber — ask@daralber.ae (ar)~~ sent 2026-12-16
 ~~D21. AE Dubai Charity Association — info@dubaicharity.ae (ar)~~ sent 2026-12-16
-D22. MY MyCARE — admin@mycare.org.my (en)
-D23. MY Muslim Aid Malaysia — mail@muslimaid.org.my (en)
-D24. AU MAA International — care@maainternational.org.au (en)
+~~D22. MY MyCARE — admin@mycare.org.my (en)~~ sent 2026-12-17
+~~D23. MY Muslim Aid Malaysia — mail@muslimaid.org.my (en)~~ sent 2026-12-17
+~~D24. AU MAA International — care@maainternational.org.au (en)~~ sent 2026-12-17
 D25. DE Muslime Helfen — info@muslimehelfen.org (de)
 D26. ZA Muslim Hands SA — mail@muslimhands.org.za (en)
 D27. US MATW Project USA — info@matwprojectusa.org (en)
@@ -169,6 +169,7 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 - 2026-12-07: gulchiroy5575@icloud.com bounced (address does not exist) — together with an identical "USD 5,000" text from aazizmuha@gmail.com: likely fraud.
 - 2026-12-07: mazizkhanofficial@gmail.com sent a template with "[Your Full Name]" left in — treat with care.
 - 2026-12-14: polina.koleva2003@gmail.com — second urgent request with a different amount (£3500 → €1400 "in 10 hours"); typical pressure pattern, not answered again.
+- 2026-12-17 (morning): 4 applicant replies sent (AM Network Team): two reference questions (BD, one asking €6,000 for family debt), one son applying for his father (TR, pointed to the on-behalf option), one from Syria asking how to skip e-mail verification (random-looking address, template-like style — treat with care). Stats: 147 requests, 48 countries, 118 listed, 0 givers. /health ok.
 - Push notifications: postponed by the founder (7 Dec 2026).
 - 2026-12-16 (evening): AMN-2026-0093 (asgsafaa) asked whether private donors see her request — replied honestly (all approved givers see listed requests, no promises, /status/). karakus48ozturk@gmail.com: temporary delivery delay only. Dar Al Ber ask@ blocked again — use their site form.
 
