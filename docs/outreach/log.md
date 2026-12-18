@@ -121,9 +121,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~38. PS Palestine Red Crescent Society — info@palestinercs.org (ar)~~ sent 2026-12-17
 ~~39. JO Al Aman Fund for the Future of Orphans — info@alamanfund.jo (ar)~~ sent 2026-12-17 — ⚠️ their internal forward (kaizen365-tech.com) rejected it; delivery to info@ uncertain, try their site contact form
 ~~40. SY Syrian Arab Red Crescent — sarchq@sarc-sy.org (ar)~~ sent 2026-12-17
-41. IQ Iraqi Red Crescent Society — relations.dept@ircs.org.iq (ar)
-42. IQ Mercy Hands — info@mercyhands.org (ar)
-43. BD Islamic Relief Bangladesh — info@islamicrelief-bd.org (en)
+~~41. IQ Iraqi Red Crescent Society — relations.dept@ircs.org.iq (ar)~~ sent 2026-12-18
+~~42. IQ Mercy Hands — info@mercyhands.org (ar)~~ sent 2026-12-18
+~~43. BD Islamic Relief Bangladesh — info@islamicrelief-bd.org (en)~~ sent 2026-12-18
 44. ET Ethiopian Red Cross Society — ercsinfo@redcrosseth.org (en)
 45. AF Afghanaid — afg.info@afghanaid.org.uk (en)
 (Skip: As-Sunnah Foundation — no one-off cases; @monarelief.org — domain lost. Details: countries-2026-12-part2.md)
@@ -153,9 +153,9 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D22. MY MyCARE — admin@mycare.org.my (en)~~ sent 2026-12-17
 ~~D23. MY Muslim Aid Malaysia — mail@muslimaid.org.my (en)~~ sent 2026-12-17
 ~~D24. AU MAA International — care@maainternational.org.au (en)~~ sent 2026-12-17
-D25. DE Muslime Helfen — info@muslimehelfen.org (de)
-D26. ZA Muslim Hands SA — mail@muslimhands.org.za (en)
-D27. US MATW Project USA — info@matwprojectusa.org (en)
+~~D25. DE Muslime Helfen — info@muslimehelfen.org (de)~~ sent 2026-12-18
+~~D26. ZA Muslim Hands SA — mail@muslimhands.org.za (en)~~ sent 2026-12-18
+~~D27. US MATW Project USA — info@matwprojectusa.org (en)~~ sent 2026-12-18
 D28. KW Zakat House — CSD@zakathouse.org.kw (ar)
 D29. OM Oman Charitable Organization — charity@oco.org.om (ar)
 D30. TR Türkiye Diyanet Vakfı — tdv@tdv.org (tr)
@@ -170,6 +170,7 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 - 2026-12-07: mazizkhanofficial@gmail.com sent a template with "[Your Full Name]" left in — treat with care.
 - 2026-12-14: polina.koleva2003@gmail.com — second urgent request with a different amount (£3500 → €1400 "in 10 hours"); typical pressure pattern, not answered again.
 - 2026-12-17 (morning): 4 applicant replies sent (AM Network Team): two reference questions (BD, one asking €6,000 for family debt), one son applying for his father (TR, pointed to the on-behalf option), one from Syria asking how to skip e-mail verification (random-looking address, template-like style — treat with care). Stats: 147 requests, 48 countries, 118 listed, 0 givers. /health ok.
+- 2026-12-18 (morning): BUG fixed — /status/ showed every earlier stage (incl. "a charity responded", "connected") as done for a closed request; now closed shows received → read → closed. An applicant (IR, request closed) misread it and wrote 5 times, mentioning suicidal thoughts — replied with Iranian helplines (1480, 123, 115), an apology for the error, honest limits; flagged to the founder to look at the request again. Stats: 152 requests, 49 countries, 126 listed, 0 givers. /health ok.
 - Push notifications: postponed by the founder (7 Dec 2026).
 - 2026-12-16 (evening): an applicant asked whether private donors see her request — replied honestly (all approved givers see listed requests, no promises, /status/). one applicant reply: temporary delivery delay only. Dar Al Ber ask@ blocked again — use their site form.
 
