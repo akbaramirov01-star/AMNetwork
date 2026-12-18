@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-15T23:04:39Z",
+ "updated": "2026-12-18T09:35:49Z",
  "playlists": [
   {
    "id": "latest",
    "title": "Latest",
    "count": 15,
    "videos": [
+    {
+     "id": "IZ7rnPGJdNQ",
+     "title": "14 Years… Replaced by AI. How Do I Tell My Kids? | Heart Stories #4",
+     "published": "2026-12-17T16:47:25+00:00"
+    },
     {
      "id": "YwzlUkphYi8",
      "title": "A Baby on the River… a Baby Who Spoke From the Cradle | Stories of the Prophets 14–18 (Finale)",
@@ -75,11 +80,6 @@
      "id": "zISmmUo-_P8",
      "title": "He Worked 10 Years… for a Wedding?! | Prophet Musa (peace be upon him) Part 4",
      "published": "2026-11-21T11:37:06+00:00"
-    },
-    {
-     "id": "OpWz-7hCc3A",
-     "title": "Alone in the Desert… This Dua Changed Everything | Prophet Musa (peace be upon him) Part 3",
-     "published": "2026-11-19T14:01:25+00:00"
     }
    ]
   },
@@ -209,8 +209,13 @@
   {
    "id": "PLMJrUqD5t-DE",
    "title": "Heart Stories",
-   "count": 2,
+   "count": 3,
    "videos": [
+    {
+     "id": "IZ7rnPGJdNQ",
+     "title": "14 Years… Replaced by AI. How Do I Tell My Kids? | Heart Stories #4",
+     "published": "2026-12-17T16:47:25+00:00"
+    },
     {
      "id": "1gD145kvXOQ",
      "title": "11 Missed Calls From Mom… \"She Just Wants to Control Me\" | Heart Stories #2",
