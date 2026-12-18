@@ -173,6 +173,7 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 - 2026-12-18 (morning): BUG fixed — /status/ showed every earlier stage (incl. "a charity responded", "connected") as done for a closed request; now closed shows received → read → closed. An applicant (IR, request closed) misread it and wrote 5 times, mentioning suicidal thoughts — replied with Iranian helplines (1480, 123, 115), an apology for the error, honest limits; flagged to the founder to look at the request again. Stats: 152 requests, 49 countries, 126 listed, 0 givers. /health ok.
 - 2026-12-18 (midday): the Iranian applicant replied — the relief foundation we suggested had treated him with humiliation; sent a short, kind reply (helplines again, decision pending with the founder). A Turkish enquiry asked about the legal entity and completed cases — answered honestly (not yet registered, no completed cases yet).
 - 2026-12-18: founder — ignore AMN-2026-0154 (likely fraud); pressure/emotional cases: warn the founder first, reply only after his instruction (rule added to daily.md).
+- 2026-12-18: founder — no e-mail replies to applicants at all; correspond only with charities (rule in daily.md).
 - Push notifications: postponed by the founder (7 Dec 2026).
 - 2026-12-16 (evening): an applicant asked whether private donors see her request — replied honestly (all approved givers see listed requests, no promises, /status/). one applicant reply: temporary delivery delay only. Dar Al Ber ask@ blocked again — use their site form.
 

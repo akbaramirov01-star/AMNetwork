@@ -7,6 +7,11 @@
 ## Not AM Network mail — never answer (founder, 14 Dec 2026)
 - cultur-cooperation@snafu.de (Nowruz, flyers) and any other mail about the founder's diplomatic / work matters: do not open, answer, forward or summarise; skip it in reports.
 
+## Applicants — NO e-mail replies (founder, 18 Dec 2026, overrides everything below)
+- Never reply to e-mails from applicants or other people about requests (status, urgency, eligibility, documents, reference numbers — anything). Read them only to spot bugs and fraud; mention anything important in the report.
+- E-mail correspondence is with charities/organisations (and Sharia advisors) only.
+- Bug reports found in such mail: fix and publish silently, no reply.
+
 ## Pressure / emotional cases (founder, 18 Dec 2026)
 - Cases like AMN-2026-0154 (Iran: repeated urgent mails, large debt, emotional pressure, threats of self-harm) are often fraud. Do NOT answer such people on your own: first tell the founder (short summary in Russian) and wait for his instruction, then reply.
 - AMN-2026-0154: founder's decision — ignore, no further replies.
