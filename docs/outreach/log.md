@@ -180,7 +180,7 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 ## Sharia advisors (founder approved 9 Dec 2026; letter text in docs/legal-sharia-2026-12.md)
 | Date | Who | Address | Answer |
 |---|---|---|---|
-| 2026-12-09 | Amanah Advisors (Mufti Faraz Adam) — 2nd channel | info@amanahadvisors.com | — |
+| 2026-12-09 | Amanah Advisors (Mufti Faraz Adam) — 2nd channel | info@amanahadvisors.com | 18 Dec: follow-up sent (no reply since 9 Dec) |
 | 2026-12-09 | Utrujj Foundation | info@utrujj.org | — |
 | 2026-12-09 | IndiaZakat Shariah & Advisory Board | info@indiazakat.com | — |
 | 2026-12-09 | UKIFC (recommendation) | info@ukifc.com | — |
