@@ -105,8 +105,9 @@ function show(r){
   if(r.stage&&STAGES.includes(r.stage)){
     const box=el('div','result');box.appendChild(el('h2',null,t('now')));
     box.appendChild(el('div','now',t('s_'+r.stage)));box.appendChild(el('p',null,t('d_'+r.stage)));
-    const ol=el('ol','steps'),cur=STAGES.indexOf(r.stage);
-    const path=r.stage==='closed'?STAGES:STAGES.slice(0,5);
+    // A closed request shows only the stages it surely passed — never "a charity responded" / "connected" it may not have reached.
+    const path=r.stage==='closed'?['received','read','closed']:STAGES.slice(0,5);
+    const ol=el('ol','steps'),cur=path.indexOf(r.stage);
     path.forEach((s,i)=>{const li=el('li',i<cur?'done':i===cur?'cur':'');const dot=el('i',null,i<cur?'✓':String(i+1));dot.setAttribute('aria-hidden','true');li.append(dot,el('span',null,t('s_'+s)));if(i===cur)li.setAttribute('aria-current','step');ol.appendChild(li)});
     box.appendChild(ol);out.appendChild(box);
   }else out.appendChild(el('div','msg err',t(r.key)));
