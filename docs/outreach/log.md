@@ -156,7 +156,7 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D25. DE Muslime Helfen — info@muslimehelfen.org (de)~~ sent 2026-12-18
 ~~D26. ZA Muslim Hands SA — mail@muslimhands.org.za (en)~~ sent 2026-12-18
 ~~D27. US MATW Project USA — info@matwprojectusa.org (en)~~ sent 2026-12-18 — ticket #349080 opened (info@matwproject.org), reply within 2 working days
-~~D28. KW Zakat House — CSD@zakathouse.org.kw (ar)~~ sent 2026-12-19
+~~D28. KW Zakat House — CSD@zakathouse.org.kw (ar)~~ sent 2026-12-19 — ❌ blocked by their server; use their site form
 ~~D29. OM Oman Charitable Organization — charity@oco.org.om (ar)~~ sent 2026-12-19
 ~~D30. TR Türkiye Diyanet Vakfı — tdv@tdv.org (tr)~~ sent 2026-12-19
 ~~D31. SA Muslim World League — info@themwl.org (ar/en)~~ sent 2026-12-19
