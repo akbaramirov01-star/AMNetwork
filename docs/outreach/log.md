@@ -124,8 +124,8 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~41. IQ Iraqi Red Crescent Society — relations.dept@ircs.org.iq (ar)~~ sent 2026-12-18
 ~~42. IQ Mercy Hands — info@mercyhands.org (ar)~~ sent 2026-12-18 — ❌ bounced (mailbox full); retry later or use their site form
 ~~43. BD Islamic Relief Bangladesh — info@islamicrelief-bd.org (en)~~ sent 2026-12-18
-44. ET Ethiopian Red Cross Society — ercsinfo@redcrosseth.org (en)
-45. AF Afghanaid — afg.info@afghanaid.org.uk (en)
+~~44. ET Ethiopian Red Cross Society — ercsinfo@redcrosseth.org (en)~~ sent 2026-12-19
+~~45. AF Afghanaid — afg.info@afghanaid.org.uk (en)~~ sent 2026-12-19
 (Skip: As-Sunnah Foundation — no one-off cases; @monarelief.org — domain lost. Details: countries-2026-12-part2.md)
 
 ### Donor queue (rich countries; send 3 per morning alongside 3 from the main queue; template: "Donor-side" in replies.md; research: donors-2026-12.md; skip iirosa.org — domain lost)
@@ -156,10 +156,10 @@ Sent from akbar.amirzoda01@amnetwork.io (signature: contact@amnetwork.io). Nobod
 ~~D25. DE Muslime Helfen — info@muslimehelfen.org (de)~~ sent 2026-12-18
 ~~D26. ZA Muslim Hands SA — mail@muslimhands.org.za (en)~~ sent 2026-12-18
 ~~D27. US MATW Project USA — info@matwprojectusa.org (en)~~ sent 2026-12-18 — ticket #349080 opened (info@matwproject.org), reply within 2 working days
-D28. KW Zakat House — CSD@zakathouse.org.kw (ar)
-D29. OM Oman Charitable Organization — charity@oco.org.om (ar)
-D30. TR Türkiye Diyanet Vakfı — tdv@tdv.org (tr)
-D31. SA Muslim World League — info@themwl.org (ar/en)
+~~D28. KW Zakat House — CSD@zakathouse.org.kw (ar)~~ sent 2026-12-19
+~~D29. OM Oman Charitable Organization — charity@oco.org.om (ar)~~ sent 2026-12-19
+~~D30. TR Türkiye Diyanet Vakfı — tdv@tdv.org (tr)~~ sent 2026-12-19
+~~D31. SA Muslim World League — info@themwl.org (ar/en)~~ sent 2026-12-19
 D32. SA WAMY — info@wamy.org (ar/en)
 D33. ZA Africa Muslims Agency — amasa@iafrica.com (en)
 D34. SG Rahmatan Lil Alamin Foundation — rlaf@rlafoundation.org.sg (en)
@@ -174,6 +174,7 @@ D35. SG Mercy Relief — intouch@mercyrelief.org (en)
 - 2026-12-18 (midday): the Iranian applicant replied — the relief foundation we suggested had treated him with humiliation; sent a short, kind reply (helplines again, decision pending with the founder). A Turkish enquiry asked about the legal entity and completed cases — answered honestly (not yet registered, no completed cases yet).
 - 2026-12-18: founder — ignore AMN-2026-0154 (likely fraud); pressure/emotional cases: warn the founder first, reply only after his instruction (rule added to daily.md).
 - 2026-12-18: founder — no e-mail replies to applicants at all; correspond only with charities (rule in daily.md).
+- 2026-12-19 (morning): 6 letters sent; main queue (1–45) now finished — new country list needed. 3 applicant e-mails (IR, YE on behalf of someone, PK rejected twice) — not answered per founder's rule. Stats: 154 requests, 49 countries, 126 listed, 0 givers. /health ok.
 - Push notifications: postponed by the founder (7 Dec 2026).
 - 2026-12-16 (evening): an applicant asked whether private donors see her request — replied honestly (all approved givers see listed requests, no promises, /status/). one applicant reply: temporary delivery delay only. Dar Al Ber ask@ blocked again — use their site form.
 
