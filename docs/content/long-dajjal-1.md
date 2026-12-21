@@ -44,3 +44,31 @@ Balance 21 Dec: 3,605.62 credits (Ultra).
 4. The sun rising from the west: the day the door of repentance closes
 5. The first night in the grave (Bukhari 1338)
 Sources for 2–5 must be checked before the script is written.
+
+## v2 structure (founder 21 Dec: "lively, not monotonous, intriguing — what happens next")
+Rules for every chapter:
+- Open loop: every chapter ends on an unanswered question that the next chapter answers ("…but that is not the strangest
+  thing the Prophet ﷺ said about those forty days.").
+- Cold open in the middle of the story, not at the start: the frozen sun first, the explanation later.
+- Change of picture every 2–4 s, change of rhythm every 60–90 s: fast montage → one long silent shot → a family moment.
+- Three "reveal" beats with a hard cut to black and one sound (thunder, a door, a heartbeat): 40 days, "except Makkah and
+  Madinah", the protection.
+- A countdown on screen: "Day 1 of 40", "Day 2 — like a month"… gives the viewer a reason to stay.
+- The family breaks the narration twice (Yusuf's questions), so the viewer hears their own question asked aloud.
+- No horror: tension through mystery and time, never through gore (the man cut in two stays out).
+
+### Narration beats (draft)
+0:00 Black. Wind. "One day the sun will rise… and it will not set. Not for hours. For a year."
+0:12 Montage: the frozen sun, clouds racing, a phone lighting up in the dark. "Every prophet, from Nuh to Muhammad ﷺ,
+     warned his people about one man." (Bukhari 7131) Title card.
+0:40 "The companions were so afraid that they thought he was hiding in the palm trees of Madinah." (Muslim 54:134)
+     Loop: "Why would the Prophet ﷺ describe him so precisely… and never give a date?"
+2:00 One eye, and a word on his forehead that every believer can read. Loop: "But reading it will not be the test."
+3:30 DAY 1 OF 40 — like a year. Yusuf: "Then how do we pray?" The answer of the Prophet ﷺ: estimate the time.
+     Loop: "And then he said something about his speed that no one in that century could picture."
+5:00 "Like a cloud driven by the wind." Every town… except two. Hard cut. (Bukhari 1881). Interpretation, labelled.
+6:30 Rain for those who follow him. Drought for those who refuse. Loop: "So what would you choose, if your children were hungry?"
+8:00 "His fire is a garden, and his garden is fire." (Muslim 54:128)
+9:30 The protection: ten ayat. The phone, Al-Kahf on amnetwork.io/quran, the words light up.
+11:00 Dawn. A white minaret. An empty gate. "And the liar will lose." (54:134)
+12:30 Rooftop, Friday. Yusuf: "So what do we do now?" Hamza: "Read Al-Kahf. Every Friday. Starting tonight."
