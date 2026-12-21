@@ -92,3 +92,13 @@ Quotes from Higgsfield `estimate_video_cost` / `estimate_image_cost` / `estimate
 - Shorts are cut from the long video (9:16 crop done locally), so they cost 0 credits.
 - A cheaper version uses 5 big-moment clips instead of 8: ~880 credits, ~1,100 with the reserve.
 - Balance on 21 Dec: 3,495.6 credits, which covers about 2.5 videos like this.
+
+## Production result (21 Dec 2026) — economy version, cap 900 credits
+
+- **Final cut:** 8:25 (504.6 s), 1280×720, 30 fps, −16.3 LUFS integrated [proof: ffprobe + ebur128 on dajjal1_final.mp4]. The video file is not in the repo (size); masters stay in Higgsfield history.
+- **Spent:** 718.8 credits (3,495.62 → 2,776.8) [proof: Higgsfield balance 21 Dec 2026], under the 900 cap. No reshoots.
+- **Shots:** 35 Flash clips used, 2 family start frames. Rejected by Higgsfield's copyright filter (refunded, not reshot, replaced by existing shots): FAM2, F05, F10, F16, F17, F22, F23, F29.
+- **Dropped on Sharia review:** F25 (mall: mannequin/statue figures in the windows), F03 (ruins: carved reliefs) not used; F26 trimmed so the laptop with a brand logo never shows.
+- **Audio:** 49 voice lines (narrator, Yusuf, Hamza). The clips' native audio was NOT used — an AudioSet classifier tagged most of it as music (e.g. W1 Music 0.80, FAM1 0.79) [proof: AST audio-tagging run on all clips]. Ambience is 11 generated, music-free beds/effects (wind, evening rooftop, morning birds, rain, fire, river, cave, night room, heartbeat, boom), each checked with the same classifier; the "sheep" bed was dropped because it was tagged as speech.
+- **Editor scripts:** `docs/content/dajjal-1-src/` (script.py = voice text, shots.py = prompts, build.py = cut, mix.py = ambience + mux).
+- **Next:** founder review, then Shorts cut from chapters 0, 3, 4, 6, 7 (9:16, local, 0 credits).
