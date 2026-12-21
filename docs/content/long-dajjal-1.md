@@ -72,3 +72,23 @@ Rules for every chapter:
 9:30 The protection: ten ayat. The phone, Al-Kahf on amnetwork.io/quran, the words light up.
 11:00 Dawn. A white minaret. An empty gate. "And the liar will lose." (54:134)
 12:30 Rooftop, Friday. Yusuf: "So what do we do now?" Hamza: "Read Al-Kahf. Every Friday. Starting tonight."
+
+## Cost estimate v2 — approved model mix (21 Dec 2026)
+
+Quotes from Higgsfield `estimate_video_cost` / `estimate_image_cost` / `estimate_audio_cost`, taken 21 Dec 2026 [proof: Higgsfield quotes 21 Dec 2026] (an 8 s clip: Flash = 12 cr, Seedance 2.6 = 56 cr, Flash with lip-sync references = 12 cr; 1 still = 1 cr; voice ≈ 4.8 cr per 1,000 characters). Nothing generated yet; production starts only after the founder says "запускай".
+
+| Item | Quantity | Credits |
+|---|---|---|
+| Base shots, Seedance 2.6 Flash 720p | 32 clips × 8 s (256 s) | 384 |
+| Big moments, Seedance 2.6 720p (hook, 3 reveals, Day 1 of 40, the two cities, finale) | 8 clips × 8 s (64 s) | 448 |
+| Family rooftop scenes (Yusuf and Hamza, lip-sync, Flash) | 10 clips × 8 s | 120 |
+| Stills: start frames, character sheets, source cards, covers | ~40 | 40 |
+| Voice, elevenlabs_v4: narration ~11,000 characters + dialogue ~1,500 | — | ~60 |
+| **Subtotal** | | **~1,050** |
+| Retake reserve (+25%) | | ~260 |
+| **Total with reserve** | | **~1,300** |
+
+- The rest of the 12–13 minutes is free: still frames with push-in, cuts to black, source cards and on-screen text, edited locally.
+- Shorts are cut from the long video (9:16 crop done locally), so they cost 0 credits.
+- A cheaper version uses 5 big-moment clips instead of 8: ~880 credits, ~1,100 with the reserve.
+- Balance on 21 Dec: 3,495.6 credits, which covers about 2.5 videos like this.
