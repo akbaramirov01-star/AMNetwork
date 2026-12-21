@@ -231,16 +231,16 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
-- f71e48d Media: founder's frame rules — no pictures of living beings, no makeup, outfit continuity, clear In shaa Allah
-- b71e457 Media: short A 'Replaced by AI' built — real Dua/Quran screens with word highlight, build script
-- 63833f8 Session recovery block refreshed by hook
-- b74193b Media: December family ideas (AI layoff, neighbour, BNPL) and short script A with real app screens
-- 5179f03 Media: analysis of Quranly reference reels (structure, pace, sound)
+- 879d53d Media: Dajjal long v2 structure — open loops, countdown, reveals
+- d1853aa Media: new format — long documentary videos (Dajjal #1 draft), Shorts cut from them
+- e954bb8 Media: Heart Stories #4 'Replaced by AI' — texts, cover, uploaded link; queue
+- 9738219 Media: long #2 ready to publish — vertical cover, TikTok/Instagram texts, frame check; queue updated
+- 71b0c8d Session recovery block refreshed by hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 17:44:38 UTC
+**Hook generated:** 2026-12-21 16:57:16 UTC
 <!-- post-compact-recovery-end -->
