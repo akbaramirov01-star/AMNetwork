@@ -102,3 +102,16 @@ Quotes from Higgsfield `estimate_video_cost` / `estimate_image_cost` / `estimate
 - **Audio:** 49 voice lines (narrator, Yusuf, Hamza). The clips' native audio was NOT used — an AudioSet classifier tagged most of it as music (e.g. W1 Music 0.80, FAM1 0.79) [proof: AST audio-tagging run on all clips]. Ambience is 11 generated, music-free beds/effects (wind, evening rooftop, morning birds, rain, fire, river, cave, night room, heartbeat, boom), each checked with the same classifier; the "sheep" bed was dropped because it was tagged as speech.
 - **Editor scripts:** `docs/content/dajjal-1-src/` (script.py = voice text, shots.py = prompts, build.py = cut, mix.py = ambience + mux).
 - **Next:** founder review, then Shorts cut from chapters 0, 3, 4, 6, 7 (9:16, local, 0 credits).
+
+## Founder review of v1 (21 Dec 2026) and the pilot that replaces it
+
+Founder rejected v1: almost no talking people, stock-like pictures, sounds that do not match the picture, 8 min instead of the promised 12, no AM Network product.
+I had left the approved recipe (docs/BRIEFING.md §6: `seedance_2_0_mini`, native sound, lip-sync with voice references).
+
+**Pilot (41 s)**, back on that recipe:
+- Hamza and Yusuf speak on camera with lip-sync.
+- Each scene has its own native sound, checked for music (Music ≈ 0.00–0.02) [proof: AST tagging of pilot clips].
+- It ends on the real amnetwork.io/quran page (Al-Kahf) on a phone, as a screen recording, not AI.
+- Cost: 51.3 credits (2,776.8 → 2,725.5) [proof: Higgsfield balance], including one reshoot: the boy said "one one day".
+- Builder: `docs/content/dajjal-pilot/`.
+- The full film waits for the founder's OK on the pilot.
