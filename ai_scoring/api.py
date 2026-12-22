@@ -10,6 +10,7 @@ Then:          curl -X POST http://localhost:8000/score -H "Content-Type: applic
 from __future__ import annotations
 import json
 import os
+import re
 import sqlite3
 from flask import Flask, request, jsonify
 from flask_cors import CORS
@@ -31,11 +32,9 @@ import review as ai_review
 import antifraud
 
 app = Flask(__name__)
-ALLOWED_ORIGINS = [
-    "https://amnetwork.io",
-    "https://www.amnetwork.io",
-    "http://localhost:8000", "http://localhost:8101", "http://127.0.0.1:8101",  # local dev
-]
+ALLOWED_ORIGINS = ["https://amnetwork.io", "https://www.amnetwork.io"]
+if os.environ.get("CORS_DEV", "") == "1":  # local development only, never on Render
+    ALLOWED_ORIGINS += ["http://localhost:8000", "http://localhost:8101", "http://127.0.0.1:8101"]
 CORS(app, origins=ALLOWED_ORIGINS)
 MAX_BODY_BYTES = 32 * 1024  # 32KB is generous for these payloads; blocks large-body abuse
 app.config["MAX_CONTENT_LENGTH"] = MAX_BODY_BYTES
@@ -80,13 +79,6 @@ def health():
     return jsonify({"status": "ok", "service": "am-network-ai-scoring", "version": "2.3", "ai_request_limits": True})
 
 
-@app.route("/health/ip", methods=["GET"])
-def health_ip():
-    # TEMPORARY (22 Dec 2026): shows a caller only its own forwarding headers, to fix client_address().
-    keep = ("X-Forwarded-For", "CF-Connecting-IP", "True-Client-IP", "X-Real-IP", "Forwarded", "CF-Ray")
-    return jsonify({"peer": request.remote_addr, **{k: request.headers.get(k) for k in keep}})
-
-
 @app.route("/quran/reciters", methods=["GET"])
 def quran_reciters():
     # Not called by any page today (the live site streams from everyayah.com
@@ -127,6 +119,8 @@ def _has_non_finite(value) -> bool:
 
 @app.route("/score", methods=["POST"])
 def score():
+    if not cheap_limiter.allow(client_address()):
+        return jsonify(error="Too many requests. Please try again shortly."), 429
     payload = request.get_json(force=True, silent=True)
     if not payload or not isinstance(payload, dict):
         return jsonify({"error": "invalid JSON body"}), 400
@@ -494,6 +488,24 @@ def hadith_translate_route():
 # comes from outside: a GitHub Actions cron calls /push/dispatch every 10
 # minutes (see .github/workflows/push-reminders.yml) with PUSH_DISPATCH_TOKEN.
 MAX_SUBSCRIPTION_BYTES = 2000
+# The browsers' own push services. Anything else is refused: the server POSTs to this address, so
+# an open list would let a stranger aim our server at any host they like (SSRF).
+PUSH_HOSTS = ("fcm.googleapis.com", "updates.push.services.mozilla.com", "web.push.apple.com")
+PUSH_HOST_SUFFIXES = (".push.services.mozilla.com", ".push.apple.com", ".notify.windows.com")
+
+
+def is_push_endpoint(url: str) -> bool:
+    from urllib.parse import urlsplit
+    if re.search(r"[\s\\\x00-\x1f]", url):
+        return False
+    try:
+        u = urlsplit(url)
+        port = u.port
+    except ValueError:
+        return False
+    host = (u.hostname or "").lower()
+    return (u.scheme == "https" and port in (None, 443) and u.username is None and u.password is None
+            and (host in PUSH_HOSTS or host.endswith(PUSH_HOST_SUFFIXES)))
 BEDTIME_OFFSETS = range(0, 121)  # minutes after Isha; the UI offers 10/20/30/45
 
 
@@ -534,7 +546,9 @@ import time as _time
 
 _submit_lock = threading.Lock()
 _submit_log: dict[str, list[float]] = {}
-SUBMITS_PER_HOUR = 3
+# Many honest applicants share one address (mobile networks), so these stay loose; the database
+# holds the strict rule (one open request per person, a code per e-mail, a daily ceiling).
+SUBMITS_PER_HOUR = 6
 MIN_STORY = 60
 _ISO2 = re.compile(r"^[A-Za-z]{2}$")
 _ISO3 = re.compile(r"^[A-Za-z]{3}$")
@@ -542,7 +556,7 @@ _SLUG = re.compile(r"^[a-z_]{2,20}$")
 _PHONE = re.compile(r"\+?[0-9][0-9 ()\-]{6,}[0-9]")
 
 
-SUBMITS_PER_DAY = 6            # per client; the database adds one open request per person
+SUBMITS_PER_DAY = 20           # per client; the database adds one open request per person
 MIN_FILL_MS = 15000            # a person cannot fill five steps faster than this
 _URL = re.compile(r"(https?://|www\.)\S+|\b[\w-]+\.(com|net|org|io|ru|xyz|top|info|biz|link|site|online|me|tk|ly)(/\S*)?\b", re.I)
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -663,8 +677,10 @@ def requests_submit():
     def slugs(key):
         v = p.get(key) or []
         return [x for x in v if isinstance(x, str) and _SLUG.match(x)][:12] if isinstance(v, list) else []
+    # The database wants a name of 2+ characters; a single letter used to fail the whole request.
+    name = _CTRL.sub("", str(p.get("name") or "")).strip()[:120]
     payload = {
-        "name": _CTRL.sub("", str(p.get("name") or "")).strip()[:120], "email": email,
+        "name": name if len(name) >= 2 else "", "email": email,
         "city": city, "country": country.upper(), "currency": currency.upper(),
         "members": _num(p.get("members"), 1, 31), "children": _num(p.get("children"), 0, 31),
         "income": _num(p.get("income")), "expenses": _num(p.get("expenses")),
@@ -1027,7 +1043,7 @@ def push_subscribe():
         return jsonify({"error": "subscription too large"}), 400
     # Only ever talk to a real push service, never an arbitrary URL we are
     # handed — this endpoint would otherwise make the server fetch anything.
-    if not subscription["endpoint"].startswith("https://"):
+    if not is_push_endpoint(subscription["endpoint"]):
         return jsonify({"error": "invalid endpoint"}), 400
 
     kinds = p.get("kinds")
@@ -1085,7 +1101,7 @@ def push_dispatch():
     # timing the response.
     import hmac
     provided = request.headers.get("X-Dispatch-Token", "")
-    if not hmac.compare_digest(provided, expected):
+    if not hmac.compare_digest(provided.encode("utf-8", "replace"), expected.encode("utf-8")):
         return jsonify({"error": "forbidden"}), 403
 
     hour = int(os.environ.get("JUMUA_LOCAL_HOUR", "10"))  # local time on Friday

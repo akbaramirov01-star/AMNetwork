@@ -105,13 +105,14 @@ def client_address():
     * TRUSTED_PROXY_CIDRS — walk in from the right while the hop is one of
       our own proxies. Strictest, needs the proxy's ranges.
     * TRUSTED_PROXY_HOPS — count hops from the right instead. Each proxy
-      appends the address it actually saw, so with exactly one reverse proxy
-      in front (Render, and most PaaS) the rightmost entry is the one that
-      proxy wrote, and a client cannot forge it.
+      appends the address it actually saw. Render sits behind Cloudflare, so
+      the live header ends with "<caller>, <Cloudflare edge>" (measured
+      22 Dec 2026): 2 hops. With 1, every request was counted against a
+      random Cloudflare address and no per-client limit ever worked.
 
     Defaults to 0 — trusting nothing — because a direct-to-internet
     deployment must not let callers forge their own identity. The Dockerfile
-    sets TRUSTED_PROXY_HOPS=1, since that image only ever runs behind
+    sets TRUSTED_PROXY_HOPS=2, since that image only ever runs behind
     Render's proxy, where request.remote_addr is the same edge address for
     every visitor on earth and would otherwise put the whole internet in one
     per-client quota.
@@ -136,11 +137,27 @@ def client_address():
                 peer = value
         return peer
 
-    hops = int(os.environ.get("TRUSTED_PROXY_HOPS", "0"))
-    if hops > 0 and chain:
-        # hops=1 -> chain[-1], the address our own proxy observed.
-        return chain[-min(hops, len(chain))]
+    try:
+        hops = int(os.environ.get("TRUSTED_PROXY_HOPS", "0"))
+    except ValueError:
+        hops = 0
+    if hops > 0 and len(chain) >= hops:
+        # hops=2 on Render: "<anything the caller forged>, <caller>, <Cloudflare edge>".
+        return _one_client(chain[-hops])
     return peer
+
+
+def _one_client(value):
+    """An IPv6 caller owns a whole /64, so one /64 is one client; IPv4 stays as it is."""
+    try:
+        ip = ipaddress.ip_address(value)
+    except ValueError:
+        return value[:64]
+    if ip.version == 6:
+        if ip.ipv4_mapped:
+            return str(ip.ipv4_mapped)
+        return str(ipaddress.ip_network(f"{ip}/64", strict=False).network_address)
+    return str(ip)
 
 
 budget = RequestBudget()

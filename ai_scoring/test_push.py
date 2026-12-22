@@ -28,7 +28,7 @@ FRIDAY_06_UTC = calendar.timegm(time.strptime("2026-09-18 06:00:00", "%Y-%m-%d %
 
 
 def sub(name):
-    return {"endpoint": f"https://push.example/{name}", "keys": {"p256dh": "x", "auth": "y"}}
+    return {"endpoint": f"https://updates.push.services.mozilla.com/{name}", "keys": {"p256dh": "x", "auth": "y"}}
 
 
 class PushStoreTests(unittest.TestCase):
@@ -103,14 +103,14 @@ class PushEndpointTests(unittest.TestCase):
         subscription away; keeping it would retry it every week forever."""
         with patch.dict(os.environ, {"PUSH_DISPATCH_TOKEN": "secret"}):
             with patch.object(api.push_store, "due", return_value=[
-                    {"endpoint": "https://push.example/gone", "subscription": sub("gone"), "lang": "en"}]), \
+                    {"endpoint": "https://updates.push.services.mozilla.com/gone", "subscription": sub("gone"), "lang": "en"}]), \
                  patch.object(api.push_send, "send", return_value=(False, 410)), \
                  patch.object(api.push_store, "delete") as delete, \
                  patch.object(api.push_store, "mark_sent"):
                 r = self.client.post("/push/dispatch", headers={"X-Dispatch-Token": "secret"})
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.get_json()["dropped"], 1)
-        delete.assert_called_once_with("https://push.example/gone")
+        delete.assert_called_once_with("https://updates.push.services.mozilla.com/gone")
 
 
 NIGHT = calendar.timegm(time.strptime("2026-12-02 15:30:00", "%Y-%m-%d %H:%M:%S"))  # Isha+20 in Dushanbe-ish

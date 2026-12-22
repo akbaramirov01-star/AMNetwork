@@ -105,9 +105,13 @@ assert last["can_show"] == ["id_doc", "photos"], last
 fresh(); r = c.post("/requests/submit", json={**base, "can_show": "id_doc"})
 last = [a for f, a in calls if f == "intake_request"][-1]["p"]
 assert last["can_show"] == [], last
-# per-client daily cap: 6 a day even when spread over hours
+# a one-letter name is stored as anonymous instead of failing the database rule (2+ characters)
+fresh(); r = c.post("/requests/submit", json={**base, "name": "A"})
+last = [a for f, a in calls if f == "intake_request"][-1]["p"]
+assert r.status_code == 200 and last["name"] == "", (r.json, last)
+# per-client daily cap even when spread over hours
 fresh()
-api._submit_log["127.0.0.1"] = [time.time() - 7200 - i for i in range(6)]
+api._submit_log["127.0.0.1"] = [time.time() - 7200 - i for i in range(api.SUBMITS_PER_DAY)]
 r = c.post("/requests/submit", json=base)
 assert r.status_code == 429, r.json
 fresh()
