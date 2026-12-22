@@ -192,7 +192,7 @@ All of the above (`/quran/`, `/hadith/`, `/dua/`, `/tasbeeh/`, `/qibla/`, `/pray
 - `/score` (rule-based, no AI, unlimited) and `/quran/reciters`, `/quran/audio/*` (no AI) are not part of that budget.
 - `/push/subscribe`, `/push/unsubscribe`, `/push/public-key`, `/push/dispatch` — the Friday reminder (`push_store.py`, `push_send.py`). `/push/dispatch` is guarded by `PUSH_DISPATCH_TOKEN` compared in constant time and is the one POST route exempt from the global JSON-body validator, since the cron sends a header and no body.
 - **`Dockerfile` copies source files by name.** Add a module without adding it there and the container dies on startup with `ModuleNotFoundError` and the Render deploy fails — this has now happened twice. `python test_dockerfile.py` checks it; run it before pushing backend changes.
-- **`TRUSTED_PROXY_HOPS=1` is set in the Dockerfile**, not in code. Behind Render's proxy every visitor otherwise shares one rate-limit bucket, because `remote_addr` is the same edge address for everyone. Must stay 0 anywhere the app is exposed directly.
+- **`TRUSTED_PROXY_HOPS=2` is set in the Dockerfile**, not in code (caller, then Cloudflare's edge — measured live 22 Dec 2026; see the security audit note). Must stay 0 anywhere the app is exposed directly.
 
 ### Tests (ai_scoring/)
 `test_security.py` (rate limits, proxy identity, concurrency), `test_push.py` (who is due for a reminder, local-Friday logic, dispatch auth), `test_dockerfile.py` (image completeness), `test_api.py` (live HTTP). All runnable with plain `python <file>`.
