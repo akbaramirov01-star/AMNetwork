@@ -37,14 +37,14 @@ ACT={1:"presses close to the bus window, looks out, eyes wide, bus shakes",2:"wi
 69:"slides loaves with a wooden peel, turns, flour dust flies",70:"wipes flour off his sleeve, honest smile",71:"stops, raises an eyebrow, laughs",72:"counts on his fingers, happy",73:"pops up from behind the counter, nose over the bread",74:"laughs loudly, points at the sink",75:"holds a warm loaf, looks at it, thoughtful",
 76:"laughs, turns to the camera, steam and warm light",77:"raises a tea glass, eyes shine",78:"looks straight into the camera, sincere, slow push-in",79:"looks straight into the camera, warm, slow push-in"}
 SUIT={"bus","bench","office","car","kitchen","masjid","home","bakery"}
-SHORT=J("short.json") if os.path.exists(os.path.join(HERE,"short.json")) else {}   # lines under 2 s, padded and uploaded
+SHORT={45,66,71}   # under 2 s, too short for an audio reference: the clean voice goes on in the edit
 RULES=" No music, no score. No text, no subtitles, no signs, no pictures, photos or posters. Modest clothes, no makeup, no jewellery."
 who=lambda i:"HS" if ALL[i][1]=="H" and ALL[i][2] in SUIT else ALL[i][1]
 def line(i):
     _,_,pl,txt,_=ALL[i];s=who(i);loc,desc,snd=P[pl];t=re.sub(r"\[.*?\]\s*","",txt)
-    med=[{"role":"image_references","value":R[s]},{"role":"image_references","value":IMG[loc]},{"role":"audio_references","value":SHORT.get(str(i),VOX[str(i)][1])}]
+    med=[{"role":"image_references","value":R[s]},{"role":"image_references","value":IMG[loc]}]+([] if i in SHORT else [{"role":"audio_references","value":VOX[str(i)][1]}])
     pr=(f"Stylized 3D animated film, cinematic, high detail. {CAM[i%5]} of {WHO[s]} on location: {desc}. Action: {ACT[i]}. "
-        f"Speaks with natural emotion, lip-syncing exactly to the reference audio, every word said once: \"{t}\" "
+        f"Speaks with natural emotion, {'' if i in SHORT else 'lip-syncing exactly to the reference audio, '}every word said once: \"{t}\" "
         f"Only this one person is in focus in the frame, same face and outfit as the reference. Background sound clearly audible: {snd}."+RULES)
     return clip(i,math.ceil(DUR[str(i)]+0.5),pr,med,"drama")
 def clip(k,d,pr,med,g):
