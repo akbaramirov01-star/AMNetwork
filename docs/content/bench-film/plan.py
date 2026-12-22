@@ -40,12 +40,18 @@ SUIT={"bus","bench","office","car","kitchen","masjid","home","bakery"}
 SHORT={45,66,71}   # under 2 s, too short for an audio reference: the clean voice goes on in the edit
 RULES=" No music, no score. No text, no subtitles, no signs, no pictures, photos or posters. Modest clothes, no makeup, no jewellery."
 who=lambda i:"HS" if ALL[i][1]=="H" and ALL[i][2] in SUIT else ALL[i][1]
+# notes for retakes (what went wrong in the first take)
+BARE="The wall behind is completely bare plaster, no frames, the camera stays on the face and does not turn."
+GL="She wears her round thin glasses in every single frame, the whole face is visible from the first frame."
+NB="No backpack and no straps, only the olive green jacket and white t-shirt."
+FIX={5:"Head, shoulders and suit are fully visible from the very first frame.",13:"He stays in front of the kitchen window. "+BARE,16:GL,20:NB+" "+BARE,22:"No flashlight, no torch, only bread in his hand. "+BARE,34:"She already leans over the bed in the first frame. "+GL+" "+BARE,
+35:NB+" "+BARE,38:GL+" "+BARE,39:NB+" "+BARE,43:GL,73:"Behind him only the oven and shelves with bread, no frames on the wall.",77:"Nobody else in the background. "+BARE,78:"Nobody else in the background. "+BARE,79:"Nobody else in the background. "+BARE}
 def line(i):
     _,_,pl,txt,_=ALL[i];s=who(i);loc,desc,snd=P[pl];t=re.sub(r"\[.*?\]\s*","",txt)
     med=[{"role":"image_references","value":R[s]},{"role":"image_references","value":IMG[loc]}]+([] if i in SHORT else [{"role":"audio_references","value":VOX[str(i)][1]}])
     pr=(f"Stylized 3D animated film, cinematic, high detail. {CAM[i%5]} of {WHO[s]} on location: {desc}. Action: {ACT[i]}. "
         f"Speaks with natural emotion, {'' if i in SHORT else 'lip-syncing exactly to the reference audio, '}every word said once: \"{t}\" "
-        f"Only this one person is in focus in the frame, same face and outfit as the reference. Background sound clearly audible: {snd}."+RULES)
+        f"Only this one person is in focus in the frame, same face and outfit as the reference. Background sound clearly audible: {snd}. {FIX.get(i,'')}"+RULES)
     return clip(i,math.ceil(DUR[str(i)]+0.5),pr,med,"drama")
 def clip(k,d,pr,med,g):
     p={"model":"seedance_2_0_mini","prompt":pr,"duration":max(4,min(15,d)),"resolution":"720p","bitrate_mode":"high","generate_audio":True,"genre":g,"aspect_ratio":"16:9"}
@@ -59,10 +65,10 @@ def shot(k,sec,desc,flag):
 # people together: id -> (cast, place, text)
 G={2007:(["HS"],"13","Night, pouring rain: the man in the charcoal suit from the first reference walks out of an office building into the storm carrying a cardboard box, wind tears papers out of the box, headlights sweep past, camera circles him"),
 2013:(["HS","Y"],"15","The father in the charcoal suit hurries through the kitchen with a leather briefcase to the door, the boy runs after him waving, chair wobbles, steam, camera follows fast"),
-2017:(["HS"],"12","The man in the charcoal suit sits alone on the park bench with a briefcase, men with briefcases hurry past in both directions blurred, pigeons burst into the air, camera pushes in"),
-2020:(["H","K","Y","M","A","I"],"17","The whole family from the references eats together around the round table: father, mother, boy, girl, grandmother, uncle, bowls passed around, steam, laughing, camera glides around the table"),
-2055:(["HS","M","Y"],"12","The girl and the boy from the references run across the park toward the father in the charcoal suit on the bench, he jumps to his feet, leaves whirl, camera runs beside them, they stop in front of him"),
-2062:(["HS","K","M","Y"],"12","The family from the references sits side by side on the park bench: boy next to father, girl next to mother, sharing bread from a paper bag, laughing, pigeons, golden light, a bus passes, camera pulls back and up"),
+2017:(["HS"],"12","The man in the charcoal suit sits alone on the park bench with a briefcase, only men in suits with briefcases hurry past in both directions blurred, no women at all, pigeons burst into the air, camera pushes in"),
+2020:(["H","K","Y","M","A","I"],"17","Exactly six different people around the round table: one father, one mother in beige hijab, one boy, one girl with glasses and cream hijab, one grandmother, one white-bearded uncle, bowls passed around, steam, laughing, bare walls without frames, slow camera push-in from one side"),
+2055:(["HS","M","Y"],"12","The girl in an ankle-length teal coat over a long wide dark skirt and the boy from the references run across the park toward the father in the charcoal suit on the bench, he jumps to his feet, leaves whirl, camera runs beside them, they stop in front of him"),
+2062:(["HS","K","M","Y"],"12","The family from the references sits side by side on the park bench, the girl in an ankle-length teal coat over a long wide dark skirt: boy next to father, girl next to mother, sharing bread from a paper bag, laughing, pigeons, golden light, a bus passes, camera pulls back and up"),
 2072:(["HS","S","Y"],"21","The father in the charcoal suit writes in the account book at the wooden counter, the big baker slides hot loaves out of the oven, the boy smells the bread, flour flies, camera moves fast through the bakery"),
 2076:(["H","K","Y","M","A","I"],"17","The family from the references around the evening table listens to the father telling a story with big gestures, everyone bursts out laughing, bread, steam, warm lamp, camera pushes in over the table")}
 def group(k):

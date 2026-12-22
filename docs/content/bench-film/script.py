@@ -100,7 +100,7 @@ SH=[
 (1039,5,"macro shot: five coins and one blue button roll and spin across a wooden floor by moonlight, camera chases them",None),
 (1042,5,"a flock of sheep pours over green hills at sunrise, dust and golden light, camera races low beside them, bells",None),
 (1047,6,"dry cracked valley: suddenly a spring breaks through the rock, water rushes down, green spreads, sun breaks the clouds",None),
-(1053,5,"sunrise over the old city, birds burst from roofs, shutters open, first bus drives through the street, camera flies fast over the roofs",None),
+(1053,5,"sunrise over an old Middle Eastern city with flat roofs, domes and minarets, birds burst from roofs, shutters open, first bus drives through the street, camera flies fast over the roofs",None),
 (1068,5,"a small old street bakery at dawn seen from outside, wood oven fire flares inside, warm light, smoke from the chimney, flour dust, a delivery bicycle leans on the wall",None),
 (1074,5,"flat round breads puff up in a roaring stone oven, a wooden peel slides hot loaves out, sparks, steam, flour dust in sun rays",None),
 (1077,5,"dark storm clouds break open over the old city with domes and minarets, sunlight floods the wet roofs, a rainbow, birds",None),
