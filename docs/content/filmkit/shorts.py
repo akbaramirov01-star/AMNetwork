@@ -23,7 +23,7 @@ def frame(src,t):
     r=subprocess.run(["ffmpeg","-v","error","-ss",f"{max(0,t):.3f}","-i",src,"-frames:v","1","-f","rawvideo","-pix_fmt","bgr24","-s","1280x720","-"],capture_output=True).stdout
     return np.frombuffer(r,np.uint8).reshape(720,1280,3).copy() if len(r)==1280*720*3 else None
 def faces(src,ss,d):
-    det=cv2.FaceDetectorYN.create(O+"/yn.onnx","",(1280,720),0.6);X=[]
+    det=cv2.FaceDetectorYN.create(O+"/yn.onnx","",(1280,720),0.85);X=[]
     for q in (.1,.5,.9):
         im=frame(src,ss+d*q)
         if im is None: continue
