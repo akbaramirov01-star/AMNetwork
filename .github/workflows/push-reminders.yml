@@ -37,7 +37,7 @@ jobs:
         run: |
           if [ -z "${{ secrets.BACKEND_URL }}" ] || [ -z "${{ secrets.PUSH_DISPATCH_TOKEN }}" ]; then
             echo "Push reminders are not configured yet (BACKEND_URL / PUSH_DISPATCH_TOKEN missing)."
-            echo "See docs/founder-checklist.md, step 4."
+            echo "See amnetwork.io/supabase/ (last section)."
             echo "ready=no" >> "$GITHUB_OUTPUT"
           else
             echo "ready=yes" >> "$GITHUB_OUTPUT"

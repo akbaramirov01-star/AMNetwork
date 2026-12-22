@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 node_modules/
 .claude/settings.local.json
+# Internal papers (outreach log, legal, plans). This repository and everything in it is public.
+.private/
