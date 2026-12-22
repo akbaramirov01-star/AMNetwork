@@ -135,7 +135,7 @@ def level(x,target,amount=0.6,win=0.25):
         i0=np.clip(np.arange(len(m))-n//2,0,len(m));i1=np.clip(i0+n,0,len(m));c=(c[i1]-c[i0])/np.maximum(1,i1-i0)
     e=np.sqrt(np.maximum(c,1e-9));r=np.sqrt(m.mean()+1e-12);g=np.clip((r/e)**amount,0.25,12)
     y=x*g[:,None];y*=10**(target/20)/np.sqrt((y**2).mean()+1e-12);return np.tanh(y*1.1)/1.1
-BEDS={"street":["street"],"dark":["dark2","dark"],"roof":["roof7","roof8","roof1","roof6","roof4"],"shop":["shop"],"well":["well"],"dawn":["dawn"]}
+BEDS={"street":["street"],"dark":["dark2","dark"],"roof":["roof7","roof8","roof1","roof6"],"shop":["shop"],"well":["well"],"dawn":["dawn"]}
 def ramp(x,i,o):
     i=min(int(i*SR),len(x)//2);o=min(int(o*SR),len(x)//2)
     if i: x[:i]*=np.sin(np.linspace(0,np.pi/2,i))[:,None]
@@ -149,12 +149,12 @@ def audio():
         af="rubberband=pitch=1.1225:formant=preserved" if a["who"]=="M" else None
         x=pcm(a["p"],SR,2,af)[int(a["ss"]*SR):int((a["ss"]+a["dur"])*SR)];m=x.mean(1);n=960;e=np.sqrt((m[:len(m)//n*n].reshape(-1,n)**2).mean(1));on=e>np.percentile(e,95)*0.12
         g=10**(-18.5/20)/np.sqrt((e[on]**2).mean());y=np.stack([m,m],1)*g;return ramp(np.tanh(y*1.05)/1.05,0.04,0.12)
-    v=[a for a in A if a["kind"]=="voice"];s=[a for a in A if a["kind"]=="shot"]
+    v=[a for a in A if a["kind"]=="voice"];s=[a for a in A if a["kind"]=="shot" and "/2102." not in a["p"]]   # 2102: murmur in no language, the roof bed is enough
     with ThreadPoolExecutor(4) as e:
         for a,x in zip(v,e.map(load,v)): put(voc,a["t"],x);k=int(a["t"]*SR);act[k:k+len(x)]=1
         def ls(a):
-            i=int(os.path.basename(a["p"])[:-4]);p={1017:f"{W}/amb/garden.mp3",1069:f"{W}/amb/cheer.mp3"}.get(i,a["p"])
-            x=pcm(p)[int(a["ss"]*SR):int((a["ss"]+a["dur"]+0.3)*SR)];return ramp(level(x,-18.5),0.12,0.3)
+            i=int(os.path.basename(a["p"])[:-4]);p={1017:f"{W}/amb/garden.mp3",1069:f"{W}/amb/cheer.mp3",1023:f"{W}/amb/desert.mp3",9068:f"{W}/amb/stormend.mp3",1004:f"{W}/amb/dark.mp3"}.get(i,a["p"])
+            x=pcm(p,af="highpass=f=150,highpass=f=150" if i in(1002,3104,3021,1024) else None)[int(a["ss"]*SR):int((a["ss"]+a["dur"]+0.3)*SR)];return ramp(level(x,-18.5),0.12,0.3)
         for a,x in zip(s,e.map(ls,s)): put(sho,a["t"]-0.06 if a["t"]>0.1 else 0,x)
     lib={k:level(pcm(f"{W}/amb/{k}.mp3",af="highpass=f=150,highpass=f=150"),-20,0.7,0.4)[int(.3*SR):int(19.6*SR)] for v_ in BEDS.values() for k in v_}
     cnt={k:0 for k in BEDS};X=1.5
