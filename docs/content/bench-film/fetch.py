@@ -7,7 +7,7 @@ def g(kv):
     i,(t,j)=kv; p=f"{out}/{i}.{ext}"
     if os.path.exists(p): return None
     s=int(t[:2])*3600+int(t[2:4])*60+int(t[4:])
-    for d in (0,*[x for k in range(1,15) for x in (k,-k)]):
+    for d in (0,*[x for k in range(1,int(sys.argv[5]) if len(sys.argv)>5 else 15) for x in (k,-k)]):
         x=s+d;tt="%02d%02d%02d"%(x//3600,x//60%60,x%60)
         if subprocess.run(["curl","-sf","-o",p,B%(day,tt,j,ext)]).returncode==0: return None
     return i
