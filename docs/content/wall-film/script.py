@@ -100,6 +100,7 @@ SH=[
 (1053,5,"a pomegranate tree grows in seconds from wet soil, blossoms, then giant red pomegranates, one bursts open with shining seeds, bees, birds, sunlight"),
 (1056,5,"inside a dark tunnel: a boulder is pushed out of the rock wall, a blinding ray of sunlight breaks through the dust, stones roll toward the camera"),
 (1060,6,"sunrise over green mountains after the storm, waterfalls, fog, birds of the valley take off, camera flies out of a tunnel mouth into the light"),
+(1067,5,"the old dusty white minibus drives away along the wet mountain road at sunrise, splashes through puddles, birds fly up, camera flies after it over the valley"),
 ]
 if __name__=="__main__":
     import re
