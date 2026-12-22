@@ -231,16 +231,26 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
-- 9834398 Session recovery block refreshed by hook
-- 9d4de14 Media: Dajjal long #1 — exact credit estimate for the approved model mix
-- 879d53d Media: Dajjal long v2 structure — open loops, countdown, reveals
-- d1853aa Media: new format — long documentary videos (Dajjal #1 draft), Shorts cut from them
-- e954bb8 Media: Heart Stories #4 'Replaced by AI' — texts, cover, uploaded link; queue
+- cfda170 Media: third film retakes, clip lists
+- b1ee0ff Media: third film clip plan
+- e3efffc Media: family film retake notes, third film voices and locations
+- f88663e Media: third film script (They Are Digging, Gog and Magog), sources read
+- 09679e3 Media: family film clip job list
+
+**In-progress files (8):**
+- CLAUDE.md
+- docs/content/bench-film/amb.json
+- docs/content/wall-film/amb.json
+- docs/content/wall-film/clips.json
+- docs/content/bench-film/edit.py
+- docs/content/filmkit/build.py
+- docs/content/filmkit/phone.py
+- docs/content/wall-film/edit.py
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-21 17:38:57 UTC
+**Hook generated:** 2026-12-22 08:01:49 UTC
 <!-- post-compact-recovery-end -->
