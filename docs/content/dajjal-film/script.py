@@ -109,7 +109,7 @@ X=[
 (103,"M","roof","[worried] My phone says the same thing everywhere. Everyone is asking: is this the end?",""),
 (104,"A","roof","People always ask that when the lights go out. Nobody asks it when the lights are on.",""),
 (105,"H","roof","He will come out between Syria and Iraq, and spread corruption right and left. And the Prophet, peace be upon him, called out to us: servants of Allah... stay firm!",M134),
-(106,"Y","roof","[whispering] He was talking to us?",""),
+(106,"Y","roof","[whispering, amazed] He was talking... to us, Baba?",""),
 (107,"H","roof","To whoever is alive on that day. He said: if he comes while I am among you, I will stand against him for you. And if I am not... then each man must defend himself.",M134),
 (108,"M","roof","[quietly] So on that day... nobody can do it for me.",""),
 (109,"K","roof","But he did not leave us alone. He said: Allah will take care of every Muslim after me.",M134),
