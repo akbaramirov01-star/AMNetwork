@@ -80,6 +80,13 @@ def health():
     return jsonify({"status": "ok", "service": "am-network-ai-scoring", "version": "2.3", "ai_request_limits": True})
 
 
+@app.route("/health/ip", methods=["GET"])
+def health_ip():
+    # TEMPORARY (22 Dec 2026): shows a caller only its own forwarding headers, to fix client_address().
+    keep = ("X-Forwarded-For", "CF-Connecting-IP", "True-Client-IP", "X-Real-IP", "Forwarded", "CF-Ray")
+    return jsonify({"peer": request.remote_addr, **{k: request.headers.get(k) for k in keep}})
+
+
 @app.route("/quran/reciters", methods=["GET"])
 def quran_reciters():
     # Not called by any page today (the live site streams from everyayah.com
