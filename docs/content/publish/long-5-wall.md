@@ -1,4 +1,4 @@
-# Long #5 — They Are Digging (Gog and Magog) — 16:9, 7:5x, 1080p (22 Dec 2026)
+# Long #5 — They Are Digging (Gog and Magog) — 16:9, 7:54, 1080p (22 Dec 2026)
 File: `wall-film-send.mp4` + `wall-film.srt` (sent to the founder in the session). Cover: `long-5-wall-cover.jpg`.
 Gog and Magog are never shown. Built with `docs/content/filmkit/build.py` and `docs/content/wall-film/`.
 
@@ -13,16 +13,16 @@ In the dark, a grandmother tells the story of another wall: iron and copper, bet
 
 Chapters:
 0:00 The mountain is moving
-0:39 Who is knocking?
+0:32 Who is digging?
 1:20 Between two mountains
 1:58 Iron and molten copper
 2:50 A hole in the wall
-3:18 They dig every day
+3:16 They dig every day
 3:57 The light goes out
 4:42 From every slope
 5:09 Take My servants to the mountain
 5:30 By the morning
-6:10 The wall breaks
+6:03 The wall breaks
 7:33 The way home
 
 Sources: Quran 18:83–98, 21:96 (Saheeh International) · Sahih al-Bukhari 3346, 7059 · Sahih Muslim, Book 54, Hadith 134 · Sunan Ibn Majah 4080 (scholars differed about this narration, and the film says so).

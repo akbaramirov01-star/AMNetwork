@@ -165,8 +165,8 @@ def audio():
             k=BEDS[pl][cnt[pl]%len(BEDS[pl])];cnt[pl]+=1;x=lib[k];off=0 if end-t>8 else (cnt[pl]*4*SR)%max(1,len(x)-int(8.5*SR))
             x=x[off:off+int((end-t)*SR)].copy();last=t+len(x)/SR>=end-0.05
             put(bd,t,ramp(x,0.35 if t<=t0 else X,0.35 if last else X));t+=len(x)/SR-(0 if last else X)
-    n=int(0.3*SR);c=np.concatenate([[0],np.cumsum(act)]);i0=np.clip(np.arange(N)-n//2,0,N);i1=np.clip(i0+n,0,N);d=(c[i1]-c[i0])/np.maximum(1,i1-i0)
-    mix=voc+bd*(10**(-(3+5.5*d)/20))[:,None]+sho*(10**(-(0+9*d)/20))[:,None]
+    n=int(0.3*SR);c=np.concatenate([[0],np.cumsum(act,dtype=np.float64)]);i0=np.clip(np.arange(N)-n//2,0,N);i1=np.clip(i0+n,0,N);d=(c[i1]-c[i0])/np.maximum(1,i1-i0)
+    mix=voc+bd*(10**(-(2.5+9*d)/20))[:,None]+sho*(10**(-(0+12*d)/20))[:,None]
     fo=int(1.2*SR);mix[-fo:]*=np.linspace(1,0.0,fo)[:,None]**0.5
     p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","2","-i","-","-af","highpass=f=45,loudnorm=I=-15.5:TP=-1.5:LRA=9,aresample=48000","-c:a","pcm_s16le",W+"/b/mix.wav"],stdin=subprocess.PIPE)
     p.communicate(mix.astype(np.float32).tobytes())

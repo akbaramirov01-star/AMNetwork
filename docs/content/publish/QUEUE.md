@@ -19,6 +19,17 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | 12 Dec 2026 (planned 20:00 Berlin) | Long #2 — Stories of the Prophets 14–18, finale (16:9, 13:56), covers long-2-cover.jpg + long-2-cover-vertical.jpg | texts handed over 12 Dec |
 | 17 Dec 2026 (planned 20:00 Berlin) | Heart Stories #4 — Replaced by AI v2 (9:16, 1:54), cover replaced-ai-cover.jpg | texts handed over 17 Dec (replaced-ai.md) |
 
+## NEW FILMS — publish these next (22 Dec 2026)
+Files were handed to the founder in the session (too large for the repo). Film first, then its three Shorts on the following days.
+| # | Planned | Video | Length | Texts and cover |
+|---|---|---|---|---|
+| L3 | 23 Dec 20:00 | Every Prophet Warned (Dajjal), file dajjal-film-v2.mp4 | 11:38 | long-3-dajjal.md, long-3-dajjal-cover.jpg |
+| — | 24, 25, 26 Dec | Shorts dajjal-1-fire, dajjal-2-day, dajjal-3-check | 0:37–0:45 | shorts-films-3-5.md |
+| L4 | 27 Dec 20:00 | There Was No Work | 8:50 | long-4-family.md, long-4-family-cover.jpg |
+| — | 28, 29, 30 Dec | Shorts family-1-window, family-2-button, family-3-coins | 0:33–0:52 | shorts-films-3-5.md |
+| L5 | 31 Dec 20:00 | They Are Digging (Gog and Magog) | 7:54 | long-5-wall.md, long-5-wall-cover.jpg |
+| — | 1, 2, 3 Jan | Shorts wall-1-dig, wall-2-hole, wall-3-today | 0:28–0:42 | shorts-films-3-5.md |
+
 ## LONG-FORM FIRST (founder 9 Dec: long videos are the main format)
 | # | Planned | Video | Length | Link | Texts |
 |---|---|---|---|---|---|

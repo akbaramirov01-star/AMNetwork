@@ -1,5 +1,5 @@
 # Long #3 — Every Prophet Warned (the Dajjal) — 16:9, 11:38, 1080p (22 Dec 2026)
-File: `dajjal-send.mp4` + `dajjal-film.srt` (sent to the founder in the session). Cover: `long-3-dajjal-cover.jpg`.
+File: `dajjal-film-v2.mp4` (v2: fixed sound balance, do not use the first copy) + `dajjal-film.srt` (sent to the founder in the session). Cover: `long-3-dajjal-cover.jpg`.
 The Dajjal is never shown. Built with `docs/content/dajjal-film/`.
 
 ## YouTube
@@ -21,7 +21,7 @@ Chapters:
 5:19 Like a cloud driven by wind
 8:37 Stay far away
 9:31 Makkah and Madinah are guarded
-10:09 The ten verses
+9:48 The ten verses
 10:50 Isa, peace be upon him
 
 Sources are shown on screen next to each scene (Sahih al-Bukhari, Sahih Muslim, Quran 18:1, Saheeh International).

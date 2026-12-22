@@ -18,7 +18,7 @@ Chapters:
 2:38 Dinner
 3:22 The bus window
 3:52 The dua at night
-4:11 "Is that enough for a job?"
+4:11 Baba lost his job
 4:44 Is it a shame to be poor?
 5:59 The next morning
 7:20 Work with your own hands

@@ -1,5 +1,7 @@
 # New format (founder, 21 Dec 2026): long documentary videos in the style of Towards Eternity, Shorts cut from them
 
+Status: DONE 22 Dec 2026 (11:38). Texts: publish/long-3-dajjal.md
+
 Founder: no more prophet stories or separate Shorts. Make long, real, moving videos like the Towards Eternity Dajjal video
 (https://youtu.be/lrAr6lT_4gw, read on 25 Nov; YouTube is blocked in this container on 21 Dec, so the structure below is
 from our 25 Nov notes in `publish/signs-3.md`). Shorts = 4–6 vertical cuts from every long video, no extra shooting.

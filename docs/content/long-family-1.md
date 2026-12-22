@@ -1,6 +1,7 @@
 # Long-form Family #1 — "Every Morning He Left for Work. There Was No Work."
 
-Status: DRAFT for founder approval (10 Dec 2026). Native 16:9, ~11 min, voice B (elevenlabs_v4, stability 0.3–0.35),
+Status: DONE 22 Dec 2026 (8:50, final script in bench-film/script.py). Texts: publish/long-4-family.md
+Earlier note: DRAFT for founder approval (10 Dec 2026). Native 16:9, ~11 min, voice B (elevenlabs_v4, stability 0.3–0.35),
 seedance_2_0_mini 720p, real ambience in every scene, no music. Label "Not a fatwa · AI-animated".
 
 ## Sources (checked 10 Dec 2026, api.quran.com, Sahih International)
