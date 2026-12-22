@@ -61,6 +61,14 @@ Full text: `docs/strategy-2026-11.md`, wording rules: `docs/messaging-2026-11.md
   oil lamp; night = crickets, wind. Sounds and voices only, never music. Last build step for every video:
   `python tools/core/amb.py WORKDIR IN.mp4 OUT.mp4` (amb.json: one bed per scene incl. card; Epidemic Sound via Higgsfield,
   a new download per video) + compare Whisper transcripts before/after — no word may get masked.
+- **NO QUIET SCENES, EVER (founder, 22 Dec 2026: "remember once and for all").** From the very first frame every scene has a
+  clearly audible, lively background that belongs to the place on screen: city street = cars, horns, motorbikes, voices, vendors;
+  rooftop = the street below, dogs, distant traffic, wind; blackout = generators, shouting, brakes; desert = roaring wind and sand;
+  sea = waves and gulls; village = goats, birds, a well. The sound must match the picture (no thunder over sand).
+  Crickets alone count as silence. Build check: no 0.5 s window of the final mix below -38 dB, and the bed audible under speech.
+- **Talking people, not a slideshow (founder, 21 Dec 2026).** The story is told by characters speaking on camera (lip-sync), with
+  action between the lines. No clip is used twice. Our product appears inside the story (real amnetwork.io page on a phone).
+  Say the real length before shooting, and deliver that length.
 - Quran/dua in Arabic only from **CC0 recordings (Wikimedia Commons, user Atcovi, "Chapter N, … (Murattal)")** — famous reciters
   trigger Content ID. Arabic text on screen with word-by-word gold highlight + translation (Sahih International via api.quran.com).
 - Labels everywhere: "Retelling, not a fatwa · AI-animated". AI disclosure on: YouTube "Altered/synthetic — Yes",
