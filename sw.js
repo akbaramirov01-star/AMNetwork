@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v115-games';
+const CACHE = 'amnetwork-v116-city2';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -15,6 +15,10 @@ const OFFLINE_PACK = 'amn-offline-pack-v1';
 // pages use. Served cache-first from the pack once downloaded; never
 // written here at runtime — only an explicit download fills the pack.
 const PACK_HOSTS = ['cdn.jsdelivr.net', 'raw.githubusercontent.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+// Amanah City keeps its own files here (city/src/main.js fills it on the first
+// visit), so the game opens without a network, also inside the app, and a site
+// update does not make people download it again.
+const GAME_CACHE = 'amn-game-v1';
 const STATIC = [
   '/',
   '/index.html',
@@ -130,7 +134,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== QURAN_OFFLINE_CACHE && k !== OFFLINE_PACK).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== QURAN_OFFLINE_CACHE && k !== OFFLINE_PACK && k !== GAME_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

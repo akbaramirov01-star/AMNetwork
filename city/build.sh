@@ -4,3 +4,11 @@ set -e
 D=$(cd "$(dirname "$0")" && pwd); M=$1; V=${2:-$(date +%Y%m%d)}
 NODE_PATH="$M/node_modules" "$M/node_modules/.bin/esbuild" "$D/src/main.js" --bundle --minify --target=es2020 --alias:three/addons="$M/node_modules/three/examples/jsm" --define:VER="\"$V\"" --legal-comments=none --banner:js="/* Amanah City, AM Network. Uses three.js r187 (MIT, threejs.org). Source: city/src */" --outfile="$D/city.js" --log-level=warning
 sed -i "s/\(city\.\(css\|js\)?v=\)[A-Za-z0-9]*/\1$V/g" "$D/index.html"
+# list of everything the game needs without a network (the page keeps it in the "amn-game-v1" cache)
+(cd "$(dirname "$0")" && python3 - "$V" <<'P'
+import json,os,sys
+v=sys.argv[1]; f=['/city/','/city/city.js?v='+v,'/city/city.css?v='+v,'/city/manifest.json','/city/icon-192.png','/icons/icon-192.png']
+f+=['/city/tex/'+n for n in sorted(os.listdir('tex'))]
+json.dump({'v':v,'files':f},open('files.json','w'))
+P
+)
