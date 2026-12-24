@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1A11">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://amnetwork.onrender.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://hadeethenc.com https://amnetwork.onrender.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="/amn-lang.js?v=20261224"></script>
 <script>
@@ -180,6 +180,40 @@ main{padding-top:64px;min-height:100vh}
 .h-num{display:inline-flex;align-items:center;gap:6px}
 
 
+/* Hadiths with explanation (enc.js) */
+.book-tabs{grid-template-columns:repeat(3,1fr);gap:8px}
+.book-tabs .book-tab{padding:14px 6px;text-align:center}
+.book-tabs.compact .book-tab{flex-direction:column;gap:1px;min-height:52px}
+@media (max-width:520px){.bk-ar{font-size:18px}.bk-name{font-size:12.5px;line-height:1.3}}
+.enc-card{display:flex;align-items:center;gap:14px;width:100%;min-height:82px;padding:16px 18px;margin-bottom:12px;text-align:start;border-radius:18px;border:1px solid rgba(201,168,76,.42);background:radial-gradient(120% 130% at 0% 0%,rgba(201,168,76,.22),transparent 62%),var(--card);color:var(--gold);font-family:inherit;cursor:pointer;transition:border-color .2s}
+.enc-card:hover,.enc-card.active{border-color:var(--gold)}
+.enc-card svg{flex:0 0 30px}
+.enc-card b{display:block;font-size:17px;color:var(--text);line-height:1.3}
+.enc-card small{display:block;font-size:13px;color:var(--text2);line-height:1.5;margin-top:2px;min-height:19px}
+.enc-card:focus-visible,.enc-next:focus-visible,.enc-search button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bk-en{font-size:11.5px;font-weight:500;color:var(--text3)}.book-tab.active .bk-en{color:#1a1a1a}.bk-en[hidden]{display:none}
+.enc-note{border:1px solid rgba(201,168,76,.42);border-radius:16px;padding:16px 18px;margin-bottom:14px;background:var(--gold3)}
+.enc-note[hidden]{display:none}
+.enc-note p{font-size:14px;line-height:1.65;color:var(--text)}
+.enc-note button,.enc-search button{min-height:46px;padding:10px 18px;border-radius:12px;border:none;background:var(--gold);color:#1a1a1a;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.enc-note button{margin-top:12px}
+.enc-next{display:block;width:100%;min-height:50px;margin-top:12px;border-radius:14px;border:1px solid var(--input-border);background:transparent;color:var(--gold);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:10px 14px}
+.enc-next[hidden]{display:none}
+.enc-link{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.enc-search{display:flex;gap:8px;margin-bottom:14px}
+.enc-search input{flex:1;min-width:0;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:16px}
+.enc-search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.enc-more{border-top:1px solid var(--border);margin:4px 0 12px}
+.enc-more summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--gold);list-style:none}
+.enc-more summary::-webkit-details-marker{display:none}
+.enc-more summary::after{content:'+';margin-inline-start:auto;font-size:19px}.enc-more[open] summary::after{content:'−'}
+.enc-more p{font-size:14.5px;line-height:1.75;color:var(--text2);white-space:pre-line}
+.enc-more ul{padding-inline-start:20px;margin-top:10px}.enc-more li{font-size:14.5px;line-height:1.7;color:var(--text2);margin-bottom:6px}
+.enc-hod{font-size:13px;font-weight:700;color:var(--gold);margin:4px 2px 10px}
+[data-enc] .hadith-translation{font-size:15.5px;color:var(--text);line-height:1.75}
+[data-enc] .hadith-arabic{color:var(--gold2)}
+.chapter-card{text-align:start}
+
 /* Scene header (Nov 2026 redesign): own Higgsfield illustration, title painted over the sky. */
 .scene{position:relative;width:calc(100% - 32px);max-width:620px;margin:14px auto 0;min-height:clamp(220px,52vw,320px);border-radius:26px;overflow:hidden;
   display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:26px 24px 40px;background:#0A1A11;box-shadow:0 18px 40px rgba(0,0,0,.22)}
@@ -255,11 +289,12 @@ main{padding-top:64px;min-height:100vh}
   </div>
 
   <div class="wrap">
+    <button type="button" class="enc-card" id="encCard" data-book="enc" onclick="selectBook('enc')"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg><span><b>Hadiths with explanation</b><small></small></span></button>
     <div class="book-tabs" id="bookTabs">
-      <button type="button" class="book-tab" data-book="bukhari" onclick="selectBook('bukhari')"><span class="bk-ar" lang="ar">صحيح البخاري</span><span class="bk-name" data-t="book_bukhari">Sahih al-Bukhari</span></button>
+      <button type="button" class="book-tab" id="tajikSourceTab" data-book="bukhari-tj" onclick="selectBook('bukhari-tj')" hidden><span class="bk-ar" lang="ar">مختصر صحيح البخاري</span><span class="bk-name" data-t="book_bukhari">Саҳиҳи Бухорӣ</span></button>
+      <button type="button" class="book-tab" id="bukhariTab" data-book="bukhari" onclick="selectBook('bukhari')"><span class="bk-ar" lang="ar">صحيح البخاري</span><span class="bk-name" data-t="book_bukhari">Sahih al-Bukhari</span></button>
       <button type="button" class="book-tab" data-book="muslim" onclick="selectBook('muslim')"><span class="bk-ar" lang="ar">صحيح مسلم</span><span class="bk-name" data-t="book_muslim">Sahih Muslim</span></button>
       <button type="button" class="book-tab" data-book="tirmidhi" onclick="selectBook('tirmidhi')"><span class="bk-ar" lang="ar">جامع الترمذي</span><span class="bk-name" data-t="book_tirmidhi">Jami' at-Tirmidhi</span></button>
-      <button type="button" class="book-tab" id="tajikSourceTab" data-book="bukhari-tj" onclick="selectBook('bukhari-tj')" hidden><span class="bk-ar" lang="ar">مختصر صحيح البخاري</span><span class="bk-name" data-t="book_bukhari_abridged">Мухтасари Бухорӣ (тоҷикӣ)</span></button>
     </div>
 
     <div class="crumb" id="crumb" style="display:none">
@@ -319,6 +354,7 @@ function setLang(l){
   document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
   const tajikSourceTab = document.getElementById('tajikSourceTab');
   if (tajikSourceTab) tajikSourceTab.hidden = l !== 'tj';
+  document.getElementById('bukhariTab').hidden = l === 'tj';
   document.querySelectorAll('[data-t-aria]').forEach(el => {
     const k = el.getAttribute('data-t-aria');
     const v = t(k);
@@ -326,7 +362,9 @@ function setLang(l){
   });
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.getAttribute('data-t')); });
   localStorage.setItem('amn_lang', l);
+  AMN_ENC.refresh();
   if (l !== 'tj' && currentBook === 'bukhari-tj') { selectBook('bukhari'); return; }
+  if (l === 'tj' && currentBook === 'bukhari') { selectBook('bukhari-tj'); return; }
   updateSourceNote();
   if (currentBook) { hadithEditionCache = {}; if (currentChapter) openChapter(currentChapter); else renderChapters(); }
 }
@@ -431,13 +469,15 @@ async function loadTajikSourceEdition(){
 function updateSourceNote(){
   const el = document.getElementById('sourceNote');
   if (!el) return;
-  el.textContent = currentBook === 'bukhari-tj' ? t('tajik_source_note') : t('source_note');
+  el.textContent = currentBook === 'bukhari-tj' ? t('tajik_source_note') : currentBook === 'enc' ? t('enc_source') : t('source_note') + ' ' + t('enc_source');
 }
 
 function selectBook(book){
   currentBook = book;
   currentChapter = null;
-  document.querySelectorAll('.book-tab').forEach(b => b.classList.toggle('active', b.dataset.book === book));
+  document.querySelectorAll('.book-tab').forEach(b => b.classList.toggle('active', b.dataset.book === book || (book === 'bukhari' && lang === 'tj' && b.id === 'tajikSourceTab')));
+  document.getElementById('encCard').classList.toggle('active', book === 'enc');
+  AMN_ENC.stop();
   document.getElementById('bookTabs').classList.add('compact');
   document.getElementById('crumb').style.display = 'none';
   document.getElementById('gradeLegendToggle').style.display = 'none';
@@ -449,6 +489,8 @@ function selectBook(book){
 async function renderChapters(){
   const content = document.getElementById('content');
   const myToken = ++hadithChapterToken;
+  if (currentBook === 'enc') { document.getElementById('crumb').style.display = 'none'; AMN_ENC.home(); return; }
+  AMN_ENC.stop();
   content.innerHTML = '<div class="state-msg">' + t('loading_chapters') + '</div>';
   try {
     if (currentBook === 'bukhari-tj') {
@@ -461,7 +503,8 @@ async function renderChapters(){
         <button type="button" class="chapter-card" onclick="openChapter(${n})">
           <div class="chapter-num">${n}</div>
           <div><div class="chapter-name">${escapeHadithHtml(sections[n])}</div></div>
-        </button>`).join('') + '</div>';
+        </button>`).join('') + '</div>' +
+        `<button type="button" class="enc-next" onclick="selectBook('bukhari')">${escapeHadithHtml(t('tj_full'))}</button>`;
       return;
     }
     // The dataset's chapter/book titles (metadata.sections) are English-only
@@ -475,7 +518,7 @@ async function renderChapters(){
     const nums = Object.keys(sections).filter(k => k !== '0').map(Number).sort((a, b) => a - b);
     if (!nums.length) { content.innerHTML = '<div class="state-msg">' + t('error_generic') + '</div>'; return; }
 
-    const renderGrid = (titles, note) => (note ? `<div class="chapter-titles-note">${note}</div>` : '') +
+    const renderGrid = (titles, note) => '<div class="enc-note" id="encNote" hidden></div>' + (note ? `<div class="chapter-titles-note">${note}</div>` : '') +
       '<div class="chapter-grid">' + nums.map((n, i) => `
       <button type="button" class="chapter-card" onclick="openChapter(${n})">
         <div class="chapter-num">${n}</div>
@@ -493,12 +536,14 @@ async function renderChapters(){
     const ready = staticTitles && staticTitles[currentBook];
     if (ready) {
       content.innerHTML = renderGrid(nums.map((n, i) => ready[n] || englishTitles[i]), t('ai_translation_note'));
+      AMN_ENC.bookNote(currentBook, document.getElementById('encNote'));
       return;
     }
 
     // No pre-translated file for this language/book — fall back to the
     // on-demand endpoint, upgrading the English titles in place.
     content.innerHTML = renderGrid(englishTitles, t('chapter_titles_note'));
+    AMN_ENC.bookNote(currentBook, document.getElementById('encNote'));
     translateTexts(englishTitles, lang, myToken).then(translated => {
       if (myToken !== hadithChapterToken || !translated) return;
       content.innerHTML = renderGrid(englishTitles.map((orig, i) => translated[i] || orig), t('ai_translation_note'));
@@ -638,7 +683,7 @@ function renderHadithList(trList, arByNum, opts){
   const note = (opts.showAiNote || anyStaticAi) ? `<div class="hadith-ai-note">${t('ai_translation_note')}</div>`
     : opts.showTranslating ? `<div class="hadith-ai-note">${t('ai_translating_note')}</div>`
     : opts.showRetryNote ? `<div class="hadith-ai-note">${t('translation_failed_note')} <button type="button" class="hadith-retry-btn" onclick="openChapter(currentChapter)">${t('retry_btn')}</button></div>`
-    : '';
+    : opts.showFallbackNote && trList.some(h => h.text && !(opts.certifiedMap || {})[h.hadithnumber]) ? `<div class="hadith-ai-note">${t('fallback_note')}</div>` : '';
   // Bukhari/Muslim carry no per-hadith grade in the dataset — every card
   // below will show the same Sahih badge, so say once, up front, why.
   const consensusNote = (currentBook === 'bukhari' || currentBook === 'bukhari-tj' || currentBook === 'muslim')
@@ -662,7 +707,6 @@ function renderHadithList(trList, arByNum, opts){
         ${renderGradeBadge(gradeInfo, 'hadith-grade-top')}
         ${ar ? `<div class="hadith-arabic">${escapeHadithHtml(ar.text)}</div>` : ''}
         ${lang !== 'ar' ? `<div class="hadith-translation">${escapeHadithHtml(translationText)}</div>` : ''}
-        ${(!certified && !staticAi && h.text && opts.showFallbackNote && !opts.showAiNote && !opts.showTranslating) ? `<div class="hadith-note">${t('fallback_note')}</div>` : ''}
         <div class="hadith-meta">
           <span class="h-num">${t('hadith_word')} ${h.hadithnumber} ${renderGradeBadge(gradeInfo)}</span>
           <span class="h-actions">
@@ -862,6 +906,9 @@ function escapeHadithHtml(s){
 }
 
 
+</script>
+<script src="/hadith/enc.js?v=20261224"></script>
+<script>
 /* ── INIT ── */
 (function init(){
   const savedTheme = localStorage.getItem('amn_theme') || 'dark';
@@ -884,6 +931,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
-<script src="/amn-site.js?v=20261201b" defer></script>
+<script src="/amn-site.js?v=20261224" defer></script>
 </body>
 </html>

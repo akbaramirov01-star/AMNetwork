@@ -57,7 +57,8 @@ MONEY / SHARIA — STATE THESE EXACTLY
   "checked by us".
 
 CURRENT STAGE — BE HONEST
-- Ready now: free Islamic tools (Quran, hadith, dua, prayer times, Qibla, calendar, 99 Names,
+- Ready now: free Islamic tools (Quran, hadith with explanations, Revive the Sunnah — 40 forgotten
+  habits at /sunnah/, dua, prayer times, Qibla, calendar, Names of Allah,
   tasbeeh, Zakat calculator), AM Academy, the request form (/apply/, every country) with AI
   review of every request, the cabinet for applicants and givers (/cabinet/).
 - Next (Q1 2027): apps on the App Store and Google Play, bringing in charities and donors

@@ -99,6 +99,9 @@ details.hd p{font-size:13.5px}
 .bt-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--text);margin-top:10px}
 .bt-row input{width:20px;height:20px;accent-color:#C9A84C}
 @media (prefers-reduced-motion:reduce){.tc,.scene-sky{animation:none}}
+.sn-l{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.3;font-weight:700;color:var(--text);margin:6px 0 12px}
+[lang="ar"] .sn-l{font-family:'Noto Naskh Arabic',serif;font-size:20px;line-height:1.6}
+#cSn a.tbtn{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Today — AM Network</title>
@@ -271,6 +274,9 @@ footer.foot a{color:var(--gold);text-decoration:none}
   <!-- Dhikr of the day -->
   <section class="tc tc-dz" id="cDz"></section>
 
+  <!-- Sunnah of the day (sunnah/day.js) -->
+  <section class="tc" id="cSn" hidden></section>
+
   <!-- Make-up prayers -->
   <section class="tc" id="cQd"></section>
 
@@ -298,6 +304,7 @@ footer.foot a{color:var(--gold);text-decoration:none}
   © 2026 AM Network · <a href="/privacy/" data-t="footer_privacy">Privacy Policy</a> · <a href="/terms/" data-t="footer_terms">Terms of Service</a> · <a href="mailto:contact@amnetwork.io">contact@amnetwork.io</a>
 </footer>
 
+<script src="/sunnah/day.js?v=20261224"></script>
 <script src="/amn-prayer-method.js?v=20261201"></script>
 <script src="/amn-push.js?v=20261202"></script>
 <script>
@@ -806,7 +813,7 @@ function adhanTick() {
   }
 }
 
-function renderAll() { paintScene(); renderPray(); renderAdh(); renderAsk(); renderRest(); renderMk(); renderDay(); renderDz(); renderQd(); renderHw(); renderIcs(); renderTools(); }
+function renderAll() { paintScene(); renderPray(); renderAdh(); renderAsk(); renderRest(); renderMk(); renderDay(); renderDz(); AMN_SUNNAH_DAY.render(document.getElementById('cSn'), L); renderQd(); renderHw(); renderIcs(); renderTools(); }
 const _setLangToday = setLang;
 setLang = function (l) { _setLangToday(l); L = T[l] ? l : 'en'; renderAll(); if (window.AMN_PUSH && TIM) AMN_PUSH.syncBedtime(L); };
 document.getElementById('locBtn').onclick = locate;
@@ -829,6 +836,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
-<script src="/amn-site.js?v=20261201b" defer></script>
+<script src="/amn-site.js?v=20261224" defer></script>
 </body>
 </html>

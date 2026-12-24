@@ -291,7 +291,7 @@ const HADITH_BASE = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editio
 const DUA_BASE = 'https://raw.githubusercontent.com/fitrahive/dua-dhikr/main/data/dua-dhikr/';
 const NAMES_URL = 'https://raw.githubusercontent.com/KabDeveloper/99-Names-Of-Allah/master/99_Names_Of_Allah.json';
 
-const PAGES = ['/', '/offline/', '/today/', '/quran/', '/prayer-times/', '/hadith/', '/dua/', '/tasbeeh/', '/names/', '/qibla/', '/calendar/', '/zakat/', '/why-zakat/', '/faq/'];
+const PAGES = ['/', '/offline/', '/today/', '/quran/', '/prayer-times/', '/hadith/', '/sunnah/', '/dua/', '/tasbeeh/', '/names/', '/qibla/', '/calendar/', '/zakat/', '/why-zakat/', '/faq/'];
 const SCENES = ['day', 'dua', 'fajr', 'hadith', 'isha', 'maghrib', 'names', 'qibla', 'quran', 'tasbeeh'];
 const UI_ICONS = ['academy', 'amzakat', 'calendar', 'dua', 'hadith', 'live', 'names', 'prayer', 'qibla', 'quran', 's1', 's2', 's3', 's4', 's5', 'tasbeeh', 'zakat'];
 const FONT_SUBSETS = ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext', 'arabic'];
@@ -633,6 +633,8 @@ async function packDaily(){
   });
   urls.push(NAMES_URL);
   NAMES_LANGS.forEach(l => urls.push('/names/data/' + l + '.json'));
+  // fuller Names and the 40 sunnahs: the reader's language only
+  urls.push('/names/data/plus.json?v=20261224', '/names/data/enc-' + lang + '.json?v=20261224', '/names/data/hadith-' + lang + '.json?v=20261224', '/sunnah/data/' + lang + '.json?v=20261224');
   ADHAN.forEach(a => urls.push(a));
   // Hijri year: today's Hijri date, then AlAdhan's hToGCalendar for each
   // month of this Hijri year and the first two of the next — the same URLs
@@ -906,6 +908,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
-<script src="/amn-site.js?v=20261201b" defer></script>
+<script src="/amn-site.js?v=20261224" defer></script>
 </body>
 </html>
