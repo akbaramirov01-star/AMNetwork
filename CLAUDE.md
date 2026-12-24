@@ -231,26 +231,16 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
+- f793043 Session recovery block refreshed by hook
+- cb4aa09 Media: stricter face detection for Shorts
+- 8aad7ec Media: Shorts tool and texts, sound balance fix, publishing queue for the three films
+- cc5e4c3 Media: film assembler, edits for films 2 and 3, covers and publishing texts
 - cfda170 Media: third film retakes, clip lists
-- b1ee0ff Media: third film clip plan
-- e3efffc Media: family film retake notes, third film voices and locations
-- f88663e Media: third film script (They Are Digging, Gog and Magog), sources read
-- 09679e3 Media: family film clip job list
-
-**In-progress files (8):**
-- CLAUDE.md
-- docs/content/bench-film/amb.json
-- docs/content/wall-film/amb.json
-- docs/content/wall-film/clips.json
-- docs/content/bench-film/edit.py
-- docs/content/filmkit/build.py
-- docs/content/filmkit/phone.py
-- docs/content/wall-film/edit.py
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-22 08:01:49 UTC
+**Hook generated:** 2026-12-24 10:40:49 UTC
 <!-- post-compact-recovery-end -->
