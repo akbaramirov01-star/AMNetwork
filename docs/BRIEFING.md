@@ -107,6 +107,7 @@ Full text: `docs/strategy-2026-11.md`, wording rules: `docs/messaging-2026-11.md
 
 ## 7. Publishing (rules checked Nov 2026)
 - **Publishing order lives in `docs/content/publish/QUEUE.md`** — when the founder asks "what do I post next?", answer from it and keep it updated.
+- **Handover (founder, 24 Dec): one video at a time, only when he says so** — the video (or a link) for his phone gallery, then the texts per network in the chat. Never the whole pack at once.
 - Instagram: **max 5 hashtags** (since Dec 2025). TikTok: 3–5 hashtags, caption 100–300 characters, AI label on.
   YouTube: first 3 hashtags show above the title; title ≤ 100 chars; tags ≤ 500 chars; publish as Private first, check "Checks".
 - Templates: `docs/content/publish/musa-part4.md`, `musa-part5.md`. Always give the founder full texts for YouTube
