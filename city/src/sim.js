@@ -9,7 +9,7 @@ export const ONE = ['hall', 'embassy', 'uni'];
 export const CAP = [0, 6, 18, 48];
 const UPKEEP = { school: 32, clinic: 36, park: 3, well: 7, solar: 6, mosque: 6, zakat: 6, wind: 9, factory: 30, uni: 60, hall: 24, station: 20, port: 26, embassy: 40, market: 4, work: 5 };
 const USE = { factory: 90, uni: 30, hall: 12, station: 10, port: 20, embassy: 15, school: 10, clinic: 14 };
-const TRUE = [['r1', 'poor'], ['r2', 'poor'], ['r3', 'debt'], ['r4', 'road'], ['r5', 'heart'], ['r6', 'poor'], ['r7', 'poor']], FALSE = ['f1', 'f2', 'f3', 'f4'];
+export const TRUE = [['r1', 'poor'], ['r2', 'poor'], ['r3', 'debt'], ['r4', 'road'], ['r5', 'heart'], ['r6', 'poor'], ['r7', 'poor']]; export const FALSE = ['f1', 'f2', 'f3', 'f4'];
 export const REG = [{ id: 1, pop: 38, need: 42, gives: 'mats' }, { id: 2, pop: 54, need: 36, gives: 'food' }, { id: 3, pop: 71, need: 30, gives: 'power' }, { id: 4, pop: 45, need: 34, gives: 'goods' }, { id: 5, pop: 29, need: 46, gives: 'money' }];
 export const PROJ = { road: [560, 20], water: [420, 8], school: [520, 14], clinic: [560, 14], jobs: [480, 10] };
 export const NAT = [{ id: 1, rel: 48, want: 'food' }, { id: 2, rel: 55, want: 'goods' }, { id: 3, rel: 40, want: 'power' }, { id: 4, rel: 52, want: 'mats' }, { id: 5, rel: 36, want: 'goods' }, { id: 6, rel: 44, want: 'food' }];

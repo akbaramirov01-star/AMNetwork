@@ -1,0 +1,792 @@
+{
+ "dushanbe": {
+  "cars": [
+   "Chinese electric compact MPV / crossover (GAC Aion Y Plus) and small electric hatchback (BYD e2), mostly white or silver, 2022-2026",
+   "Electric sedan (GAC Aion S, BAIC EU5; other BYD), white; BYD, Aion and Neta were nos. 3, 4 and 7 among imported makes in 2024",
+   "Used Toyota Camry / Corolla and Hyundai sedans and SUVs (Hyundai no. 1, Toyota no. 2 in 2024 imports), white, silver, black; black Lexus NX/ES",
+   "1990s Opel Astra F/G sedans and estates and Opel Vectra B: the old Dushanbe car, now fading"
+  ],
+  "taxi": "Jura Taxi (app started autumn 2025) on Chinese electric cars. Exact layout seen on photos of Feb-Nov 2026: white body; satin green (#1F7A45 in sun, about #3C6F4C in shade) film on bonnet, roof, window frames and pillars; under the windows a narrow strip of small black-white checks along the whole side; big dark 'Jura' on the front door, a phone picture on the rear door; small yellow or yellow-green TAXI roof lamp; pale green number plate (#90B092) of electric cars and a small orange-yellow taxi plate (#E1A30B) under it. 12,000 taxis, 11,640 already electric in Sept 2025, four fleet companies. Hongqi as taxi: told by a local, not found in any page - unconfirmed. Until 2024-25: white body with yellow bonnet and roof",
+  "bus": "White top and sky-blue bottom: 12 m electric buses (Akia, assembled locally, 60+) and trolleybuses in the same colours; also plain white buses; route minibuses (Hyundai H1 / Mercedes vans), since Nov 2026 30 Chinese electric minibuses on trial; blue three-wheel cargo motorbikes near markets",
+  "houses": [
+   "New towers (2010s-2020s), 14-20 storeys, cream or beige stone cladding with flat pilasters and a heavy cornice, one tall vertical strip of blue mirror glass on the corner, small French balconies; ground and first floor: arched, dark stone or glass, shops and cafes",
+   "Stalin-era public buildings (1930s-50s), 2-4 storeys, smooth plaster in sky blue, pink, cream or almond, white columns, white window frames, triangular pediment, low hipped metal roof",
+   "Soviet 3-5-storey flats on Rudaki Avenue, pink / cream / red-brown plaster, small iron or boxed-in balconies, low roof, bright shop signs at street level",
+   "New palaces of government (2020s): white and pale grey stone, tall columns and arches, Persian ornament, domes"
+  ],
+  "street": "Boulevard of tall old plane trees (chinor) on Rudaki Avenue, conifers, red-flowering horse chestnuts by the Flag/Somoni parks, lawn strips; grey granite slabs or small hexagonal tiles; white-and-yellow zebra crossings, black-and-yellow kerbs, black posts with several globe lamps, grey steel mast lamps, trolley wires, national flags on lamp posts, long fountains, big stone flower bowls",
+  "palette": [
+   "#E7DFD0",
+   "#C8C5BE",
+   "#E2C89F",
+   "#EBCFC7",
+   "#9FC3D0"
+  ],
+  "taxi_colors": {
+   "body": "#F4F4F2",
+   "accent": "#1F7A45",
+   "checker": [
+    "#1A1A1A",
+    "#FFFFFF"
+   ],
+   "roof_lamp": "#E8C21A",
+   "plate": "#90B092",
+   "extra_plate": "#E1A30B"
+  },
+  "taxi_models": [
+   "GAC Aion Y Plus (compact MPV)",
+   "BYD e2 (hatchback)",
+   "GAC Aion S (sedan)",
+   "BAIC EU5 (sedan, 1,000 delivered from July 2024)"
+  ],
+  "unconfirmed": [
+   "Hongqi taxis",
+   "today's share of old Opels (last source 2013-2022)"
+  ],
+  "airport": {
+   "name_en": "Dushanbe International Airport",
+   "name_local": "Фурудгоҳи байналмилалии Душанбе",
+   "iata": "DYU",
+   "icao": "UTDD"
+  },
+  "flag": {
+   "country": "Tajikistan",
+   "layout": "horizontal, top to bottom, heights 2:3:2",
+   "colors": [
+    "#DC161D",
+    "#FFFFFF",
+    "#197B30"
+   ],
+   "emblem": "golden crown under an arc of seven stars in the white band, #F7BF00"
+  },
+  "sources": [
+   "https://chinaglobalsouth.com/analysis/chinese-evs-tajikistan/",
+   "https://old.asiaplustj.info/en/news/tajikistan/economic/20251014/jura-taxi-on-the-rise-company-representative-talks-growth-fares-and-feedback",
+   "https://old.asiaplustj.info/en/news/tajikistan/power/20250922/dushanbe-misses-deadline-for-full-electric-transport-shift-but-progress-continues",
+   "https://asiaplus.news/?p=392213",
+   "https://asiaplus.news/?p=268369",
+   "https://asiaplus.news/en/2025/03/04/the-most-popular-cars-imported-into-tajikistan-in-2024/",
+   "https://autotechinsight.spglobal.com/news/5276938/baic-delivers-1000-eu5-electric-taxis-to-dushanbe-tajikistan",
+   "https://globalvoices.org/2025/09/23/chinas-electric-vehicle-exports-fuel-tajikistans-green-transition-goals/",
+   "https://daryo.uz/en/2024/06/09/tajikistanstaxi-companies-to-fully-transition-to-ev-by-2025",
+   "https://transphoto.org/city/384?lang=en",
+   "https://bestsellingcarsblog.com/2013/07/tajikistan-2013-toyota-camry-and-daewoo-nexia-possible-leaders/",
+   "https://koryogroup.com/blog/rudaki-avenue-dushnabe-tajikistan-travel-guide",
+   "https://www.aljazeera.com/features/2021/4/14/transforming-tajikistan-between-a-soviet-past-and-a-tajik-future",
+   "https://meduza.io/en/feature/2023/12/01/redeveloping-dushanbe",
+   "https://samokatus.ru/dushanbe",
+   "https://commons.wikimedia.org/wiki/Category:2026_in_Dushanbe",
+   "https://commons.wikimedia.org/wiki/Category:Buildings_in_Dushanbe_by_street",
+   "https://commons.wikimedia.org/wiki/Category:Automobiles_in_Dushanbe",
+   "https://en.wikipedia.org/wiki/Dushanbe_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Tajikistan"
+  ]
+ },
+ "istanbul": {
+  "cars": [
+   "Fiat Egea (Tipo) sedan, 2015-2026: no. 3 of 2025; grey, white",
+   "Renault Clio hatchback (no. 1) and Megane sedan (no. 2), Toyota Corolla sedan (no. 4)",
+   "Togg T10X electric SUV (made in Turkey, top 10 of 2025)",
+   "1990s Tofas/Fiat Sahin-Dogan sedans in side streets (photos). Colours of new cars Jan-Nov 2026: grey 41%, white 25%, black 12%"
+  ],
+  "taxi": "Taxi yellow sedan (Fiat Egea, Toyota Corolla, Renault Megane, Citroen C4X by report; older Hyundai Accent Blue on photos), licence number in small black letters on the front doors, small yellow TAKSI lamp on the roof; about 19,200 of them. Yellow 8+1 vans (Ford Tourneo). Few turquoise (15% dearer) and black luxury ones (70% dearer)",
+  "bus": "Minibuses: sky blue on the Asian side (Kadikoy-Kartal), cream-yellow on the European side, dark windows, route boards in the windscreen; small red-and-cream heritage tram on Istiklal Avenue and Kadikoy-Moda; city buses being repainted in one IETT colour",
+  "houses": [
+   "Beyoglu/Galata apartment houses (1880s-1920s), 4-7 storeys, plaster or stone in cream, pale grey-green or white, wrought-iron balconies, tall narrow windows, strong cornices; cafe or shop with awning below",
+   "Ottoman timber houses (late 19th - early 20th c.), 2-3 storeys on a masonry base, closed bay (cumba) jutting over the street, wide eaves, narrow sash windows; boards dark brown and weathered, or cream / pale blue with contrasting frames, hipped roof",
+   "Ordinary concrete blocks (1960s-80s), 5-6 storeys, beige / grey plaster, enclosed upper floors stepping out over the pavement, red clay tile roofs, satellite dishes, shops below"
+  ],
+  "street": "Old plane trees on the Bosphorus avenues (being replaced because of disease, limes and Judas trees planned), limes; black iron lamps with one or two hanging lanterns; side streets in grey stone setts, pavements in grey slabs with black bollards; red simit carts; street signs dark blue-red - unconfirmed",
+  "palette": [
+   "#DED6B3",
+   "#D2D2D1",
+   "#B4BCBA",
+   "#C9AE98",
+   "#4A4246"
+  ],
+  "taxi_colors": {
+   "body": "#F2B705",
+   "text": "#1A1A1A",
+   "roof_lamp": "#F2C62B"
+  },
+  "roof": "#B5694A",
+  "unconfirmed": [
+   "share of car models among taxis",
+   "simit carts and street signs (not read on an opened page)"
+  ],
+  "airport": {
+   "name_en": "Istanbul Airport",
+   "name_local": "İstanbul Havalimanı",
+   "iata": "IST",
+   "icao": "LTFM"
+  },
+  "flag": {
+   "country": "Turkey",
+   "layout": "one plain field",
+   "colors": [
+    "#E30A17"
+   ],
+   "emblem": "white crescent and star slightly left of the centre, #FFFFFF"
+  },
+  "sources": [
+   "https://www.istairport.com/en/airport/airport-transportation/urban-transportation/other",
+   "https://tr.motor1.com/news/391908/turkuaz-taksi-soylentiler/",
+   "https://bianet.org/haber/ukomeden-gecti-istanbul-a-2-bin-500-yeni-taksi-geliyor-299116",
+   "https://www.donanimhaber.com/2025-te-turkiye-de-en-cok-satan-otomobiller-belli-oldu--200556",
+   "https://www.milligazete.com.tr/turkiyede-en-cok-tercih-edilen-otomobil-rengi-hangisi-tuik-2025-siralamasi-nasil-beyaz-mi-siyah-mi-gri-mi",
+   "https://en.wikipedia.org/wiki/Beyo%C4%9Flu",
+   "https://en.wikipedia.org/wiki/Zeyrek",
+   "https://en.wikipedia.org/wiki/%C4%B0ETT",
+   "https://en.wikipedia.org/wiki/Istanbul_nostalgic_tramways",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Istanbul",
+   "https://commons.wikimedia.org/wiki/Category:Minibuses_in_Istanbul",
+   "https://commons.wikimedia.org/wiki/Category:Dolmu%C5%9F_in_Istanbul",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Beyo%C4%9Flu",
+   "https://commons.wikimedia.org/wiki/Category:Wooden_houses_in_Istanbul",
+   "https://commons.wikimedia.org/wiki/Category:Street_lights_in_Istanbul",
+   "https://en.wikipedia.org/wiki/Istanbul_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Turkey"
+  ]
+ },
+ "cairo": {
+  "cars": [
+   "Nissan Sunny sedan (old N17 shape, still made there), no. 1 for years, 11% of the market in H1 2026; white, silver",
+   "Hyundai Elantra (AD) and Verna, Chevrolet Optra / Lanos sedans; white, silver, dark red",
+   "Chevrolet T-Series pickup and MG ZS / Chery crossovers (nos. 2, 4 and 6 of 2026)",
+   "Survivors: 1980s Lada 2107, Fiat 128 / Tofas Sahin, Peugeot 504, often with a roof rack, or parked under a cloth cover"
+  ],
+  "taxi": "White sedan with a band of black-and-white checks along the middle of the side, meter and air conditioning, orange number plate. The old Cairo cab, now rare: black (or navy) body with white wings/doors, roof rack, Fiat / Lada",
+  "bus": "Microbus: white 14-seat van (Toyota Hiace type) with a wide blue stripe, orange plate; city buses red (CTA) and lime-green-yellow (newer gas / electric); electric rapid buses on the Ring Road since June 2025, where microbuses were banned; tuk-tuks only in outer districts - unconfirmed",
+  "houses": [
+   "Downtown ('Khedivial', 1890s-1930s) blocks, 5-8 storeys, rounded corners with a small dome, light beige / ochre plaster and stone ornament, tall windows with brown or green louvred shutters, stone balustrade and iron balconies, flat roof; ground floor: shops with big signs (city colours by rule: light beige walls, dark brown shop fronts)",
+   "1950s-80s concrete blocks, 8-14 storeys, bare grey-beige, rows of balconies with laundry, air conditioners, flat roof with dishes",
+   "Ring Road red-brick houses, 6-12 storeys, narrow, grey concrete frame with raw red brick filling, no plaster, steel rods on the flat roof"
+  ],
+  "street": "Clipped ficus trees and date / fan palms on squares, few trees in narrow streets; kerbs painted black and white; ornate blue-green iron lamp posts with golden rings and two to four lanterns downtown; benches with red-brown slats, dust-beige tone over everything",
+  "palette": [
+   "#D1BF9C",
+   "#CAB68B",
+   "#E1C177",
+   "#CABEB6",
+   "#A0664E"
+  ],
+  "taxi_colors": {
+   "body": "#F5F5F3",
+   "checker": [
+    "#1A1A1A",
+    "#FFFFFF"
+   ],
+   "plate": "#E06A1C"
+  },
+  "unconfirmed": [
+   "tuk-tuk limits",
+   "ranking of street trees (a 2015 survey only says ficus is the richest genus)"
+  ],
+  "airport": {
+   "name_en": "Cairo International Airport",
+   "name_local": "مطار القاهرة الدولي",
+   "iata": "CAI",
+   "icao": "HECA"
+  },
+  "flag": {
+   "country": "Egypt",
+   "layout": "horizontal, top to bottom",
+   "colors": [
+    "#CE1126",
+    "#FFFFFF",
+    "#000000"
+   ],
+   "emblem": "golden Eagle of Saladin in the white band, #C09300"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Taxi_livery",
+   "https://bestsellingcarsblog.com/2026/08/egypt-h1-2026-nissan-back-to-1-changan-haval-among-best-performers-in-market-up-32-4/",
+   "https://cairoscene.com/In-Depth/A-look-inside-Cairo-s-White-Taxi-Revolution",
+   "https://al-monitor.com/originals/2020/12/egypt-khedivial-cairo-unify-buildings-tourism-archeology.html",
+   "https://en.wikipedia.org/wiki/Downtown_Cairo",
+   "https://archis.org/volume/a-ring-road-with-a-view-cairos-red-brick-neighborhoods/",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Cairo",
+   "https://commons.wikimedia.org/wiki/Category:Microbuses_in_Cairo",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Cairo",
+   "https://commons.wikimedia.org/wiki/Category:Downtown_Cairo",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Cairo",
+   "https://en.wikipedia.org/wiki/Cairo_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Egypt"
+  ]
+ },
+ "dubai": {
+  "cars": [
+   "White Nissan Patrol (no. 1 of H1 2026) and Toyota Land Cruiser: big boxy SUVs",
+   "White Toyota Hilux and other pickups (no. 1 of 2025)",
+   "Square-shaped Jetour T2 SUV (no. 3), Mitsubishi Outlander, Tesla Model Y",
+   "Nissan Sunny and Toyota Camry sedans, white / silver; showy sports cars in Downtown and Marina"
+  ],
+  "taxi": "All taxis: cream-sand body, roof colour = company: red (Dubai Taxi, the most common), yellow (National), orange (Metro), green (Arabia), blue (Cars Taxi, since 2025 being replaced by purple Kabi), pink (women drivers, for women and families). Toyota Camry sedans on photos",
+  "bus": "RTA buses: white upper part, red lower edge and red front, wave line; also red-white double-deckers; brown wooden abra boats on the Creek",
+  "houses": [
+   "Towers (2000s-2020s), 30-70 storeys, blue or grey mirror glass with white or sand fins, podium with shops",
+   "Deira / Bur Dubai / Karama blocks (1970s-90s), 5-9 storeys, beige, sand or brown plaster, long horizontal or wave-shaped balconies, arches and pattern grilles, air conditioners, flat roof; ground floor full of small shops with bright signs",
+   "Old quarter Al Fahidi (Bastakiya), 1-2 storeys, coral stone and sand-coloured gypsum plaster, square wind towers, small windows, carved wooden doors, flat roof with crenels"
+  ],
+  "street": "Date palms and Washingtonia palms in rows, ghaf, sidr and neem trees, bougainvillea and orange flower beds; tall double steel mast lamps; pavements of red-grey interlocking hexagon or zigzag blocks, kerbs black-and-white; air-conditioned bus shelters - unconfirmed",
+  "palette": [
+   "#D2AF86",
+   "#F0D3B6",
+   "#C0AD81",
+   "#B5A58F",
+   "#AFBBCC"
+  ],
+  "taxi_colors": {
+   "body": "#E6D9BC",
+   "roof_options": [
+    "#C8202F",
+    "#F2C400",
+    "#F07C1E",
+    "#2E8B57",
+    "#6A3FA0",
+    "#E85C9A"
+   ]
+  },
+  "unconfirmed": [
+   "today's taxi model mix",
+   "share of white cars",
+   "air-conditioned shelters"
+  ],
+  "airport": {
+   "name_en": "Dubai International Airport",
+   "name_local": "مطار دبي الدولي",
+   "iata": "DXB",
+   "icao": "OMDB"
+  },
+  "flag": {
+   "country": "United Arab Emirates",
+   "layout": "horizontal, top to bottom, with a vertical red bar at the hoist, one quarter of the width",
+   "colors": [
+    "#00843D",
+    "#FFFFFF",
+    "#000000"
+   ],
+   "hoist": "#C8102E"
+  },
+  "sources": [
+   "https://curlytales.com/why-do-dubai-taxi-roofs-have-different-colours-what-do-the-6-colours-mean",
+   "https://bnw.ae/en/blog/dubai-taxi-different-roof-colours-guide",
+   "https://www.arabwheels.ae/blog/?p=151582",
+   "https://gulfnews.com/living-in-uae/transport/avoid-illegal-taxis-in-dubai-how-to-identify-official-rta-taxis-1.500085450",
+   "https://bestsellingcarsblog.com/2026/08/united-arab-emirates-h1-2026-nissan-patrol-in-control/",
+   "https://bestsellingcarsblog.com/2026/02/united-arab-emirates-full-year-2025-toyota-hilux-leads-jetour-t2-3/",
+   "https://www.thenationalnews.com/arts/down-to-the-details-exploring-uae-heritage-through-architecture-of-bur-dubai-buildings-1.1029580",
+   "https://www.dm.gov.ae/216500-trees-planted-in-2024-to-enhance-sustainability/",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Dubai",
+   "https://commons.wikimedia.org/wiki/Category:Bur_Dubai",
+   "https://commons.wikimedia.org/wiki/Category:Al_Bastakiya",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Dubai",
+   "https://en.wikipedia.org/wiki/Dubai_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_the_United_Arab_Emirates"
+  ]
+ },
+ "jakarta": {
+  "cars": [
+   "Toyota Avanza and Kijang Innova: 7-seat family MPVs, white, silver, black (nos. 3-4 of Aug 2026)",
+   "BYD Atto 1: small electric hatchback, no. 1 of Aug 2026",
+   "Daihatsu Gran Max / Suzuki Carry pickups and vans (nos. 2 and 5)",
+   "Swarms of small scooters; app riders in green jackets and helmets"
+  ],
+  "taxi": "Bluebird: metallic light-blue MPV (Toyota Transmover) or sedan with the blue bird sign on the roof; Silverbird: black (Toyota Alphard); Xanh SM: turquoise-green electric VinFast crossovers since 2024-25. Yellow number plates on all public vehicles",
+  "bus": "Transjakarta BRT buses in blue (electric) or orange with raised platforms and own lanes; Mikrotrans minivans (Suzuki Carry, Daihatsu Gran Max): white front, blue rear half with a city-line drawing, route board on the roof; bajaj three-wheelers: bright blue gas-fuelled with black canopy (they replaced the old orange ones)",
+  "houses": [
+   "Glass and concrete towers (1990s-2020s) along Sudirman-Thamrin, 30-60 storeys, blue-grey glass, green podium",
+   "Ruko shophouses (1970s-2000s), 3-4 storeys, narrow, white / cream / peach plaster or ceramic tiles, barred windows, roller shutters and large signs below, tangle of cables in front",
+   "Old Town (Kota Tua) Dutch-Indies buildings (18th-20th c.), 2-3 storeys, white plaster, rows of tall windows with dark or green shutters, steep red clay tile roofs",
+   "Kampung houses, 1-2 storeys, painted plaster, red-brown tile or metal roofs, tiny terrace, lots of plants"
+  ],
+  "street": "Tabebuya (pink / yellow blossom) is the most planted roadside tree, then mahogany; also mango, pulai and palms; kerbs black-and-white, wide grey tiled pavements with yellow guiding strips on Sudirman-Thamrin, carts selling coconuts and noodles, red-and-white flags in August",
+  "palette": [
+   "#E7E9E7",
+   "#DDDDD5",
+   "#C5C3B5",
+   "#D9A98A",
+   "#9EA4B6"
+  ],
+  "taxi_colors": {
+   "body": "#2F9BD8",
+   "alt_body": "#19B7AE",
+   "executive": "#111111",
+   "plate": "#F2C21A"
+  },
+  "unconfirmed": [
+   "share of colours of private cars",
+   "kampung houses described from photos only"
+  ],
+  "airport": {
+   "name_en": "Soekarno–Hatta International Airport",
+   "name_local": "Bandar Udara Internasional Soekarno–Hatta",
+   "iata": "CGK",
+   "icao": "WIII"
+  },
+  "flag": {
+   "country": "Indonesia",
+   "layout": "horizontal, top to bottom",
+   "colors": [
+    "#FF0000",
+    "#FFFFFF"
+   ]
+  },
+  "sources": [
+   "https://oto.detik.com/mobil/d-8656437/20-mobil-terlaris-di-indonesia-agustus-2026-siapa-nomor-satu",
+   "https://expat.or.id/info/taxis.html",
+   "https://en.wikipedia.org/wiki/Taxi_livery",
+   "https://m.beritajakarta.id/en/read/3662/city-encourages-gas-fueled-bajaj-through-new-regulation",
+   "https://data.goodstats.id/statistic/top-10-jenis-pohon-pelindung-jakarta-2024-tabebuya-mendominasi-naYGv",
+   "https://en.wikipedia.org/wiki/Kota_Tua_Jakarta",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Jakarta",
+   "https://commons.wikimedia.org/wiki/Category:Mikrotrans",
+   "https://commons.wikimedia.org/wiki/Category:Auto-rickshaws_in_Jakarta",
+   "https://commons.wikimedia.org/wiki/Category:Pasar_Baru",
+   "https://commons.wikimedia.org/wiki/Category:Kota_Tua",
+   "https://commons.wikimedia.org/wiki/Category:Glodok",
+   "https://en.wikipedia.org/wiki/Soekarno%E2%80%93Hatta_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Indonesia"
+  ]
+ },
+ "kualalumpur": {
+  "cars": [
+   "Perodua Bezza small sedan and Axia / Myvi hatchbacks: white, silver, red, blue",
+   "Proton Saga (small sedan, no. 2) and Proton X50 / S70",
+   "Older Proton Iswara / Wira sedans, Toyota Vios, Honda City; black number plates with white letters",
+   "Many small motorbikes, often between the lanes"
+  ],
+  "taxi": "Classic budget taxi: red body with white bonnet, roof and boot, white TEKSI lamp; executive taxi: plain dark-blue MPV (Toyota Innova, Hyundai Starex); from July 2026 the new national taxi: Proton S70 sedan without livery or roof lamp, special plates starting with GET (red colour reported in search results, page itself blocked)",
+  "bus": "Rapid KL: blue lower part, white-cream middle, red upper part, also double-deckers; free GOKL buses - unconfirmed; monorail beam above Jalan Tuanku Abdul Rahman / Chow Kit",
+  "houses": [
+   "Shophouses (1880s-1940s), 2-3 storeys in rows, shop below behind a covered 'five-foot way' arcade, white, cream, pastel yellow, green or lilac plaster, arched or louvred windows with green / blue shutters, ornament, gables, orange clay tile roof",
+   "Post-war concrete shop blocks (1950s-80s), 4-6 storeys, grey-cream, sun-shade fins, air conditioners, big signs in Malay, Chinese, English",
+   "Glass towers (1990s-2020s), 40+ storeys, steel-blue; brown-pink condominium towers",
+   "Kampung Baru timber houses, 1-2 storeys on stilts, wooden boards, tin or tile roof - photos only"
+  ],
+  "street": "Rain trees with wide umbrella crowns, angsana, yellow flame, palms; yellow-black or white-black kerbs, yellow box junctions and yellow zebra crossings, lamps with floral arms at Medan Pasar, brick-red paving, deep roadside drains, red lanterns and green glass roof on Petaling Street",
+  "palette": [
+   "#E8EAEA",
+   "#BBB79E",
+   "#D9A27A",
+   "#A9C08F",
+   "#B9A7C9"
+  ],
+  "taxi_colors": {
+   "body": "#C4161C",
+   "top": "#F5F5F5",
+   "executive": "#1F3FA8"
+  },
+  "roof": "#B5623F",
+  "unconfirmed": [
+   "red colour of the 2026 taxi (main article was blocked)",
+   "car sales figures for 2026 only from search summaries"
+  ],
+  "airport": {
+   "name_en": "Kuala Lumpur International Airport",
+   "name_local": "Lapangan Terbang Antarabangsa Kuala Lumpur",
+   "iata": "KUL",
+   "icao": "WMKK"
+  },
+  "flag": {
+   "country": "Malaysia",
+   "layout": "14 horizontal stripes, red and white by turns, starting with red",
+   "colors": [
+    "#CC0000",
+    "#FFFFFF"
+   ],
+   "canton": "#000066",
+   "emblem": "yellow crescent and fourteen-point star in the blue canton, #FFCC00"
+  },
+  "sources": [
+   "https://www.nst.com.my/amp/news/nation/2026/07/1479433/proton-s70-named-official-taxi-under-madani-reform",
+   "https://en.wikipedia.org/wiki/Taxi_livery",
+   "https://city.trx.my/shophouse-repository-cosmopolitan-influences",
+   "https://en.wikipedia.org/wiki/Architecture_of_Kuala_Lumpur",
+   "https://www.fao.org/4/a0532e/A0532e06.htm",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Kuala_Lumpur",
+   "https://commons.wikimedia.org/wiki/Category:Automobiles_in_Kuala_Lumpur",
+   "https://commons.wikimedia.org/wiki/Category:Rapid_KL_buses",
+   "https://commons.wikimedia.org/wiki/Category:Shophouses_in_Kuala_Lumpur",
+   "https://commons.wikimedia.org/wiki/Category:Petaling_Street",
+   "https://en.wikipedia.org/wiki/Kuala_Lumpur_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Malaysia"
+  ]
+ },
+ "xian": {
+  "airport": {
+   "name_en": "Xi'an Xianyang International Airport",
+   "name_local": "西安咸阳国际机场",
+   "iata": "XIY",
+   "icao": "ZLXY"
+  },
+  "flag": {
+   "country": "China",
+   "layout": "one plain field",
+   "colors": [
+    "#EE1C25"
+   ],
+   "emblem": "one large and four small yellow stars in the upper left corner, #FFFF00"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Xi%27an_Xianyang_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_China"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "london": {
+  "airport": {
+   "name_en": "London Heathrow Airport",
+   "name_local": "London Heathrow Airport",
+   "iata": "LHR",
+   "icao": "EGLL"
+  },
+  "flag": {
+   "country": "United Kingdom",
+   "layout": "blue field with white-edged red crosses",
+   "colors": [
+    "#012169",
+    "#FFFFFF",
+    "#C8102E"
+   ]
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Heathrow_Airport",
+   "https://en.wikipedia.org/wiki/Union_Jack"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "paris": {
+  "airport": {
+   "name_en": "Paris Charles de Gaulle Airport",
+   "name_local": "Aéroport de Paris-Charles-de-Gaulle",
+   "iata": "CDG",
+   "icao": "LFPG"
+  },
+  "flag": {
+   "country": "France",
+   "layout": "vertical, left to right",
+   "colors": [
+    "#000091",
+    "#FFFFFF",
+    "#E1000F"
+   ]
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Charles_de_Gaulle_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_France"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "berlin": {
+  "airport": {
+   "name_en": "Berlin Brandenburg Airport \"Willy Brandt\"",
+   "name_local": "Flughafen Berlin Brandenburg „Willy Brandt“",
+   "iata": "BER",
+   "icao": "EDDB"
+  },
+  "flag": {
+   "country": "Germany",
+   "layout": "horizontal, top to bottom",
+   "colors": [
+    "#000000",
+    "#D00000",
+    "#FFCE00"
+   ]
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Berlin_Brandenburg_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Germany"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "newyork": {
+  "airport": {
+   "name_en": "John F. Kennedy International Airport",
+   "name_local": "John F. Kennedy International Airport",
+   "iata": "JFK",
+   "icao": "KJFK"
+  },
+  "flag": {
+   "country": "United States",
+   "layout": "13 horizontal stripes, red and white by turns, starting with red",
+   "colors": [
+    "#BF0A30",
+    "#FFFFFF"
+   ],
+   "canton": "#00205B",
+   "emblem": "50 white stars in the blue canton"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_the_United_States"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "kazan": {
+  "airport": {
+   "name_en": "Gabdulla Tukay Kazan International Airport",
+   "name_local": "Международный аэропорт Казань (Габдулла Тукай исемендәге Казан аэропорты)",
+   "iata": "KZN",
+   "icao": "UWKD"
+  },
+  "flag": {
+   "country": "Russia",
+   "layout": "horizontal, top to bottom",
+   "colors": [
+    "#FFFFFF",
+    "#0032A0",
+    "#DA291C"
+   ]
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kazan_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Russia"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "samarkand": {
+  "airport": {
+   "name_en": "Samarkand International Airport",
+   "name_local": "Samarqand xalqaro aeroporti",
+   "iata": "SKD",
+   "icao": "UZSS"
+  },
+  "flag": {
+   "country": "Uzbekistan",
+   "layout": "horizontal, top to bottom; the two reds are thin lines",
+   "colors": [
+    "#008BAF",
+    "#DD2A1B",
+    "#FFFFFF",
+    "#DD2A1B",
+    "#54BD06"
+   ],
+   "emblem": "white crescent and twelve white stars at the left of the blue band"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Samarqand_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Uzbekistan"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "khujand": {
+  "airport": {
+   "name_en": "Khujand International Airport",
+   "name_local": "Фурудгоҳи байналмилалии Хуҷанд",
+   "iata": "LBD",
+   "icao": "UTDL"
+  },
+  "flag": {
+   "country": "Tajikistan",
+   "layout": "horizontal, top to bottom, heights 2:3:2",
+   "colors": [
+    "#DC161D",
+    "#FFFFFF",
+    "#197B30"
+   ],
+   "emblem": "golden crown under an arc of seven stars in the white band, #F7BF00"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Khujand_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Tajikistan"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "tashkent": {
+  "airport": {
+   "name_en": "Islam Karimov Tashkent International Airport",
+   "name_local": "Islom Karimov nomidagi Toshkent xalqaro aeroporti",
+   "iata": "TAS",
+   "icao": "UZTT"
+  },
+  "flag": {
+   "country": "Uzbekistan",
+   "layout": "horizontal, top to bottom; the two reds are thin lines",
+   "colors": [
+    "#008BAF",
+    "#DD2A1B",
+    "#FFFFFF",
+    "#DD2A1B",
+    "#54BD06"
+   ],
+   "emblem": "white crescent and twelve white stars at the left of the blue band"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tashkent_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Uzbekistan"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "almaty": {
+  "airport": {
+   "name_en": "Almaty International Airport",
+   "name_local": "Халықаралық Алматы Әуежайы",
+   "iata": "ALA",
+   "icao": "UAAA"
+  },
+  "flag": {
+   "country": "Kazakhstan",
+   "layout": "one plain field",
+   "colors": [
+    "#00ABC2"
+   ],
+   "emblem": "golden sun with 32 rays over a steppe eagle in the centre and a golden ornament strip at the hoist, #FFEC2D"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Almaty_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Kazakhstan"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "moscow": {
+  "airport": {
+   "name_en": "Sheremetyevo International Airport (A. S. Pushkin)",
+   "name_local": "Международный аэропорт Шереметьево имени А. С. Пушкина",
+   "iata": "SVO",
+   "icao": "UUEE"
+  },
+  "flag": {
+   "country": "Russia",
+   "layout": "horizontal, top to bottom",
+   "colors": [
+    "#FFFFFF",
+    "#0032A0",
+    "#DA291C"
+   ]
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sheremetyevo_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Russia"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "doha": {
+  "airport": {
+   "name_en": "Hamad International Airport",
+   "name_local": "مطار حمد الدولي",
+   "iata": "DOH",
+   "icao": "OTHH"
+  },
+  "flag": {
+   "country": "Qatar",
+   "layout": "vertical, left to right; the border is a nine-point serrated line",
+   "colors": [
+    "#FFFFFF",
+    "#8A1538"
+   ]
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hamad_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Qatar"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "marrakesh": {
+  "airport": {
+   "name_en": "Marrakesh Menara Airport",
+   "name_local": "مطار مراكش المنارة",
+   "iata": "RAK",
+   "icao": "GMMX"
+  },
+  "flag": {
+   "country": "Morocco",
+   "layout": "one plain field",
+   "colors": [
+    "#C1272D"
+   ],
+   "emblem": "green outlined five-point star in the centre, #006233"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Marrakesh_Menara_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Morocco"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "shanghai": {
+  "airport": {
+   "name_en": "Shanghai Pudong International Airport",
+   "name_local": "上海浦东国际机场",
+   "iata": "PVG",
+   "icao": "ZSPD"
+  },
+  "flag": {
+   "country": "China",
+   "layout": "one plain field",
+   "colors": [
+    "#EE1C25"
+   ],
+   "emblem": "one large and four small yellow stars in the upper left corner, #FFFF00"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Shanghai_Pudong_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_China"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "sarajevo": {
+  "airport": {
+   "name_en": "Sarajevo International Airport",
+   "name_local": "Međunarodni aerodrom Sarajevo",
+   "iata": "SJJ",
+   "icao": "LQSA"
+  },
+  "flag": {
+   "country": "Bosnia and Herzegovina",
+   "layout": "blue field with a yellow right triangle",
+   "colors": [
+    "#001489",
+    "#FFCD00"
+   ],
+   "emblem": "seven full and two half white stars along the long side of the triangle, #FFFFFF"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sarajevo_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Bosnia_and_Herzegovina"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "lahore": {
+  "airport": {
+   "name_en": "Allama Iqbal International Airport",
+   "name_local": "علامہ اقبال بین الاقوامی ہوائی اڈا",
+   "iata": "LHE",
+   "icao": "OPLA"
+  },
+  "flag": {
+   "country": "Pakistan",
+   "layout": "vertical, left to right, widths 1:3",
+   "colors": [
+    "#FFFFFF",
+    "#00401A"
+   ],
+   "emblem": "white crescent and star on the green field"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Allama_Iqbal_International_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Pakistan"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ },
+ "tokyo": {
+  "airport": {
+   "name_en": "Haneda Airport (Tokyo International Airport)",
+   "name_local": "羽田空港（東京国際空港）",
+   "iata": "HND",
+   "icao": "RJTT"
+  },
+  "flag": {
+   "country": "Japan",
+   "layout": "one plain field",
+   "colors": [
+    "#FFFFFF"
+   ],
+   "emblem": "red disc in the centre, #BC002D"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Haneda_Airport",
+   "https://en.wikipedia.org/wiki/Flag_of_Japan"
+  ],
+  "status": "airport and flag only so far; street facts still to come"
+ }
+}
