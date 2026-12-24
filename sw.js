@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v112-security';
+const CACHE = 'amnetwork-v113-language';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -18,6 +18,7 @@ const PACK_HOSTS = ['cdn.jsdelivr.net', 'raw.githubusercontent.com', 'fonts.goog
 const STATIC = [
   '/',
   '/index.html',
+  '/amn-lang.js?v=20261224',
   '/i18n-data.js',
   '/faq-assistant.js?v=20261130b',
   '/voice-assistant.js?v=20261130',
