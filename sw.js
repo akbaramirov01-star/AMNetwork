@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v114-sunnah';
+const CACHE = 'amnetwork-v115-games';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -24,9 +24,9 @@ const STATIC = [
   '/voice-assistant.js?v=20261224',
   '/assistant-ui.js?v=20261124',
   '/site-motion.js?v=20261124',
-  '/amn-site.js?v=20261224',
+  '/amn-site.js?v=20261225',
   '/i18n-data.js?v=cb0637b911',
-  '/i18n-data.js?v=dda3c9e59f',
+  '/i18n-data.js?v=b0421844de',
   '/logo.webp',
   '/favicon.svg?v=20260914',
   '/manifest.json',
@@ -85,6 +85,9 @@ const STATIC = [
   '/hadith/',
   '/hadith/index.html',
   '/hadith/enc.js?v=20261224',
+  '/games/',
+  '/games/index.html',
+  '/games/games.js?v=20261224',
   '/sunnah/',
   '/sunnah/index.html',
   '/sunnah/day.js?v=20261224',
