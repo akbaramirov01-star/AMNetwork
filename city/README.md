@@ -61,3 +61,25 @@ buildings come from the budget and waqf; the loan has no interest; the game paus
 and suggests a break after 30 minutes; everything is saved only on the device (`amn_city_v1`, `amn_life_v1`, `amn_life_edit_v1`).
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
+
+## Rooms one can walk in
+
+`indoors.js` is the door to them; every function returns a promise that ends when the person leaves, and puts the page
+back exactly as it was (frames, tone mapping, HUD, Back button):
+
+- `home(life, { things })`: the living room with the family. The room follows the country and `s.home` (Central Asia:
+  carpet, kurpacha, dastarkhan; elsewhere sofas), the family follows the save. Gives `{ sat: true }` if one sat down.
+- `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
+  through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
+- `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
+  out after landing. Gives `{ ap }`, the field of the airport, still alive for the film of the flight.
+
+How it is made: `plan.js` floor plans, walking (A*, sliding along things, half a metre between people), stairs, the road of
+the bus on concrete only; `inside.js` the room itself, camera, walking, sitting; `bake.js` soft light counted once in the
+browser (sky, bounce, lamps), so day and night need no new files; `furniture.js` things by formula; `bodies.js` sitting,
+greeting, tea, hands; `in_home.js`, `in_hall.js`, `in_cabin.js` the three rooms; `boarding.js` the way over the field;
+`in_ui.js` the overlay `#ins` with its own style. Texts: `i18n/add-inside.json` (keys `in_...`, ten languages).
+Tests: `tests/city-inside.test.cjs`. No prayer scenes, no Quran as decoration, people greet and do not embrace.
+
+Furniture (`m/in_*.glb`) and the wood and stone pictures in `tex/in`: Poly Haven (CC0), made small by `tools/inside.mjs` and
+`tools/inside-tex.mjs`; carpets, fabrics, window views and the airliner seats were generated for AM Network.
