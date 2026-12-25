@@ -2,6 +2,7 @@
 // flight(life, o) — bus, stairs, the cabin, the seat by the window, and the way back after landing.
 // Every function makes its own scene and screen, takes the frames of the game over, and gives everything back at the end.
 import { Inside } from './inside.js';
+import { Boarding } from './boarding.js';
 import { Ui, GONE } from './in_ui.js';
 import { region } from './styles.js';
 const { atan2, PI, hypot, floor, random } = Math;
@@ -68,5 +69,32 @@ export async function airport(life, o = {}) {
     else { ui.title('plane', ''); if (ticket) ui.title('ticket', t('in_returned')); room.pace = 2.4; await walk(ui, room, D.x, Z - 1.6); room.inDoor.to = 1; await ui.wait(.5); room.path = { ...room.floor.line([[me.x, me.z], [D.x, Z + 1.6]], .2), r: .2, lock: 1 }; hurry(ui, room); await ui.wait(.8); await ui.dark(''); }
   } catch (e) { if (e !== GONE) console.warn(e); } finally { life.inn = null; if (!ui.dead) room?.leave(); ui.room = null; ui.drop(); }
   return out;
+}
+// ——— the passenger's way. o: { from, to, km, place, ap } — by bus to the plane, up the stairs, along the cabin to the seat by the window;
+// with back: true — out of the plane in the city of arrival (o.ap is its field), down the stairs, to the bus. Returns { ap }: the field, still alive,
+// ready for the film of the flight; whoever called shows it and leaves it.
+export async function flight(life, o = {}) {
+  const s = life.s, ui = new Ui(life), t = (k, v) => life.t(k, v), from = o.back ? o.to || s.city : o.from || s.city, a = floor(s.m / 12) + s.m % 12 / 12, place = o.place || '12A', city = c => life.cityName(c); let ap = o.ap || life.ap || null, bd = null, room = null, ok = false;
+  try {
+    await ui.dark(o.to ? city(o.to) : '', o.back ? '' : t('in_busnow')); life.frame = () => {}; if (!ap) ap = await life.field(from).catch(() => null); if (ap && !ap.jets) await ap.build(v => ui.bar(v * .55));
+    if (ap) {
+      bd = new Boarding(ap, { body: life.body(), k: tall(a), look: look(life, from) }); await bd.build(v => ui.bar(.55 + v * .4)); ui.bar(1); ui.room = bd; ui.run(dt => bd.frame(dt)); const b = bd.bus, me = bd.me;
+      if (o.back) { bd.stay(); bd.dt0 = 1; bd.walkers(true); bd.shot('down'); bd.frame(.001); ui.title('plane', t('in_arrived', { n: city(from) })); ui.light(); await ui.film(async () => { await ui.until(() => me.s > 6.4, 40); bd.shot('off'); await ui.until(() => me.out, 30); await ui.wait(1.1); bd.dt0 = 0; await ui.wait(.7); bd.away(); await ui.wait(3.4); }); }
+      else { bd.shot('behind'); b.go = 1; b.v = 5; bd.frame(.001); ui.title('bus', t('in_bus'), city(from) + (o.to ? ' → ' + city(o.to) : '')); ui.light(); await ui.film(async () => { const way = b.L.len - b.s; await ui.until(() => b.L.len - b.s < way * .56, 40); bd.shot('beside'); await ui.until(() => b.L.len - b.s < 27, 40); bd.shot('arrive'); await ui.until(() => b.here, 40); await ui.wait(.35); bd.dt0 = 1; ui.title('bus', ''); await ui.wait(.7); bd.walkers(); await ui.wait(1.7); bd.shot('foot'); await ui.until(() => me.s > bd.W.len - 3.6, 60); bd.shot('top'); await ui.until(() => me.out, 30); }); }
+      await ui.dark(o.back ? city(from) : t('in_aboard')); ui.f = null; ui.room = null; bd.leave(); bd = null;
+    }
+    if (!o.back) {
+      const row = Math.max(3, Math.min(9, parseInt(place) % 7 + 3)); room = life.inn = new Inside(life.W, 'cabin', from, { look: look(life, from), life: s, day: life.st?.day ?? ap?.day, wet: life.st?.rainT > 0, row }); ui.room = room; await room.build(v => ui.bar(v * .94)); await hero(life, room); ui.bar(1);
+      const P = room.plan, me = room.p, b = room.me, S = P.seats[P.me], host = room.men.find(m => m.who === 'host'); Object.assign(me, { x: P.start.x, z: P.start.z, a: PI / 2, v: 0 }); b.on = 1; room.film = 1; room.slim = .2; let q = 0; const up = innerHeight > innerWidth; room.shot0 = { t: 0, T: 99, f: (u, dt) => { q += dt; return { p: [1.25, 1.62, -.9 + q * .02], a: [-1.3 + (me.x + 1.3) * .5, 1.18, -.3], v: up ? 60 : 62 }; } }; ui.run(dt => { hurry(ui, room); room.frame(dt); }); ui.leave = null; ui.skip(true); room.frame(.001); ui.light();
+      const lane = (x, z) => new Promise(r => { room.go(x, z, r, .2); if (room.path) room.path.lock = 1; hurry(ui, room); }); await ui.wait(.3); await lane(-.25, -.42); say(host, t('in_welcome', { n: place })); host?.hello(2); me.a = PI / 2; await ui.wait(2.5); room.shot0 = null; await lane(0, .55); me.a = 0; Object.assign(room.c, { a: PI, ta: PI, tp: up ? .2 : .1, p: up ? .2 : .1, td: up ? 2.4 : 2.2, look: 9 }); room.cutC = 1; ui.fast = false; ui.skip(false); ui.q('.in-pad').hidden = false; room.film = 0; ui.title('plane', t('in_place', { n: place }), t('in_aisle'));
+      // along the aisle by oneself or with the button
+      let done; const sat = new Promise(r => { done = r; }), sit = () => { room.beam(null); ui.acts(null); ui.sign('me'); ui.pad(false); ui.title('plane', ''); room.sit(P.me, done); }; ui.sign('me', 'sit', t('in_place', { n: place }), [S.x + .1, 1.62, S.z], sit); ui.goal('me'); ui.acts(() => [['sit', t('in_window'), sit]]); ui.tap = (x, y) => { if (room.on) return; const h = room.pick(x, y); room.beam(0, Math.max(-.4, Math.min(P.D - .6, h.z))); room.go(0, Math.max(-.4, Math.min(P.D - .6, h.z)), () => room.beam(null), .2); }; await Promise.race([sat, ui.until(() => false, 90).then(() => { sit(); return sat; })]); if (ui.dead) throw GONE;
+      // a last look through the window: the wing, the field, the hills
+      ui.tap = null; room.film = 1; ui.title('plane', o.to ? city(from) + ' → ' + city(o.to) : '', t('in_belt')); await ui.film(async () => { await ui.wait(1.6); const e = [S.x + .46, 1.27, S.z - .02], w = [-1.76, 1.13, S.z - .32]; let c = null; room.shot0 = { t: 0, T: 7, f: (u, dt) => { void dt; const C = room.cam; c ||= [C.position.x, C.position.y, C.position.z]; const k = u < .4 ? (u / .4) ** 2 * (3 - 2 * u / .4) : 1, m = (x, y) => x + (y - x) * k; return { p: [m(c[0], e[0]), m(c[1], e[1]), m(c[2], e[2])], a: [m(S.x, w[0] - 1.4), m(1.15, 1.02), m(S.z, w[2] - .62)], v: (up ? 58 : 50) - k * (up ? 6 : 8) }; } }; await ui.wait(6.8); }); await ui.dark(o.to ? city(o.to) : '');
+    }
+    ok = true;
+  } catch (e) { if (e !== GONE) console.warn(e); } finally { life.inn = null; bd?.leave(); if (!ui.dead) room?.leave(); ui.room = null; ui.drop(); if (!ok && ap && !o.ap && ap !== life.ap) { ap.leave(); ap = null; } }
+  return { ap };
+  function say(who, text, sec = 3.2) { return who && ui.say(who, text, sec); }
 }
 export { walk, hurry, free, hero, look, tall, random };

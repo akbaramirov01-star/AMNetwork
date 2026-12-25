@@ -586,5 +586,101 @@
   "ms": "Duduk",
   "fr": "S'asseoir",
   "de": "Hinsetzen"
+ },
+ "in_bus": {
+  "en": "The bus to the plane",
+  "ru": "Автобус к самолёту",
+  "tj": "Автобус ба сӯи ҳавопаймо",
+  "ar": "الحافلة إلى الطائرة",
+  "id": "Bus ke pesawat",
+  "tr": "Uçağa giden otobüs",
+  "zh": "开往飞机的摆渡车",
+  "ms": "Bas ke pesawat",
+  "fr": "Le bus vers l'avion",
+  "de": "Der Bus zum Flugzeug"
+ },
+ "in_aboard": {
+  "en": "On board",
+  "ru": "На борту",
+  "tj": "Дар дохили ҳавопаймо",
+  "ar": "على متن الطائرة",
+  "id": "Di dalam pesawat",
+  "tr": "Uçakta",
+  "zh": "登上飞机",
+  "ms": "Di dalam pesawat",
+  "fr": "À bord",
+  "de": "An Bord"
+ },
+ "in_welcome": {
+  "en": "Assalamu alaikum, welcome on board! Your seat is {n}.",
+  "ru": "Ассаляму алейкум, добро пожаловать! Ваше место {n}.",
+  "tj": "Ассалому алайкум, хуш омадед! Ҷойи шумо {n}.",
+  "ar": "السلام عليكم، أهلًا بك على متن الطائرة! مقعدك {n}.",
+  "id": "Assalamu'alaikum, selamat datang! Kursi Anda {n}.",
+  "tr": "Selâmün aleyküm, hoş geldiniz! Koltuğunuz {n}.",
+  "zh": "色俩目，欢迎登机！您的座位是{n}。",
+  "ms": "Assalamualaikum, selamat datang! Tempat duduk anda {n}.",
+  "fr": "Assalamou alaykoum, bienvenue à bord ! Votre siège est le {n}.",
+  "de": "Assalamu alaikum, willkommen an Bord! Ihr Platz ist {n}."
+ },
+ "in_place": {
+  "en": "Seat {n}",
+  "ru": "Место {n}",
+  "tj": "Ҷойи {n}",
+  "ar": "المقعد {n}",
+  "id": "Kursi {n}",
+  "tr": "Koltuk {n}",
+  "zh": "座位{n}",
+  "ms": "Tempat duduk {n}",
+  "fr": "Siège {n}",
+  "de": "Platz {n}"
+ },
+ "in_aisle": {
+  "en": "Walk along the aisle to your seat.",
+  "ru": "Идите по проходу к своему месту.",
+  "tj": "Аз миёнаҷой ба ҷойи худ равед.",
+  "ar": "امشِ في الممر إلى مقعدك.",
+  "id": "Berjalanlah di lorong menuju kursi Anda.",
+  "tr": "Koridordan koltuğunuza yürüyün.",
+  "zh": "沿着过道走到您的座位。",
+  "ms": "Berjalan di laluan ke tempat duduk anda.",
+  "fr": "Suivez l'allée jusqu'à votre siège.",
+  "de": "Gehen Sie durch den Gang zu Ihrem Platz."
+ },
+ "in_window": {
+  "en": "Sit by the window",
+  "ru": "Сесть у окна",
+  "tj": "Назди тиреза нишастан",
+  "ar": "الجلوس بجانب النافذة",
+  "id": "Duduk di dekat jendela",
+  "tr": "Pencere kenarına otur",
+  "zh": "坐到窗边",
+  "ms": "Duduk di tepi tingkap",
+  "fr": "S'asseoir près du hublot",
+  "de": "Ans Fenster setzen"
+ },
+ "in_belt": {
+  "en": "Fasten your seat belt, we take off soon.",
+  "ru": "Пристегните ремень, скоро взлёт.",
+  "tj": "Тасмаро бандед, ба зудӣ парвоз мекунем.",
+  "ar": "اربط حزام الأمان، سنقلع قريبًا.",
+  "id": "Kencangkan sabuk pengaman, sebentar lagi lepas landas.",
+  "tr": "Kemerinizi bağlayın, birazdan kalkıyoruz.",
+  "zh": "请系好安全带，我们即将起飞。",
+  "ms": "Pasang tali pinggang, kita akan berlepas sebentar lagi.",
+  "fr": "Attachez votre ceinture, nous décollons bientôt.",
+  "de": "Bitte anschnallen, wir starten gleich."
+ },
+ "in_arrived": {
+  "en": "Welcome to {n}!",
+  "ru": "Добро пожаловать: {n}!",
+  "tj": "Хуш омадед: {n}!",
+  "ar": "أهلًا بك: {n}!",
+  "id": "Selamat datang di {n}!",
+  "tr": "Hoş geldiniz: {n}!",
+  "zh": "欢迎来到{n}！",
+  "ms": "Selamat datang ke {n}!",
+  "fr": "Bienvenue : {n} !",
+  "de": "Willkommen: {n}!"
  }
 }
