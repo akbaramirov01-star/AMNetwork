@@ -13,7 +13,7 @@ import { Wide, WIDE_GLSL } from './wide.js';
 import { Solids, outOfCar, carsApart, meet, apart } from './phys.js';
 import { drive, lean, walk, leap, car0 } from './drive.js';
 import { Shell, Fx } from './wreck.js';
-import { FarMap } from './far.js';
+import { FarMap, FAR } from './far.js';
 import { gtex } from './pave.js';
 import { Post } from './post.js';
 import { A, has } from './asset.js';
@@ -27,7 +27,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
 export class Street {
   constructor(W, data, id, o = {}) {
     this.w = W; this.r = W.r; this.r.toneMapping = THREE.CustomToneMapping; this.d = data; this.id = id; this.st = style(o.look || id); if (o.flag !== undefined) this.st = { ...this.st, fl: FLAGS.includes(o.flag) ? o.flag : '' }; this.high = W.high; const s = this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(52, 1, .35, 3600); s.fog = new THREE.FogExp2(0xc4d4e0, .00085);
-    this.sun = new THREE.DirectionalLight(0xfff1dc, 4); this.sun.castShadow = true; const sh = this.sun.shadow; sh.mapSize.set(2048, 2048); sh.camera.near = 5; sh.camera.far = 460; sh.bias = -.0005; sh.normalBias = .06; s.add(this.sun, this.sun.target); this.hemi = new THREE.HemisphereLight(0xcfe0f2, 0x6d675c, .9); s.add(this.hemi);
+    this.sun = new THREE.DirectionalLight(0xfff1dc, 4); this.sun.castShadow = true; const sh = this.sun.shadow; sh.mapSize.set(2048, 2048); sh.camera.near = 5; sh.camera.far = 460; sh.bias = -.0007; sh.normalBias = .09; s.add(this.sun, this.sun.target); this.hemi = new THREE.HemisphereLight(0xcfe0f2, 0x6d675c, .9); s.add(this.hemi);
     this.day = .37; this.time = 0; this.sh = 0; this.p = { x: 0, z: 0, a: 0, v: 0, y: 0 }; this.c = { a: 0, p: .2, d: 5.4, ta: 0, tp: .2, td: 5.4, look: 9 }; this.stick = [0, 0]; this.path = null; this.ride = 0; this.lamps = []; this.idle = 0; this.gloom = 0; this.season = { snow: 0, aut: 0, wet: 0 }; this.goal = { snow: 0, aut: 0 }; this.rainT = 0; this.R = rng(data.b.length + 3); this.edit = {}; this.props = []; this.dome(); if (W.fx !== false) { this.far = new FarMap(this.r, this.high ? 4096 : 2048); this.post = new Post(this.r, this.high ? { ao: 12, samples: 4 } : { ao: 7, samples: 4, levels: 4 }); }
   }
   // ——— loading in steps, with a progress number for the screen
@@ -218,6 +218,9 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   // a busy phone: first without the shade in the corners, then without the camera effects at all
   lower() { if (this.post && !this.post.lower()) { this.post.drop(); this.post = null; this.w.fx = false; } }
   draw() {
+    if (this.far?.R) FAR.uFarP.value.x = 1; try { this.paint1(); } finally { FAR.uFarP.value.x = 0; }
+  }
+  paint1() {
     if (!this.post) return this.r.render(this.scene, this.cam); const n = this.night || 0, w = 1 - n, low = this.low || 0; this.post.render(this.scene, this.cam, { sun: this.dir, col: [1.5 * w, (1.12 - low * .42) * w, (.72 - low * .47) * w].map(v => v * (1 - this.gloom * .95)), night: n, exposure: this.expo, haze: .00022 + low * .00025, keep: this.keep ?? this.c.d + 1.2, blur: this.blurK ?? 0, bloom: .07 + n * .06, glow: 1.25 - n * .55 });
   }
   trim() {}

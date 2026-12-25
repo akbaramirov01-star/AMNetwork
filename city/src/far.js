@@ -22,6 +22,6 @@ export class FarMap {
   // ask for a new picture: centre, half size of the square, height of the highest thing
   ask(scene, dir, x, z, R, H = 320, o = {}) { const l = this.l, c = l.shadow.camera, D = R * 1.5 + H * 2; l.target.position.set(x, 0, z); l.position.copy(dir).multiplyScalar(D).add(l.target.position); c.left = c.bottom = -R; c.right = c.top = R; c.near = 1; c.far = D * 2.2; c.updateProjectionMatrix(); l.updateMatrixWorld(); l.target.updateMatrixWorld(); this.dir.copy(dir); this.want = { scene, R, D, far: c.far, ...o }; }
   ready(w) { FAR.uFarM.value = this.l.shadow.map.depthTexture; FAR.uFarV.value.copy(this.l.shadow.matrix); const px = w.R * 2 / this.size; FAR.uFarP.value.set(1, 1 / this.size, px * 1.1, .35 * px / w.far + .0002); this.R = w.R; }
-  off() { FAR.uFarP.value.x = 0; this.want = null; }
+  off() { FAR.uFarP.value.x = 0; this.want = null; this.R = 0; }
   drop() { this.off(); FAR.uFarM.value = none; const s = this.l.shadow; s.map?.depthTexture?.dispose(); s.map?.dispose(); s.map = null; if (this.r.shadowMap.far === this) this.r.shadowMap.far = null; }
 }

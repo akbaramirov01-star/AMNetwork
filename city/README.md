@@ -84,6 +84,30 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 5: the city from the sky, a camera like in a film, an ordinary day (26 Dec 2026)
+
+Founder: the level of the browser ride through New York he sent, Dushanbe first, no stinginess.
+
+- **Opening** (`intro.js`): while the city is built, `Plan` lights up its real houses and streets on a canvas, seen from the
+  same point as the first picture of the flight; `Intro` then flies from about 4 km away down to the back of the hero (10 s,
+  5 s when the city was seen before, button "Skip"; none with reduced motion). Names over the city: `data/wide/n_<id>.json`
+  from `tools/fetch-names.mjs` (ten languages, Dushanbe by hand, `DROP`/`NO` keep out brands, politics, other temples).
+  Painted pictures of cities are no longer shown at the opening; the cards use a photo taken during the flight (`pano`).
+- **Camera** (`post.js`): HDR picture, soft shade in corners, haze towards the sun, glow, blur of fast movement, film curve.
+  A slow phone drops it step by step (`Street.lower`). `far.js`: a second calm shadow map for the whole quarter (whole city
+  during the flight); it wraps `onBeforeCompile` of every material and must be imported before materials are made.
+- **Floor** (`pave.js`): scanned asphalt, paving, granite and earth (Poly Haven, CC0, `tools/ground.mjs`), kerbs with an edge,
+  round corners at crossings, worn paint, stop lines, arrows, repaired squares, cracks, manholes. Never hash a varying
+  without rounding it: it is slightly different in every pixel.
+- **Time** (`day.js` pure, `dayui.js` screens): one second is one minute, nights three times faster; calendar, days off by
+  country, opening hours, sun by latitude, weather from `data/climate.json` (NASA POWER 2001–2025), snow, golden, bare and
+  blooming trees; sleep, a week, a month, a year by one button. Food, rest, fitness, wounds, medicine. Tests `city-day`.
+- **Children** (`kid.js`, key `amn_city_kid_v1`): 30 or 60 minutes, two notices, the game saves and closes for 2 or 3 hours;
+  a small sum guards the setting.
+- **Accidents** (`wreck.js`): a car that cannot stop throws the hero down, no blood; ambulance and days of treatment; sheet
+  metal bends where the blow came, repair at the market; spray, tyre marks, grass, smoke.
+- **Rooms** (`indoors.js` and its parts): home with the parents, the airport step by step, see below.
+
 ## Version 4: the real Dushanbe, physics, driving
 
 - `src/wide.js` + `data/wide/` (made by `tools/fetch-wide.mjs`): real relief, hills with houses, rivers, main roads and
