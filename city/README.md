@@ -37,6 +37,11 @@ hand is cleaned by `load`.
 `tools/fetch-city.mjs` (the 23 ready cities in `data/`). `styles.js` — what is typical for each city: facades, trees, cars,
 taxi and bus colours; the facts and their sources are in `tools/typical-cities.json`.
 
+`airport.js` — the airport of every city in 3D from the real layout (`data/air/<id>.json`, made by
+`tools/fetch-airport.mjs`): runways with their numbers and markings, taxiways, aprons, stands, terminals with the real
+name. Planes wear the colours of the flag and the name of the country. A flight is a film of about 35 seconds (stand,
+take-off, clouds, landing) with Quran 43:13–14 live from Quran.com; it can be skipped.
+
 Every picture, model and map is addressed with the hash of its content (`asset.js`, written by `build.sh`), so a changed
 file is always fetched again and an opened city stays on the device (`sw.js` puts `/city/` files into `amn-game-v1`).
 
