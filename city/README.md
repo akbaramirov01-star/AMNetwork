@@ -1,7 +1,11 @@
 # Amanah City
 
-A 3D city-building game about Zakat (like SimCity), its own installable web app at `/city/` (own manifest and icon),
-part of AM Network. Source: `src/` — `land.js` (valley maths), `sim.js` (rules, pure data, tested by
+Two 3D games in one installable web app at `/city/` (own manifest and icon), part of AM Network: **Build a country**
+(like SimCity, about Zakat) and **Live a life** (one person from the kindergarten to old age in a real city).
+
+## Build a country
+
+Source: `src/` — `land.js` (valley maths), `sim.js` (rules, pure data, tested by
 `tests/city-sim.test.cjs`), `build.js` (21 building models, trees, cars, turbines, boats), `mats.js` (one shader for
 plain colours, snow, autumn, wet roads), `world.js` (sky, light, terrain, roads, weather, smoke, camera), `map.js` (the
 country as a relief model and the world as a globe, both invented), `main.js` (screens, touch, saving). Texts: `i18n/<lang>.json`, 10 languages.
@@ -18,8 +22,34 @@ measured on election day. Decisions `E1`–`E12` come about twice a year. Saves 
 `sw.js` never deletes that cache), so the game opens without a network, also inside the native app (`app/`, which loads the
 site). The Back button closes a window, then the map, then the game.
 
+## Live a life
+
+`life.js` — all rules, pure and tested (`tests/city-life.test.cjs`): age 4–60 at the start, school, study, 16 professions,
+own business, marriage, children, public office up to president, Zakat, the last page (Sahih Muslim 1631 from
+HadeethEnc.com) and the next generation. One month is nine seconds; three things to do a month. **No interest anywhere**
+(tested): savings do not grow, a loan is returned exactly, instalments have one price known from the start, profit comes
+only from a shared business that can also lose. No theft, crime, bribes or gambling as a way to win. A save changed by
+hand is cleaned by `load`.
+
+`lifeui.js` — screens. `street.js` — the walkable city (body, bicycle, car, camera, sky, weather, people, traffic).
+`citymesh.js` — houses from the map, `roads.js` — streets, parks, lamps, `actors.js` — vehicles, people, trees.
+`osm.js` — turns OpenStreetMap answers into a small file; used by the page (any city found by the player) and by
+`tools/fetch-city.mjs` (the 23 ready cities in `data/`). `styles.js` — what is typical for each city: facades, trees, cars,
+taxi and bus colours; the facts and their sources are in `tools/typical-cities.json`.
+
+Every picture, model and map is addressed with the hash of its content (`asset.js`, written by `build.sh`), so a changed
+file is always fetched again and an opened city stays on the device (`sw.js` puts `/city/` files into `amn-game-v1`).
+
+Map data: © OpenStreetMap contributors, Open Database Licence (ODbL) 1.0; the files in `data/` are derived from it and are
+offered under the same licence. City search: Nominatim, live maps: Overpass API (only after the player presses the button;
+only the name of the city is sent). Airport names: Wikidata (CC0) and the airports' own names; no airlines, no liveries.
+Vehicles have no brands. Models, facades and pictures were generated with Higgsfield for AM Network (`tools/*.mjs` show how
+they were cut and compressed); people have no faces. No sacred precincts (Makkah, Madinah) as a playground.
+
+## Both
+
 Rules of the game (keep): no ads, purchases, random prizes, music, people's faces or prophets; Zakat goes only to people,
 buildings come from the budget and waqf; the loan has no interest; the game pauses at prayer time (times saved by /today/)
-and suggests a break after 30 minutes; everything is saved only on the device (`amn_city_v1`).
+and suggests a break after 30 minutes; everything is saved only on the device (`amn_city_v1`, `amn_life_v1`, `amn_life_edit_v1`).
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).

@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Amanah City — AM Network</title>
-<meta name="description" content="A free 3D strategy game about Zakat: grow a settlement into a village, a city and a country, win elections, make friends with other nations and leave no family in need. No ads, no purchases.">
+<meta name="description" content="Two free 3D games in one: live a whole life in a real city, from kindergarten to president, or grow a settlement into a country where no family is left in need. No ads, no purchases.">
 <link rel="canonical" href="https://amnetwork.io/city/">
-<meta property="og:title" content="Amanah City — build a city where no family is left in need">
-<meta property="og:description" content="A free 3D city game about Zakat by AM Network. No ads, no purchases, no gambling.">
+<meta property="og:title" content="Amanah City — live a life or build a country">
+<meta property="og:description" content="Two free 3D games in one: live a whole life in a real city, from kindergarten to president, or build a country from a settlement. No ads, no purchases, no gambling.">
 <meta property="og:url" content="https://amnetwork.io/city/">
 <meta property="og:image" content="https://amnetwork.io/city/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://nominatim.openstreetmap.org https://overpass.openstreetmap.fr https://overpass.kumi.systems https://overpass-api.de; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0A1A11">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/city/icon-192.png">
 <link rel="apple-touch-icon" href="/city/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/city/city.css?v=20261224b">
+<link rel="stylesheet" href="/city/city.css?v=20261225h">
 <script src="/amn-lang.js?v=20261224"></script>
 </head>
 <body>
@@ -32,13 +32,20 @@
 <div id="hud" hidden></div>
 <div id="float" aria-hidden="true"></div>
 <section id="sheet" hidden></section>
+<div id="lhud" hidden></div>
+<div id="jobbar" hidden></div>
+<div id="stick" hidden><i></i></div>
+<div id="lact" hidden></div>
+<section id="mkbar" hidden></section>
+<nav id="lnav" hidden></nav>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="bar" hidden></div>
 <main id="title" hidden></main>
 <div id="dlg" class="dlg" hidden></div>
+<div id="cover" hidden></div>
 <div id="wipe" aria-hidden="true"></div>
 <div id="load"><i></i><span>Amanah City</span></div>
 <noscript>This game needs JavaScript.</noscript>
-<script src="/city/city.js?v=20261224b" defer></script>
+<script src="/city/city.js?v=20261225h" defer></script>
 </body>
 </html>

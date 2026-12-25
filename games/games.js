@@ -2,7 +2,7 @@
    no chance, no prizes, no ads. Quran text, translation and recitation come live from Quran.com; Names from
    /names/data, sunnahs from /sunnah/data. Results stay in localStorage. */
 (function () {
-  const $ = id => document.getElementById(id), box = () => $('game'), V = '?v=20261224';
+  const $ = id => document.getElementById(id), box = () => $('game'), V = '?v=20261225';
   let T = {}, view = '', run = 0; const C = {};
   const t = (k, v) => { let x = T[k] || k; for (const p in v || {}) x = x.split('{' + p + '}').join(v[p]); return x; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

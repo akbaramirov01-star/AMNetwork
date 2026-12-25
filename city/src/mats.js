@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import { A } from './asset.js';
 export const uni = { uNight: { value: 0 }, uTime: { value: 0 }, uSnow: { value: 0 }, uAut: { value: 0 }, uWet: { value: 0 } };
 const TL = new THREE.TextureLoader();
-export const tex = (n, srgb = true) => { const t = TL.load('/city/tex/' + n + '.webp'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+export const tex = (n, srgb = true) => { const t = TL.load(A('tex/' + n + '.webp')); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 export const canvasTex = (w, h, draw, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 const S = o => new THREE.MeshStandardMaterial(o);
 // one shader for all surfaces: snow lies on what looks up, walls take the colour of their own building (aTint),

@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v116-city2';
+const CACHE = 'amnetwork-v117-life';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -91,7 +91,7 @@ const STATIC = [
   '/hadith/enc.js?v=20261224',
   '/games/',
   '/games/index.html',
-  '/games/games.js?v=20261224',
+  '/games/games.js?v=20261225',
   '/sunnah/',
   '/sunnah/index.html',
   '/sunnah/day.js?v=20261224',
@@ -230,7 +230,8 @@ self.addEventListener('fetch', e => {
       if (cached) return cached;
       return fetch(e.request).then(r => {
         if (r && r.status === 200 && r.type !== 'opaque') {
-          caches.open(CACHE).then(c => c.put(e.request, r.clone())).catch(() => {});
+          // the game keeps its own files (their address holds a hash), so a site update does not throw them away
+          const copy = r.clone(); caches.open(reqUrl.pathname.startsWith('/city/') ? GAME_CACHE : CACHE).then(c => c.put(e.request, copy)).catch(() => {});
         }
         return r;
       });

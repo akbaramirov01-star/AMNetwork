@@ -414,6 +414,40 @@
   ]
  },
  "xian": {
+  "cars": [
+   "Chinese electric sedans and crossovers (BYD Qin/Song made in the city, Geely Xingyuan hatchback = no. 1 of 2025 in China, Tesla Model Y): white, grey, black; green number plates",
+   "Tiny electric city cars (Wuling Hongguang Mini EV, no. 2 of 2025)",
+   "Older petrol sedans (VW Jetta / Lavida / Sagitar types), silver, white, black; blue number plates",
+   "Swarms of electric scooters and red electric cargo tricycles in the old town"
+  ],
+  "taxi": "Two kinds (photo of Sept 2025): pale 'lotus-leaf' mint-green electric sedans/crossovers (BYD e5 and successors) with BLACK roof, green plate; and all-orange-yellow methanol Geely Emgrand sedans, blue plate; round company sign on the front door, white or yellow lamp on the roof",
+  "bus": "City buses: green or blue electric buses (BYD K8), older red-and-white ones; double-decker sightseeing buses since 2018; trolleybuses are gone - unconfirmed",
+  "houses": [
+   "Inside the wall: blocks of 3-9 storeys (city rule: 9 m within 100 m of the wall, not over 36 m anywhere inside), grey stone or grey-beige tiles, dark grey pitched roofs with upturned eaves and small pavilions on the corners, lit golden at night",
+   "Traditional lane houses (Shuyuanmen, Beiyuanmen), 1-2 storeys, blue-grey brick, dark grey tube-tile roofs, red-brown wooden shop fronts, red lanterns, painted gate",
+   "1980s-90s flats, 6 storeys, grey-beige, caged balconies, small shops in a row below",
+   "Outside the wall: towers of 24-50 m next to the ring road by rule, further out 30-storey glass and beige blocks"
+  ],
+  "street": "Pagoda (scholar) trees and planes shade the streets by the wall; grey stone slabs with yellow guiding strips, granite ball bollards, white railings between lanes; brown-framed dark-blue street signs, black double-arm lamps, palace-style lanterns at the wall; the 12 m high grey-brick city wall behind",
+  "palette": [
+   "#9B9C9B",
+   "#ACAAA0",
+   "#847478",
+   "#B08468",
+   "#5F5E63"
+  ],
+  "taxi_colors": {
+   "body": "#8FCF9B",
+   "roof": "#1E2022",
+   "alt_body": "#F08A1D",
+   "plate_ev": "#A9DDB0",
+   "plate": "#1F4FA3"
+  },
+  "roof": "#45484C",
+  "unconfirmed": [
+   "scholar tree as official city tree (common in the north by an opened page, no city source opened)",
+   "end of the trolleybuses"
+  ],
   "airport": {
    "name_en": "Xi'an Xianyang International Airport",
    "name_local": "西安咸阳国际机场",
@@ -429,12 +463,53 @@
    "emblem": "one large and four small yellow stars in the upper left corner, #FFFF00"
   },
   "sources": [
+   "https://m.sohu.com/a/330933717_231617",
+   "https://chejiahao.m.autohome.com.cn/info/4390003?isfrom=pc",
+   "https://www.donews.com/news/detail/4/3138937.html",
+   "https://www.travelchinaguide.com/cityguides/xian/getting-around.htm",
+   "https://www.fadada.com/article/Basics-012805",
+   "https://carnewschina.com/2026/01/17/2025-best-selling-nev-ranking-in-china/",
+   "https://m.thepaper.cn/baijiahao_26657876",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Xi%27an",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Xi%27an",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Xi%27an",
+   "https://commons.wikimedia.org/wiki/Category:Shuyuanmen",
    "https://en.wikipedia.org/wiki/Xi%27an_Xianyang_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_China"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "london": {
+  "cars": [
+   "Small and mid crossovers: Ford Puma, Kia Sportage, Nissan Qashqai (nos. 1-3 of 2025)",
+   "Hatchbacks: VW Golf, Vauxhall Corsa, Toyota Yaris / Prius hybrids of app drivers",
+   "Tesla Model 3/Y, BMW, Mercedes, Range Rover in the centre",
+   "New-car colours 2025: grey 28%, black 23%, blue 15%, white 13%; many white delivery vans. Right-hand drive, white front plate, yellow rear plate"
+  ],
+  "taxi": "Black cab: upright LEVC TX (electric with range extender) and older TX4 / TXII, rounded nose, orange TAXI lamp over the windscreen. No colour is required, most are black, some carry full-body adverts in any colour",
+  "bus": "Red double-deckers (New Routemaster with black diagonal stair windows, Enviro400 electric); since 1997 contracts ask for buses 80% red",
+  "houses": [
+   "Georgian terraces (1770s-1830s), 4-5 storeys + basement, yellow-brown London stock brick darkened by soot, white stucco ground floor, white sash windows with small panes, black iron railings and first-floor balcony, fan light over a coloured door, slate roof behind a parapet",
+   "White stucco terraces (1830s-60s, Kensington, Belgravia, Pimlico), 4-5 storeys, cream-white paint, column porches, balustrades",
+   "Victorian / Edwardian red or brown brick terraces, 2-4 storeys, bay windows with white frames, chimney pots, shops on high streets",
+   "City and West End offices in pale grey Portland stone, 5-8 storeys, and glass towers (1990s-2020s)"
+  ],
+  "street": "London planes with flaking bark, cherries (now the most numerous public tree), limes; grey concrete or York stone slabs, granite kerbs, double yellow lines, zebra crossings with yellow globe lamps (Belisha beacons), black bollards and black or grey lamp posts, red post and phone boxes - unconfirmed",
+  "palette": [
+   "#8E7F62",
+   "#E6E3DA",
+   "#C5BFB1",
+   "#8A4F3C",
+   "#6B5B4E"
+  ],
+  "taxi_colors": {
+   "body": "#111214",
+   "roof_lamp": "#F28C1E"
+  },
+  "roof": "#4C5560",
+  "unconfirmed": [
+   "London-only car model shares (figures are for the UK)",
+   "red post / phone boxes and York stone (common knowledge, no page opened)"
+  ],
   "airport": {
    "name_en": "London Heathrow Airport",
    "name_local": "London Heathrow Airport",
@@ -451,12 +526,57 @@
    ]
   },
   "sources": [
+   "https://en.wikipedia.org/wiki/Taxi_livery",
+   "https://en.wikipedia.org/wiki/LEVC_TX",
+   "https://www.taxi-point.co.uk/post/drive-towards-electrification-mayor-of-london-reveals-huge-shift-to-zero-emission-capable-taxis-and",
+   "https://en.wikipedia.org/wiki/Buses_in_London",
+   "https://en.wikipedia.org/wiki/London_stock_brick",
+   "https://www.richmond.gov.uk/trafalgar_road_conservation_area_appraisal",
+   "https://www.carwow.co.uk/news/10086/best-selling-cars-2025",
+   "https://www.motoringresearch.com/car-news/grey-top-uk-new-car-colour-2025/",
+   "https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-research-unit-publications/tree-canopy-cover-london",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_London",
+   "https://commons.wikimedia.org/wiki/Category:Terraced_houses_in_London",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_London",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_London",
    "https://en.wikipedia.org/wiki/Heathrow_Airport",
    "https://en.wikipedia.org/wiki/Union_Jack"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "paris": {
+  "cars": [
+   "Small hatchbacks: Peugeot 208 (no. 1 of 2026), Dacia Sandero, Renault Clio, grey, white, black",
+   "Small electric Renault 5 / Zoe, Citroen e-C3, Tesla Model Y (no. 1 electric car of 2026)",
+   "Peugeot 2008 / 3008, Renault Captur crossovers",
+   "White delivery vans (Renault Kangoo, Peugeot Partner) and many scooters and bikes"
+  ],
+  "taxi": "No fixed body colour (mostly black, dark grey or silver hybrids: Toyota Prius type on photos). The sign is the roof lamp: white TAXI PARISIEN box lit GREEN when free, RED when taken, covered when off duty",
+  "bus": "Old RATP bus: jade green and white; being replaced by the regional look: light blue with white and dark grey; articulated electric buses",
+  "houses": [
+   "Haussmann blocks (1853-1914), ground floor shops + mezzanine + 5-6 storeys, max 18-20 m to the cornice, cream limestone, long wrought-iron balconies on the 2nd and 5th floors, tall French windows, 45-degree grey zinc mansard roof with dormers and chimneys",
+   "Older houses (17th-18th c., Marais, Latin Quarter, Montmartre), 4-6 storeys, narrow, off-white plaster, wooden shutters, leaning fronts, tiny cafes below",
+   "Post-Haussmann / Art Nouveau (1890s-1910s) with stone bay windows and brick",
+   "1960s-70s blocks, 8-15 storeys, white concrete, long balconies (outer districts)"
+  ],
+  "street": "Rows of planes, horse chestnuts, limes and pagoda trees (Sophora) in round iron grilles; asphalt pavements with pale granite kerbs, granite setts on the roadway; dark-green cast-iron furniture: Morris columns, Wallace fountains, kiosks, benches; ornate dark lamp posts with one to five lanterns; cafe terraces with awnings",
+  "palette": [
+   "#CBC0B0",
+   "#D9CBAE",
+   "#C5B99E",
+   "#DDD9D3",
+   "#C3AA80"
+  ],
+  "taxi_colors": {
+   "body": "#17181B",
+   "alt_body": "#9A9DA1",
+   "lamp_free": "#2FBF4A",
+   "lamp_busy": "#E0302B"
+  },
+  "roof": "#99A2A8",
+  "unconfirmed": [
+   "share of car colours in Paris",
+   "taxi model mix"
+  ],
   "airport": {
    "name_en": "Paris Charles de Gaulle Airport",
    "name_local": "Aéroport de Paris-Charles-de-Gaulle",
@@ -473,12 +593,54 @@
    ]
   },
   "sources": [
+   "https://www.paris.fr/pages/taxis-51",
+   "https://www.quechoisir.org/actualite-taxis-parisiens-signalisation-et-facturation-n8531/",
+   "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/reconnaitre-immeuble-haussmannien/",
+   "https://www.paris.fr/pages/quels-sont-ces-arbres-qui-bruissent-au-dessus-de-nos-tetes-23843",
+   "https://www.paris.fr/pages/l-arbre-a-paris-au-fil-du-temps-22586",
+   "https://www.sudradio.fr/on-parle-auto/voiture-la-plus-vendue-en-france",
+   "https://cbwmagazine.com/transdev-acquires-first-transit/idf-mobilites",
+   "https://en.wikipedia.org/wiki/Wallace_fountain",
+   "https://en.wikipedia.org/wiki/Morris_column",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Paris",
+   "https://commons.wikimedia.org/wiki/Category:Apartment_buildings_in_Paris",
+   "https://commons.wikimedia.org/wiki/Category:Street_lights_in_Paris",
    "https://en.wikipedia.org/wiki/Charles_de_Gaulle_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_France"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "berlin": {
+  "cars": [
+   "VW Golf hatchback, T-Roc and Tiguan crossovers (top 3 of 2025 in Germany)",
+   "Estate cars: VW Passat, Skoda Octavia, Audi A4/A6, BMW 3",
+   "Mercedes A/C/E class, Smart and car-share hatchbacks, VW ID.3 and Tesla Model Y",
+   "New-car colours: grey/silver 32%, black 27%, white 19% (2025, from search summary)"
+  ],
+  "taxi": "Light ivory (RAL 1015, #E6D2B5) over the whole car, required in Berlin; Mercedes E-Class and other saloons, estates and vans; yellow TAXI sign on the roof; black lettering",
+  "bus": "BVG yellow (#F0D722): yellow lower part, white-grey top, dark windows; 199 yellow double-deckers among 1,532 buses (end of 2025); long yellow trams mainly in the eastern half",
+  "houses": [
+   "Altbau tenements (1870-1914), 5 storeys at one common eaves height, plaster fronts in cream, ochre yellow, grey or red clinker, white stucco around tall double windows, balconies and bays, high ground floor with shops, archway to the courtyard, tiled roof with flat top",
+   "Same houses stripped of stucco after the war: plain grey-beige render",
+   "1920s modern housing estates, 3-4 storeys, white / coloured plaster, flat roof; 1950s-60s blocks, 4-6 storeys, pale yellow or grey",
+   "East: prefabricated Plattenbau (1960s-80s), 6-21 storeys, panels with visible joints, now pastel; new white-grey blocks with floor-high windows"
+  ],
+  "street": "Limes are every third street tree, then maple, oak, plane, chestnut; pavement with a 1 m strip of big grey granite slabs ('pig bellies') between bands of small mosaic stones; carriageway of asphalt or granite setts; old green gas lamps with four- to eight-sided lantern on a fluted post in quiet streets, whip-shaped grey posts on avenues; red cycle lanes",
+  "palette": [
+   "#D9CFA8",
+   "#C49A5A",
+   "#B1ACAB",
+   "#9A5F50",
+   "#E4E0D6"
+  ],
+  "taxi_colors": {
+   "body": "#E6D2B5",
+   "roof_sign": "#F7C600"
+  },
+  "roof": "#8A4B3A",
+  "unconfirmed": [
+   "exact RAL number of the BVG yellow",
+   "share of car models in Berlin itself (figures are for Germany)"
+  ],
   "airport": {
    "name_en": "Berlin Brandenburg Airport \"Willy Brandt\"",
    "name_local": "Flughafen Berlin Brandenburg „Willy Brandt“",
@@ -495,12 +657,53 @@
    ]
   },
   "sources": [
+   "https://www.autobild.de/artikel/taxi-revolution-warum-das-beige-verschwindet-28278507.html",
+   "https://www.autohaus.de/nachrichten/autohersteller/taxis-der-langsame-abschied-vom-farbton-beige-3698499",
+   "https://en.wikipedia.org/wiki/Taxi_livery",
+   "https://www.berlin.de/-ii1098262",
+   "https://www.berliner-mieterverein.de/magazin/online/mm0513/berliner-gehwegpflaster-buergersteige-und-pflasterung-051322.htm",
+   "https://www.berliner-mieterverein.de/magazin/online/titel/erinnerungen-den-grossen-kahlschlag-des-berliner-stucks-062314.htm",
+   "https://de.motor1.com/news/783763/meistverkaufte-autos-in-deutschland-2025/",
+   "https://en.wikipedia.org/wiki/Berliner_Verkehrsbetriebe",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Berlin",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Berlin",
+   "https://commons.wikimedia.org/wiki/Category:Apartment_buildings_in_Berlin",
+   "https://commons.wikimedia.org/wiki/Category:Street_lights_in_Berlin",
    "https://en.wikipedia.org/wiki/Berlin_Brandenburg_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Germany"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "newyork": {
+  "cars": [
+   "Toyota RAV4, Honda CR-V, Nissan Rogue: mid-size SUVs, black, white, grey (best sellers in New York state 2026)",
+   "Toyota Camry, Honda Accord / Civic sedans",
+   "Black Chevrolet Suburban / Tahoe, Cadillac and Lincoln SUVs of car services (Midtown)",
+   "White box trucks and vans, white mail trucks with a red-blue line"
+  ],
+  "taxi": "All yellow: Toyota RAV4, Camry and Sienna hybrids, older Nissan NV200, some Tesla Model Y; medallion number on doors and lit roof sign with numbers. Apple-green 'boro taxis' only outside central Manhattan (and north of it)",
+  "bus": "MTA buses: since 2016 mostly dark blue with a light-blue and yellow wave and yellow rear; older ones white with a blue stripe; yellow school buses",
+  "houses": [
+   "Brownstone and brick row houses (1840s-90s), 3-5 storeys, narrow, high stairs (stoop) with iron railings, tall windows with heavy lintels, bracketed dark cornice, flat roof",
+   "Tenements (1860s-1900s), 5-6 storeys, red, orange or buff brick, black iron zigzag fire escapes on the front, metal cornice, shops with awnings below, window air conditioners",
+   "Pre-war apartment houses (1900s-30s), 9-20 storeys, brown, red or cream brick with limestone base and terracotta trim, wooden water tanks on the roof",
+   "Glass and stone office towers with set-backs"
+  ],
+  "street": "London planes, honey locusts and Callery pears; pale concrete pavements in squares, steel-edged or granite kerbs, green or black fire hydrants, orange-white steam chimneys; standard lamp: grey octagonal steel pole with 'cobra head' LED, old Bishop's Crook posts in historic districts; yellow traffic lights on long arms, white-ladder crossings, green street signs, scaffolding sheds",
+  "palette": [
+   "#803D3A",
+   "#A1664C",
+   "#6B4A38",
+   "#E1D0C2",
+   "#B9AFA2"
+  ],
+  "taxi_colors": {
+   "body": "#F7B500",
+   "alt_body": "#8DB92E"
+  },
+  "unconfirmed": [
+   "exact taxi yellow (no official code found)",
+   "2025 tree census figures"
+  ],
   "airport": {
    "name_en": "John F. Kennedy International Airport",
    "name_local": "John F. Kennedy International Airport",
@@ -518,12 +721,59 @@
    "emblem": "50 white stars in the blue canton"
   },
   "sources": [
+   "https://en.wikipedia.org/wiki/Taxis_of_New_York_City",
+   "https://www.nyc.gov/site/tlc/businesses/yellow_cab_hackup.page",
+   "https://caredge.com/guides/best-selling-cars/new-york/",
+   "https://en.wikipedia.org/wiki/MTA_Regional_Bus_Operations",
+   "https://en.wikipedia.org/wiki/Tenement",
+   "https://en.wikipedia.org/wiki/Brownstone",
+   "https://www.nycstreetdesign.info/node/595",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_New_York_City",
+   "https://commons.wikimedia.org/wiki/Category:Apartment_buildings_in_New_York_City",
+   "https://commons.wikimedia.org/wiki/Category:Park_Slope,_Brooklyn",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Manhattan",
+   "https://commons.wikimedia.org/wiki/Category:Street_lights_in_New_York_City",
    "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_the_United_States"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "kazan": {
+  "cars": [
+   "Lada Granta sedan / liftback (17% of new cars in Tatarstan 2025) and Lada Vesta: white, silver, grey, dark blue",
+   "Haval Jolion crossover (no. 3) and other Chinese crossovers (Chery / Tenet, Geely)",
+   "Hyundai Solaris, Kia Rio, Renault Logan from the 2010s",
+   "Lada Niva, UAZ Patriot, KamAZ trucks (made in the republic)"
+  ],
+  "taxi": "By the law of Tatarstan only white or yellow cars; checkered strip and app logo on the doors, orange or yellow lamp with checks on the roof",
+  "bus": "All city buses are plain bright red, whatever the make (NefAZ, MAZ, Volgabus...), red trams too, green trolleybuses on older photos; minibuses were abolished",
+  "houses": [
+   "Merchant and rental houses on and around Bauman Street (19th - early 20th c.), 2-4 storeys, plaster in white, cream, grey-green or pink-beige with white window frames, low metal roof, shop windows below",
+   "Stalin-era blocks (1950s), 5 storeys, cream-yellow plaster, balconies, stepped parapets with ornament",
+   "Old Tatar quarter: small wooden or brick-and-wood houses, 1-2 storeys, bright green, blue or yellow boards with white carved frames (colours seen on photos only)",
+   "New 6-10-storey 'pseudo-classical' houses, white-beige-brown with towers, glazed balconies; Soviet 5-9-storey panel blocks outside the centre"
+  ],
+  "street": "Bauman Street: pedestrian, multicoloured brick paving, black lanterns, fountains; limes, birches, poplars and spruces - species list unconfirmed; wide roads with grey mast lamps, tram tracks, trolley wires; snow for five months",
+  "palette": [
+   "#D9D9DD",
+   "#DEDDD7",
+   "#D9B27C",
+   "#9FB0AE",
+   "#8E3B38"
+  ],
+  "taxi_colors": {
+   "body": "#F4F4F2",
+   "alt_body": "#F6C21C",
+   "checker": [
+    "#1A1A1A",
+    "#FFFFFF"
+   ]
+  },
+  "roof": "#6E4A3C",
+  "unconfirmed": [
+   "ranking of street trees",
+   "colours of the wooden houses (no opened text)",
+   "tram and trolleybus colours today"
+  ],
   "airport": {
    "name_en": "Gabdulla Tukay Kazan International Airport",
    "name_local": "Международный аэропорт Казань (Габдулла Тукай исемендәге Казан аэропорты)",
@@ -540,12 +790,50 @@
    ]
   },
   "sources": [
+   "https://www.business-gazeta.ru/article/686040",
+   "https://www.autonews.ru/news/69a026a09a79471db17f92d5",
+   "https://tonkosti.ru/%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82_%D0%B2_%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8",
+   "https://www.business-gazeta.ru/article/648096",
+   "https://en.wikipedia.org/wiki/Bauman_Street,_Kazan",
+   "https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D1%80%D0%BE-%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%BB%D0%BE%D0%B1%D0%BE%D0%B4%D0%B0",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Kazan",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Kazan",
+   "https://commons.wikimedia.org/wiki/Category:Apartment_buildings_in_Kazan",
    "https://en.wikipedia.org/wiki/Kazan_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Russia"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "samarkand": {
+  "cars": [
+   "White Chevrolet Cobalt sedan (most common car of Uzbek app taxis, 27%)",
+   "White / silver Chevrolet Nexia (19%) and Lacetti-Gentra sedans (16%)",
+   "Small Chevrolet Spark / Matiz hatchbacks, white, yellow, light green",
+   "White Chevrolet Damas mini-van; old Lada 2101-2107"
+  ],
+  "taxi": "Yellow over the whole car (state rule since 2012: yellow in the regions, ivory in Tashkent), orange TAXI lamp on the roof, letter T and company name on the front doors: Nexia, Matiz / Spark, Lacetti. App drivers use their own, mostly white, cars",
+  "bus": "100 modern Yutong electric buses (since 2023, 250 more ordered), plus white-blue minibuses; two modern tram lines with white-beige cars - colours from photos only",
+  "houses": [
+   "New-town houses of the Russian period (1870s-1910s), 1 storey, warm yellow burnt brick with carved brick pilasters and cornices, arched windows, green or brown metal hipped roof, stone lions / porch",
+   "Mahalla courtyard houses, 1 storey, blank mud-brick or plastered walls in sand-pink and cream along narrow lanes, carved wooden gate, low tin roof, vine and fruit trees looking over the wall",
+   "New central blocks (2017-2025), 4-7 storeys, cream or white-grey stone look with mouldings, dark glass shops on the ground floor",
+   "Soviet panel houses, 4-9 storeys, pale yellow-grey with sun-screen balconies, newly painted"
+  ],
+  "street": "Planes (chinor), chestnuts, mulberries, conifers and rose beds; University Boulevard with old trees; grey and red paving blocks, black posts with five white globe lamps, tall blue-grey double-arm masts, cars parked in rows, blue domes at the end of the street",
+  "palette": [
+   "#DBD09A",
+   "#D6BDB0",
+   "#C2C4C7",
+   "#B49B76",
+   "#E3DAC6"
+  ],
+  "taxi_colors": {
+   "body": "#F2B81B",
+   "roof_lamp": "#F07A12"
+  },
+  "unconfirmed": [
+   "tram and bus colours in 2026",
+   "tree species counts"
+  ],
   "airport": {
    "name_en": "Samarkand International Airport",
    "name_local": "Samarqand xalqaro aeroporti",
@@ -565,12 +853,52 @@
    "emblem": "white crescent and twelve white stars at the left of the blue band"
   },
   "sources": [
+   "https://www.uzdaily.ru/en/some-13000-taxis-operate-in-uzbekistan",
+   "https://uz.kursiv.media/2026-09-04/cobalt-nexia-i-lacetti-na-chem-rabotayut-taksisty-uzbekistana/",
+   "https://www.spot.uz/ru/2026/03/18/samarqand-electrobus/",
+   "https://orexca.com/russian_samarkand.shtml",
+   "https://eurasia.travel/mahalla-neighbourhood/",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Samarkand",
+   "https://commons.wikimedia.org/wiki/Category:Automobiles_in_Samarkand",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Samarkand",
+   "https://commons.wikimedia.org/wiki/Category:Apartment_buildings_in_Samarkand",
+   "https://commons.wikimedia.org/wiki/Category:Street_lights_in_Samarkand",
    "https://en.wikipedia.org/wiki/Samarqand_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Uzbekistan"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "khujand": {
+  "cars": [
+   "1990s-2000s Opel Astra F/G sedans, hatchbacks and estates, Opel Vectra: grey, silver, white, dark green",
+   "Used Toyota Camry / Corolla and Hyundai sedans, white and silver",
+   "Chinese electric cars (BYD, GAC Aion), growing since 2024 as in the whole country",
+   "White GAZelle / Mercedes minibuses, a few white Lada 2106-2107"
+  ],
+  "taxi": "Ordinary car in any colour with a yellow sticker band (phone number) on the doors, e.g. grey Opel Astra (photo); the Jura app also works here. A city colour rule: not found - unconfirmed",
+  "bus": "White route minibuses with the number behind the windscreen carry most people; few city buses; the trolleybus line is closed (Dushanbe is now the only trolleybus city of the country)",
+  "houses": [
+   "Stalin-era public buildings (1950s), 2-4 storeys, lemon-yellow and pale-green or powder-pink plaster, tall white columns, pediment, small green iron balconies (Hotel Shark 1954, Panjshanbe bazaar with a green dome)",
+   "Soviet blocks, 4-7 storeys, pink-beige and white bands, loggias with patterned concrete screens, flat roof, shops below",
+   "New beige-white towers of 10-16 storeys and glass-front shopping centres",
+   "Low courtyard houses in the old quarters, 1-2 storeys, mud or burnt brick walls, carved wooden gates, tin roofs"
+  ],
+  "street": "Old plane trees, conifers and rose beds along the main avenue (about 10 km, over the Syr Darya bridge); hexagon and square concrete paving, yellow-black kerbs, tall double-arm masts, black multi-globe lamps in parks; bare brown mountains at the end of the street",
+  "palette": [
+   "#E0DBA0",
+   "#CED3B7",
+   "#E8C4BC",
+   "#CDBDB7",
+   "#CCB994"
+  ],
+  "taxi_colors": {
+   "body": "#8A8D8F",
+   "sticker": "#E6D21A"
+  },
+  "unconfirmed": [
+   "taxi colour rule",
+   "today's bus fleet",
+   "share of electric cars in the city"
+  ],
   "airport": {
    "name_en": "Khujand International Airport",
    "name_local": "Фурудгоҳи байналмилалии Хуҷанд",
@@ -588,12 +916,52 @@
    "emblem": "golden crown under an arc of seven stars in the white band, #F7BF00"
   },
   "sources": [
+   "https://koryogroup.com/blog/khujand-tajikistan-tajikistan-travel-guide",
+   "https://eurasia.travel/tajikistan/khujand/exploring-khujand-a-city-guide/",
+   "https://samokatus.ru/travel-telegram-feed/pashkapursh_travel/2503",
+   "https://weproject.media/articles/detail/obshchestvennyy-transport-dushanbe-kak-peredvigatsya-po-gorodu/",
+   "https://asiaplus.news/en/2025/03/04/the-most-popular-cars-imported-into-tajikistan-in-2024/",
+   "https://bestsellingcarsblog.com/2013/07/tajikistan-2013-toyota-camry-and-daewoo-nexia-possible-leaders/",
+   "https://en.wikipedia.org/wiki/Khujand",
+   "https://commons.wikimedia.org/wiki/Category:Buildings_in_Khujand",
+   "https://commons.wikimedia.org/wiki/Category:Automobiles_in_Khujand",
+   "https://commons.wikimedia.org/wiki/Category:Khujand",
    "https://en.wikipedia.org/wiki/Khujand_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Tajikistan"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "tashkent": {
+  "cars": [
+   "White Chevrolet Cobalt sedan: the car of the city (27% of app taxis)",
+   "White / silver Chevrolet Nexia (19%) and Lacetti-Gentra sedans (16%), some Tracker crossovers",
+   "Small white Chevrolet Spark hatchback and Damas mini-van",
+   "White Chinese electric crossovers and sedans (BYD); electric cars are still only 2.5% of app taxis"
+  ],
+  "taxi": "By the state rule of 2012: ivory in Tashkent (yellow in all other regions), orange TAXI lamp on the roof, letter T and company name on the front doors. In practice most rides are private white Cobalts and Nexias of app drivers without a common look",
+  "bus": "City buses in light green and white (MAN, Mercedes, gas Yutong); new electric Yutongs (202 in Oct 2025) white with black windows and a dark green line",
+  "houses": [
+   "Soviet panel blocks after the 1966 earthquake, 4-9 storeys, pale grey-beige, geometric Uzbek ornament or mosaic on end walls, sun-screen balconies, flat roof",
+   "Stalin-era and 1950s brick flats, 3-5 storeys, cream or yellow plaster, balconies, low tin roof, under big trees",
+   "New blocks (2015-2025), 9-20 storeys, beige + dark-glass + wine-red panels, glass shop floors; neo-classical 5-6-storey wine-brown and cream fronts",
+   "Mahalla courtyard houses, 1 storey, plastered mud-brick walls, big metal or carved gates, low roofs"
+  ],
+  "street": "Wide streets rebuilt with shade trees: old planes with whitewashed trunks, oaks, chestnuts - species list unconfirmed beyond planes; small irrigation ditches (aryk), red-brown or grey slabs, black lamp posts with white globes on the pedestrian street, blue-white mast lamps, fountains, turquoise domes",
+  "palette": [
+   "#E8E1D4",
+   "#CDC2B1",
+   "#C6BBA7",
+   "#BDC6BF",
+   "#8A5A54"
+  ],
+  "taxi_colors": {
+   "body": "#EFE6CC",
+   "private": "#F5F5F3",
+   "roof_lamp": "#F07A12"
+  },
+  "unconfirmed": [
+   "whether the ivory rule is still enforced",
+   "ranking of street trees"
+  ],
   "airport": {
    "name_en": "Islam Karimov Tashkent International Airport",
    "name_local": "Islom Karimov nomidagi Toshkent xalqaro aeroporti",
@@ -613,12 +981,54 @@
    "emblem": "white crescent and twelve white stars at the left of the blue band"
   },
   "sources": [
+   "https://www.uzdaily.ru/en/some-13000-taxis-operate-in-uzbekistan",
+   "https://uz.kursiv.media/2026-09-04/cobalt-nexia-i-lacetti-na-chem-rabotayut-taksisty-uzbekistana/",
+   "https://kun.uz/en/news/2025/10/14/tashkent-expands-its-fleet-with-over-two-hundred-chinese-made-electric-buses",
+   "https://en.wikipedia.org/wiki/Tashkent",
+   "https://anhor.uz/ru/news/rustaveli-trees",
+   "https://commons.wikimedia.org/wiki/Category:Automobiles_in_Tashkent",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Tashkent",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Tashkent",
+   "https://commons.wikimedia.org/wiki/Category:Apartment_buildings_in_Tashkent",
    "https://en.wikipedia.org/wiki/Tashkent_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Uzbekistan"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "almaty": {
+  "cars": [
+   "Toyota Camry sedan (no. 1 in the street count of Feb 2025), black, white, silver",
+   "Chevrolet Cobalt sedan (close second), white",
+   "Hyundai Elantra (no. 3), Kia and Hyundai crossovers built in Kazakhstan",
+   "New Chinese crossovers and electric cars (Changan, Li, Zeekr), dark grey; every second car of 2024-25 is Chinese (from a search summary)"
+  ],
+  "taxi": "No single body colour: private white, silver or black sedans of app drivers; official fleets carry black-and-white (or black-yellow) checks and must be in the city register to use bus lanes",
+  "bus": "City buses bright green since 2015 ('Green city'), grey-black with a green line since 2022; since June 2026 about 40 bright red electric buses on three test routes; trolleybuses blue",
+  "houses": [
+   "Stalin-era blocks of the 'Golden Square' (1930s-50s), 3-5 storeys, pastel plaster - pink, yellow, beige - with white columns, mouldings and Kazakh ornament, low roof, shops and cafes below",
+   "Soviet flats, 4-12 storeys, brick or panels, cream-grey, often with sun-screen loggias and shell-stone cladding",
+   "New quarters, 9-16 storeys, brown brick / dark grey / glass; mirrored towers on Al-Farabi avenue",
+   "Old timber and private houses, 1 storey, on sloping streets below the mountains"
+  ],
+  "street": "Streets climb straight to snowy mountains; tall old poplars, elms (karagach), oaks and birches make green tunnels, trunks whitewashed; open concrete water channels (aryk) between road and pavement; spruces in parks; grey asphalt and slab pavements, bike lanes, trolley wires",
+  "palette": [
+   "#EBDADD",
+   "#E9D49A",
+   "#D5C7B9",
+   "#CFC9B8",
+   "#8A5B47"
+  ],
+  "taxi_colors": {
+   "body": "#F2F2F0",
+   "checker": [
+    "#1A1A1A",
+    "#FFFFFF"
+   ]
+  },
+  "unconfirmed": [
+   "roof lamp rule for taxis",
+   "tree ranking (no city figures opened)",
+   "blue trolleybuses and tree kinds come from photos only"
+  ],
   "airport": {
    "name_en": "Almaty International Airport",
    "name_local": "Халықаралық Алматы Әуежайы",
@@ -634,12 +1044,57 @@
    "emblem": "golden sun with 32 rays over a steppe eagle in the centre and a golden ornament strip at the hoist, #FFEC2D"
   },
   "sources": [
+   "https://finratings.kz/news/2633-toyota-camry-i-chevrolet-cobalt-dominiruiut-na-dorogakh-astany-i-almaty/",
+   "https://www.zakon.kz/stati/6536863-krasnye-zelenye-ili-serochernye-pomenyaet-li-obshchestvennyy-transport-almaty-tsvetovuyu-gammu.html",
+   "https://informburo.kz/novosti/akimat-almaty-ezdit-po-vydelennym-polosam-smogut-tolko-taksi-s-shashkami-vklyuchyonnye-v-reestr-99544.html",
+   "https://en.wikipedia.org/wiki/The_Golden_Square_(Almaty)",
+   "https://informburo.kz/stati/skolko-derevev-vysadiat-v-almaty-v-2026-m-i-skolko-zastaviat-posadit-za-odno-samovolno-srublennoe",
+   "https://kazpravda.kz/n/zelenyy-fond-almaty-nuzhdaetsya-v-rekonstruktsii/",
+   "https://commons.wikimedia.org/wiki/Category:Automobiles_in_Almaty",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Almaty",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Almaty",
    "https://en.wikipedia.org/wiki/Almaty_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Kazakhstan"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "moscow": {
+  "cars": [
+   "Chinese-type crossovers: Belgee X50 / X70 and Geely Monjaro (nos. 1-3 of 2025 in the city), Haval Jolion, Chery: white, grey, black",
+   "Lada Granta (5th) and Vesta, Hyundai Solaris, Kia Rio of the 2010s",
+   "Black Mercedes / BMW / Toyota Camry saloons in the centre",
+   "White delivery vans (GAZelle), orange road-sweepers"
+  ],
+  "taxi": "Yellow over the whole car (city law of 2013 for new licences), black-and-white checks or app wedge with logo on the doors, yellow or orange checkered roof lamp; crossovers and sedans of Chinese / Russian make (Chery Tiggo 7, Moskvich 3 and 6, Evolute), older Skoda Octavia, Kia, Hyundai",
+  "bus": "KamAZ electric buses: sky blue with black nose and white lettering; diesel buses and trams in the same blue; new trams blue-white; since 2018 no trolleybuses in the network - unconfirmed",
+  "houses": [
+   "Mansions and merchant houses (18th-19th c.), 1-3 storeys, yellow, pink, pale blue or cream plaster with white columns and window frames, low green or grey metal roof",
+   "Rental houses (1880s-1914) around Arbat and the Boulevard Ring, 4-7 storeys, terracotta, cream or glazed brick, bay windows, corner towers, shops below",
+   "Stalin-era blocks (1930s-50s), 6-12 storeys, beige / ochre brick and stone, high arches, cornices, turrets; the seven high-rises",
+   "Panel districts outside the centre, 5-22 storeys, white-grey-beige; glass towers of the business centre"
+  ],
+  "street": "Limes are the main street tree (Tverskaya lime alley), then maples and decorative apples (search summary of city news, pages unreachable); wide pavements in light and dark grey granite, granite kerbs, black lamp posts with several lanterns on Arbat and boulevards, grey masts elsewhere; red-brick Kremlin wall, snow in winter",
+  "palette": [
+   "#F0E8CD",
+   "#D9B96A",
+   "#D9C3A5",
+   "#CBD5DC",
+   "#B27B6F"
+  ],
+  "taxi_colors": {
+   "body": "#F5B800",
+   "checker": [
+    "#1A1A1A",
+    "#FFFFFF"
+   ]
+  },
+  "roof": "#5B6B62",
+  "unconfirmed": [
+   "RAL number of the yellow",
+   "tree shares",
+   "trolleybus status",
+   "law text (only the 2013 first reading was opened)",
+   "granite paving"
+  ],
   "airport": {
    "name_en": "Sheremetyevo International Airport (A. S. Pushkin)",
    "name_local": "Международный аэропорт Шереметьево имени А. С. Пушкина",
@@ -656,12 +1111,55 @@
    ]
   },
   "sources": [
+   "https://themoscowtimes.com/archive/city-duma-approves-bill-requiring-taxis-to-be-yellow",
+   "https://finance.mail.ru/article/avtostat-nazval-samoe-populyarnoe-legkovoe-avto-v-moskve-v-2025-godu-69196381/",
+   "https://commons.wikimedia.org/wiki/Category:Yandex.Taxi_in_Moscow",
+   "https://commons.wikimedia.org/wiki/Category:KamAZ-6282_in_Moscow",
+   "https://commons.wikimedia.org/wiki/Category:Arbat_Street",
+   "https://commons.wikimedia.org/wiki/Category:Houses_in_Moscow",
+   "https://commons.wikimedia.org/wiki/Category:Street_lights_in_Moscow",
    "https://en.wikipedia.org/wiki/Sheremetyevo_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Russia"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "doha": {
+  "cars": [
+   "White Toyota Land Cruiser (no. 1 every year since 2011) and Lexus LX",
+   "White Toyota Hilux, Nissan Patrol",
+   "Boxy Chinese SUVs: Jetour T2 (no. 2 of 2025), Tank 500, Haval H9",
+   "Toyota Yaris / Camry sedans, white and silver"
+  ],
+  "taxi": "Karwa: turquoise Toyota Camry hybrid with grey roof and mirrors (photo of Oct 2024), dark-blue bird logo and white TAXI on the doors, cream roof lamp; older cars of partner firms have red, blue, brown-grey or yellow roofs",
+  "bus": "Karwa city buses in the same turquoise with black windows (many electric); orange, purple or red metrolink buses; free white-grey tram in Msheireb",
+  "houses": [
+   "Souq Waqif, 1-2 storeys, thick mud-and-lime plaster in cream-white or sand-pink, round and pointed arcades, dark round roof beams sticking out, wooden shutters, crenels, flat roof",
+   "Msheireb Downtown (2010s-2020s), 4-15 storeys, white and sand stone or plaster, deep narrow windows, pattern screens, arcades and shaded lanes",
+   "Offices and flats (1980s-2010s), 6-12 storeys, beige-brown stone with tinted glass",
+   "West Bay towers, 40+ storeys, blue / silver glass in odd shapes across the bay"
+  ],
+  "street": "Date palms in rows, clipped bushes, lawns with sprinklers along the Corniche; stone setts in fans, big pale slabs, kerbs black-and-white, coloured hanging lanterns and pigeons at the souq, blue bilingual street signs",
+  "palette": [
+   "#E4D9CB",
+   "#DCBB88",
+   "#C0B2A0",
+   "#C19383",
+   "#EAD4AC"
+  ],
+  "taxi_colors": {
+   "body": "#38B2B4",
+   "roof": "#586675",
+   "roof_options": [
+    "#A3262E",
+    "#1F4FA3",
+    "#8B7F76",
+    "#D9C21F"
+   ]
+  },
+  "unconfirmed": [
+   "bus fleet figures",
+   "tree species shares",
+   "colours of metrolink buses and of the Msheireb tram"
+  ],
   "airport": {
    "name_en": "Hamad International Airport",
    "name_local": "مطار حمد الدولي",
@@ -677,12 +1175,52 @@
    ]
   },
   "sources": [
+   "https://bestsellingcarsblog.com/2026/08/qatar-h1-2026-haval-155-2-tank-45-9-stun-new-jetour-g700-inside-top-10/",
+   "https://bestsellingcarsblog.com/2026/02/qatar-full-year-2025-toyota-land-cruiser-1-jetour-t2-2-tank-500-4/",
+   "https://marhaba.qa/?p=343574",
+   "https://alliesandmorrison.com/projects/msheireb-downtown-doha",
+   "https://en.wikipedia.org/wiki/Souq_Waqif",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Qatar",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Qatar",
+   "https://commons.wikimedia.org/wiki/Category:Souq_Waqif",
+   "https://commons.wikimedia.org/wiki/Category:Buildings_in_Doha",
    "https://en.wikipedia.org/wiki/Hamad_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Qatar"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "marrakesh": {
+  "cars": [
+   "Dacia Logan sedan and Sandero hatchback (nos. 1 and 2 of 2025): white, grey, beige",
+   "Renault Clio, Dacia Duster, Peugeot 208",
+   "Old Renault 4 / Fiat Uno / Peugeot 205, small Citroen C15 vans",
+   "Hundreds of mopeds and small motorbikes, donkey carts at the medina gates"
+  ],
+  "taxi": "Petit taxi (3 passengers, inside the city): small ochre / sand-yellow car, mostly Dacia Logan, older Fiat Uno, wooden or metal rack and PETIT TAXI board on the roof. Grand taxi: cream-beige Mercedes W123 (1970s-80s) with a round number stamp on the front door, being replaced by Dacia Lodgy vans",
+  "bus": "City buses white with terracotta-orange panels (photo); green horse carriages (caleches) with red wheels wait by Jemaa el-Fna",
+  "houses": [
+   "Medina houses, 1-3 storeys, windowless earth-red plaster walls on narrow lanes, heavy studded wooden doors, flat roof terraces with crenels; green glazed tiles only on shrines and palaces",
+   "Souk streets: one-storey shops with wooden shutters under reed or slatted roofs",
+   "Gueliz new town (1910s-50s Art Deco and later), 3-6 storeys, all in ochre-red to salmon plaster, white window frames, arcades with cafes, iron grilles",
+   "The 12th-century red rammed-earth city wall with square towers and holes"
+  ],
+  "street": "Bitter-orange trees along Avenue Mohammed V, date and Washingtonia palms, olive gardens, bougainvillea, roses; pink-grey pavers, kerbs painted red-and-white, black or green iron lamps, snow-covered Atlas behind the palms",
+  "palette": [
+   "#A75844",
+   "#B97261",
+   "#C48E79",
+   "#D9C0AE",
+   "#8A4A35"
+  ],
+  "taxi_colors": {
+   "body": "#D8B25A",
+   "grand": "#D9B98C"
+  },
+  "unconfirmed": [
+   "text of the ochre-colour building rule (page blocked)",
+   "bus colours today",
+   "old Renault 4 / Citroen vans",
+   "colours of the horse carriages"
+  ],
   "airport": {
    "name_en": "Marrakesh Menara Airport",
    "name_local": "مطار مراكش المنارة",
@@ -698,12 +1236,60 @@
    "emblem": "green outlined five-point star in the centre, #006233"
   },
   "sources": [
+   "https://en.wikipedia.org/wiki/Taxis_of_Morocco",
+   "https://www.wandaloo.com/autonews/marque/modele/top-100-des-meilleures-ventes-automobile-au-maroc-en-2025/4810.html",
+   "https://fr.le360.ma/societe/marrakech-mobilisation-contre-larrachage-des-orangers-patrimoine-naturel-de-la-ville_YVTKPHSDHZBTTFUW3UYVIPOEUQ/",
+   "https://en.wikipedia.org/wiki/Marrakesh",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Marrakech",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Morocco",
+   "https://commons.wikimedia.org/wiki/Category:Marrakech",
    "https://en.wikipedia.org/wiki/Marrakesh_Menara_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Morocco"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "shanghai": {
+  "cars": [
+   "Electric Chinese hatchbacks and sedans (Geely Xingyuan, BYD Seagull / Qin), white, grey, pastel; green number plates",
+   "Tesla Model Y and Model 3 (built in the city), white, black, grey",
+   "VW Passat / Lavida, Buick GL8 vans, Roewe sedans (local makes), black, white, silver; blue plates",
+   "Electric scooters and delivery bikes in yellow and blue jackets"
+  ],
+  "taxi": "Colour = company: sky-blue / turquoise (Dazhong), golden yellow (Qiangsheng), white-and-gold (Jinjiang), dark blue (Haibo), red for small firms; lower body often silver. Newer cars are Roewe Ei5 electric estates, older ones VW Santana / Touran; lit company sign on the roof",
+  "bus": "Electric city buses in white with sky blue and green waves, or full-body adverts; older turquoise ones; trolleybus lines in the centre; red-white tram-buses on line 71",
+  "houses": [
+   "Shikumen lane houses (1860s-1930s), 2-3 storeys in rows, grey and red brick, stone door frames with black wooden doors, red-brown tile roofs with dormers, laundry on poles over the lane",
+   "Former French Concession villas and flats (1910s-40s), 3-5 storeys, cream or pale-green rough plaster, half-timber gables, red tile roofs, garden walls; no taller than the trees",
+   "Shop-houses with arcade-like fronts, 2-4 storeys, grey-cream plaster, balconies, small shops with bright signs",
+   "The Bund: 5-10 storeys, grey granite, columns; Pudong and other towers, 30-120 storeys, glass"
+  ],
+  "street": "Plane trees ('French planes') meeting over two-lane streets, trunks pale and spotted; camphor trees elsewhere; grey-red paving with yellow guiding strips, low iron railings, rows of shared bikes, overhead trolley wires, blue street signs with N-S-E-W",
+  "palette": [
+   "#9A9D9D",
+   "#A9685A",
+   "#DBE2DB",
+   "#D8CDB0",
+   "#6E6A64"
+  ],
+  "taxi_colors": {
+   "body": "#5BC0C9",
+   "options": [
+    "#5BC0C9",
+    "#D9A441",
+    "#F1EEE4",
+    "#2C6FB7",
+    "#A8262B"
+   ],
+   "lower": "#C9CCCF"
+  },
+  "roof": "#9C4F3C",
+  "unconfirmed": [
+   "current share of each taxi company",
+   "number of plane trees",
+   "local petrol models (Passat, GL8, Roewe)",
+   "camphor trees",
+   "granite of the Bund",
+   "tram-bus line 71 colours"
+  ],
   "airport": {
    "name_en": "Shanghai Pudong International Airport",
    "name_local": "上海浦东国际机场",
@@ -719,12 +1305,58 @@
    "emblem": "one large and four small yellow stars in the upper left corner, #FFFF00"
   },
   "sources": [
+   "https://www.travelchinaguide.com/cityguides/shanghai/transportation/taxi.htm",
+   "https://en.wikipedia.org/wiki/Shikumen",
+   "https://news.cgtn.com/news/2019-08-18/China-s-Flora-Tour-The-story-of-the-exotic-plane-tree-in-Shanghai-Jg1g7gNE2c/index.html",
+   "https://shanghaiatlas.pages.dev/articles/french-concession",
+   "https://carnewschina.com/2026/01/17/2025-best-selling-nev-ranking-in-china/",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Shanghai",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Shanghai",
+   "https://commons.wikimedia.org/wiki/Category:Houses_in_Shanghai",
+   "https://commons.wikimedia.org/wiki/Category:Street_trees_in_Shanghai",
    "https://en.wikipedia.org/wiki/Shanghai_Pudong_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_China"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "sarajevo": {
+  "cars": [
+   "VW Golf hatchbacks and Passat estates of all ages (Golf 2 to 7), silver, dark blue, black - seen on photos, no make statistics found",
+   "Skoda Octavia, Audi A4, Opel Astra / Vectra, Renault, 10-20 years old",
+   "A few new Chinese crossovers (682 imported in 2025, from a search summary)",
+   "Small Fiat / Yugo relics and Mercedes W123 in side streets"
+  ],
+  "taxi": "Colour differs by company: red cars with yellow-white checks and yellow letters (Crveni Taxi, e.g. VW Passat), others silver or black; lit yellow TAXI sign on the roof; number plates starting with TA",
+  "bus": "Trams along the river: old articulated Tatra K2 in dark blue, white-yellow or adverts, since 2024 new low-floor Stadler Tango (colours unconfirmed); yellow-blue MAN buses, trolleybuses; steep hills served by minibuses",
+  "houses": [
+   "Austro-Hungarian blocks (1880s-1914) in the centre and on the Miljacka quay, 3-5 storeys, plaster in ochre yellow, grey-beige or brick red, stucco garlands, bay on the corner, tall double windows, red tile roof with dormers, shops below",
+   "Bascarsija old bazaar (Ottoman), 1 storey wooden or stone shops with folding shutters, deep eaves, brown-red tile or shingle roofs, minarets and lead domes",
+   "Hillside mahala houses, 2 storeys, white plaster, dark wooden upper bay over the lane, steep hipped red tile roof",
+   "Yugoslav blocks (1950s-80s), 5-15 storeys, raw concrete, brown-yellow panels, long balconies, some with patched war scars"
+  ],
+  "street": "Limes, horse chestnuts and planes along the river (not in an opened text - unconfirmed), red roofs climbing green hills on both sides; polished stone slabs on Ferhadija, cobbles in Bascarsija, green tram poles, five-arm lamps on the main road, the wooden Sebilj fountain with pigeons",
+  "palette": [
+   "#D6C08A",
+   "#BFB190",
+   "#B1ADA7",
+   "#B0917F",
+   "#E3DBC4"
+  ],
+  "taxi_colors": {
+   "body": "#D01F2E",
+   "checker": [
+    "#F2C21A",
+    "#FFFFFF"
+   ],
+   "alt_body": "#B9BCBF"
+  },
+  "roof": "#A9553C",
+  "unconfirmed": [
+   "make and colour statistics",
+   "colours of the new trams",
+   "street tree species",
+   "minibuses on the hills",
+   "paving of Ferhadija"
+  ],
   "airport": {
    "name_en": "Sarajevo International Airport",
    "name_local": "Međunarodni aerodrom Sarajevo",
@@ -741,12 +1373,52 @@
    "emblem": "seven full and two half white stars along the long side of the triangle, #FFFFFF"
   },
   "sources": [
+   "https://en.wikipedia.org/wiki/Trams_in_Sarajevo",
+   "https://www.visitsarajevo.ba/kretanje-po-gradu/?lang=bs%2F",
+   "https://www.railwaygazette.com/bosnia-herzegovina/2023/09/20/new-build-tram-for-sarajevo-unveiled/",
+   "https://en.wikipedia.org/wiki/Architecture_of_Bosnia_and_Herzegovina",
+   "https://en.wikipedia.org/wiki/Ba%C5%A1%C4%8Dar%C5%A1ija",
+   "https://en.wikipedia.org/wiki/Sarajevo",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Sarajevo",
+   "https://commons.wikimedia.org/wiki/Category:Buses_in_Sarajevo",
+   "https://commons.wikimedia.org/wiki/Category:Residential_buildings_in_Sarajevo",
    "https://en.wikipedia.org/wiki/Sarajevo_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Bosnia_and_Herzegovina"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "lahore": {
+  "cars": [
+   "Suzuki Alto: tiny white, silver or grey hatchback, 36% of new cars in July 2026; Suzuki Swift is no. 2",
+   "Toyota Corolla / Yaris and Honda City / Civic sedans, white, black, silver",
+   "Older Suzuki Mehran and Cultus; new SUVs (Haval H6, Kia, Changan)",
+   "Endless 70-125 cc motorbikes, red or black; painted Bedford trucks at night"
+  ],
+  "taxi": "Hardly any classic taxis: old yellow or black-yellow small cars are rare; people use app cars and auto rickshaws. Rickshaw: three-wheeler, blue or green body with dark canopy, painted panels; Qingqi: motorbike with a 6-seat canopy behind, red / yellow / black (making petrol ones was banned in Nov 2025, and five model roads are closed to them)",
+  "bus": "Red articulated Metrobus on its own raised lane, red feeder buses, orange metro train on viaducts, new electric buses named 'Green' since Feb 2025 (exact paint of all three unconfirmed); white Toyota Hiace vans; donkey and horse carts still seen",
+  "houses": [
+   "Walled City houses, 2-4 storeys, narrow, brick with pink, red or cream plaster, carved wooden balconies and overhanging windows (jharoka), flat roof with parapet, tiny shops below, bundles of wires",
+   "Mall Road colonial buildings (1850s-1930s), 2-3 storeys, red brick with white details, arches, domes and small towers (Mughal-Gothic)",
+   "Plain concrete-and-brick blocks (1970s-2010s), 3-5 storeys, unplastered brick sides, painted fronts in white, pale blue, yellow, big signs",
+   "Gulberg / DHA villas and glass plazas, 2-12 storeys, white-grey"
+  ],
+  "street": "Figs (pilkhan, weeping fig, peepal), blackboard tree (Alstonia), shisham, eucalyptus, false ashoka columns and mulberry on the busiest roads; tree-lined canal through the city; dusty kerbs painted yellow-black, brick or concrete-block lanes, fruit carts, haze in winter",
+  "palette": [
+   "#B9888A",
+   "#9F897F",
+   "#D7E8E8",
+   "#C9A878",
+   "#8A4B3A"
+  ],
+  "taxi_colors": {
+   "body": "#F0C419",
+   "rickshaw": "#2F6FA8",
+   "alt_rickshaw": "#3E9B4F"
+  },
+  "unconfirmed": [
+   "paint of the electric and Metro buses",
+   "colour rule for rickshaws and taxis",
+   "Qingqi closed on five model roads (search summary only)"
+  ],
   "airport": {
    "name_en": "Allama Iqbal International Airport",
    "name_local": "علامہ اقبال بین الاقوامی ہوائی اڈا",
@@ -763,12 +1435,60 @@
    "emblem": "white crescent and star on the green field"
   },
   "sources": [
+   "https://bestsellingcarsblog.com/2026/08/pakistan-july-2026-suzuki-swift-up-to-2-ytd-in-market-soaring-79-6/",
+   "https://tribune.com.pk/story/2579460/punjab-bans-petrol-powered-qingqis-motorcycles-to-curb-smog",
+   "https://www.newworldencyclopedia.org/entry/Walled_City_of_Lahore",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12581913/",
+   "https://en.wikipedia.org/wiki/Taxi_livery",
+   "https://en.wikipedia.org/wiki/Architecture_of_Lahore",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Lahore",
+   "https://commons.wikimedia.org/wiki/Category:Walled_City_of_Lahore",
+   "https://commons.wikimedia.org/wiki/Category:Transport_in_Lahore",
    "https://en.wikipedia.org/wiki/Allama_Iqbal_International_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Pakistan"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  },
  "tokyo": {
+  "cars": [
+   "Tall box-shaped kei cars (Honda N-BOX = no. 1 of 2025, Suzuki Spacia, Daihatsu Tanto): white, black, pastel; yellow number plates",
+   "Toyota Yaris, Corolla, Sienta small van (nos. 1-3 of ordinary cars), white, silver, black",
+   "Black Toyota Alphard vans, white Toyota Prius",
+   "Small white kei trucks and delivery vans. Left-hand traffic"
+  ],
+  "taxi": "Toyota JPN Taxi: tall, London-cab-like hybrid in deep indigo (almost black), sliding rear door; older Crown Comfort sedans in black, or by company: orange-red with blue band, yellow, green; company lamp on the roof, green number plate, automatic rear door",
+  "bus": "Toei city buses: green-based colours on cream / light background (operator page only through search summary); many private lines in own colours; orange-white airport coaches",
+  "houses": [
+   "Small detached houses, 2-3 storeys, 60-100 cm apart, white, beige or grey siding, dark metal or tile roof, tiny balcony, car port under the house",
+   "Mansion flats, 5-14 storeys, small beige, white or brown ceramic tiles, rows of balconies, outside corridor and stairs",
+   "Narrow shop-and-office buildings (zakkyo), 5-10 storeys, 5-8 m wide, a column of vertical bright signs on the edge, convenience store below",
+   "Old wooden houses (Yanaka, Nezu; 1900s-30s), 1-2 storeys, dark boards, lattice windows, grey tile roof; glass towers in Shinjuku, Marunouchi"
+  ],
+  "street": "By the city count (1.0 million street trees): dogwood 6.1%, ginkgo 5.9%, cherry 4.3%, trident maple 3.6%, zelkova 2.9%, plane 2.1%; in the 23 central wards ginkgo is first. Concrete poles with thick bundles of wires, no pavement in side streets but white edge lines, green-white guard rails, yellow tactile strips, drink machines, round mirrors on corners, no cars parked at the kerb",
+  "palette": [
+   "#C8C7C8",
+   "#E9E4D6",
+   "#B8BEC5",
+   "#A8876A",
+   "#4A3A2E"
+  ],
+  "taxi_colors": {
+   "body": "#1B2340",
+   "options": [
+    "#1B2340",
+    "#111111",
+    "#D8432B",
+    "#E9B52B",
+    "#F4F4F2"
+   ],
+   "plate": "#2E6B4F"
+  },
+  "roof": "#4A4F55",
+  "unconfirmed": [
+   "present share of the JPN Taxi",
+   "green of the Toei bus (page did not open)",
+   "house types beyond photos",
+   "kerb parking and side-street details come from photos only"
+  ],
   "airport": {
    "name_en": "Haneda Airport (Tokyo International Airport)",
    "name_local": "羽田空港（東京国際空港）",
@@ -784,9 +1504,18 @@
    "emblem": "red disc in the centre, #BC002D"
   },
   "sources": [
+   "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/000069791",
+   "https://en.wikipedia.org/wiki/Toyota_JPN_Taxi",
+   "https://en.wikipedia.org/wiki/Taxi_livery",
+   "https://car.watch.impress.co.jp/docs/news/2076520.html",
+   "https://www.gotokyo.org/en/destinations/northern-tokyo/yanaka-and-nezu/index.html",
+   "https://architecturetoday.co.uk/charles-saumarez-smith/",
+   "https://commons.wikimedia.org/wiki/Category:Taxis_in_Tokyo",
+   "https://commons.wikimedia.org/wiki/Category:Streets_in_Tokyo",
+   "https://commons.wikimedia.org/wiki/Category:Houses_in_Tokyo",
+   "https://commons.wikimedia.org/wiki/Category:Apartment_buildings_in_Tokyo",
    "https://en.wikipedia.org/wiki/Haneda_Airport",
    "https://en.wikipedia.org/wiki/Flag_of_Japan"
-  ],
-  "status": "airport and flag only so far; street facts still to come"
+  ]
  }
 }

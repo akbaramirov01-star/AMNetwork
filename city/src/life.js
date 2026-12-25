@@ -12,7 +12,7 @@ const LM = [1, 1.22, 1.5, 1.85, 2.3], LV = [0, 18, 48, 100, 180], LK = [0, 0, 40
 export const BIZ = { shop: 800, craft: 1200, apps: 1500, cafe: 1800, farm: 2300 };
 export const HOME = [{ buy: 0, m: 0 }, { buy: 0, m: 110 }, { buy: 7000, m: 0 }, { buy: 16000, m: 0 }], CAR = [0, 120, 2200, 3800, 7200, 5600], FUEL = [0, 0, 35, 45, 70, 60];
 export const FREE = 60, MAHR = 300, FEAST = 150, MOVE = 400, QARD = 1000, WELL = 1500, WAQF = 6000;
-export const OFFICE = [null, { age: 25, trust: 60, deeds: 20 }, { age: 30, trust: 68, deeds: 45 }, { age: 35, trust: 75, deeds: 80 }];
+export const OFFICE = [null, { age: 25, trust: 60, deeds: 20 }, { age: 30, trust: 68, deeds: 45 }, { age: 35, trust: 75, deeds: 120 }];
 const OFFPAY = [0, 60, 620, 900];
 export const age = s => floor(s.m / 12), stage = s => { const a = age(s); return a < 7 ? 1 : a < 18 ? 2 : a < 25 ? 3 : a < RET ? 4 : 5; };
 export const hours = s => { const a = age(s), o = ['study', 'fam', 'sport', 'rest']; if (a >= 10) o.splice(3, 0, 'help'); if (a >= 16 && (s.job || s.biz || s.office > 1)) o.splice(1, 0, 'work'); return o; };
@@ -54,7 +54,7 @@ export const ACT = {
 export const price = (s, k) => ACT[k].give ? (s.money >= 2000 ? 200 : s.money >= 300 ? 50 : s.money >= 60 ? 10 : 2) : ACT[k].cost || 0;
 export function can(s, k) { const x = ACT[k], a = age(s); if (x.from > a) return 'age'; if (x.to < a) return 'old'; if (x.job && !s.job) return 'job'; if (x.car && s.car < x.car) return 'car'; if (x.know > s.know) return 'know'; if (s.act < 1) return 'act'; return price(s, k) > s.money ? 'money' : ''; }
 export const at = (s, p) => Object.keys(ACT).filter(k => ACT[k].p.includes(p) && !['age', 'old'].includes(can(s, k)));
-const give = (s, e) => { const f = (k, v, hi = 100) => { s[k] = cl(s[k] + (v > 0 && k === 'know' ? v * (1 - s.know / 115) : v), k === 'health' ? 5 : 0, hi); }; f('know', (e[0] || 0) * (age(s) < 7 ? .8 : age(s) < 18 ? .3 : .22)); f('health', e[1] || 0); f('fam', e[2] || 0); f('trust', (e[3] || 0) * ((e[3] || 0) > 0 ? 1.15 - s.trust / 105 : 1)); s.deeds = max(0, s.deeds + (e[4] || 0)); };
+const give = (s, e) => { const f = (k, v, hi = 100) => { s[k] = cl(s[k] + (v > 0 && k === 'know' ? v * (1 - s.know / 115) : v), k === 'health' ? 5 : 0, hi); }; f('know', (e[0] || 0) * (age(s) < 7 ? .8 : age(s) < 18 ? .3 : .22)); f('health', e[1] || 0); f('fam', e[2] || 0); f('trust', (e[3] || 0) * ((e[3] || 0) > 0 ? max(.05, .95 - s.trust / 98) : 1)); s.deeds = max(0, s.deeds + (e[4] || 0)); };
 export function act(s, k) { const e = can(s, k); if (e) return e; const x = ACT[k], c = price(s, k); s.act--; s.money -= c; if (x.e) give(s, x.e); if (x.pay) { const n = round(salary(s) * x.pay); s.money += n; s.earned += n; s.exp += 1.5; } if (x.jar) { s.jar++; log(s, 'x_' + k); } if (x.taught) s.taught++; s.cnt[k] = (s.cnt[k] || 0) + 1; return ''; }
 // parcel or passenger: paid by the way, half when late
 export const fare = (k, d) => round(k === 'taxi' ? 12 + d / 34 : 8 + d / 42);
@@ -69,7 +69,7 @@ export function exam(s, right, of) { s.act = max(0, s.act - 1); const g = right 
 export function caseOf(s, R = rng(s.seed + s.tick * 13 + (s.cnt.case || 0))) { const y = R() < .68, a = y ? TRUE[floor(R() * TRUE.length)] : [FALSE[floor(R() * FALSE.length)], '']; return { k: a[0], c: a[1], ok: y ? 1 : 0 }; }
 export function judge(s, c, help) { s.act = max(0, s.act - 1); s.cnt.case = (s.cnt.case || 0) + 1; const r = !!c.ok === !!help; give(s, r ? [.6, 0, 0, 2.2, 2] : [0, 0, 0, -3, 0]); return r; }
 // ——— study and work
-export const mayLearn = (s, k) => age(s) < 18 ? 'age' : s.stu ? 'busy' : s.dip.includes(k) ? 'busy' : s.know < EDU[JOB[k][0]].know ? 'know' : '';
+export const mayLearn = (s, k) => !JOB[k][0] ? 'busy' : age(s) < 18 ? 'age' : s.stu ? 'busy' : s.dip.includes(k) ? 'busy' : s.know < EDU[JOB[k][0]].know ? 'know' : '';
 export function learn(s, k) { const e = mayLearn(s, k); if (e) return e; const E = EDU[JOB[k][0]]; s.stu = { k, left: E.m, all: E.m, free: s.know >= FREE ? 1 : 0 }; need(s, 'study', 4); return ''; }
 export const mayWork = (s, k) => age(s) < 16 ? 'age' : s.job === k ? 'busy' : JOB[k][0] && !s.dip.includes(k) ? 'edu' : s.know < JOB[k][2] * .8 ? 'know' : '';
 export function take(s, k) { const e = mayWork(s, k); if (e) return e; s.job = k; s.lvl = 1; s.exp = 0; need(s, 'work', s.stu ? 2 : 4); log(s, 'J_' + k, 'j'); return ''; }
@@ -89,7 +89,7 @@ export const mayWed = s => s.wed ? 'busy' : age(s) < 20 ? 'age' : income(s) < 20
 export function wed(s) { const e = mayWed(s); if (e) return e; s.money += -FEAST + (s.sex === 'm' ? -MAHR : MAHR); s.wed = s.m; s.fam = min(100, s.fam + 18); if (!s.home) s.home = 1; log(s, 'fm_nikah'); return ''; }
 // ——— public service
 export const mayRun = s => { const k = s.office + 1, o = OFFICE[k]; if (!o) return 'busy'; if (s.m < s.runAt) return 'wait'; if (k > 1 && s.term < 12 * (k - 1)) return 'wait'; return age(s) < o.age || s.trust < o.trust || s.deeds < o.deeds ? 'need' : ''; };
-export function run(s, R = rng(s.seed + s.tick * 71 + 3)) { const k = s.office + 1; let y = 12 + s.trust * .46 + min(9, s.deeds * .08) + s.know * .07 - k * 2 + (R() - .5) * 10; y = cl(round(y), 12, 88); const win = y >= 50; if (win) { s.office = k; s.term = 0; if (k > 1) need(s, 'work', 4); log(s, 'of' + k); dreamCheck(s); } s.runAt = s.m + 14; return { you: y, win, k }; }
+export function run(s, R = rng(s.seed + s.tick * 71 + 3)) { const k = s.office + 1; let y = 14 + s.trust * .46 + min(10, s.deeds * .05) + s.know * .07 - (k - 1) * 5.5 + (R() - .5) * 15; y = cl(round(y), 12, 88); const win = y >= 50; if (win) { s.office = k; s.term = 0; if (k > 1) need(s, 'work', 4); log(s, 'of' + k); dreamCheck(s); } s.runAt = s.m + 14; return { you: y, win, k }; }
 export function resign(s) { s.office = 0; s.term = 0; if (!s.job && !s.biz) s.plan.work = 0; }
 export function dreamCheck(s) { if (s.dreamOk) return false; const d = s.dream, y = d === 'president' ? s.office === 3 : d === 'trader' ? s.biz && s.biz.lvl >= 3 : s.job === d && s.lvl >= 3; if (y) { s.dreamOk = s.m; s.news = 'dream'; log(s, 'ms_dream'); } return y; }
 // ——— life situations: [trust, family, knowledge, health, money, deeds] for every choice
@@ -124,7 +124,7 @@ export function tick(s) {
   s.know = min(100, s.know + (a < 7 ? .16 : a < 18 ? .085 : s.stu ? .12 : .035) * h('study') * (1 - s.know / 112) * (s.health < 30 ? .6 : 1));
   const H = 58 + 8 * h('sport') + 4 * min(3, h('rest')) - max(0, a - 38) * .5 - max(0, h('work') + h('study') * .5 - 4) * 7; s.health = cl(s.health + (H - s.health) * .06, 5, 100);
   const F = 40 + 9 * h('fam') + (s.wed ? 6 : 0) + (a < 18 ? 8 : 0); s.fam = cl(s.fam + (F - s.fam) * .05, 0, 100); s.deeds += h('help') * .1;
-  const T = 44 + min(34, Math.sqrt(s.deeds) * 3.1) + (s.office ? 5 : 0); s.trust = cl(s.trust + (T - s.trust) * (T > s.trust ? .03 : .03), 5, 100);
+  const T = 40 + min(24, Math.sqrt(s.deeds) * 1.25) + (s.office ? 2 : 0); s.trust = cl(s.trust + (T - s.trust) * (T > s.trust ? .02 : .085), 5, 100);
   // work, study, business
   if (s.job && s.office < 2) { s.exp += h('work') * .25 * (.6 + s.know / 140); const l = s.lvl; if (l < 5 && s.exp >= LV[l] && s.know >= LK[l] + (JOB[s.job][0] > 1 ? 6 : 0)) { s.lvl++; N.push(['up', s.lvl]); log(s, 'jl' + s.lvl); dreamCheck(s); } }
   if (s.stu) { s.stu.left -= h('study') >= 3 ? 1 : .5; if (s.stu.left <= 0) { const k = s.stu.k; s.dip.push(k); s.stu = null; s.know = min(100, s.know + 5); N.push(['grad', k]); log(s, 'ms_grad', k); s.plan.study = min(1, s.plan.study); } }
