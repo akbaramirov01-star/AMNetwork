@@ -79,7 +79,7 @@ export class World {
   has(id) { const o = []; for (const p in this.pools) if (p.startsWith(id)) o.push(...this.pools[p].ids); return o; }
   grow(k) { const a = this.anim.find(x => x.k === k); return a ? max(.001, step(1.7, 2.4, a.t)) : 1; }
   quality(high) {
-    this.high = high; this.r.setPixelRatio(min(devicePixelRatio || 1, high ? 2 : 1.6)); this.comp = null;
+    this.high = high; this.r.setPixelRatio(min(devicePixelRatio || 1, high ? 2 : 1.75)); this.comp = null;
     if (high) { const w = innerWidth, h = innerHeight, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = this.comp = new EffectComposer(this.r, rt); c.addPass(new RenderPass(this.scene, this.cam)); const ao = this.ao = new GTAOPass(this.scene, this.cam, w, h); ao.updateGtaoMaterial({ radius: 3.2, distanceExponent: 1.4, thickness: 2, scale: 1.25, samples: 12 }); ao.blendIntensity = .85; c.addPass(ao); this.bloom = new UnrealBloomPass(new THREE.Vector2(w, h), .22, .5, .92); c.addPass(this.bloom); c.addPass(new OutputPass()); }
     const z = high ? 4096 : 2048; if (this.sun.shadow.mapSize.x !== z) { this.sun.shadow.mapSize.set(z, z); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } this.resize(); this.sh = 0;
   }
@@ -203,7 +203,11 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   }
   draw(dt) { this.comp ? this.comp.render(dt) : this.r.render(this.scene, this.cam); }
   // keep the picture smooth: a little fewer pixels when the phone is busy, more when it is free
-  pace(dt) { const p = this.pc ||= { a: .02, t: 0, k: 1 }; p.a += (min(dt, .12) - p.a) * .06; p.t += dt; if (p.t < 1.4) return; p.t = 0; const o = p.k, top = min(devicePixelRatio || 1, this.high ? 2 : 1.7); if (p.a > 1 / 27) p.k = max(.5, p.k * .86); else if (p.a < 1 / 50) p.k = min(1, p.k * 1.07); if (abs(o - p.k) > .02) { this.r.setPixelRatio(max(.75, top * p.k)); this.comp?.setPixelRatio(this.r.getPixelRatio()); } p.slow = p.a > 1 / 22 && p.k <= .55; }
+  pace(dt) {
+    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, this.high ? 2 : 2), low = min(1, max(1.2, dpr > 2 ? 1.35 : 1) / top);
+    // the middle frame decides, so that one hiccup of loading never makes the picture coarse; it always climbs back
+    if (m > 1 / 27) p.k = max(low, p.k * .88); else if (m < 1 / 40) p.k = min(1, p.k * 1.08); if (abs(o - p.k) > .02) { this.r.setPixelRatio(top * p.k); this.comp?.setPixelRatio(this.r.getPixelRatio()); } p.bad = m > 1 / 18 && p.k <= low + .02 ? p.bad + 1 : 0; p.slow = p.bad > 2;
+  }
   shot() { const h = [this.spots.mesh.visible, this.mark.visible]; this.spots.mesh.visible = this.mark.visible = false; this.comp ? this.comp.render(0) : this.r.render(this.scene, this.cam); const u = this.canvas.toDataURL('image/jpeg', .92); [this.spots.mesh.visible, this.mark.visible] = h; return u; }
   // small pictures of the buildings for the toolbar, made from the same models
   thumbs(list, S = 144) {

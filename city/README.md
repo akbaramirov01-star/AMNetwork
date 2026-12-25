@@ -61,3 +61,15 @@ buildings come from the budget and waqf; the loan has no interest; the game paus
 and suggests a break after 30 minutes; everything is saved only on the device (`amn_city_v1`, `amn_life_v1`, `amn_life_edit_v1`).
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
+
+## Version 4: the real Dushanbe, physics, driving
+
+- `src/wide.js` + `data/wide/` (made by `tools/fetch-wide.mjs`): real relief, hills with houses, rivers, main roads and
+  forests round every ready city, up to 60 km. Heights: open elevation tiles; land, houses, roads: OpenStreetMap.
+- `src/dush.js`: Dushanbe after photographs: which facade and height each known building has, the parliament, the arch,
+  the three towers, far landmarks, trees, flower carpets, fountains. Statues of people are left out on purpose.
+- `src/phys.js`, `src/drive.js`: walls, trunks, lamps, cars and people are solid; the car has engine, brakes, grip, a
+  leaning body and brakes by itself before people; the hero climbs stairs, jumps and swims.
+- `src/controls.js`: round buttons, wheel and pedals, keys (WASD, space, C view, H horn, F door, G salam, X sit), the view
+  from the seat (`img/in_*.webp`, made by `tools/cabin.mjs`).
+- Taxi, honest rental of any parked car, cars per city (`cars`, `xcars` in `styles.js`): models without brands or emblems.

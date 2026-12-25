@@ -1,11 +1,12 @@
 // A few old, world-known monuments that the map draws too roughly. Built by formula, no text, no light shows.
 import * as THREE from 'three';
 import { canvasTex, uni } from './mats.js';
+import * as DU from './dush.js';
 const { min, max, PI, sin, cos, hypot, sqrt } = Math;
 // gone: circles where the pieces of the map are left out; set: the look of single buildings; add: what is built instead
 export const MARKS = {
   paris: { gone: [[-220, -141, 74]], add: [['eiffel', -220, -141]] },
-  dushanbe: { set: [[-703, -92, 40, { f: 'palace', h: 20, c: [1, 1, 1] }]], add: [['dome', -703, -92, 20.6, 14, 0xd9a21e]] },
+  dushanbe: { set: DU.SET, own: DU },
   berlin: { add: [['ball', 401, -225, 214, 16, 0xc3ccd3]] },
 };
 const lat = () => { const t = canvasTex(128, 128, (g, w) => { g.clearRect(0, 0, w, w); g.strokeStyle = '#8a7258'; g.lineWidth = 13; g.strokeRect(0, 0, w, w); g.lineWidth = 7; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, w); g.moveTo(w, 0); g.lineTo(0, w); g.moveTo(0, w / 2); g.lineTo(w, w / 2); g.stroke(); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };

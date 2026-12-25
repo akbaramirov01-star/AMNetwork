@@ -2,3 +2,5 @@
 import H from './assets.gen.js';
 export const used = new Set();
 export const A = p => { const u = '/city/' + p + '?h=' + (H[p] || '0'); used.add(u); return u; };
+// is this file part of the game?
+export const has = p => p in H;

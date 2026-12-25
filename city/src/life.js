@@ -12,7 +12,7 @@ export const DREAMS = [...Object.keys(JOB).slice(2).filter(k => k !== 'coach'), 
 export const EDU = [null, { m: 24, fee: 25, know: 26 }, { m: 48, fee: 50, know: 42 }, { m: 72, fee: 70, know: 52 }];
 const LM = [1, 1.22, 1.5, 1.85, 2.3], LV = [0, 18, 48, 100, 180], LK = [0, 0, 40, 50, 60];
 export const BIZ = { shop: 800, craft: 1200, apps: 1500, cafe: 1800, farm: 2300 };
-export const HOME = [{ buy: 0, m: 0 }, { buy: 0, m: 110 }, { buy: 7000, m: 0 }, { buy: 16000, m: 0 }], CAR = [0, 120, 2200, 3800, 7200, 5600], FUEL = [0, 0, 35, 45, 70, 60];
+export const HOME = [{ buy: 0, m: 0 }, { buy: 0, m: 110 }, { buy: 7000, m: 0 }, { buy: 16000, m: 0 }], CAR = [0, 120, 2200, 3800, 7200, 5600, 12500, 14800, 24000, 38000], FUEL = [0, 0, 35, 45, 70, 60, 85, 100, 130, 170];
 export const FREE = 60, MAHR = 300, FEAST = 150, MOVE = 400, QARD = 1000, WELL = 1500, WAQF = 6000;
 export const OFFICE = [null, { age: 25, trust: 60, deeds: 20 }, { age: 30, trust: 68, deeds: 45 }, { age: 35, trust: 75, deeds: 120 }];
 const OFFPAY = [0, 60, 620, 900];
