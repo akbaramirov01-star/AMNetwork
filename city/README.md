@@ -54,6 +54,28 @@ they were cut and compressed); people have no faces. Sacred places are never a
 playground: the search refuses Makkah, Madinah and al-Aqsa (`HOLY` in `styles.js`), and mosques cannot be changed in the
 creative mode. A found city flies only its own country's flag, or none.
 
+## Rooms one can walk in
+
+`indoors.js` is the door to them; every function returns a promise that ends when the person leaves, and puts the page
+back exactly as it was (frames, tone mapping, HUD, Back button):
+
+- `home(life, { things })`: the living room with the family. The room follows the country and `s.home` (Central Asia:
+  carpet, kurpacha, dastarkhan; elsewhere sofas), the family follows the save. Gives `{ sat: true }` if one sat down.
+- `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
+  through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
+- `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
+  out after landing. Gives `{ ap }`, the field of the airport, still alive for the film of the flight.
+
+How it is made: `plan.js` floor plans, walking (A*, sliding along things, half a metre between people), stairs, the road of
+the bus on concrete only; `inside.js` the room itself, camera, walking, sitting; `bake.js` soft light counted once in the
+browser (sky, bounce, lamps), so day and night need no new files; `furniture.js` things by formula; `bodies.js` sitting,
+greeting, tea, hands; `in_home.js`, `in_hall.js`, `in_cabin.js` the three rooms; `boarding.js` the way over the field;
+`in_ui.js` the overlay `#ins` with its own style. Texts: `i18n/add-inside.json` (keys `in_...`, ten languages).
+Tests: `tests/city-inside.test.cjs`. No prayer scenes, no Quran as decoration, people greet and do not embrace.
+
+Furniture (`m/in_*.glb`) and the wood and stone pictures in `tex/in`: Poly Haven (CC0), made small by `tools/inside.mjs` and
+`tools/inside-tex.mjs`; carpets, fabrics, window views and the airliner seats were generated for AM Network.
+
 ## Both
 
 Rules of the game (keep): no ads, purchases, random prizes, music, people's faces or prophets; Zakat goes only to people,
