@@ -3,10 +3,11 @@ import * as THREE from 'three';
 import { undm, area, within } from './osm.js';
 import { Layers, CityMesh } from './citymesh.js';
 import { Net, streets, SIDE } from './roads.js';
-import { vehicle, Fleet, PAINT, person, Figure, grove, planting, fountains } from './actors.js';
+import { vehicle, Fleet, PAINT, person, Figure, grove, planting, fountains, flags } from './actors.js';
 import { M, uni, canvasTex, tex } from './mats.js';
 import { mastLamp, globeLamp, Builder, bicycle } from './build.js';
 import { style } from './styles.js';
+import { MARKS, monuments } from './marks.js';
 import { rng, step } from './land.js';
 import { A } from './asset.js';
 const { sin, cos, PI, min, max, abs, hypot, floor, atan2, sqrt, exp, round } = Math, V = (x, y, z) => new THREE.Vector3(x, y, z), D2 = PI / 180, wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
@@ -20,12 +21,15 @@ export class Street {
   }
   // ——— loading in steps, with a progress number for the screen
   async build(tick) {
-    const st = this.st, d = this.d, info = await (await fetch(A('tex/f/info.json'))).json(); this.net = new Net(d); tick(.06); const L = new Layers(st, info); await L.load(this.high ? 1024 : (navigator.deviceMemory || 4) > 5 ? 1024 : 512, q => tick(.06 + q * .3));
-    const main = (x, z) => { const n = this.net.street(x, z, 5); return !n || n.d > n.way.w / 2 + 17 ? 9 : n.way.c < 4 ? 0 : n.way.c === 4 ? 1 : 3; }; this.city = new CityMesh(this.scene, d, st, L, main); this.city.edit = this.edit; for (let i = 0; i < 16; i++) { this.city.make(i); if (i % 4 === 3) { tick(.36 + i / 16 * .22); await new Promise(r => setTimeout(r)); } } this.city.ring(d.b.length);
+    const st = this.st, d = this.d, id0 = this.id, info = await (await fetch(A('tex/f/info.json'))).json(); this.net = new Net(d); tick(.06); const L = new Layers(st, info); await L.load(this.high ? 1024 : (navigator.deviceMemory || 4) > 5 ? 1024 : 512, q => tick(.06 + q * .3));
+    const main = (x, z) => { const n = this.net.street(x, z, 5); return !n || n.d > n.way.w / 2 + 17 ? 9 : n.way.c < 4 ? 0 : n.way.c === 4 ? 1 : 3; }; this.city = new CityMesh(this.scene, d, st, L, main); this.city.edit = this.edit; this.poles(); { const m = MARKS[id0] || {}; this.city.force = {}; this.city.rings.forEach((o, i) => { const x = o.reduce((s, p) => s + p[0], 0) / o.length, z = o.reduce((s, p) => s + p[1], 0) / o.length; for (const g of m.gone || []) if (hypot(x - g[0], z - g[1]) < g[2]) (this.city.gone ||= new Set()).add(i); for (const g of m.set || []) if (hypot(x - g[0], z - g[1]) < g[2]) this.city.force[i] = g[3]; }); monuments(this.scene, id0); } for (let i = 0; i < 16; i++) { this.city.make(i); if (i % 4 === 3) { tick(.36 + i / 16 * .22); await new Promise(r => setTimeout(r)); } } this.city.ring(d.b.length);
     const gm = this.ground(); this.scene.add(gm); this.s = streets(this.scene, d, this.net, st, this.high); tick(.62); await new Promise(r => setTimeout(r)); this.walls(); this.trees(info); this.lampsUp();
     const T = st.taxi, B = st.bus, kinds = [...new Set([...st.cars, ...T.m, ...(T.alt?.m || []), B.m, ...(st.van ? ['van'] : [])])], ppl = [...new Set(st.ppl)].slice(0, this.high ? 6 : 5); this.fl = {}; let n = 0; const all = kinds.length + ppl.length + 1, up = () => tick(.62 + ++n / all * .36);
     await Promise.all([...kinds.map(async k => { this.fl[k] = new Fleet(this.scene, await vehicle(k), 5, 70); up(); }), ...ppl.map(async k => { (this.pp ||= []).push(await person(k)); up(); })]); this.crowd(); this.parked(); this.wear(this.body || 'man40', 1); await this.ready; up(); tick(1);
   }
+  // tall flagpoles of the map become real ones; the big flag of Dushanbe is one of the highest in the world
+  poles() { const L = []; for (const p of this.d.p) { const n = Object.values(this.d.n[p[3]] || {}).join(' '); if (!/flagpole|флагшток|flagstaff/i.test(n)) continue; let b = -1, bd = 60; this.city.rings.forEach((r, i) => { const h = hypot(r[0][0] - p[1], r[0][1] - p[2]); if (h < bd && this.d.b[i][1] > 400) { bd = h; b = i; } }); const h = b >= 0 ? this.d.b[b][1] / 10 : 60, c = b >= 0 ? this.city.rings[b][0] : [p[1], p[2]]; if (b >= 0) this.city.gone = new Set([...(this.city.gone || []), b]); L.push([c[0], c[1], h, h * .36, .5]); } if (L.length && this.st.fl) flags(this.scene, this.st.fl, L, TL); }
+  flagsAt(x, z, a) { if (this.st.fl) flags(this.scene, this.st.fl, [-1, 0, 1].map(k => [x + cos(a) * k * 3.2, z - sin(a) * k * 3.2, 9.5, 3, .5]), TL); }
   // the ground between streets and houses: paving along the walls and the streets, lawns or bare earth further away
   mask() {
     const N = 2048, r = this.d.r, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true }), k = N / 2 / r, soil = this.st.soil || 'pave', W = soil === 'green' ? 2.1 : soil === 'sand' ? 3 : 4.6; g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.setTransform(k, 0, 0, k, N / 2, N / 2); g.lineJoin = g.lineCap = 'round'; g.strokeStyle = g.fillStyle = '#fff';

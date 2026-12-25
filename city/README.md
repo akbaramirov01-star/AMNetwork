@@ -48,7 +48,8 @@ file is always fetched again and an opened city stays on the device (`sw.js` put
 Map data: © OpenStreetMap contributors, Open Database Licence (ODbL) 1.0; the files in `data/` are derived from it and are
 offered under the same licence. City search: Nominatim, live maps: Overpass API (only after the player presses the button;
 only the name of the city is sent). Airport names: Wikidata (CC0) and the airports' own names; no airlines, no liveries.
-Vehicles have no brands. Models, facades and pictures were generated with Higgsfield for AM Network (`tools/*.mjs` show how
+National flags: flagcdn.com (public domain). `marks.js`: old monuments built by formula where the map is too rough
+(Eiffel Tower, the dome of the Palace of Nations in Dushanbe). Vehicles have no brands. Models, facades and pictures were generated with Higgsfield for AM Network (`tools/*.mjs` show how
 they were cut and compressed); people have no faces. No sacred precincts (Makkah, Madinah) as a playground.
 
 ## Both
