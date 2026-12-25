@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-18T09:35:49Z",
+ "updated": "2026-12-25T10:30:34Z",
  "playlists": [
   {
    "id": "latest",
    "title": "Latest",
    "count": 15,
    "videos": [
+    {
+     "id": "mqhB5dCDSuQ",
+     "title": "Every Prophet Warned About Him. Would You Recognise Him? | The Dajjal",
+     "published": "2026-12-24T14:25:54+00:00"
+    },
     {
      "id": "IZ7rnPGJdNQ",
      "title": "14 Years… Replaced by AI. How Do I Tell My Kids? | Heart Stories #4",
@@ -75,11 +80,6 @@
      "id": "IjAqkRSd3nI",
      "title": "The Sea in Front, an Army Behind… What Did He Say? | Prophet Musa (peace be upon him) Final Part",
      "published": "2026-11-22T12:55:32+00:00"
-    },
-    {
-     "id": "zISmmUo-_P8",
-     "title": "He Worked 10 Years… for a Wedding?! | Prophet Musa (peace be upon him) Part 4",
-     "published": "2026-11-21T11:37:06+00:00"
     }
    ]
   },
@@ -185,8 +185,13 @@
   {
    "id": "PLBIeW6NzbGzM",
    "title": "Signs of the Last Day",
-   "count": 1,
+   "count": 2,
    "videos": [
+    {
+     "id": "mqhB5dCDSuQ",
+     "title": "Every Prophet Warned About Him. Would You Recognise Him? | The Dajjal",
+     "published": "2026-12-24T14:25:54+00:00"
+    },
     {
      "id": "TOFNBe1Zheg",
      "title": "Foretold 1,400 Years Ago… and It's Happening Now | Sign of the Last Day #1 (Sahih al-Bukhari 50)",
