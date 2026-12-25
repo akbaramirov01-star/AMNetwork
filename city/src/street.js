@@ -6,7 +6,7 @@ import { Net, streets, SIDE } from './roads.js';
 import { vehicle, Fleet, PAINT, person, Figure, grove, planting, fountains, flags } from './actors.js';
 import { M, uni, canvasTex, tex } from './mats.js';
 import { mastLamp, globeLamp, Builder, bicycle } from './build.js';
-import { style } from './styles.js';
+import { style, FLAGS } from './styles.js';
 import { MARKS, monuments } from './marks.js';
 import { rng, step } from './land.js';
 import { A } from './asset.js';
@@ -15,7 +15,7 @@ const NIGHT = new THREE.Color(0x0a1220), TL = new THREE.TextureLoader();
 export const BODY = { boy: 1, girl: 1 };
 export class Street {
   constructor(W, data, id, o = {}) {
-    this.w = W; this.r = W.r; this.d = data; this.id = id; this.st = style(o.look || id); this.high = W.high; const s = this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(52, 1, .35, 3600); s.fog = new THREE.FogExp2(0xc4d4e0, .00085);
+    this.w = W; this.r = W.r; this.d = data; this.id = id; this.st = style(o.look || id); if (o.flag !== undefined) this.st = { ...this.st, fl: FLAGS.includes(o.flag) ? o.flag : '' }; this.high = W.high; const s = this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(52, 1, .35, 3600); s.fog = new THREE.FogExp2(0xc4d4e0, .00085);
     this.sun = new THREE.DirectionalLight(0xfff1dc, 4); this.sun.castShadow = true; const sh = this.sun.shadow; sh.mapSize.set(2048, 2048); sh.camera.near = 5; sh.camera.far = 460; sh.bias = -.0005; sh.normalBias = .06; s.add(this.sun, this.sun.target); this.hemi = new THREE.HemisphereLight(0xcfe0f2, 0x6d675c, .9); s.add(this.hemi);
     this.day = .42; this.time = 0; this.sh = 0; this.p = { x: 0, z: 0, a: 0, v: 0, y: 0 }; this.c = { a: 0, p: .2, d: 5.4, ta: 0, tp: .2, td: 5.4, look: 9 }; this.stick = [0, 0]; this.path = null; this.ride = 0; this.lamps = []; this.idle = 0; this.gloom = 0; this.season = { snow: 0, aut: 0, wet: 0 }; this.goal = { snow: 0, aut: 0 }; this.rainT = 0; this.R = rng(data.b.length + 3); this.edit = {}; this.props = []; this.dome();
   }

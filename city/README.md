@@ -50,7 +50,9 @@ offered under the same licence. City search: Nominatim, live maps: Overpass API 
 only the name of the city is sent). Airport names: Wikidata (CC0) and the airports' own names; no airlines, no liveries.
 National flags: flagcdn.com (public domain). `marks.js`: old monuments built by formula where the map is too rough
 (Eiffel Tower, the dome of the Palace of Nations in Dushanbe). Vehicles have no brands. Models, facades and pictures were generated with Higgsfield for AM Network (`tools/*.mjs` show how
-they were cut and compressed); people have no faces. No sacred precincts (Makkah, Madinah) as a playground.
+they were cut and compressed); people have no faces. Sacred places are never a
+playground: the search refuses Makkah, Madinah and al-Aqsa (`HOLY` in `styles.js`), and mosques cannot be changed in the
+creative mode. A found city flies only its own country's flag, or none.
 
 ## Both
 
