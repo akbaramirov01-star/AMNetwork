@@ -3,7 +3,7 @@
 import { rng } from './land.js';
 import { TRUE, FALSE } from './sim.js';
 const { min, max, round, floor } = Math, cl = (x, a, b) => min(b, max(a, x));
-export const HOURS = 8, ACTS = 3, NISAB = 5000, END = 80, RET = 63;
+export const HOURS = 8, ACTS = 5, NISAB = 5000, END = 80, RET = 63;
 // profession: [education 0..3, base salary, knowledge for work]
 export const JOB = { courier: [0, 190, 0], seller: [0, 210, 10], farmer: [0, 225, 10], driver: [0, 245, 15], cook: [1, 270, 20], carpenter: [1, 300, 20], nurse: [1, 320, 35], teacher: [2, 340, 48], economist: [2, 420, 50], lawyer: [2, 430, 52], athlete: [1, 340, 18], footballer: [1, 470, 18], coach: [1, 330, 22], architect: [2, 440, 50], engineer: [2, 450, 52], coder: [2, 480, 50], pilot: [2, 540, 55], scientist: [3, 450, 60], diplomat: [3, 530, 62], doctor: [3, 540, 58] };
 // sport needs a healthy body and ends early: at 38 the sportsman becomes a coach
@@ -32,7 +32,7 @@ export const salary = s => s.job ? round(JOB[s.job][1] * LM[s.lvl - 1] * cl((s.p
 export const kidAge = (s, k) => floor((s.m - k) / 12);
 export function lines(s) {
   const a = age(s), L = {}, add = (k, v) => { if (v) L[k] = round(v); };
-  add('parents', a < 7 ? 3 : a < 18 ? 6 + a / 2 : s.stu && a < 24 ? 75 : 0); if (s.stu?.free) add('stip', 45); if (s.office < 2) add('job', salary(s)); add('office', OFFPAY[s.office]); if (s.biz) add('biz', s.biz.last); if (a >= RET && !s.job && s.office < 2) add('pension', max(130, s.last * .45));
+  add('parents', a < 7 ? 3 : a < 18 ? 6 + a / 2 : s.stu && a < 24 ? 75 : 0); if (s.stu?.free) add('stip', 45); if (s.office < 2) add('job', salary(s) * (1 - min(1, (s.miss || 0) / 22))); add('office', OFFPAY[s.office]); if (s.biz) add('biz', s.biz.last); if (a >= RET && !s.job && s.office < 2) add('pension', max(130, s.last * .45));
   const inc = Object.values(L).reduce((p, q) => p + max(0, q), 0); add('life', a < 18 ? 0 : -((s.home ? 90 : 40) + (s.wed ? 60 : 0) + max(0, inc - 260) * .34)); add('kids', -(40 + min(60, inc * .04)) * s.kids.filter(k => kidAge(s, k) < 18).length); add('rent', -HOME[s.home].m); add('car', -FUEL[s.car]); add('inst', -(s.inst.reduce((o, x) => o + min(x.left, x.pay), 0) + (s.qard ? min(s.qard.left, s.qard.pay) : 0))); if (s.stu && !s.stu.free) add('fee', -EDU[JOB[s.stu.k][0]].fee); return L;
 }
 export const net = s => Object.values(lines(s)).reduce((a, b) => a + b, 0);
@@ -42,10 +42,15 @@ export const wealth = s => max(0, round(s.money + s.bank + s.share + (s.biz ? s.
 export function payZakat(s) { if (!s.zak) return 'busy'; let n = s.zak; if (s.money + s.bank < n) return 'money'; const c = min(s.money, n); s.money -= c; s.bank -= n - c; s.paid += n; s.zak = 0; s.zLate = 0; s.trust = min(100, s.trust + 2); s.deeds += 2; if (!s.ok.zakat) { s.ok.zakat = 1; log(s, 'zt_paid'); } return ''; }
 // ——— things to do: place, ages, price, [knowledge, health, family, trust, deeds]
 export const ACT = {
-  rest: { p: ['home'], e: [0, 5, 2, 0, 0] }, chores: { p: ['home'], to: 24, e: [0, 0, 3, .5, 1] }, read: { p: ['home'], from: 6, e: [1.4, 0, 0, 0, 0] },
+  // h: hours, one: once a day, free: does not count as one of the five things of a day
+  eat: { p: ['home'], from: 4, h: .5, free: 1, meal: 48, e: [0, 0, .4, 0, 0] }, lunch: { p: ['market'], from: 7, h: .7, free: 1, meal: 58, cost: 6 }, salah: { p: ['mosque'], from: 7, h: .4, free: 1 },
+  lesson: { p: ['school'], from: 7, to: 17, h: 5, one: 'work', free: 1, day: 1, e: [3.4, 0, 0, .5, 0] }, lecture: { p: ['uni'], from: 17, h: 4, one: 'study', stu: 1, free: 1, day: 1, e: [3, 0, 0, 0, 0] },
+  gym: { p: ['gym'], from: 14, h: 1.5, sport: 1, cost: 5 }, team: { p: ['gym'], from: 10, h: 1.5, sport: 1, cost: 4, e: [0, 0, 0, 1, 0] }, pool: { p: ['pool'], from: 6, h: 1.2, sport: 1.2, cost: 4 }, swimles: { p: ['pool'], from: 6, to: 16, h: 1, sport: 1, cost: 5, e: [.8, 0, 0, .4, 0] },
+  heal: { p: ['clinic'], from: 4, h: 1, cost: 35, hurt: 1, free: 1 }, meds: { p: ['clinic', 'market'], from: 16, h: .2, cost: 12, kit: 1, free: 1 },
+  rest: { p: ['home'], h: 2, e: [0, 5, 2, 0, 0] }, chores: { p: ['home'], to: 24, e: [0, 0, 3, .5, 1] }, read: { p: ['home'], from: 6, e: [1.4, 0, 0, 0, 0] },
   letters: { p: ['kinder'], to: 6, e: [2.4, 0, 0, 0, 0] }, play: { p: ['kinder'], to: 6, e: [0, 3, 0, 1, 0] }, surah: { p: ['kinder', 'mosque'], to: 12, e: [1.6, 0, 2, 0, 0] },
   exam: { p: ['school', 'uni'], from: 7, quiz: 1 }, extra: { p: ['school', 'uni'], from: 7, to: 30, e: [2.2, -1, 0, 0, 0] }, club: { p: ['school'], from: 7, to: 17, e: [1.6, 0, 0, 1.5, 0] }, teach: { p: ['school', 'uni', 'mosque'], from: 30, know: 50, e: [0, 0, 0, 1.6, 1], taught: 1 },
-  shift: { p: ['work'], from: 18, job: 1, e: [0, -4, -1.5, 0, 0], pay: .35 }, parcel: { p: ['work', 'market'], from: 16, drive: 1 }, taxi: { p: ['work', 'market'], from: 18, car: 2, drive: 1 },
+  shift: { p: ['work'], from: 16, h: 8, one: 'work', job: 1, free: 1, day: 1, e: [0, -.6, -.3, 0, 0], pay: .02 }, parcel: { p: ['work', 'market'], from: 16, drive: 1 }, taxi: { p: ['work', 'market'], from: 18, car: 2, drive: 1 },
   food: { p: ['market'], from: 7, cost: 25, e: [0, 0, 4, .5, 1] }, gift: { p: ['market'], from: 7, cost: 40, e: [0, 0, 6, 0, 0] },
   quran: { p: ['mosque'], from: 5, e: [1.2, 0, 1, 0, 0] }, sadaqah: { p: ['mosque', 'zakat'], from: 5, give: 1, e: [0, 0, 0, .8, 1] },
   day: { p: ['zakat'], from: 10, e: [0, -2, 0, 2, 2] }, case: { p: ['zakat'], from: 18, check: 1 }, well: { p: ['zakat'], from: 18, cost: WELL, e: [0, 0, 0, 4, 4], jar: 1 }, waqf: { p: ['zakat'], from: 18, cost: WAQF, e: [0, 0, 0, 8, 8], jar: 1 },
@@ -54,10 +59,12 @@ export const ACT = {
   council: { p: ['hall'], from: 18, e: [.5, 0, 0, 2.6, 1] },
 };
 export const price = (s, k) => ACT[k].give ? (s.money >= 2000 ? 200 : s.money >= 300 ? 50 : s.money >= 60 ? 10 : 2) : ACT[k].cost || 0;
-export function can(s, k) { const x = ACT[k], a = age(s); if (x.from > a) return 'age'; if (x.to < a) return 'old'; if (x.job && !s.job) return 'job'; if (x.car && s.car < x.car) return 'car'; if (x.know > s.know) return 'know'; if (s.act < 1) return 'act'; return price(s, k) > s.money ? 'money' : ''; }
+export function can(s, k) { const x = ACT[k], a = age(s); if (x.from > a) return 'age'; if (x.to < a) return 'old'; if (x.job && !s.job) return 'job'; if (x.stu && !s.stu) return 'old'; if (x.one && s.did?.[x.one]) return 'done'; if (x.hurt && !(s.hurt > 0)) return 'well'; if (x.car && s.car < x.car) return 'car'; if (x.know > s.know) return 'know'; if (!x.free && s.act < 1) return 'act'; return price(s, k) > s.money ? 'money' : ''; }
 export const at = (s, p) => Object.keys(ACT).filter(k => ACT[k].p.includes(p) && !['age', 'old'].includes(can(s, k)));
+// one thing of one day is a small step, a month lived in days is about as much as a month passed over
+const EACH = .5;
 const give = (s, e) => { const f = (k, v, hi = 100) => { s[k] = cl(s[k] + (v > 0 && k === 'know' ? v * (1 - s.know / 115) : v), k === 'health' ? 5 : 0, hi); }; f('know', (e[0] || 0) * (age(s) < 7 ? .8 : age(s) < 18 ? .3 : .22)); f('health', e[1] || 0); f('fam', e[2] || 0); f('trust', (e[3] || 0) * ((e[3] || 0) > 0 ? max(.05, .95 - s.trust / 98) : 1)); s.deeds = max(0, s.deeds + (e[4] || 0)); };
-export function act(s, k) { const e = can(s, k); if (e) return e; const x = ACT[k], c = price(s, k); s.act--; s.money -= c; if (x.e) give(s, x.e); if (x.pay) { const n = round(salary(s) * x.pay); s.money += n; s.earned += n; s.exp += 1.5; } if (x.jar) { s.jar++; log(s, 'x_' + k); } if (x.taught) s.taught++; s.cnt[k] = (s.cnt[k] || 0) + 1; return ''; }
+export function act(s, k) { const e = can(s, k); if (e) return e; const x = ACT[k], c = price(s, k); if (!x.free) s.act--; s.money -= c; if (x.one) (s.did ||= {})[x.one] = 1; if (x.kit) s.kit = (s.kit || 0) + 1; if (x.stu) s.stu.left = max(1, s.stu.left - .04); if (x.e) give(s, x.cost > 20 || x.jar ? x.e : x.e.map(v => v * EACH)); if (x.pay) { const n = round(salary(s) * x.pay); s.money += n; s.earned += n; s.exp += 1.5; } if (x.jar) { s.jar++; log(s, 'x_' + k); } if (x.taught) s.taught++; s.cnt[k] = (s.cnt[k] || 0) + 1; return ''; }
 // parcel or passenger: paid by the way, half when late
 export const fare = (k, d) => round(k === 'taxi' ? 12 + d / 34 : 8 + d / 42);
 export function drove(s, k, d, late) { const n = round(fare(k, d) * (late ? .5 : 1)); s.money += n; s.earned += n; s.haul++; s.trust = min(100, s.trust + (late ? 0 : .4)); return n; }
@@ -147,7 +154,7 @@ export function tick(s) {
   s.m++; if (s.m % 12 === 0) { N.push(['age', age(s)]); if (s.share > 0) { const n = round(s.share * (.03 + (R() - .48) * .16)); s.share += n; N.push(['share', n]); } }
   const g = stage(s); if (g !== g0) { const w = s.plan.work || 0, st = s.plan.study; s.plan = { ...PLAN[g] }; if (s.job || s.biz) need(s, 'work', max(3, min(5, w || 4))); if (s.stu) need(s, 'study', max(3, st)); if (g === 5 && s.job) { quit(s); } N.push(['stage', g]); log(s, 'S' + g); }
   if (s.news) { N.push([s.news]); s.news = ''; } if (tasks(s).every(t => t.ok) && !s.ok['g' + stage(s)]) { s.ok['g' + stage(s)] = 1; s.trust = min(100, s.trust + 3); s.money += 20 * stage(s) * stage(s); N.push(['done', stage(s)]); }
-  if (situation(s, R)) N.push(['ev']); if (age(s) >= END) N.push(['end']); return N;
+  s.miss = 0; if (situation(s, R)) N.push(['ev']); if (age(s) >= END) N.push(['end']); return N;
 }
 // ——— what remains: Muslim 1631
 export function sum(s) { const good = s.kids.length && s.fam >= 55 ? s.kids.length : 0; s.end = 1; return { age: age(s), jar: s.jar, taught: s.taught, kids: good, deeds: floor(s.deeds), paid: s.paid, dream: !!s.dreamOk, few: !s.jar && !s.taught && !good }; }

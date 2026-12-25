@@ -1,0 +1,6 @@
+// Scanned ground materials from Poly Haven (CC0) for the streets: colour in one picture, normal (x, y) and roughness in another.
+// node city/tools/ground.mjs <folder with <name>_diff_2k.jpg, _nor_gl_2k.jpg, _rough_2k.jpg>
+import { createRequire } from 'module'; const sharp = createRequire(process.env.SHARP || import.meta.url)('sharp'); const [, , dir] = process.argv, out = new URL('../tex/f/', import.meta.url).pathname, N = 1024;
+for (const [n, id] of [['g_asph', 'asphalt_04'], ['g_pave', 'concrete_pavement_02'], ['g_gran', 'granite_tile_04'], ['g_yard', 'grass_ground']]) {
+  await sharp(`${dir}/${id}_diff_2k.jpg`).resize(N, N).sharpen({ sigma: .6 }).webp({ quality: 80 }).toFile(out + n + '.webp'); const a = await sharp(`${dir}/${id}_nor_gl_2k.jpg`).resize(N, N).removeAlpha().raw().toBuffer(), r = await sharp(`${dir}/${id}_rough_2k.jpg`).resize(N, N).greyscale().raw().toBuffer(), o = Buffer.alloc(N * N * 3), st = r.length / (N * N); for (let i = 0; i < N * N; i++) { o[i * 3] = a[i * 3]; o[i * 3 + 1] = a[i * 3 + 1]; o[i * 3 + 2] = r[i * st]; } await sharp(o, { raw: { width: N, height: N, channels: 3 } }).webp({ quality: 82, smartSubsample: true }).toFile(out + n + '_n.webp'); const m = await sharp(out + n + '.webp').stats(); console.log(n, m.channels.slice(0, 3).map(c => c.mean.toFixed(0)).join(','));
+}
