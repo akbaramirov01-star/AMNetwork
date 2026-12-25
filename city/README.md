@@ -54,14 +54,6 @@ they were cut and compressed); people have no faces. Sacred places are never a
 playground: the search refuses Makkah, Madinah and al-Aqsa (`HOLY` in `styles.js`), and mosques cannot be changed in the
 creative mode. A found city flies only its own country's flag, or none.
 
-## Both
-
-Rules of the game (keep): no ads, purchases, random prizes, music, people's faces or prophets; Zakat goes only to people,
-buildings come from the budget and waqf; the loan has no interest; the game pauses at prayer time (times saved by /today/)
-and suggests a break after 30 minutes; everything is saved only on the device (`amn_city_v1`, `amn_life_v1`, `amn_life_edit_v1`).
-
-Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
-
 ## Rooms one can walk in
 
 `indoors.js` is the door to them; every function returns a promise that ends when the person leaves, and puts the page
@@ -83,3 +75,11 @@ Tests: `tests/city-inside.test.cjs`. No prayer scenes, no Quran as decoration, p
 
 Furniture (`m/in_*.glb`) and the wood and stone pictures in `tex/in`: Poly Haven (CC0), made small by `tools/inside.mjs` and
 `tools/inside-tex.mjs`; carpets, fabrics, window views and the airliner seats were generated for AM Network.
+
+## Both
+
+Rules of the game (keep): no ads, purchases, random prizes, music, people's faces or prophets; Zakat goes only to people,
+buildings come from the budget and waqf; the loan has no interest; the game pauses at prayer time (times saved by /today/)
+and suggests a break after 30 minutes; everything is saved only on the device (`amn_city_v1`, `amn_life_v1`, `amn_life_edit_v1`).
+
+Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
