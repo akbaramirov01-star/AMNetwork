@@ -25,7 +25,7 @@ site). The Back button closes a window, then the map, then the game.
 ## Live a life
 
 `life.js` — all rules, pure and tested (`tests/city-life.test.cjs`): age 4–60 at the start, school, study, 16 professions,
-own business, marriage, children, public office up to president, Zakat, the last page (Sahih Muslim 1631 from
+own business, marriage, children, public office, Zakat, the last page (Sahih Muslim 1631 from
 HadeethEnc.com) and the next generation. One month is nine seconds; three things to do a month. **No interest anywhere**
 (tested): savings do not grow, a loan is returned exactly, instalments have one price known from the start, profit comes
 only from a shared business that can also lose. No theft, crime, bribes or gambling as a way to win. A save changed by
