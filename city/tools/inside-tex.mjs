@@ -11,7 +11,7 @@ if (want('ikat')) { const a = await (await part('adras.jpeg', 0, .47, 1, 1)).res
 if (want('cotton')) await save('cotton', open('cotton.jpeg').resize(448, 448), 74);
 for (const v of ['tj', 'eu', 'hot', 'gar']) if (want('v_' + v)) await save('v_' + v, open('v_' + v + '.jpeg').resize(1024, 576, { fit: 'cover' }), 66);
 if (want('wood')) await save('wood', open('ph_wood_table_001.jpg').resize(448, 448), 70); if (want('parq')) await save('parq', open('ph_herringbone_parquet.jpg').resize(640, 640), 66); if (want('lam')) await save('lam', open('ph_laminate_floor_02.jpg').resize(640, 640), 68);
-if (want('stone')) await save('stone', (await part('ph_terrazzo_tiles.jpg', .14, .14, .37, .37)).resize(320, 320).modulate({ saturation: .18, brightness: 1.5 }).linear(1.05, 34), 62);
+if (want('stone')) await save('stone', (await part('ph_terrazzo_tiles.jpg', .14, .14, .37, .37)).resize(320, 320).modulate({ saturation: .16, brightness: 1.5 }).linear(.5, 116), 66);
 // bread: the green round it becomes transparent
 const cut = async (im, f) => { const { data, info } = await im.ensureAlpha().raw().toBuffer({ resolveWithObject: true }); for (let i = 0; i < data.length; i += 4) f(data, i); return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }); };
 if (want('non')) await save('non', (await cut((await part('non.png', .085, .085, .915, .955)), (d, i) => { const g = d[i + 1] - Math.max(d[i], d[i + 2]); if (g > 18) { d[i + 3] = Math.max(0, 255 - (g - 18) * 5); d[i + 1] = Math.max(d[i], d[i + 2]); } })).resize(384, 384, { fit: 'fill' }), 78);
