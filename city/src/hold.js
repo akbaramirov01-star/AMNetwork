@@ -15,7 +15,7 @@ export class Lead {
   constructor(b, side, f, o = {}) { const g = o.grip && gripOf(o.grip); Object.assign(this, { b, side, f, o, g: g && (side ? left(g) : g), u: o.u ?? 1 }); put(b, side, dt => this.step(dt)); }
   step(dt) {
     const { b, side, g } = this, s = b.hs, S = SIDE[side], o = this.f(dt), z = o.z.clone().normalize(), y = o.y.clone().addScaledVector(z, -o.y.dot(z)).normalize(), Q = quat([y.clone().cross(z), y, z].map(e => e.toArray())), R = b.rest0(side), e = soft(this.u), p = R.p.clone().lerp(o.w, e), c = Math.cos(b.a), n = Math.sin(b.a), E = o.e || V(side ? .7 : -.7, -.8, -.2); b.f.reach(S + 'Arm', S + 'ForeArm', S + 'Hand', p, V(E.x * c + E.z * n, E.y, E.z * c - E.x * n)); const real = b.f.b[S + 'Hand'].getWorldPosition(V()), q = R.q.clone().slerp(Q, e);
-    if (this.o.thing && g) { const t = q.clone().multiply(g.q.clone().invert()); this.o.thing.quaternion.copy(t); this.o.thing.position.copy(real).sub(g.p.clone().multiplyScalar(s).applyQuaternion(t)); } return { p: real, q, a: mixPose(R.a, g ? g.a : POSES[this.o.pose || 'flat'], e) };
+    if (this.o.thing && g) { const t = q.clone().multiply(g.q.clone().invert()); this.o.thing.quaternion.copy(t); this.o.thing.position.copy(real).sub(g.p.clone().multiplyScalar(s).applyQuaternion(t)); } return { p: real, q, a: mixPose(R.a, this.o.fingers ? this.o.fingers(dt) : g ? g.a : POSES[this.o.pose || 'flat'], e) };
   }
   drop() { put(this.b, this.side, null); }
 }
@@ -24,7 +24,8 @@ export class Hold {
   constructor(b, grip, thing, at, o = {}) { const g = gripOf(grip), side = o.side ? 1 : 0; Object.assign(this, { b, g: side ? left(g) : g, thing, o, side, u: 0, held: 0, k: 1 }); this.A = this.B = fn(at); put(b, side, () => this.step()); }
   to(p) { const q = this.point(); this.A = this.pin || (() => q); this.B = this.pin = fn(p); this.k = 0; }
   point() { const e = soft(this.k), p = this.A().clone().lerp(this.B(), e); p.y += (this.o.arc || 0) * Math.sin(Math.PI * e); return p; }
-  turn() { return this.o.turn ? this.o.turn() : new THREE.Quaternion().setFromAxisAngle(UP, this.b.a); }
+  // o.axis(): where the upper end of a long thing points
+  turn() { if (this.o.axis) { const Y = this.o.axis().clone().normalize(), Z = V(Math.sin(this.b.a), 0, Math.cos(this.b.a)); Z.addScaledVector(Y, -Z.dot(Y)).normalize(); return quat([Y.clone().cross(Z), Y, Z].map(e => e.toArray())); } return this.o.turn ? this.o.turn() : new THREE.Quaternion().setFromAxisAngle(UP, this.b.a); }
   step() {
     const b = this.b, s = b.hs, q = this.turn(), P = this.point(), off = this.g.p.clone().multiplyScalar(s).applyQuaternion(q), W = P.clone().add(off), u = this.u, S = SIDE[this.side], R = b.rest0(this.side), c = Math.cos(b.a), n = Math.sin(b.a), dir = (x, y, z) => V(x * c + z * n, y, z * c - x * n), e = soft(u / .72), shut = soft((u - .66) / .34), open = mixPose(this.g.a, POSES.open, .55), p = R.p.clone().lerp(W, e); p.addScaledVector(off.clone().normalize(), .035 * s * Math.sin(Math.PI * Math.min(1, u / .9)));
     b.f.reach(S + 'Arm', S + 'ForeArm', S + 'Hand', p, dir(...(this.o.elbow || [this.side ? .75 : -.75, -.85, -.12]))); const real = b.f.b[S + 'Hand'].getWorldPosition(V()); if (this.held && this.thing) { this.thing.position.copy(P).add(real.clone().sub(p)); this.thing.quaternion.copy(q); } return { p: real, q: R.q.clone().slerp(q.multiply(this.g.q), e), a: mixPose(mixPose(R.a, open, soft(u / .6)), this.g.a, shut) };

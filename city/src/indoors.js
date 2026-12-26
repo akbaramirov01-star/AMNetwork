@@ -93,4 +93,4 @@ export async function flight(life, o = {}) {
   function say(who, text, sec = 3.2) { return who && ui.say(who, text, sec); }
 }
 export { walk, hurry, free, hero, look, tall, random };
-export { mosque, clinic, shop, gym, pool, classroom, classroom as class } from './rooms.js';
+export { mosque, clinic, shop, gym, pool, classroom, classroom as class, office } from './rooms.js';
