@@ -23,11 +23,11 @@ export class Tiles {
   }
 }
 // long ways through the whole town: a net of the main roads only (r.json), in metres of the town
-const COST = [.8, .85, .92, 1.05, 1.25];
+const COST = [.8, .85, .92, 1.05, 1.25, 1.45];
 export class Net0 {
   constructor(j) { this.x = []; this.z = []; this.to = []; this.n = j.n; const at = new Map(), node = (x, z) => { const k = x + '_' + z; let i = at.get(k); if (i === undefined) { i = this.x.length; at.set(k, i); this.x.push(x); this.z.push(z); this.to.push([]); } return i; }; for (const [c, o, n, ...q] of j.r) { let x = 0, z = 0, a = -1; for (let i = 0; i < q.length; i += 2) { x += q[i]; z += q[i + 1]; const b = node(x, z); if (a >= 0 && a !== b) { const l = Math.hypot(this.x[a] - x, this.z[a] - z); if (o !== 2) this.to[a].push([b, l, c, n]); if (o !== 1) this.to[b].push([a, l, c, n]); } a = b; } }
-    // only what hangs together
-    const seen = new Int32Array(this.x.length).fill(-1); let best = -1, bn = 0, g = 0; for (let s = 0; s < this.x.length; s++) { if (seen[s] >= 0) continue; const Q = [s]; seen[s] = g; let n = 0; while (Q.length) { const i = Q.pop(); n++; for (const [b] of this.to[i]) if (seen[b] < 0) { seen[b] = g; Q.push(b); } } if (n > bn) { bn = n; best = g; } g++; } this.ok = i => seen[i] === best; }
+    // only what can be reached and left again: some streets are one-way
+    const n = this.x.length, back = this.x.map(() => []); this.to.forEach((L, i) => L.forEach(e => back[e[0]].push(i))); const flood = (s, next) => { const m = new Uint8Array(n), Q = [s]; m[s] = 1; while (Q.length) for (const b of next(Q.pop())) if (!m[b]) { m[b] = 1; Q.push(b); } return m; }; let best = null, bn = 0; for (let k = 0; k < 9 && bn < n * .6; k++) { const s = Math.floor(n * (k * .618 % 1)), f = flood(s, i => this.to[i].map(e => e[0])), g = flood(s, i => back[i]); let c = 0; for (let i = 0; i < n; i++) if (f[i] && g[i]) c++; else f[i] = 0; if (c > bn) { bn = c; best = f; } } this.ok = i => best && best[i] === 1; }
   near(x, z) { let b = -1, bd = 1e12; for (let i = 0; i < this.x.length; i++) { if (!this.ok(i)) continue; const d = (this.x[i] - x) ** 2 + (this.z[i] - z) ** 2; if (d < bd) { bd = d; b = i; } } return b; }
   way(x0, z0, x1, z1) {
     const a = this.near(x0, z0), b = this.near(x1, z1), n = this.x.length; if (a < 0 || b < 0) return null; const G = new Float64Array(n).fill(1e12), F = new Int32Array(n).fill(-1), H = [[0, a]], h = i => Math.hypot(this.x[i] - this.x[b], this.z[i] - this.z[b]) * .78; G[a] = 0; const pop = () => { const t = H[0], e = H.pop(); if (H.length) { H[0] = e; let i = 0; for (;;) { let k = 2 * i + 1; if (k >= H.length) break; if (k + 1 < H.length && H[k + 1][0] < H[k][0]) k++; if (H[k][0] >= H[i][0]) break; [H[k], H[i]] = [H[i], H[k]]; i = k; } } return t; }, push = e => { H.push(e); let i = H.length - 1; while (i) { const k = (i - 1) >> 1; if (H[k][0] <= H[i][0]) break; [H[k], H[i]] = [H[i], H[k]]; i = k; } }, done = new Uint8Array(n);

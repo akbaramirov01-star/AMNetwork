@@ -3,6 +3,7 @@
 import { shift, walkOn } from './pave.js';
 import { phase } from './town.js';
 import { uni } from './mats.js';
+import { guides } from './pilot.js';
 const { min, max, abs, hypot, floor, atan2, sin, cos, PI, random } = Math, wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 const len = P => { let L = 0; for (let i = 1; i < P.length; i++) L += hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; };
 const part = (P, a, b) => { const L = len(P); if (b - a < .6 || L < .6) return null; a = max(0, a); b = min(L, b); const p = walkOn(P, a), q = walkOn(P, b), O = [[p[0], p[1]]]; let s = 0; for (let i = 1; i < P.length - 1; i++) { s += hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (s > a + .2 && s < b - .2) O.push(P[i]); } O.push([q[0], q[1]]); return O; };
@@ -48,3 +49,4 @@ export class Walks {
   // where the walker should be now: on his line, a little to the right, so that two can pass
   goal(q) { const l = q.l, p = walkOn(l.P, max(0, min(l.len - .01, q.u)), this.o), ux = p[2] * q.s, uz = p[3] * q.s, o = max(-l.w, min(l.w, (l.t === 1 ? .5 : .32) + q.o)); return [p[0] - uz * o, p[1] + ux * o, ux, uz]; }
 }
+Object.assign(Walks.prototype, guides);
