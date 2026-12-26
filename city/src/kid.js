@@ -57,4 +57,6 @@ export class Kid {
   }
   lock() { const f = () => { const l = rules.locked(this.d, Date.now()); if (!l) { this.hide(); return this.after?.(); } const m = Math.ceil(l / 6e4), e = $('kdT'); if (e) e.textContent = Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }; this.show('<h2>' + this.T('kd_end') + '</h2><p>' + this.T('kd_end_d', { n: this.d.rest }) + '</p><p class="kq" id="kdT" dir="ltr"></p><p class="mut">' + this.T('kd_ideas') + '</p>', [[this.T('kd_site'), () => { location.href = '/today/'; }, 'gold'], [this.T('kd_change'), () => this.set()]]); f(); clearInterval(this.iv); this.iv = setInterval(f, 15000); }
   label() { return this.T('kd_change'); }
+  // links out of the game are not for everybody
+  small() { const d = this.d; return !d?.b || rules.age(d.b, Date.now()) < 13 || !!d.odd; }
 }

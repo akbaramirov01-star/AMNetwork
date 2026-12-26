@@ -25,7 +25,7 @@ const I = {
 };
 export const ic = (n, z = 22, w = 1.8) => '<svg width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || '') + '</svg>';
 // apps: colour of the tile from the upper to the lower corner
-export const APPS = { nb: ['#8a74c9', '#54419a'], bank: ['#3f9a68', '#1c6242'], work: ['#5a7fc4', '#2f4b8c'], health: ['#dc6d84', '#a53a58'], cal: ['#d56a50', '#973826'], sky: ['#55a6d2', '#256b99'], taxi: ['#d3912c', '#96590b'], set: ['#7d8a87', '#48534f'], am: ['#0f3b2a', '#081f16'], msg: ['#46ab66', '#1f7a43'], map: ['#35a08a', '#176253'], cam: ['#626d76', '#30373d'] };
+export const APPS = { nb: ['#8a74c9', '#54419a'], bank: ['#3f9a68', '#1c6242'], work: ['#5a7fc4', '#2f4b8c'], health: ['#dc6d84', '#a53a58'], cal: ['#d56a50', '#973826'], sky: ['#55a6d2', '#256b99'], taxi: ['#d3912c', '#96590b'], set: ['#7d8a87', '#48534f'], am: ['#0f3b2a', '#081f16'], msg: ['#46ab66', '#1f7a43'], map: ['#35a08a', '#176253'], cam: ['#626d76', '#30373d'], soc: ['#f3efe4', '#d8d2c0'] };
 
 // ——— wallpapers: a calm lattice over a soft light, drawn by a formula
 const star = (x, y, r, n = 8, q = .76) => Array.from({ length: n * 2 }, (_, i) => { const a = i * PI / n - PI / 2, R = i % 2 ? r * q : r; return (i ? 'L' : 'M') + (x + cos(a) * R).toFixed(2) + ' ' + (y + sin(a) * R).toFixed(2); }).join('') + 'z';
@@ -129,6 +129,7 @@ export const CSS = `
 .ph-ap{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 6px;margin-top:22px}
 .ph-ap button,.ph-dk button{display:grid;justify-items:center;gap:6px;font-size:11.5px;line-height:1.2;font-weight:600;color:#fff;text-align:center;text-shadow:0 1px 5px rgba(0,0,0,.45);transition:transform .16s;min-width:0}
 .ph-ap button span{max-width:100%;overflow-wrap:anywhere}
+.sn{display:grid;place-items:center;color:#fff;border-radius:27%;flex:none}.ph-ic .sf{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;place-items:center}.ph-ic .sf .sn{border-radius:5px;text-shadow:none}.ph-net a{display:flex;align-items:center;gap:13px;min-height:68px;padding:8px 14px;color:inherit;text-decoration:none}.ph-net a .t{display:grid;flex:1;min-width:0}.ph-net a .t small{opacity:.7;overflow-wrap:anywhere}.ph-app p.mut{color:inherit;opacity:.74;margin:12px 4px 0;font-size:14px;line-height:1.45}.ph-net li+li a{border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
 .ph-ap button:active,.ph-dk button:active{transform:scale(.9)}
 .ph-ic{position:relative;width:60px;height:60px;border-radius:19px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(0,0,0,.22)}
 .ph-ic img{width:100%;height:100%;border-radius:inherit;object-fit:cover}

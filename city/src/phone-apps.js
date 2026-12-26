@@ -4,6 +4,7 @@ import * as L from './life.js';
 import * as D from './day.js';
 import * as R from './phone-rules.js';
 import { ic, wall, WALL, art } from './phone-look.js';
+import { NET, mark } from './phone-net.js';
 import { wsvg } from './dayui.js';
 import { drawMap } from './street.js';
 const { min, max, abs, round, floor, hypot, sin, cos, tan, atan, exp, PI } = Math, small = () => innerWidth < 760 || innerHeight <= 500;
@@ -189,6 +190,9 @@ export const apps = {
   now0() { const l = this.life, s = l.s; return k => { const q = { ...s, days: s.days + k, d: max(1, s.d + k) }, w = D.weather(q, l.cl, 13); return { temp: w.temp, today: w.today, snow: w.today && w.mean < 1.3, cover: k ? 0 : D.cover(s, l.cl), bloom: D.leaves(q, l.cl).bloom, off: false }; }; },
   posts() { const s = this.s, key = s.days + ':' + floor(s.t * 4) + s.city; if (this.fd?.key !== key) this.fd = { key, L: R.feed(s, this.now0()), white: D.cover(s, this.life.cl) > .35 }; return this.fd.L; },
   s_nb() { const s = this.s, n = s.ph.nb, v = this.view; if (v?.k || v?.kind || v?.rules) return 'still' + JSON.stringify(v); if (v?.me) return n.f + n.posts.map(p => { const e = R.echo(s, p); return e.likes + '.' + e.c.length + !!e.q + p.a; }).join() + !!n.deal + s.days; return this.posts().length + n.like.join() + n.help + R.waiting(s) + s.days; },
+  // the pages of AM Network in the real networks, and the page of the hero; young players do not see this app
+  a_soc() { const l = this.life; if (l.small?.()) return this.hd(this.t('a_soc')) + '<div class="ph-b"></div>'; return this.hd(this.t('a_soc')) + '<div class="ph-b"><ul class="ph-l"><li><button type="button" data-do="minepage"><span class="q">' + ic('nb', 20) + '</span><span class="t"><b>' + this.T('nb_me') + '</b><small>' + this.esc(this.t('a_nb')) + '</small></span></button></li></ul><h3>AM Network</h3><ul class="ph-l ph-net">' + NET.map(q => '<li><a href="' + q.u + '" target="_blank" rel="noopener noreferrer">' + mark(q, 44) + '<span class="t"><b>' + q.n + '</b><small dir="ltr">' + q.a + '</small></span></a></li>').join('') + '</ul><p class="mut">' + this.T('soc_d') + '</p></div>'; },
+  x_minepage() { this.go('nb', { me: 1 }); },
   a_nb() {
     const l = this.life, s = l.s, n = s.ph.nb, v = this.view, a = L.age(s); if (a < R.SOCIAL) return this.hd(this.t('a_nb')) + '<div class="ph-b">' + this.empty('nb', this.t('nb_age', { n: R.SOCIAL })) + '</div>';
     if (!n.ok || v?.rules) return this.hd(this.t('nb_rules'), v?.rules ? { back: 1 } : {}) + '<div class="ph-b"><ol class="rl">' + [1, 2, 3, 4].map(i => '<li>' + ic(['ok', 'pic', 'thank', 'info'][i - 1], 24, 1.9) + '<span>' + this.T('nb_r' + i) + '</span></li>').join('') + '</ol>' + (n.ok ? '' : '<button type="button" class="ph-btn" data-do="nbok">' + this.T('nb_ok') + '</button>') + '</div>'; if (v?.kind) return this.compose(v.kind); if (v?.k) return this.kinds(); const tab = (k, on, x, m) => '<button type="button" data-do="tab|' + k + '" aria-pressed="' + on + '">' + this.T(x) + (m ? ' <em>' + m + '</em>' : '') + '</button>', W = R.waiting(s);
