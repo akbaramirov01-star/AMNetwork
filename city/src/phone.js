@@ -80,7 +80,7 @@ export class Phone {
 
   // ——— out of the pocket and back
   open(app) {
-    const l = this.life, s = this.s; if (!s || !l.ready || !l.st || l.modal?.() || l.ap || l.intro) return false; if (L.age(s) < R.FROM) { l.toast(l.t('lf_early', { n: R.FROM })); return false; } if (this.shown) { if (app) this.go(app); return true; } const p = this.p; R.newDay(s); this.build(); const e = this.e, dev = this.q('.ph-dev'); this.shown = true; this.s0 = s; this.in0 = !!l.inside; this.focus0 = document.activeElement; this.guard(true); document.querySelectorAll('#toasts>*').forEach(x => x.remove()); e.hidden = false; this.theme(); this.stat(); this.paint();
+    const l = this.life, s = this.s; if (!s || !l.ready || !l.st || l.modal?.() || l.ap || l.intro) return false; if (L.age(s) < R.FROM) { l.toast(l.t('lf_early', { n: R.FROM })); return false; } if (this.shown) { if (app) this.go(app); return true; } const p = this.p; R.newDay(s); l.unchat?.(true); this.build(); const e = this.e, dev = this.q('.ph-dev'); this.shown = true; this.s0 = s; this.in0 = !!l.inside; this.focus0 = document.activeElement; this.guard(true); document.querySelectorAll('#toasts>*').forEach(x => x.remove()); e.hidden = false; this.theme(); this.stat(); this.paint();
     const same = this.shutAt && performance.now() - this.shutAt < 90000 && this.app && this.app !== 'cam' && !app; if (app) { p.lock = s.days; this.q('.ph-lk').hidden = true; this.go(app, null, true); } else if (p.lock !== s.days) { this.app = ''; this.view = null; this.q('.ph-app').hidden = true; this.lock(); } else { this.q('.ph-lk').hidden = true; if (same) this.go(this.app, this.view, true); else { this.app = ''; this.view = null; this.q('.ph-app').hidden = true; this.bar(); } } this.road();
     void dev.offsetWidth; e.classList.add('up'); dev.style.transform = 'none'; this.go0(dev, [{ transform: 'translateY(calc(100% + 60px)) rotate(5deg)' }, { transform: 'translateY(-6px) rotate(-.3deg)', offset: .72 }, { transform: 'none' }], 560, 'cubic-bezier(.22,.8,.3,1)'); dev.focus({ preventScroll: true }); clearInterval(this.iv); this.iv = setInterval(() => this.watch(), 250); l.buzz(10); return true;
   }
@@ -91,7 +91,7 @@ export class Phone {
   drop() { if (this.shown) this.close(true); this.quit(); clearInterval(this.iv); clearTimeout(this.bt); this.e?.remove(); this.e = null; this.app = ''; this.view = null; this.last = null; this.big = this.ln = this.fd = null; this.shots = []; this.pics.clear(); }
   // what an app holds while it is open: the page of the site, the eye of the camera
   quit() { this.eye?.(false); this.unpage?.(); }
-  watch() { const l = this.life; if (!l.on || l.s !== this.s0) return this.drop(); if (l.modal?.() || !l.ready || l.ap || !!l.inside !== this.in0) return this.close(); this.road(); }
+  watch() { const l = this.life; if (!l.on || l.s !== this.s0) return this.drop(); if (l.modal?.() || l.chatQ || !l.ready || l.ap || !!l.inside !== this.in0) return this.close(); this.road(); }
   // the Back button of the browser: the page asks life.mk and calls life.make() before it would end the life; only for that one moment they answer for the phone
   guard(on) {
     const l = this.life; if (on === !!this.g) return; if (!on) { const v = l.mk, g = this.g; this.g = null; delete l.mk; l.mk = v; if (l.make === g.f) g.m ? l.make = g.m : delete l.make; return; }

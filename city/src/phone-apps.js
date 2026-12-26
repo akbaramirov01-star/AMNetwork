@@ -65,8 +65,8 @@ export const apps = {
   x_again() { const b = this.q('.am-f'); if (b) { b.innerHTML = '<div class="am-w"><i></i></div>'; this.framed(b, this.view.page); } },
   link(v, d) { const a = v.target.closest?.('a[href]'); if (!a || a.hasAttribute('download') || /^(blob|data|mailto|tel|javascript):/.test(a.getAttribute('href'))) return; let u; try { u = new URL(a.href, d.baseURI); } catch (e) { return; } if (u.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; return; } if (u.pathname === d.location.pathname && u.hash) return; v.preventDefault(); if (u.pathname === '/') { this.unpage(); this.to(null, true); } else if (R.inside(u.pathname)) { const p = u.pathname + u.search + u.hash; (this.hist ||= []).push(p); this.turn(p); } else window.open(u.href, '_blank', 'noopener'); },
   turn(p) { this.view = { page: p }; try { this.fr.contentWindow.location.replace(p); } catch (e) { const b = this.q('.am-f'); if (b) this.framed(b, p); } },
-  // nobody gets hungry in the game while the player reads the Quran
-  stand(on) { const l = this.life; if (on && !this.idle) { this.idle = 1; this.sp0 = l.speed; l.speed = 0; } else if (!on && this.idle) { this.idle = 0; if (!l.speed) l.speed = this.sp0 ?? 1; } },
+  // nobody gets hungry in the game while the player reads the Quran, and no cars are heard over a recitation
+  stand(on) { const l = this.life; if (on && !this.idle) { this.idle = 1; this.sp0 = l.speed; l.speed = 0; l.snd?.stop?.(); } else if (!on && this.idle) { this.idle = 0; if (!l.speed) l.speed = this.sp0 ?? 1; l.snd?.begin?.(); } },
   unpage() { this.stand(false); const f = this.fr; if (!f) return; this.fr = null; clearInterval(this.fi); try { if (this.view?.page) this.view.y = f.contentWindow.scrollY; } catch (e) {} f.remove(); },
 
   // ——— the map: the same streets as outside
