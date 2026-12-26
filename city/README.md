@@ -91,10 +91,11 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
 How it is made: `plan.js` floor plans, walking (A*, sliding along things, half a metre between people), stairs, the road of
 the bus on concrete only; `inside.js` the room itself, camera, walking, sitting; `bake.js` soft light counted once in the
 browser (sky, bounce, lamps), so day and night need no new files; `furniture.js` things by formula; `bodies.js` sitting,
-greeting; `in_home.js`, `in_hall.js`, `in_cabin.js`, `in_mosque.js` the rooms; `visit.js` what every visit to a public room
+greeting; `in_home.js`, `in_hall.js`, `in_cabin.js`, `in_mosque.js`, `in_clinic.js`, `in_market.js`,
+`in_sport.js`, `in_class.js`, `in_work.js` the rooms; `visit.js` what every visit to a public room
 has in common, `rooms.js` what happens there; `boarding.js` the way over the field;
-`in_ui.js` the overlay `#ins` with its own style. Texts: `i18n/add-inside.json` (keys `in_...`) and `i18n/add-rooms.json`
-(keys `rm_...`), ten languages. Tests: `tests/city-inside.test.cjs`.
+`in_ui.js` the overlay `#ins` with its own style. Texts: `i18n/add-inside.json` (keys `in_...`) ; keys `rm_...` are in the language
+files, new ones wait in `i18n/add-rooms.json` until they are merged. Tests: `tests/city-inside.test.cjs`.
 
 Hands: the bodies have no fingers, so whoever sits gets real hands (`hand.js` joints and vessels as numbers, `hands.js` skin and
 the way of a cup from the table to the mouth, `m/hand.bin`, `grips.js`). `tools/hands.mjs` makes the skin and finds how each

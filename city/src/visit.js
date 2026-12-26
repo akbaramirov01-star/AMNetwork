@@ -19,7 +19,7 @@ export const portrait = () => innerHeight > innerWidth;
 export async function visit(life, kind, q, story) {
   const s = life.s, ui = new Ui(life), st = life.st, t = (k, v) => life.t(k, v), out = {}; let room = null;
   try {
-    await ui.dark(q.title, q.small || ''); life.frame = () => {}; room = life.inn = new Inside(life.W, kind, s.city, { look: look(life, s.city), life: s, day: st?.day, wet: st?.rainT > 0, t, lang: life.lang(), sex: s.sex, ...(q.room || {}) }); ui.room = room; await room.build(v => ui.bar(v * .92)); await hero(life, room, q.wear); ui.bar(1);
+    await ui.dark(q.title, q.small || ''); if (life.modal?.()) life.close0?.(); /* the window of the place would stop the clock of the room */ life.frame = () => {}; room = life.inn = new Inside(life.W, kind, s.city, { look: look(life, s.city), life: s, day: st?.day, wet: st?.rainT > 0, t, lang: life.lang(), sex: s.sex, ...(q.room || {}) }); ui.room = room; await room.build(v => ui.bar(v * .92)); await hero(life, room, q.wear); ui.bar(1);
     const v = new Visit(life, ui, room, q, out); await story(v); if (ui.dead) throw GONE; await ui.dark('');
   } catch (e) { if (e !== GONE) console.warn(e); } finally { life.inn = null; if (!ui.dead) room?.leave(); ui.room = null; ui.drop(); }
   return out;
