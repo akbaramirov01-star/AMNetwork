@@ -66,6 +66,24 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
 - `mosque(life, { now, name, friday })`: a prayer hall typical for the country (seven styles, no real mosque). Shoes stay at
   the door. `now`: a prayer in the congregation begins, `name`: its name on the screen, `friday`: first the sermon. Women
   have their own hall. Gives `{ read: true }` (open the Quran page), `{ prayed: true, friday }` or `{}`; both can come together.
+- `clinic(life, { can, price, meds, medsPrice, why })`: hall, room of the doctor, pharmacy. The doctor listens with the
+  stethoscope; if `can`, the player may accept the treatment (`price` is only shown on the button). `meds: false`: medicine
+  cannot be bought, `why` is said at the window. Gives `{ healed: true }`, `{ meds: true }`, both or `{}`. No money is touched.
+- `shop(life)`: a covered market with a glass roof (`in_market.js`, seven styles): fruit, dried fruit, spices, bread, vegetables,
+  melons, a tea house, a shop. Sellers greet, one may taste. Gives `{ lunch: true }` (has eaten in the tea house),
+  `{ open: 'shop' }` (the caller opens the window with things to buy) or `{}`.
+- `gym(life)`: machines, weights before a mirror, a small pitch. Gives `{ act: 'gym' }` (from 14), `{ act: 'team' }` (football with
+  friends) or `{}`. `pool(life, { lesson })`: three lanes; `{ act: 'pool' }`, `{ act: 'swimles' }` (with the coach; offered under
+  16 or if `lesson` is true) or `{}`. Men and women have their own hours, so everybody inside is of the sex of the hero. Clothes
+  are decent: men shirt and long shorts, women covered (`wardrobe.js`: `sport`, `sportf`, `swim`, `swimf`).
+- `classroom(life, { uni, lesson, exam })` (also exported as `class`): school, or from 18 / with `uni` a seminar room. The teacher
+  writes on the board (`in_class.js`: every sign is a few lines, the chalk line grows under the hand), at school the hero raises
+  a hand and answers. Gives `{ act: 'lesson' }`, `{ act: 'lecture' }`, `{ act: 'exam' }` (sits at the desk, the caller opens the
+  test) or `{}`. `lesson: false` / `exam: false` hide a button.
+- `office(life, { job, can })`: the work place by profession (`plans.js` PLACE): office desk (most), clinic (doctor, nurse), class
+  (teacher), counter of the market (seller, farmer), gym (athlete, footballer, coach), workshop (carpenter), kitchen (cook);
+  the last three rooms are in `in_work.js`. Gives `{ act: 'shift' }` when the work is done, or `{}`.
+  `can: false`: today's work is done already, one may only walk round and talk.
 - `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
   through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
 - `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
@@ -83,6 +101,12 @@ files, new ones wait in `i18n/add-rooms.json` until they are merged. Tests: `tes
 Hands: the bodies have no fingers, so whoever sits gets real hands (`hand.js` joints and vessels as numbers, `hands.js` skin and
 the way of a cup from the table to the mouth, `m/hand.bin`, `grips.js`). `tools/hands.mjs` makes the skin and finds how each
 vessel is held: the fingertips touch it, nothing goes into it. Eating and drinking with the right hand.
+
+Things: `hold.js` lets anybody reach for a thing, carry it and give it to somebody else (`Hold`), or leads a hand through a movement
+(`Lead`: dumbbells, a swimming board).
+
+Goods: `goods.js` heaps photographs from above with real relief (`tex/in/g_*`, 36 kinds, cut by `tools/goods.mjs` from pictures made
+for AM Network); all goods of one market lie on one picture and are drawn at once. Prices are numbers without a currency.
 
 The mosque: `ornament.js` draws stars, plants, tiles and carpets by formula, without any writing; `wardrobe.js` sews robes, caps
 and socks onto the bodies; `postures.js` and `pray.js` are the movements of the prayer. People are seen from behind and from
