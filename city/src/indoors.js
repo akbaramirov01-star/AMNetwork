@@ -5,16 +5,8 @@ import { Inside } from './inside.js';
 import { Boarding } from './boarding.js';
 import { Ui, GONE } from './in_ui.js';
 import { turn } from './plan.js';
-import { region } from './styles.js';
+import { hero, look, tall, walk, hurry, free } from './visit.js';
 const { atan2, PI, hypot, floor, random } = Math;
-const tall = a => a < 7 ? .9 + (a - 4) * .055 : a < 18 ? .82 + (a - 7) * .033 : 1;
-// the look of a city found by the player is the look of its country
-const look = (life, id) => { const m = life.mine?.()[id]; return m ? region(+m.lat, +m.lon, m.cc) : id; };
-const hero = async (life, room) => { const s = life.s, a = floor(s.m / 12) + s.m % 12 / 12; room.kid = a < 13; await room.wear(life.body(), tall(a)); };
-// walking with a promise; a skipped scene puts the person straight to the goal
-const walk = (ui, room, x, z, r) => new Promise((ok, no) => { if (ui.dead) return no(GONE); room.go(x, z, ok, r); if (room.path) room.path.lock = 1; hurry(ui, room); });
-const hurry = (ui, room) => { const T = room.path; if (!ui.fast || !T) return; const n = T.X.length - 1; room.p.x = T.X[n]; room.p.z = T.Z[n]; room.p.v = 0; room.path = null; T.done?.(); };
-const free = (ui, room) => { ui.fast = false; ui.skip(false); ui.pad(true); room.film = 0; };
 // ——— at home. o.things: opens the old window with the things to do at home; without it life.enter('home', 1) is called
 export async function home(life, o = {}) {
   const s = life.s, ui = new Ui(life), st = life.st, t = (k, v) => life.t(k, v), out = {}; let room = null;
@@ -101,3 +93,4 @@ export async function flight(life, o = {}) {
   function say(who, text, sec = 3.2) { return who && ui.say(who, text, sec); }
 }
 export { walk, hurry, free, hero, look, tall, random };
+export { mosque } from './rooms.js';
