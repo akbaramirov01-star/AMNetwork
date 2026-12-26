@@ -39,7 +39,7 @@ function sleeves(g, S, both, id, J, pt, weight, m) {
 }
 // ——— drinking. at: the place of the cup on the table; v: the vessel; cup: the thing itself, its zero point is its foot
 const QA = new THREE.Quaternion(), QB = new THREE.Quaternion(), M0 = M4(), UP = V(0, 1, 0), SIDE = V(1, 0, 0), ease = u => { u = Math.max(0, Math.min(1, u)); return u * u * u * (u * (u * 6 - 15) + 10); }, soft = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
-const quat = f => new THREE.Quaternion().setFromRotationMatrix(frame(f, [0, 0, 0], M0)), grip = {}; const gripOf = k => grip[k] ||= { p: V(...GRIPS[k].p), q: quat(GRIPS[k].f), a: GRIPS[k].a };
+const quat = f => new THREE.Quaternion().setFromRotationMatrix(frame(f, [0, 0, 0], M0)), grip = {}; export const gripOf = k => grip[k] ||= { p: V(...GRIPS[k].p), q: quat(GRIPS[k].f), a: GRIPS[k].a };
 export const mixPose = (a, b, u) => a.map((f, i) => f.map((v, k) => v + (b[i][k] - v) * u));
 const PLAN = { drink: [['rest', 3], ['go', 1.05], ['close', .3], ['lift', 1.15], ['keep', 1.6], ['up', .9], ['sip', 1.3], ['down', .85], ['keep', 2.6], ['up', .9], ['sip', 1.2], ['down', .85], ['keep', 1.2], ['put', 1.15], ['open', .28], ['back', .95]], eat: [['rest', 4], ['go', 1.1], ['close', .32], ['up2', 1.15], ['sip', .7], ['back', 1.1]], hold: [['keep', 2.4], ['up', .9], ['sip', 1.2], ['down', .85], ['keep', 3.4]] };
 export class Sipper {

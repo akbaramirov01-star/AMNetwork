@@ -66,6 +66,9 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
 - `mosque(life, { now, name, friday })`: a prayer hall typical for the country (seven styles, no real mosque). Shoes stay at
   the door. `now`: a prayer in the congregation begins, `name`: its name on the screen, `friday`: first the sermon. Women
   have their own hall. Gives `{ read: true }` (open the Quran page), `{ prayed: true, friday }` or `{}`; both can come together.
+- `clinic(life, { can, price, meds, medsPrice, why })`: hall, room of the doctor, pharmacy. The doctor listens with the
+  stethoscope; if `can`, the player may accept the treatment (`price` is only shown on the button). `meds: false`: medicine
+  cannot be bought, `why` is said at the window. Gives `{ healed: true }`, `{ meds: true }`, both or `{}`. No money is touched.
 - `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
   through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
 - `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
@@ -82,6 +85,8 @@ has in common, `rooms.js` what happens there; `boarding.js` the way over the fie
 Hands: the bodies have no fingers, so whoever sits gets real hands (`hand.js` joints and vessels as numbers, `hands.js` skin and
 the way of a cup from the table to the mouth, `m/hand.bin`, `grips.js`). `tools/hands.mjs` makes the skin and finds how each
 vessel is held: the fingertips touch it, nothing goes into it. Eating and drinking with the right hand.
+
+Things: `hold.js` lets anybody reach for a thing, carry it and give it to somebody else.
 
 The mosque: `ornament.js` draws stars, plants, tiles and carpets by formula, without any writing; `wardrobe.js` sews robes, caps
 and socks onto the bodies; `postures.js` and `pray.js` are the movements of the prayer. People are seen from behind and from

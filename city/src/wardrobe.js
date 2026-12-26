@@ -11,6 +11,7 @@ export const DRESS = {
   robe: { foot: [2, -.009], body: [1, .014], hips: [1, .014], arm: [1, .012], fore: [1, .012], thigh: [1, .01], hem: .62, cap: 3 },
   shirt: { foot: [2, -.009], body: [1, .008], hips: [1, .01], arm: [1, .006], fore: [1, .006], flat: 1, cap: 3 },
   cap: { foot: [2, -.009], cap: 3 },
+  coat: { body: [1, .013], hips: [1, .013], arm: [1, .011], fore: [1, .011], thigh: [1, .01], hem: .1 },
   abaya: { foot: [2, -.009], body: [1, .016], hips: [1, .016], arm: [1, .016], fore: [1, .016], thigh: [1, .012], hem: .95 },
   turban: { foot: [2, -.009], body: [1, .018], hips: [1, .018], arm: [1, .018], fore: [1, .018], thigh: [1, .01], hem: .86, cap: 3, turban: 1 },
 };
