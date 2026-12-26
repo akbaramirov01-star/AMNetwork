@@ -1,6 +1,7 @@
 // Rooms a person can walk in: the home with the family, the hall of the airport, the cabin of the plane.
 // Plans and walking rules are in plan.js, light in bake.js, furniture in furniture.js, sitting and greeting in bodies.js.
 import * as THREE from 'three';
+import { Pics } from './squeeze.js';
 import { person } from './actors.js';
 import { uni, canvasTex } from './mats.js';
 import { step, rng } from './land.js';
@@ -51,7 +52,7 @@ export class Inside {
   // W: the renderer and its settings; o: look (the city whose style is used), life (the save), day, wet, home
   constructor(W, kind, id, o = {}) {
     this.w = W; this.r = W.r; this.high = W.high; this.id = id; this.kind = kind; this.o = o; this.look0 = o.look || id; this.day = o.day ?? .42; const s = this.scene = new THREE.Scene(), sun = this.sun = new THREE.DirectionalLight(0xfff1dc, 4), h = sun.shadow; this.cam = new THREE.PerspectiveCamera(50, 1, .06, 900); sun.castShadow = true; h.mapSize.set(this.high ? 2048 : 1024, this.high ? 2048 : 1024); h.camera.near = .5; h.camera.far = 60; h.bias = -.0004; h.normalBias = .015; h.radius = 3; s.add(sun, sun.target);
-    const cl = this.cl = new THREE.TextureLoader().load(A('tex/f/clouds.webp')); cl.wrapS = THREE.RepeatWrapping; cl.anisotropy = 4; this.sk = { map: { value: cl }, uS: { value: V(0, 1, 0) }, uN: { value: 0 }, uL: { value: 0 }, uG: { value: 0 }, uT: { value: 0 }, uK: { value: 1 } }; s.add(this.skyM = dome(this.sk));
+    const cl = this.cl = new Pics().load(A('tex/f/clouds.webp')); cl.wrapS = THREE.RepeatWrapping; cl.anisotropy = 4; this.sk = { map: { value: cl }, uS: { value: V(0, 1, 0) }, uN: { value: 0 }, uL: { value: 0 }, uG: { value: 0 }, uT: { value: 0 }, uK: { value: 1 } }; s.add(this.skyM = dome(this.sk));
     this.time = 0; this.sh = 0; this.men = []; this.doors = []; this.tick = []; this.leaves = []; this.stick = [0, 0]; this.path = null; this.p = { x: 0, z: 0, y: 0, a: 0, v: 0, up: 0, vy: 0 }; this.c = { a: PI, p: .16, d: 3, ta: PI, tp: .16, td: 3, look: 9 };
     this.U = { rmSky: { value: C3(1, 1, 1) }, rmTint: { value: C3(1, .88, .72) }, rmLamp: { value: C3(0, 0, 0) }, rmSunB: { value: C3(0, 0, 0) }, rmOn: { value: 0 }, rmB0: { value: V(-1, 0, -1) }, rmB1: { value: V(1, 3, 1) }, rmBC: { value: V(0, 1.4, 0) } }; this.was0 = { tm: this.r.toneMapping, ex: this.r.toneMappingExposure }; this.r.toneMapping = THREE.ACESFilmicToneMapping;
   }

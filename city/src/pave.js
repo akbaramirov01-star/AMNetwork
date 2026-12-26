@@ -1,8 +1,9 @@
 // The floor of the city: scanned asphalt, paving, granite and earth, kerbs with an edge, round corners at the crossings, worn paint.
 import * as THREE from 'three';
+import { Pics } from './squeeze.js';
 import { uni } from './mats.js';
 import { A } from './asset.js';
-const { min, max, abs, hypot, sin, cos, tan, atan2, PI, floor, sqrt } = Math, TL = new THREE.TextureLoader(), cache = new Map();
+const { min, max, abs, hypot, sin, cos, tan, atan2, PI, floor, sqrt } = Math, TL = new Pics(), cache = new Map();
 export const gtex = (n, srgb) => { if (cache.has(n)) return cache.get(n); const t = TL.load(A('tex/f/' + n + '.webp')); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; cache.set(n, t); return t; };
 export const NOISE = 'float hq(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); } float nq(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hq(i), hq(i + vec2(1, 0)), f.x), mix(hq(i + vec2(0, 1)), hq(i + vec2(1, 1)), f.x), f.y); }';
 // asphalt of a real street: lanes polished by wheels, oil in the middle, repaired squares, cracks filled with tar, manholes

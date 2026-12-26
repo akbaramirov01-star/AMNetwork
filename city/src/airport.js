@@ -1,6 +1,7 @@
 // The airport of every city: runways, taxiways, aprons, stands and terminals are the real ones from the map.
 // Planes wear the flag of the country and its name; there are no airlines here. A flight is a short film that can be skipped.
 import * as THREE from 'three';
+import { Pics } from './squeeze.js';
 import { undm, area, within } from './osm.js';
 import { Street } from './street.js';
 import { Layers, Mesher, band, crate, house } from './citymesh.js';
@@ -11,7 +12,7 @@ import { Builder } from './build.js';
 import { style } from './styles.js';
 import { rng, step } from './land.js';
 import { A } from './asset.js';
-const { sin, cos, PI, min, max, abs, hypot, floor, atan2, sqrt, exp, round } = Math, V = (x, y, z) => new THREE.Vector3(x, y, z), TL = new THREE.TextureLoader(), ease = u => u * u * (3 - 2 * u), wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
+const { sin, cos, PI, min, max, abs, hypot, floor, atan2, sqrt, exp, round } = Math, V = (x, y, z) => new THREE.Vector3(x, y, z), TL = new Pics(), ease = u => u * u * (3 - 2 * u), wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 const SAND = /dubai|doha|cairo|marrakesh|samarkand|khujand|tashkent|lahore/;
 // ——— the airliner: a white body, the flag on the tail, a stripe under the windows, the name of the country
 export class Jets {

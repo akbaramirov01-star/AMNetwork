@@ -11,6 +11,8 @@ import { N, T, HALF, RIVER, rng, fbm, step, riverX, riverD, height, cx, inside, 
 import { M, uni, tex, canvasTex } from './mats.js';
 import { model, variants, tree, car, streetLamp, rotor, boat, scaffold, TINTS } from './build.js';
 import { DIRS, key } from './sim.js';
+import { squeezer, pack } from './squeeze.js';
+import { dev } from './asset.js';
 const { sin, cos, PI, min, max, abs } = Math, D = THREE.MathUtils.degToRad, Y = new THREE.Vector3(0, 1, 0);
 const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3(1, 1, 1);
 const mat = (x, y, z, r = 0, s = 1, sy = s) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, r), new THREE.Vector3(s, sy, s));
@@ -28,7 +30,7 @@ export class World {
   constructor(canvas, high) {
     this.canvas = canvas; this.high = high;
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
+    squeezer(r); pack({ traverse: f => f({ material: Object.values(M) }) }); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
     const s = this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(38, 1, 2, 5200);
     s.fog = new THREE.FogExp2(0xbfd0dc, .00042);
     this.sun = new THREE.DirectionalLight(0xffffff, 3); this.sun.castShadow = true; const sh = this.sun.shadow; sh.mapSize.set(high ? 4096 : 2048, high ? 4096 : 2048); sh.camera.near = 10; sh.camera.far = 1200; sh.bias = -.0004; sh.normalBias = .5; s.add(this.sun, this.sun.target);
@@ -79,10 +81,14 @@ export class World {
   has(id) { const o = []; for (const p in this.pools) if (p.startsWith(id)) o.push(...this.pools[p].ids); return o; }
   grow(k) { const a = this.anim.find(x => x.k === k); return a ? max(.001, step(1.7, 2.4, a.t)) : 1; }
   quality(high) {
-    this.high = high; this.r.setPixelRatio(min(devicePixelRatio || 1, high ? 2 : 1.75)); this.comp = null;
-    if (high) { const w = innerWidth, h = innerHeight, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = this.comp = new EffectComposer(this.r, rt); c.addPass(new RenderPass(this.scene, this.cam)); const ao = this.ao = new GTAOPass(this.scene, this.cam, w, h); ao.updateGtaoMaterial({ radius: 3.2, distanceExponent: 1.4, thickness: 2, scale: 1.25, samples: 12 }); ao.blendIntensity = .85; c.addPass(ao); this.bloom = new UnrealBloomPass(new THREE.Vector2(w, h), .22, .5, .92); c.addPass(this.bloom); c.addPass(new OutputPass()); }
+    this.high = high; this.r.setPixelRatio(min(devicePixelRatio || 1, high ? 2 : dev.lite ? 1.25 : 1.75)); this.loose();
+    if (high && !this.nap) { const w = innerWidth, h = innerHeight, rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }), c = this.comp = new EffectComposer(this.r, rt); c.addPass(new RenderPass(this.scene, this.cam)); const ao = this.ao = new GTAOPass(this.scene, this.cam, w, h); ao.updateGtaoMaterial({ radius: 3.2, distanceExponent: 1.4, thickness: 2, scale: 1.25, samples: 12 }); ao.blendIntensity = .85; c.addPass(ao); this.bloom = new UnrealBloomPass(new THREE.Vector2(w, h), .22, .5, .92); c.addPass(this.bloom); c.addPass(new OutputPass()); }
     const z = high ? 4096 : 2048; if (this.sun.shadow.mapSize.x !== z) { this.sun.shadow.mapSize.set(z, z); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } this.resize(); this.sh = 0;
   }
+  // the hills behind the title are not needed while a life is lived: their shadows and picture buffers give the memory back
+  sleep() { if (this.nap) return; this.nap = true; const m = this.sun.shadow; m.map?.dispose(); m.map = null; this.loose(); this.scene.traverse(o => o.geometry?.dispose()); this.env?.dispose(); this.env = null; this.scene.environment = null; this.envAt = 99; }
+  loose() { const c = this.comp; if (!c) return; for (const p of c.passes) p.dispose?.(); c.dispose(); this.comp = null; }
+  wake() { if (!this.nap) return; this.nap = false; this.quality(this.high); }
   resize() { const w = innerWidth, h = innerHeight; this.r.setSize(w, h, false); this.comp?.setPixelRatio(this.r.getPixelRatio()); this.comp?.setSize(w, h); this.cam.aspect = w / h; this.cam.fov = w < h ? 46 : 36; this.cam.updateProjectionMatrix(); }
   stars() { const n = 1400, p = new Float32Array(n * 3), R = rng(5); for (let i = 0; i < n; i++) { const a = R() * 6.283, e = Math.asin(R() * .97 + .03); p.set([cos(a) * cos(e) * 4300, sin(e) * 4300, sin(a) * cos(e) * 4300], i * 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); this.starM = new THREE.PointsMaterial({ color: 0xffffff, size: 1.7, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }); this.scene.add(new THREE.Points(g, this.starM)); }
   land() {

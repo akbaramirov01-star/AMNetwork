@@ -1,6 +1,7 @@
 // Long shadows: the sun light has a sharp shadow map round the hero; beyond it a second, calm map of the whole quarter
 // (or of the whole city during the flight) is drawn only now and then. Every lit material reads it by itself.
 import * as THREE from 'three';
+import { thin } from './squeeze.js';
 const none = new THREE.DepthTexture(1, 1); none.compareFunction = THREE.LessEqualCompare; none.minFilter = none.magFilter = THREE.LinearFilter; none.needsUpdate = true;
 const NL = 9, NH = 4;
 export const FAR = { uFarM: { value: none }, uFarV: { value: new THREE.Matrix4() }, uFarP: { value: new THREE.Vector4(0, 0, 0, 0) }, uLamp: { value: Array.from({ length: NL }, () => new THREE.Vector4(0, 0, 0, 0)) }, uHeadP: { value: Array.from({ length: NH }, () => new THREE.Vector4(0, 0, 0, 0)) }, uHeadD: { value: Array.from({ length: NH }, () => new THREE.Vector3(0, 0, 1)) }, uLampN: { value: 0 } };
@@ -21,7 +22,7 @@ Object.defineProperty(THREE.Material.prototype, 'onBeforeCompile', { configurabl
 THREE.ShaderChunk.opaque_fragment += '\nif ( gl_FragColor.a > 0. ) { float hm = max( gl_FragColor.r, max( gl_FragColor.g, gl_FragColor.b ) ); gl_FragColor.rgb /= 1. + max( 0., hm - 1.6 ) * .42; }';
 export class FarMap {
   constructor(r, size) {
-    this.r = r; const l = this.l = new THREE.DirectionalLight(); l.castShadow = true; const s = l.shadow; s.mapSize.set(size, size); s.bias = 0; s.normalBias = 0; this.size = size; this.want = null; this.t = 0; this.dir = new THREE.Vector3(0, -1, 0);
+    this.r = r; const l = this.l = new THREE.DirectionalLight(); l.castShadow = true; const s = l.shadow; s.mapSize.set(size, size); s.bias = 0; s.normalBias = 0; thin(s); this.size = size; this.want = null; this.t = 0; this.dir = new THREE.Vector3(0, -1, 0);
     // it is drawn inside the ordinary shadow pass, so that nothing of the renderer has to be prepared twice
     const m = r.shadowMap; if (!m.amn) { m.amn = m.render; m.render = function (L, scene, cam) { const f = m.far, w = f?.want; if (w && w.scene === scene) { f.want = null; const n = m.needsUpdate; m.needsUpdate = true; f.pass = true; w.before?.(); m.amn.call(m, [f.l], scene, cam); w.after?.(); f.pass = false; m.needsUpdate = n; f.ready(w); } m.amn.call(m, L, scene, cam); }; }
     m.far = this;

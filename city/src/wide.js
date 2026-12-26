@@ -1,12 +1,13 @@
 // The land beyond the streets: real relief up to 60 km, rivers, forests, fields, main roads and thousands of real houses at
 // their real places. Data: city/data/wide (tools/fetch-wide.mjs): © OpenStreetMap contributors; relief: Tilezen Joerd (SRTM, EU-DEM …).
 import * as THREE from 'three';
+import { Pics } from './squeeze.js';
 import { uni, canvasTex } from './mats.js';
 import { Rib } from './roads.js';
 import { grove } from './actors.js';
 import { rng, step } from './land.js';
 import { A } from './asset.js';
-const { min, max, abs, floor, ceil, round, hypot, sin, cos, PI, atan2, sqrt, log } = Math, TL = new THREE.TextureLoader(), lin = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), col = h => new THREE.Color(...lin(h));
+const { min, max, abs, floor, ceil, round, hypot, sin, cos, PI, atan2, sqrt, log } = Math, TL = new Pics(), lin = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), col = h => new THREE.Color(...lin(h));
 // how the land and the houses look: dry earth, green, rock, height of the snow in metres above the sea; walls and roofs of the far houses
 const DRY = { a: '#a37f5c', b: '#8d8454', k: '#7d655c', f: '#4c5a30', s: 2700 }, SAND = { a: '#cdb288', b: '#a9a06b', k: '#a08a70', f: '#5f6b3c', s: 3000 }, GREEN = { a: '#7f8a52', b: '#6f8a48', k: '#77736a', f: '#3d5530', s: 3400 }, TROP = { a: '#77884a', b: '#5f8542', k: '#77705f', f: '#33552c', s: 9000 };
 const NEW = ['#e9e4d8', '#d9d2c2', '#cfc9bf', '#e6d6b0', '#c9b394', '#dfe2e4'], TIN = ['#8d9196', '#a9a39b', '#b5705c', '#4f8b74', '#5f7f9c', '#8f5a4a'], TILE = ['#b0614a', '#a5553f', '#b87659', '#8f4e3c', '#a0674f', '#7d5a4e'], FLAT = ['#c8bda8', '#b9b0a0', '#d2c7b2', '#a9a49a', '#c2b59b', '#b3aa9c'];
