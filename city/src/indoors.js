@@ -11,7 +11,7 @@ const { atan2, PI, hypot, floor, random } = Math;
 export async function home(life, o = {}) {
   const s = life.s, ui = new Ui(life), st = life.st, t = (k, v) => life.t(k, v), out = {}; let room = null;
   try {
-    await ui.dark(t('H' + s.home)); life.frame = () => {}; room = life.inn = new Inside(life.W, 'home', s.city, { look: look(life, s.city), life: s, day: st?.day, wet: st?.rainT > 0 }); ui.room = room; await room.build(v => ui.bar(v * .92)); await hero(life, room); ui.bar(1);
+    await ui.dark(t('H' + s.home)); life.frame = () => {}; room = life.inn = new Inside(life.W, 'home', s.city, { look: look(life, s.city), life: s, day: st?.day, wet: st?.rainT > 0 }); ui.room = room; await room.build(v => ui.bar(v * .92)); await hero(life, room, { hands: 1 }); ui.bar(1);
     const P = room.plan, me = room.p, b = room.me, D = P.door, T = P.table, Z = P.D / 2, by = w => room.men.find(m => m.who === w), dad = by('father') || room.men[0], mum = by('mother') || room.men[1], door = room.doors[0], say = (who, k, sec) => who && ui.say(who, t(k), sec); let leaving = false, told = 0;
     // first the door from inside, then over the shoulder of the one who came
     Object.assign(me, { x: P.start.x, z: P.start.z, a: PI, v: 0, y: .012 }); b.on = 1; room.film = 1; room.cutC = 1; const eye = [D.x - 1.75, 1.5, Z - 3.05], to = [D.x - .02, 1.02, Z]; let q = 0; room.shot0 = { t: 0, T: 99, f: (u, dt) => { q += dt; return { p: [eye[0] - q * .05, eye[1], eye[2] + q * .02], a: [to[0] + (me.x - to[0]) * .55, to[1], to[2] + (me.z - to[2]) * .4], v: 44 }; } }; ui.run(dt => { hurry(ui, room); room.frame(dt); }); ui.leave = () => { if (!leaving) { leaving = true; ui.fast = true; ui.acts(null); ui.win(''); } }; ui.skip(true); room.frame(.001); ui.light();
