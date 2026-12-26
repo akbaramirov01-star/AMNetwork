@@ -1130,7 +1130,7 @@
  "ph_m_maths_a": {
   "en": "56. Draw seven rows of eight and count.",
   "ru": "56. Нарисуй семь рядов по восемь и посчитай.",
-  "tj": "56. Ҳафт қатори ҳаштторо каш ва ҳисоб кун.",
+  "tj": "56. Ҳафт қатор каш, дар ҳар қатор ҳашт нуқта, ва ҳисоб кун.",
   "ar": "56. سبعة صفوف في كل منها ثمانية، نرسمها ونعدّها.",
   "id": "56. Gambar tujuh baris isi delapan, lalu hitung.",
   "tr": "56. Yedi sıra, her sırada sekiz tane çiz ve say.",
@@ -1214,7 +1214,7 @@
  "ph_m_poem_a": {
   "en": "I am happy for you! Read it aloud to us today.",
   "ru": "Как хорошо! Прочитай нам сегодня вслух.",
-  "tj": "Хеле шод шудам! Имрӯз ба мо бо овоз хон.",
+  "tj": "Хеле шод шудам! Имрӯз онро ба мо бо овози баланд хон.",
   "ar": "يا لها من فرحة! نريد أن نسمعه اليوم بصوت عالٍ.",
   "id": "Senang sekali! Bacakan untuk kami hari ini ya.",
   "tr": "Çok sevindim! Bugün bize sesli oku.",
@@ -1274,7 +1274,7 @@
  "ph_m_game": {
   "en": "May I play on the phone a little longer?",
   "ru": "Можно ещё немного поиграть в телефоне?",
-  "tj": "Мумкин боз каме дар телефон бозӣ кунам?",
+  "tj": "Мумкин аст, боз каме бо телефон бозӣ кунам?",
   "ar": "هل يمكنني اللعب بالهاتف قليلًا بعد؟",
   "id": "Boleh main HP sebentar lagi?",
   "tr": "Telefonda biraz daha oynayabilir miyim?",
@@ -1334,7 +1334,7 @@
  "ph_m_cook_a": {
   "en": "Rest today, I will cook.",
   "ru": "Отдохни сегодня, приготовлю я.",
-  "tj": "Имрӯз дам гир, ман мепазам.",
+  "tj": "Имрӯз ту дам гир, ман мепазам.",
   "ar": "الراحة لك اليوم، سأطبخ أنا.",
   "id": "Istirahatlah hari ini, biar aku yang masak.",
   "tr": "Bugün sen dinlen, ben pişiririm.",
@@ -1442,7 +1442,7 @@
  "ph_m_tap": {
   "en": "The kitchen tap is dripping. Shall we repair it together?",
   "ru": "На кухне капает кран. Починим вместе?",
-  "tj": "Ҷумаки ошхона чакра мекунад. Якҷоя таъмир мекунем?",
+  "tj": "Ҷумаки ошхона мечакад. Якҷоя дуруст мекунем?",
   "ar": "صنبور المطبخ يقطر. هل نصلحه معًا؟",
   "id": "Keran dapur menetes. Kita perbaiki bersama?",
   "tr": "Mutfak musluğu damlatıyor. Birlikte tamir edelim mi?",
@@ -1646,7 +1646,7 @@
  "ph_m_ball_b": {
   "en": "Not today. Have a good game!",
   "ru": "Сегодня не смогу. Хорошей игры!",
-  "tj": "Имрӯз не. Бозии хуб мехоҳам!",
+  "tj": "Имрӯз наметавонам. Бозии хуб!",
   "ar": "ليس اليوم. أتمنى لكم مباراة جميلة!",
   "id": "Hari ini tidak dulu. Selamat bermain!",
   "tr": "Bugün olmaz. İyi oyunlar!",
@@ -1682,7 +1682,7 @@
  "ph_m_stroll_b": {
   "en": "Not today. Enjoy the walk!",
   "ru": "Сегодня не смогу. Хорошей прогулки!",
-  "tj": "Имрӯз не. Сайри хуш!",
+  "tj": "Имрӯз наметавонам. Сайри хуш!",
   "ar": "ليس اليوم. نزهة سعيدة!",
   "id": "Hari ini tidak dulu. Selamat jalan-jalan!",
   "tr": "Bugün olmaz. İyi yürüyüşler!",
@@ -1742,7 +1742,7 @@
  "ph_m_book": {
   "en": "You have had my book for a month. May I have it back?",
   "ru": "Моя книга у тебя уже месяц. Можно забрать?",
-  "tj": "Китоби ман як моҳ боз дар дасти туст. Мумкин гирам?",
+  "tj": "Китобам як моҳ боз дар дасти туст. Мумкин аст, гирам?",
   "ar": "كتابي عندك منذ شهر. هل يمكنني استعادته؟",
   "id": "Bukuku sudah sebulan di kamu. Boleh kuambil lagi?",
   "tr": "Kitabım bir aydır sende. Geri alabilir miyim?",
@@ -1862,7 +1862,7 @@
  "ph_m_ill": {
   "en": "I have been ill at home for three days. It is so boring here.",
   "ru": "Третий день болею дома. Такая скука.",
-  "tj": "Се рӯз боз дар хона беморам. Хеле дилгир шудам.",
+  "tj": "Се рӯз боз дар хона бемор хобидаам. Хеле дилгир шудам.",
   "ar": "أنا في البيت مع المرض منذ ثلاثة أيام. الوقت لا يمرّ.",
   "id": "Sudah tiga hari aku sakit di rumah. Bosan sekali.",
   "tr": "Üç gündür evde hasta yatıyorum. Çok sıkıldım.",
@@ -1910,7 +1910,7 @@
  "ph_m_lend_a": {
   "en": "Yes. Let us write down the date, it is easier for both of us.",
   "ru": "Да. Давай запишем дату, так спокойнее обоим.",
-  "tj": "Бале. Биё, рӯзашро менависем, ба ҳарду осон мешавад.",
+  "tj": "Бале. Биё, рӯзашро менависем, ба ҳардуямон осонтар мешавад.",
   "ar": "نعم. لنكتب التاريخ، فهذا أريح لنا نحن الاثنين.",
   "id": "Boleh. Kita catat tanggalnya, supaya sama-sama tenang.",
   "tr": "Olur. Tarihi yazalım, ikimiz için de rahat olur.",
@@ -1934,7 +1934,7 @@
  "ph_m_photo": {
   "en": "I have a photo of you from yesterday. May I show it to others?",
   "ru": "У меня есть твоё вчерашнее фото. Можно показать другим?",
-  "tj": "Акси дирӯзаи ту дар ман ҳаст. Мумкин ба дигарон нишон диҳам?",
+  "tj": "Акси дирӯзаи ту дар ман ҳаст. Мумкин аст, ба дигарон нишон диҳам?",
   "ar": "عندي صورة لك من الأمس. هل يمكنني أن أريها للآخرين؟",
   "id": "Aku punya fotomu kemarin. Boleh kutunjukkan ke orang lain?",
   "tr": "Bende dünkü fotoğrafın var. Başkalarına gösterebilir miyim?",
@@ -2138,7 +2138,7 @@
  "ph_m_absent": {
   "en": "Lessons have begun, and your place is empty. Is everything all right?",
   "ru": "Уроки уже идут, а твоё место пустое. Всё в порядке?",
-  "tj": "Дарсҳо сар шуданд, вале ҷои ту холист. Ҳамааш хуб аст?",
+  "tj": "Дарсҳо сар шуданд, вале ҷои ту холӣ аст. Ҳамааш хуб аст?",
   "ar": "بدأت الدروس ومكانك فارغ. هل كل شيء بخير؟",
   "id": "Pelajaran sudah mulai dan kursimu kosong. Semuanya baik-baik saja?",
   "tr": "Dersler başladı ama yerin boş. Her şey yolunda mı?",
@@ -2246,7 +2246,7 @@
  "ph_m_desk": {
   "en": "I remember you at the first desk. Would you tell my pupils about your work?",
   "ru": "Помню тебя за первой партой. Расскажешь моим ученикам о своей работе?",
-  "tj": "Туро дар мизи аввал ёд дорам. Ба шогирдонам дар бораи коратон нақл мекунӣ?",
+  "tj": "Туро аз мизи аввал дар ёд дорам. Ба шогирдонам дар бораи корат нақл мекунӣ?",
   "ar": "ما زلت أذكرك في المقعد الأول. هل تحكي لتلاميذي عن عملك؟",
   "id": "Aku ingat kamu di bangku depan. Mau bercerita tentang pekerjaanmu kepada murid-muridku?",
   "tr": "Seni ilk sıradan hatırlıyorum. Öğrencilerime işini anlatır mısın?",
@@ -2366,7 +2366,7 @@
  "ph_m_keys": {
   "en": "There are keys lying at the entrance. Are they yours?",
   "ru": "У подъезда лежат ключи. Не ваши?",
-  "tj": "Дар назди даромадгоҳ калидҳо хобидаанд. Аз шумо не?",
+  "tj": "Дар назди даромадгоҳ калид ёфт шуд. Аз шумо не?",
   "ar": "هناك مفاتيح عند المدخل. هل هي لك؟",
   "id": "Ada kunci tergeletak di pintu masuk. Punya Anda?",
   "tr": "Girişte anahtar duruyor. Sizin mi?",
@@ -2474,7 +2474,7 @@
  "ph_m_plant": {
   "en": "Today we are planting trees in the park. There is a spade for you too.",
   "ru": "Сегодня сажаем деревья в парке. Лопата найдётся и для вас.",
-  "tj": "Имрӯз дар боғ дарахт мешинонем. Барои шумо ҳам бел ҳаст.",
+  "tj": "Имрӯз дар боғ ниҳол мешинонем. Барои шумо ҳам бел ҳаст.",
   "ar": "نزرع اليوم أشجارًا في الحديقة. وهناك مجرفة لك أيضًا.",
   "id": "Hari ini kami menanam pohon di taman. Ada sekop untuk Anda juga.",
   "tr": "Bugün parkta ağaç dikiyoruz. Size de bir kürek var.",
@@ -2510,7 +2510,7 @@
  "ph_m_salam": {
   "en": "Thank you for carrying my mother’s bags. She prays for you.",
   "ru": "Спасибо, что помогли моей маме с сумками. Она молится за вас.",
-  "tj": "Раҳмат, ки халтаҳои модарамро бардоштед. Ӯ ба шумо дуо мекунад.",
+  "tj": "Раҳмат, ки халтаҳои модарамро бардоштед. Он кас дар ҳаққи шумо дуо мекунанд.",
   "ar": "شكرًا على حمل أكياس أمي. إنها تدعو لك.",
   "id": "Terima kasih sudah membawakan tas ibu saya. Beliau mendoakan Anda.",
   "tr": "Annemin poşetlerini taşıdığınız için teşekkürler. Size dua ediyor.",
@@ -3050,7 +3050,7 @@
  "ph_p_recipe_b": {
   "en": "The secret of soft bread: do not hurry the dough.",
   "ru": "Секрет мягкого хлеба: не торопите тесто.",
-  "tj": "Сирри нони нарм: хамирро шитоб накунонед.",
+  "tj": "Сирри нони нарм: хамирро нашитобонед.",
   "ar": "سر الخبز الطري: لا تستعجلوا العجين.",
   "id": "Rahasia roti lembut: jangan terburu-buru dengan adonannya.",
   "tr": "Yumuşak ekmeğin sırrı: hamuru aceleye getirmeyin.",
@@ -3619,7 +3619,7 @@
   "id": "Ulasan jujur sudah terbit. Untuk waktu Anda: +{n}",
   "tr": "Dürüst yorum yayında. Zamanınız için: +{n}",
   "zh": "真实的评价已发布。时间补偿：+{n}",
-  "ms": "Ulasan jujur dah diterbitkan. Untuk masa anda: +{n}",
+  "ms": "Ulasan jujur sudah diterbitkan. Untuk masa anda: +{n}",
   "fr": "L’avis honnête est publié. Pour votre temps : +{n}",
   "de": "Die ehrliche Bewertung ist online. Für deine Zeit: +{n}"
  },
@@ -3902,7 +3902,7 @@
  "ph_r_drops": {
   "en": "Drop by drop, a river gathers.",
   "ru": "Капля за каплей собирается река.",
-  "tj": "Қатра-қатра ҷамъ гардад, баъд дарё мешавад.",
+  "tj": "Қатра-қатра ҷамъ гардад, вонгаҳе дарё шавад.",
   "ar": "قطرة قطرة يمتلئ النهر.",
   "id": "Sedikit demi sedikit, lama-lama menjadi bukit.",
   "tr": "Damlaya damlaya göl olur.",
@@ -4070,7 +4070,7 @@
  "ph_away": {
   "en": "Put the phone away",
   "ru": "Убрать телефон",
-  "tj": "Телефонро мондан",
+  "tj": "Телефонро ба киса мондан",
   "ar": "إعادة الهاتف إلى الجيب",
   "id": "Simpan ponsel",
   "tr": "Telefonu kaldır",
@@ -4451,6 +4451,18 @@
   "fr": "C’est votre vraie journée et vos propres prières. Les marques sont celles du site. Le jeu ne donne rien en échange.",
   "de": "Das ist dein wirklicher Tag, und es sind deine eigenen Gebete. Die Häkchen sind dieselben wie auf der Website. Das Spiel gibt nichts dafür."
  },
+ "ph_am_wait": {
+  "en": "While you read, the time of the game waits.",
+  "ru": "Пока вы читаете, время игры ждёт.",
+  "tj": "То шумо мехонед, вақти бозӣ меистад.",
+  "ar": "بينما تقرأ، يتوقف وقت اللعبة.",
+  "id": "Selama Anda membaca, waktu permainan berhenti.",
+  "tr": "Siz okurken oyunun zamanı bekler.",
+  "zh": "您阅读时，游戏时间会暂停。",
+  "ms": "Semasa anda membaca, masa permainan berhenti.",
+  "fr": "Pendant votre lecture, le temps du jeu attend.",
+  "de": "Während du liest, wartet die Zeit im Spiel."
+ },
  "ph_am_done": {
   "en": "All five are marked. May Allah accept them.",
   "ru": "Все пять отмечены. Пусть Аллах примет их.",
@@ -4459,7 +4471,7 @@
   "id": "Kelimanya sudah ditandai. Semoga Allah menerimanya.",
   "tr": "Beşi de işaretlendi. Allah kabul etsin.",
   "zh": "五次都已标记。愿安拉接受。",
-  "ms": "Kelima-limanya dah ditanda. Semoga Allah menerimanya.",
+  "ms": "Kelima-limanya sudah ditanda. Semoga Allah menerimanya.",
   "fr": "Les cinq sont marquées. Qu’Allah les accepte.",
   "de": "Alle fünf sind markiert. Möge Allah sie annehmen."
  },
@@ -4915,7 +4927,7 @@
   "id": "Jumlahnya sudah terkumpul",
   "tr": "Tutar tamamlandı",
   "zh": "已经存够了",
-  "ms": "Jumlahnya dah cukup",
+  "ms": "Jumlahnya sudah cukup",
   "fr": "La somme est complète",
   "de": "Die Summe ist beisammen"
  },
@@ -5054,12 +5066,12 @@
  "ph_wk_done": {
   "en": "Everything for today is done",
   "ru": "На сегодня всё сделано",
-  "tj": "Корҳои имрӯза анҷом ёфт",
+  "tj": "Корҳои имрӯза анҷом ёфтанд",
   "ar": "أُنجز كل شيء لهذا اليوم",
   "id": "Semua untuk hari ini sudah selesai",
   "tr": "Bugünkü işler tamam",
   "zh": "今天的任务都完成了",
-  "ms": "Semua untuk hari ini dah selesai",
+  "ms": "Semua untuk hari ini sudah selesai",
   "fr": "Tout est fait pour aujourd’hui",
   "de": "Für heute ist alles erledigt"
  },
@@ -5467,7 +5479,7 @@
   "id": "Anda sudah berjanji. Hari ini Anda ditunggu.",
   "tr": "Söz verdiniz. Bugün sizi bekliyorlar.",
   "zh": "您答应过的，他们今天在等您。",
-  "ms": "Anda dah berjanji. Hari ini anda ditunggu.",
+  "ms": "Anda sudah berjanji. Hari ini anda ditunggu.",
   "fr": "Vous avez donné votre parole. On vous attend aujourd’hui.",
   "de": "Du hast dein Wort gegeben. Heute wirst du erwartet."
  },
@@ -5779,7 +5791,7 @@
   "id": "Hari ini Anda sudah menulis {n} unggahan. Cukup untuk sehari.",
   "tr": "Bugün zaten {n} paylaşım yaptınız. Bir gün için yeter.",
   "zh": "今天您已经发了{n}条，一天这样就够了。",
-  "ms": "Hari ini anda dah menulis {n} catatan. Cukup untuk sehari.",
+  "ms": "Hari ini anda sudah menulis {n} catatan. Cukup untuk sehari.",
   "fr": "Vous avez déjà publié {n} fois aujourd’hui. C’est assez pour une journée.",
   "de": "Du hast heute schon {n} Beiträge geschrieben. Das reicht für einen Tag."
  },
@@ -6598,6 +6610,54 @@
   "ms": "Umar",
   "fr": "Omar",
   "de": "Umar"
+ },
+ "ph_nm9": {
+  "en": "Bilal",
+  "ru": "Билал",
+  "tj": "Билол",
+  "ar": "بلال",
+  "id": "Bilal",
+  "tr": "Bilal",
+  "zh": "比拉尔",
+  "ms": "Bilal",
+  "fr": "Bilal",
+  "de": "Bilal"
+ },
+ "ph_nm10": {
+  "en": "Rustam",
+  "ru": "Рустам",
+  "tj": "Рустам",
+  "ar": "رستم",
+  "id": "Rustam",
+  "tr": "Rüstem",
+  "zh": "鲁斯塔姆",
+  "ms": "Rustam",
+  "fr": "Roustam",
+  "de": "Rustam"
+ },
+ "ph_nf9": {
+  "en": "Maryam",
+  "ru": "Марьям",
+  "tj": "Марям",
+  "ar": "مريم",
+  "id": "Maryam",
+  "tr": "Meryem",
+  "zh": "麦尔彦",
+  "ms": "Maryam",
+  "fr": "Maryam",
+  "de": "Maryam"
+ },
+ "ph_nf10": {
+  "en": "Aziza",
+  "ru": "Азиза",
+  "tj": "Азиза",
+  "ar": "عزيزة",
+  "id": "Azizah",
+  "tr": "Azize",
+  "zh": "阿齐扎",
+  "ms": "Azizah",
+  "fr": "Aziza",
+  "de": "Aziza"
  },
  "ph_nf1": {
   "en": "Madina",

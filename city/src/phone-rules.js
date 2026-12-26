@@ -22,7 +22,7 @@ export function clean(a, s) {
   if (!a || typeof a !== 'object' || a.v !== 1) return fresh(s); const p = fresh(s), I = (v, lo, hi, d = lo) => cl(floor(num(v, d)), lo, hi), A = x => Array.isArray(x) ? x : [], O = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
   p.wall = I(a.wall, 0, 3); p.look = I(a.look, 0, 2); p.quiet = a.quiet === 0 ? 0 : 1; p.lock = I(a.lock, -1, 1e5, -1); p.use = cl(num(a.use), 0, 1440); p.day = I(a.day, 0, 1e5, p.day); p.n = I(a.n, 0, 9); p.up = cl(num(a.up), 0, GAIN); p.down = cl(num(a.down), 0, GAIN);
   p.steps = I(a.steps, 0, 99999); p.o = [cl(num(A(a.o)[0], p.o[0]), 0, 1e5), I(A(a.o)[1], 0, 1e5, p.o[1])]; p.week = A(a.week).slice(-6).map(v => I(v, 0, 99999)); p.money = A(a.money).slice(-MONTHS).map(v => I(v, 0, 3e7)); p.mm = I(a.mm, 0, 1100, p.mm); p.jar = GOALS.includes(O(a.jar).g) ? { g: a.jar.g, n: I(a.jar.n, 0, 1e7) } : null;
-  p.box = A(a.box).filter(x => x && MSG[x.k] && /^[a-z0-9]{2,6}$/.test(x.w || '')).slice(-KEEP).map(x => ({ k: x.k, w: x.w, d: I(x.d, 0, 1e5), t: cl(num(x.t), 0, 24), a: I(x.a, -1, 3, -1), r: x.r ? 1 : 0, v: I(x.v, 0, 1e4) })); for (const k in O(a.last)) if (MSG[k]) p.last[k] = I(a.last[k], 0, 1e5);
+  p.box = A(a.box).filter(x => x && MSG[x.k] && /^[a-z0-9]{2,6}$/.test(x.w || '')).slice(-KEEP).map(x => ({ k: x.k, w: x.w, d: I(x.d, 0, 1e5), t: cl(num(x.t), 0, 24), a: I(x.a, -1, MSG[x.k][5].length - 1, -1), r: x.r ? 1 : 0, v: I(x.v, 0, 1e4) })); for (const k in O(a.last)) if (MSG[k]) p.last[k] = I(a.last[k], 0, 1e5);
   p.pr = PLACES.includes(O(a.pr).k) ? { k: a.pr.k, d: I(a.pr.d, 0, 1e5), w: /^[a-z0-9]{2,6}$/.test(a.pr.w || '') ? a.pr.w : 'mom' } : null; p.lend = O(a.lend).n > 0 ? { n: I(a.lend.n, 0, 500), d: I(a.lend.d, 0, 1e5), w: /^pal[12]$/.test(a.lend.w) ? a.lend.w : 'pal1' } : null; p.at = I(a.at, 0, 1e5, p.at);
   const b = O(a.nb), n = p.nb; n.f = I(b.f, 0, 1e6, n.f); n.ok = b.ok ? 1 : 0; n.id = I(b.id, 0, 1e6); n.n = I(b.n, 0, 99); n.ad = I(b.ad, -99, 1e5, -99); n.help = I(b.help, -1, 1e5, -1); n.like = A(b.like).filter(x => /^\d{1,6}[a-z]{2,8}$/.test(x)).slice(-30); n.deal = O(b.deal).n > 0 ? { n: I(b.deal.n, 1, 90), d: I(b.deal.d, 0, 1e5) } : null;
   n.posts = A(b.posts).filter(x => x && KIND[x.k]).slice(-POSTS).map(x => ({ i: I(x.i, 0, 1e6), k: x.k, v: I(x.v, 0, 2), d: I(x.d, 0, 1e5), t: cl(num(x.t), 0, 24), g: I(x.g, -1e5, 1e5, 0), l: I(x.l, 0, 1e5), f: FAULT.includes(x.f) ? x.f : '', s: x.s ? 1 : 0, a: I(x.a, -1, 2, -1), p: String(x.p || '').slice(0, 60), w: /^(sun|cloud|rain|snow|moon)$/.test(x.w) ? x.w : 'sun' })); return p;
@@ -37,7 +37,8 @@ export function newDay(s) {
 }
 export const stride = s => { const a = L.age(s); return a < 7 ? .44 : a < 13 ? .56 : s.sex === 'f' ? .67 : .73; };
 export function walk(s, m) { const p = s.ph; if (!(m > 0)) return 0; p.m = num(p.m) + m; const n = floor(p.m / stride(s)); p.m -= n * stride(s); p.steps += n; return n; }
-export const power = s => round(cl(100 - ((num(s.t, 9) - 6.5 + 24) % 24) * 4.3 - num(s.ph?.use) / 60 * 8, 5, 100));
+// a full battery in the morning, less and less until midnight; at night the phone lies on the charger
+export const power = s => { const t = num(s.t, 9); return round(cl(t < 6.5 ? 25 + t * 15 : 100 - (t - 6.5) * 4.3 - num(s.ph?.use) / 60 * 8, 5, 100)); };
 export const quiet = s => !!s.ph.quiet && (s.t >= 22 || s.t < 7);
 
 // ——— what an answer may give: small steps, never more than 1.5 a day together, for family and trust
@@ -46,11 +47,13 @@ export function give(s, fam, trust) {
 }
 
 // ——— who is in the phone book
-export const NAMES = 8;
+export const NAMES = 10, CROWD = NAMES * 2; // names of men, then as many names of women
 const pick = (s, a) => 1 + (floor(num(s.seed, 1) / 7) + a * 3) % NAMES;
 export function people(s) {
   const a = L.age(s), F = family(s), o = { mom: 1, dad: 1, neigh: { m: 1, n: pick(s, 3) }, unk: 1, clin: 1, zak: 1, pal1: { m: s.sex === 'm', n: pick(s, 0) }, pal2: { m: s.sex === 'm', n: pick(s, 1) }, cuz: { m: s.sex === 'm', n: pick(s, 4) } };
-  if (a < 35) o.gran = 1; if (s.wed) o.half = s.sex === 'm' ? 'f' : 'm'; const k = F.filter(q => q.who === 'kid'), b = F.filter(q => q.who === 'sib' && q.age > 5)[0]; if (b) o.sib = { m: b.boy }; const sm = k.find(q => q.age >= 4 && q.age < 10), bg = k.find(q => q.age >= 7 && q.age < 16); if (sm) o.kid = { m: sm.boy }; if (bg) o.big = { m: bg.boy }; if (s.job && num(s.office) < 2) o.mate = { m: s.sex === 'm', n: pick(s, 2) }; if (a >= 7 && a < 18) o.teach = 1; if (a >= 25) o.old = 1; if (a >= 50 || s.taught) o.pupil = { m: s.sex === 'm', n: pick(s, 5) }; return o;
+  if (a < 35) o.gran = 1; if (s.wed) o.half = s.sex === 'm' ? 'f' : 'm'; const b = family({ ...s, m: min(s.m, 215), wed: 0, kids: [] }).filter(q => q.who === 'sib' && q.age > 5)[0]; if (b) o.sib = { m: b.boy, n: pick(s, 5), off: a >= 18 };
+  // every child has a name and an own conversation: c0, c1 …; a small one builds towers, a bigger one goes to school
+  F.filter(q => q.who === 'kid').forEach((q, i) => { const c = o['c' + i] = { m: q.boy, n: pick(s, 6 + i), key: 'c' + i }; if (q.age >= 4 && q.age < 10) o.kid ||= c; if (q.age >= 7 && q.age < 16) o.big ||= c; }); if (s.job && num(s.office) < 2) o.mate = { m: s.sex === 'm', n: pick(s, 2) }; if (a >= 7 && a < 18) o.teach = 1; if (a >= 25) o.old = 1; if (a >= 50 || s.taught) o.pupil = { m: s.sex === 'm', n: pick(s, 5) }; return o;
 }
 
 // ——— messages. who, from, to (hours), weight, when, answers: [family, trust, reaction, place, 'promise' | 'lend' | 'scam']
@@ -122,18 +125,19 @@ export const MSG = {
   back: ['pal2', 0, 24, 0, () => false, [[0, .3, 'thanks'], [0, .2, 'thanks']]],
 };
 export const REPLY = [...new Set(Object.values(MSG).flatMap(m => m[5].map(a => a[2])))];
+const child = w => /^c\d$/.test(w);
 export const PLACES = ['home', 'kinder', 'school', 'uni', 'work', 'market', 'bank', 'mosque', 'zakat', 'clinic', 'park', 'hall', 'air', 'gym', 'pool'];
 // where an answer leads: 'learn' is the school or the university
 export const placeOf = (s, k) => k === 'learn' ? (A(s) >= 18 ? 'uni' : 'school') : k || '';
 function put(s, k, w, v = 0) { const p = s.ph, m = { k, w, d: s.days, t: round(s.t * 1000) / 1000, a: -1, r: 0, v }; p.box.push(m); if (p.box.length > KEEP) p.box.shift(); p.last[k] = s.days; return m; }
-export const fits = (s, c, k, P = people(s)) => { const m = MSG[k], l = s.ph.last[k]; return !!m && m[3] > 0 && s.t >= m[1] && s.t < m[2] && !!P[m[0]] && (l === undefined || abs(s.days - l) >= AGAIN) && !(c.home && m[5].some(a => a[3] === 'home')) && !!m[4](s, c); };
+export const fits = (s, c, k, P = people(s)) => { const m = MSG[k], l = s.ph.last[k]; return !!m && m[3] > 0 && s.t >= m[1] && s.t < m[2] && !!P[m[0]] && !P[m[0]].off && (l === undefined || abs(s.days - l) >= AGAIN) && !(c.home && m[5].some(a => a[3] === 'home')) && !!m[4](s, c); };
 // is there a message now? c: { temp, today (wet), snow, bloom, off, duty, home (the hero is there) }
 export function mail(s, c) {
   const p = s.ph; newDay(s); if (quiet(s) || A(s) < FROM) return null;
   if (p.lend && s.days >= p.lend.d) { const l = p.lend; p.lend = null; return put(s, 'back', l.w, l.n); }
-  if (p.pr && s.days > p.pr.d) { const w = p.pr.w; p.pr = null; return put(s, w === 'kid' ? 'asleep' : 'broke', w); }
+  if (p.pr && s.days > p.pr.d) { const w = p.pr.w; p.pr = null; return put(s, child(w) ? 'asleep' : 'broke', w); }
   if (p.n >= PER_DAY) return null; const one = !p.box.length, R = rng((num(s.seed, 1) % 9973) * 17 + s.days * 911 + p.n * 77), at = [7.6 + R() * 4.6, 14.5 + R() * 5][p.n]; if (!one && s.t < at) return null;
-  const P = people(s), K = Object.keys(MSG).filter(k => fits(s, c, k, P)); if (!K.length) return null; const top = max(...K.map(k => MSG[k][3])), T = K.filter(k => MSG[k][3] === top), k = T[floor(R() * T.length)]; p.n++; return put(s, k, MSG[k][0], k === 'born' ? A(s) : k === 'lend' ? 50 : 0);
+  const P = people(s), K = Object.keys(MSG).filter(k => fits(s, c, k, P)); if (!K.length) return null; const top = max(...K.map(k => MSG[k][3])), T = K.filter(k => MSG[k][3] === top), k = T[floor(R() * T.length)]; p.n++; return put(s, k, P[MSG[k][0]].key || MSG[k][0], k === 'born' ? A(s) : k === 'lend' ? 50 : 0);
 }
 // the hero answers: small changes, a way to go, a promise, money lent (or lost to a swindler, once)
 export function answer(s, m, i) {
@@ -141,7 +145,7 @@ export function answer(s, m, i) {
   if (a[4] === 'promise') s.ph.pr = { k: a[3], d: s.t >= 20 ? s.days + 1 : s.days, w: m.w }; if (a[4] === 'lend') { o.pay = -50; s.ph.lend = { n: 50, d: s.days + 10, w: m.w }; } if (a[4] === 'scam') o.pay = -min(50, floor(s.money)); return o;
 }
 // the hero is near a place: at home the days of absence end, a promise is kept
-export function near(s, k) { const p = s.ph; if (k === 'home') p.at = s.days; if (!p.pr || p.pr.k !== k) return null; const w = p.pr.w; p.pr = null; return put(s, w === 'kid' ? 'tall' : 'kept', w); }
+export function near(s, k) { const p = s.ph; if (k === 'home') p.at = s.days; if (!p.pr || p.pr.k !== k) return null; const w = p.pr.w; p.pr = null; return put(s, child(w) ? 'tall' : 'kept', w); }
 export const unread = s => s?.ph ? s.ph.box.filter(m => !m.r).length : 0;
 // conversations: the newest first
 export function talks(s) { const o = new Map(); for (const m of s.ph.box) { const l = o.get(m.w) || []; l.push(m); o.delete(m.w); o.set(m.w, l); } return [...o].reverse().map(([w, l]) => ({ w, l, n: l.filter(m => !m.r).length })); }
@@ -184,7 +188,7 @@ export function publish(s, k, v, where = '', w = 'sun') {
 }
 const since = (s, p) => { const m = (s.days - p.d) * 1440 + (s.t - p.t) * 60; return m < 0 ? 1e4 : m; };
 // who writes under a post, and when: minutes after it was published
-export function echo(s, p) { const R = rng(p.i * 7919 + (num(s.seed, 1) % 997)), m = since(s, p), c = []; if (p.f) { if (m >= 7) c.push({ n: 1 + floor(R() * 16), k: 'no_' + p.f }); } else if (p.k === 'ask') { if (m >= 7) c.push({ n: 1 + floor(R() * 16), k: 'ad_' + 'ab'[p.v] }); if (m >= 16) c.push({ n: 1 + floor(R() * 16), k: 'ok' + (1 + floor(R() * 8)) }); } else { const a = 1 + floor(R() * 8); if (m >= 6) c.push({ n: 1 + floor(R() * 16), k: 'ok' + a }); if (m >= 14) c.push({ n: 1 + floor(R() * 16), k: 'ok' + (1 + (a + 2 + floor(R() * 4)) % 8) }); } if (c.length > 1 && c[1].n === c[0].n) c[1].n = 1 + c[0].n % 16; return { likes: round(p.l * min(1, m / 45)), c, q: !p.f && p.k !== 'ask' && m >= 24 ? { n: 1 + floor(rng(p.i * 31 + 5)() * 16), k: p.k } : null }; }
+export function echo(s, p) { const R = rng(p.i * 7919 + (num(s.seed, 1) % 997)), m = since(s, p), c = []; if (p.f) { if (m >= 7) c.push({ n: 1 + floor(R() * CROWD), k: 'no_' + p.f }); } else if (p.k === 'ask') { if (m >= 7) c.push({ n: 1 + floor(R() * CROWD), k: 'ad_' + 'ab'[p.v] }); if (m >= 16) c.push({ n: 1 + floor(R() * CROWD), k: 'ok' + (1 + floor(R() * 8)) }); } else { const a = 1 + floor(R() * 8); if (m >= 6) c.push({ n: 1 + floor(R() * CROWD), k: 'ok' + a }); if (m >= 14) c.push({ n: 1 + floor(R() * CROWD), k: 'ok' + (1 + (a + 2 + floor(R() * 4)) % 8) }); } if (c.length > 1 && c[1].n === c[0].n) c[1].n = 1 + c[0].n % CROWD; return { likes: round(p.l * min(1, m / 45)), c, q: !p.f && p.k !== 'ask' && m >= 24 ? { n: 1 + floor(rng(p.i * 31 + 5)() * CROWD), k: p.k } : null }; }
 // people come and go twenty minutes later
 export function settle(s) { const o = []; for (const p of s.ph.nb.posts) if (!p.s && since(s, p) >= 20) { p.s = 1; s.ph.nb.f = max(0, s.ph.nb.f + p.g); if (p.f) give(s, 0, p.f === 'many' ? 0 : -.4); else give(s, 0, .2); o.push(p); } return o; }
 export function reply(s, p, i) { if (p.a >= 0 || p.f || p.k === 'ask' || !(i >= 0 && i < 3)) return 0; p.a = i; const n = s.ph.nb, g = i === 2 ? -min(n.f, 1) : 1 + round(sqrt(n.f) * .22); n.f += g; if (i < 2) give(s, 0, .25); return g; }
@@ -199,7 +203,7 @@ export const FEED = {
 };
 export function feed(s, now, back = 1) {
   const ids = Object.keys(FEED), out = []; for (let k = 0; k <= back; k++) { const d = s.days - k; if (d < 0) break; const c = now(-k), b = floor(d / 8), R = rng((num(s.seed, 1) % 9973) * 7 + b * 7717), P = ids.slice(); for (let i = P.length - 1; i > 0; i--) { const j = floor(R() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; } const Q = rng(d * 53 + 11), m = D.month({ ...s, m: s.d - k < 1 ? s.m - 1 : s.m });
-    P.slice(d % 8 * 5, d % 8 * 5 + 5).forEach((id, i) => { const f = FEED[id], t = f[1] + (f[2] - f[1]) * Q(), n = 1 + floor(Q() * 16), l = 4 + floor(Q() * 38); if (f[3] && !f[3](c, m, d % 7) || !k && t > s.t) return; const age = k * 24 + s.t - t; out.push({ id, key: d + id, n, d, t, l: round(l * min(1, age / 5 + .1)), pic: f[0], help: !!f[4] }); }); } return out.sort((a, b) => b.d - a.d || b.t - a.t);
+    P.slice(d % 8 * 5, d % 8 * 5 + 5).forEach((id, i) => { const f = FEED[id], t = f[1] + (f[2] - f[1]) * Q(), n = 1 + floor(Q() * CROWD), l = 4 + floor(Q() * 38); if (f[3] && !f[3](c, m, d % 7) || !k && t > s.t) return; const age = k * 24 + s.t - t; out.push({ id, key: d + id, n, d, t, l: round(l * min(1, age / 5 + .1)), pic: f[0], help: !!f[4] }); }); } return out.sort((a, b) => b.d - a.d || b.t - a.t);
 }
 export const like = (s, key) => { const l = s.ph.nb.like, i = l.indexOf(key); if (i >= 0) l.splice(i, 1); else { l.push(key); if (l.length > 30) l.shift(); } return i < 0; };
 // "I can help" under a post: once a day it is seen as help

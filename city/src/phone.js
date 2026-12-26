@@ -34,7 +34,7 @@ export class Phone {
     this.sec -= dt; if (this.sec <= 0) { this.sec = 1; this.beat(); } if (this.shown && (this.app === 'cam' || !this.paced)) this['l_' + this.app]?.(dt); this.paced = false;
   }
   beat() {
-    const l = this.life, s = this.s, p = this.p, P = l.st.p; R.newDay(s); R.record(s); R.jarOf(s); if (this.shown) p.use += 1; for (const k of new Set(['home', p.pr?.k || 'home'])) { const e = l.pl?.[k]; if (e && hypot(e.x - P.x, e.z - P.z) < 40) { const m = R.near(s, k); if (m) this.news(m); } }
+    const l = this.life, s = this.s, p = this.p, P = l.st.p; if (!this.g && !l.inside && own(l, 'make') && 'under' in l.make) l.make.under ? l.make = l.make.under : delete l.make; R.newDay(s); R.record(s); R.jarOf(s); if (this.shown && !this.idle) p.use += 1; for (const k of new Set(['home', p.pr?.k || 'home'])) { const e = l.pl?.[k]; if (e && hypot(e.x - P.x, e.z - P.z) < 40) { const m = R.near(s, k); if (m) this.news(m); } }
     if (!l.fastTo && l.speed !== 0) { const c = this.ctx(), m = R.mail(s, c); if (m) { if (m.k === 'back') this.pay(m.v); this.news(m); } const old = L.age(s) >= R.SOCIAL; for (const q of R.settle(s)) if (old && q.g) this.tell('nb', this.t(q.g > 0 ? 'nb_up' : 'nb_down', { n: l.num(abs(q.g)) }), q.g > 0); if (old && R.offer(s)) this.tell('nb', this.t('of_t'), true); }
     const b = document.getElementById('lPhn')?.querySelector('em'), n = this.badge(); if (b) { b.hidden = !n; b.textContent = n; } if (this.shown) { this.stat(); this.fresh(); }
   }
@@ -51,11 +51,13 @@ export class Phone {
   icon(a, n = 0) { return '<span class="ph-ic" style="--a:' + APPS[a][0] + ';--b:' + APPS[a][1] + '">' + (a === 'am' ? '<img src="/icons/icon-192.png" alt="" width="60" height="60">' : ic(a === 'work' && this.kid() ? 'hat' : a, 30, 1.7)) + (n ? '<em>' + n + '</em>' : '') + '</span>'; }
   person(n) { return this.t(n > R.NAMES ? 'nf' + (n - R.NAMES) : 'nm' + n); }
   who(w) {
-    const l = this.life, s = this.s, q = R.people(s)[w] || {}, named = { pal1: 'pal', pal2: 'pal', mate: 'mate', neigh: 'neigh', cuz: 'cuz', pupil: 'pupil' }[w], first = x => this.esc([...x][0] || '?'), h = [...w].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 360;
-    if (named) { const n = this.t((q.m === false ? 'nf' : 'nm') + (q.n || 1)); return { n, r: this.t('w_' + (named === 'pal' ? (q.m === false ? 'palf' : 'palm') : named)), i: first(n), h }; } const n = w === 'half' ? l.t(s.sex === 'm' ? 'fm_wife' : 'fm_husband') : w === 'sib' ? this.t(q.m ? 'w_bro' : 'w_sis') : w === 'kid' || w === 'big' ? this.t(q.m ? 'w_son' : 'w_dau') : w === 'clin' ? l.t('pl_clinic') : w === 'zak' ? l.t('pl_zakat') : this.t('w_' + w); return { n, r: '', i: w === 'clin' ? l.svg('med', 21) : w === 'zak' ? l.svg('need', 21) : w === 'unk' ? '?' : first(n), h };
+    const l = this.life, s = this.s, q = R.people(s)[w] || {}, named = { pal1: 'pal', pal2: 'pal', mate: 'mate', neigh: 'neigh', cuz: 'cuz', pupil: 'pupil', sib: 'sib' }[w] || (/^c\d$/.test(w) ? 'child' : ''), role = { pal: ['palm', 'palf'], sib: ['bro', 'sis'], child: ['son', 'dau'] }[named], first = x => this.esc([...x][0] || '?'), h = [...w].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 360;
+    if (named) { const n = this.t((q.m === false ? 'nf' : 'nm') + (q.n || 1)); return { n, r: this.t('w_' + (role ? role[q.m === false ? 1 : 0] : named)), i: first(n), h }; } const n = w === 'half' ? l.t(s.sex === 'm' ? 'fm_wife' : 'fm_husband') : w === 'clin' ? l.t('pl_clinic') : w === 'zak' ? l.t('pl_zakat') : this.t('w_' + w); return { n, r: '', i: w === 'clin' ? l.svg('med', 21) : w === 'zak' ? l.svg('need', 21) : w === 'unk' ? '?' : first(n), h };
   }
   // the text of a letter and of an answer
-  mt(m, a = '') { const l = this.life, s = this.s; return this.t('m_' + m.k + a, { n: l.num(m.v || 0), j: s.dream ? l.t('J_' + s.dream) : '', c: l.cityName(s.city), t: this.deg(m.v > 0 && m.k === 'cuz' ? m.v - 100 : l.wx?.temp ?? 18) }); }
+  mt(m, a = '') { const l = this.life, s = this.s; return this.t('m_' + m.k + a, { n: l.num(m.v || 0), j: this.low(s.dream ? l.t('J_' + s.dream) : ''), c: l.cityName(s.city), t: this.deg(m.v > 0 && m.k === 'cuz' ? m.v - 100 : l.wx?.temp ?? 18) }); }
+  // a word inside a sentence: German keeps its capitals
+  low(x) { const l = this.life.lang(); return l === 'de' || !x ? x : x[0].toLocaleLowerCase(l === 'tj' ? 'ru' : l) + x.slice(1); }
   place(k) { return this.life.t('pl_' + k); }
   far(k) { const l = this.life, P = l.st.p, e = Array.isArray(k) ? { x: k[0], z: k[1] } : l.pl[k]; return e ? hypot(e.x - P.x, e.z - P.z) : 0; }
   metres(d) { return this.life.t('go_m', { n: this.life.num(round(d / 10) * 10) }); }
@@ -92,7 +94,9 @@ export class Phone {
   watch() { const l = this.life; if (!l.on || l.s !== this.s0) return this.drop(); if (l.modal?.() || !l.ready || l.ap || !!l.inside !== this.in0) return this.close(); this.road(); }
   // the Back button of the browser: the page asks life.mk and calls life.make() before it would end the life; only for that one moment they answer for the phone
   guard(on) {
-    const l = this.life; if (on === !!this.g) return; if (on) { let v = l.mk; const back = () => window.event?.type === 'popstate' && this.shown; this.g = { own: own(l, 'make') ? l.make : null }; Object.defineProperty(l, 'mk', { configurable: true, enumerable: true, get: () => back() ? { phone: 1 } : v, set: x => { v = x; } }); const proto = Object.getPrototypeOf(l), f = this.g.f = (...a) => { if (back()) return this.back(); if (this.shown) this.close(); return (this.g0 || proto.make).apply(l, a); }; this.g0 = this.g.own; l.make = f; } else { const v = l.mk; delete l.mk; l.mk = v; if (l.make === this.g.f) { if (this.g.own) l.make = this.g.own; else delete l.make; } this.g = null; }
+    const l = this.life; if (on === !!this.g) return; if (!on) { const v = l.mk, g = this.g; this.g = null; delete l.mk; l.mk = v; if (l.make === g.f) g.m ? l.make = g.m : delete l.make; return; }
+    // a room that was entered with the phone in the hand gives back what it found: our own answer from before; take what lies under it
+    let v = l.mk; const m0 = own(l, 'make') ? l.make : null, m = m0 && 'under' in m0 ? m0.under : m0, back = () => window.event?.type === 'popstate' && this.shown, f = (...a) => { if (back()) return this.back(); if (this.shown) this.close(); return (m || Object.getPrototypeOf(l).make).apply(l, a); }; f.under = m; this.g = { f, m }; l.make = f; Object.defineProperty(l, 'mk', { configurable: true, enumerable: true, get: () => back() ? { phone: 1 } : v, set: x => { v = x; } });
   }
   key(v) {
     const l = this.life, typing = v.target?.closest?.('input,textarea,select'), plain = !v.ctrlKey && !v.metaKey && !v.altKey && !v.repeat; if (!this.shown) { if (v.code === 'KeyP' && plain && !typing && l.on && l.ready && !l.modal?.() && !l.inside && !l.mk && !l.ap && document.body.classList.contains('life')) { v.preventDefault(); this.open(); } return; }
