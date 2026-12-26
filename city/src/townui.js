@@ -9,7 +9,10 @@ export const townUI = {
     const S = this.st; this.tw = this.twc = null; if (!S?.town0) return; try { const [p, r] = await Promise.all(['p.json', 'r.json'].map(f => fetch(A('data/t/' + S.id + '/' + f)).then(q => q.json()))), un = a => { const o = []; let x = 0, z = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; z += a[i + 1]; o.push([x, z]); } return o; }; if (this.st !== S) return; p.d.forEach(d => { d.o = un(d.o); }); p.m = p.m.map(([n, o]) => [n, un(o)]); this.tw = { ...p, r, box: BOX[S.id] }; } catch (e) { console.warn(e); return; }
     S.bazaars = []; this.shops0();
     // the real airport, not a road out of the first quarter
-    const a = this.tw.p.find(q => q.k === 'airport'); if (a && this.pl.air) { const c = S.c0; this.pl.air = { x: a.x - c[0], z: a.z - c[1], a: 0, n: -1 }; } this.drawTown();
+    const c = S.c0, a = this.tw.p.find(q => q.k === 'airport'); if (a && this.pl.air) this.pl.air = { x: a.x - c[0], z: a.z - c[1], a: 0, n: -1, b: [a.x - c[0], a.z - c[1]] };
+    // the mosque of this life is the real one nearest to the home
+    const h = this.pl.home, q = (this.tw.q || []).map(q => [q, hypot(q[0] - c[0] - h.x, q[1] - c[1] - h.z)]).sort((a, b) => a[1] - b[1])[0]?.[0]; if (q && this.pl.mosque) { const x = q[0] - c[0], z = q[1] - c[1]; this.pl.mosque = { x, z, a: 0, n: -1, b: [x, z] }; }
+    this.doorsIn(); this.drawTown();
   },
   // where a market is heard: the markets of the town inside the window
   shops0() { const S = this.st, [x, z] = S.c0; S.bazaars = (this.tw?.p || []).filter(p => p.i === 'coin' && p.k !== 'sadbarg').map(p => [p.x - x, p.z - z, p.k === 'korvon' ? 120 : 45]).filter(b => abs(b[0]) < 1500 && abs(b[1]) < 1500); },
@@ -25,7 +28,7 @@ export const townUI = {
   },
   // the ground under the hero has changed
   shift(dx, dz) {
-    const S = this.st; for (const k in this.pl) { this.pl[k].x -= dx; this.pl[k].z -= dz; } if (this.job) { this.job.x -= dx; this.job.z -= dz; } if (Array.isArray(this.tx?.k)) { this.tx.k[0] -= dx; this.tx.k[1] -= dz; } if (this.mk) { this.mk.from[0] -= dx; this.mk.from[1] -= dz; if (this.mk.at) { this.mk.at[0] -= dx; this.mk.at[1] -= dz; } this.mk.b = -1; } this.map = S.mapc; this.k = 550 / S.d.r; this.put1(); this.shops0(); this.phone?.shift?.(dx, dz);
+    const S = this.st; for (const k in this.pl) { const e = this.pl[k]; e.x -= dx; e.z -= dz; e.d = null; if (e.b) e.b = [e.b[0] - dx, e.b[1] - dz]; } if (this.job) { this.job.x -= dx; this.job.z -= dz; } if (Array.isArray(this.tx?.k)) { this.tx.k[0] -= dx; this.tx.k[1] -= dz; } if (this.mk) { this.mk.from[0] -= dx; this.mk.from[1] -= dz; if (this.mk.at) { this.mk.at[0] -= dx; this.mk.at[1] -= dz; } this.mk.b = -1; } this.map = S.mapc; this.k = 550 / S.d.r; this.put1(); this.doorsIn(); this.shops0(); this.phone?.shift?.(dx, dz);
   },
   // things the player put into the city are kept in metres of the town
   put1() { const S = this.st, [x, z] = S.c0, R = S.d.r; S.setProps(this.stuff.map(p => [p[0], p[1] - x, p[2] - z]).filter(p => abs(p[1]) < R && abs(p[2]) < R)); },

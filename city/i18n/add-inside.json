@@ -682,5 +682,17 @@
   "ms": "Selamat datang ke {n}!",
   "fr": "Bienvenue : {n} !",
   "de": "Willkommen: {n}!"
+ },
+ "in_more": {
+  "en": "Other things to do here",
+  "ru": "Другие дела здесь",
+  "tj": "Корҳои дигар дар ин ҷо",
+  "ar": "أعمال أخرى هنا",
+  "id": "Kegiatan lain di sini",
+  "tr": "Burada yapılacak diğer işler",
+  "zh": "这里的其他活动",
+  "ms": "Kegiatan lain di sini",
+  "fr": "Autres choses à faire ici",
+  "de": "Was man hier noch tun kann"
  }
 }

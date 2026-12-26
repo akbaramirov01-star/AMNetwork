@@ -4,7 +4,7 @@ import { Inside } from './inside.js';
 import { Ui, GONE } from './in_ui.js';
 import { region } from './styles.js';
 import { Hold } from './hold.js';
-const { PI, hypot, floor, min } = Math;
+const { PI, hypot, floor, min, max } = Math;
 export const tall = a => a < 7 ? .9 + (a - 4) * .055 : a < 18 ? .82 + (a - 7) * .033 : 1, years = s => floor(s.m / 12) + s.m % 12 / 12;
 // the look of a city found by the player is the look of its country
 export const look = (life, id) => { const m = life.mine?.()[id]; return m ? region(+m.lat, +m.lon, m.cc) : id; };
@@ -25,7 +25,7 @@ export async function visit(life, kind, q, story) {
   return out;
 }
 class Visit {
-  constructor(life, ui, room, q, out) { Object.assign(this, { life, s: life.s, ui, room, q, out, P: room.plan, me: room.p, b: room.me, busy: 0, going: false, lines: {} }); ui.run(dt => { hurry(ui, room); room.frame(dt); }); ui.leave = () => this.hurryOut(); }
+  constructor(life, ui, room, q, out) { Object.assign(this, { life, s: life.s, ui, room, q, out, P: room.plan, me: room.p, b: room.me, busy: 0, going: false, lines: {} }); ui.run(dt => { hurry(ui, room); room.frame(dt); }); ui.leave = () => this.hurryOut(); life.goOut = () => ui.leave(); }
   t(k, v) { return this.life.t(k, v); }
   by(w) { return this.room.men.find(m => m.who === w); }
   say(who, k, sec = 3.4, v) { return who && this.ui.say(who, this.t(k, v), sec); }
@@ -60,7 +60,7 @@ class Visit {
   async exit(f) { const { P, me, ui, room } = this, D = room.doors; ui.each = null; ui.acts(null); for (const k in ui.signs) ui.sign(k); ui.pad(false); ui.title('home', ''); ui.skip(true); room.beam(null); room.film = 1; if (room.on) await this.stand(); await f?.(); await walk(ui, room, P.out.x, P.out.z); for (const d of D) if (!d.no) d.to = 1; await ui.wait(.75); room.path = { ...room.floor.line([[me.x, me.z], [P.door.x, P.D / 2 + .1], [P.start.x, P.start.z]], .2), r: .2, lock: 1, free: 1 }; hurry(ui, room); await ui.wait(1); }
   // the free part: acts() gives the buttons of this moment; ends when leave() or end() is called
   async stay(acts, each) {
-    const { ui, room, me } = this; if (this.going) return; this.list = acts; room.shot0 = null; free(ui, room); let bye; const gone = new Promise(r => { bye = r; }); ui.onKill = () => bye(); this.end = () => { this.going = true; bye(); }; ui.leave = () => { if (this.busy) { if (this.answer) { const a = this.answer; this.answer = null; a(false); } ui.fast = true; return; } this.end(); };
+    const { ui, room, me } = this; if (this.going) return; /* what else can be done in this place */ { const own = acts; acts = () => { const L = own(), m = this.life.more?.(room.kind); if (m) L.splice(max(0, L.length - 1), 0, ['make', this.t('in_more'), m]); return L; }; } this.list = acts; room.shot0 = null; free(ui, room); let bye; const gone = new Promise(r => { bye = r; }); ui.onKill = () => bye(); this.end = () => { this.going = true; bye(); }; ui.leave = () => { if (this.busy) { if (this.answer) { const a = this.answer; this.answer = null; a(false); } ui.fast = true; return; } this.end(); };
     ui.tap = (x, y) => { if (room.film || ui.open || this.busy) return; const h = room.pick(x, y); if (!h) return; if (room.on) { if (hypot(h.x - me.x, h.z - me.z) > 1) room.stand(() => room.go(h.x, h.z)); return; } room.beam(h.x, h.z); room.go(h.x, h.z, () => room.beam(null)); }; ui.each = each || null; ui.acts(() => this.busy ? [] : acts()); await gone; if (ui.dead) throw GONE;
   }
   // a question inside a film: [[icon, text, answer], ...]; the film waits for the button, a skipped one takes the first answer
