@@ -238,7 +238,7 @@ export const CSS = `
 /* settings */
 .wl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.wl button{display:grid;justify-items:center;gap:7px;font-size:12.5px;font-weight:600;text-align:center;line-height:1.2;overflow-wrap:anywhere}.wl i{width:100%;aspect-ratio:.56;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.wl [aria-pressed=true] i{outline:3px solid var(--ac);outline-offset:2px}
 .sw1{position:relative;flex:none;width:52px;height:31px;border-radius:16px;background:var(--bar2);transition:background .2s}.sw1::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28);transition:transform .2s}[aria-checked=true] .sw1{background:var(--bar)}[aria-checked=true] .sw1::after{transform:translateX(21px)}[dir=rtl] [aria-checked=true] .sw1::after{transform:translateX(-21px)}
-body:has(#phone.up) #toasts{z-index:45}@media (min-width:760px) and (min-height:501px){body:has(#phone.up[dir=ltr]) :is(#lact,#hands .hd-r,#hands .hd-p){right:536px}}@media (max-width:759px){body:has(#phone.up) #toasts{top:max(58px,calc(env(safe-area-inset-top) + 54px))!important}}
+body:has(#phone.up) #toasts{z-index:45}@media (min-width:760px) and (min-height:501px){body:has(#phone.up[dir=ltr]) :is(#lact,#hands .hd-r,#hands .hd-p){right:536px}}@media (max-width:759px){body:has(#phone.up) #toasts{top:max(106px,calc(env(safe-area-inset-top) + 102px))!important}}
 @media (prefers-reduced-motion:reduce){#phone,#phone *{transition-duration:.01s!important;animation-duration:.01s!important}}
 @media (forced-colors:active){.ph-dev,.ph-c,.ph-l,.ph-btn{border:1px solid}}
 `;

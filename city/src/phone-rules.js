@@ -125,8 +125,8 @@ export const PLACES = ['home', 'kinder', 'school', 'uni', 'work', 'market', 'ban
 // where an answer leads: 'learn' is the school or the university
 export const placeOf = (s, k) => k === 'learn' ? (A(s) >= 18 ? 'uni' : 'school') : k || '';
 function put(s, k, w, v = 0) { const p = s.ph, m = { k, w, d: s.days, t: round(s.t * 1000) / 1000, a: -1, r: 0, v }; p.box.push(m); if (p.box.length > KEEP) p.box.shift(); p.last[k] = s.days; return m; }
-export const fits = (s, c, k, P = people(s)) => { const m = MSG[k], l = s.ph.last[k]; return !!m && m[3] > 0 && s.t >= m[1] && s.t < m[2] && !!P[m[0]] && (l === undefined || abs(s.days - l) >= AGAIN) && !!m[4](s, c); };
-// is there a message now? c: { temp, today (wet), snow, bloom, off, duty }
+export const fits = (s, c, k, P = people(s)) => { const m = MSG[k], l = s.ph.last[k]; return !!m && m[3] > 0 && s.t >= m[1] && s.t < m[2] && !!P[m[0]] && (l === undefined || abs(s.days - l) >= AGAIN) && !(c.home && m[5].some(a => a[3] === 'home')) && !!m[4](s, c); };
+// is there a message now? c: { temp, today (wet), snow, bloom, off, duty, home (the hero is there) }
 export function mail(s, c) {
   const p = s.ph; newDay(s); if (quiet(s)) return null;
   if (p.lend && s.days >= p.lend.d) { const l = p.lend; p.lend = null; return put(s, 'back', l.w, l.n); }

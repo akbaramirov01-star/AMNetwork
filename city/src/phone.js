@@ -21,7 +21,7 @@ export class Phone {
   deg(t) { const v = round(t); return (v > 0 ? '+' : v < 0 ? '−' : '') + abs(v) + '°'; }
   // money that comes through the phone (a review, a loan given and returned); connect life.pay(n) to count it in your own way
   pay(n) { const l = this.life, s = this.s; if (!n) return; if (l.pay) l.pay(n); else { s.money = max(0, s.money + n); if (n > 0) s.earned += n; } l.save(); l.hud?.(); }
-  ctx() { const l = this.life, s = this.s, w = l.wx || {}, work = L.age(s) >= 18 || s.job; return { temp: w.temp ?? 18, today: !!w.today, snow: !!w.snow, cover: D.cover(s, l.cl), bloom: D.leaves(s, l.cl).bloom, off: D.off(s, s.cc), duty: !!l.duty?.(), start: D.OPEN[work ? 'work' : 'school'][0] }; }
+  ctx() { const l = this.life, s = this.s, w = l.wx || {}, work = L.age(s) >= 18 || s.job; return { temp: w.temp ?? 18, today: !!w.today, snow: !!w.snow, cover: D.cover(s, l.cl), bloom: D.leaves(s, l.cl).bloom, off: D.off(s, s.cc), duty: !!l.duty?.(), home: !!l.pl?.home && !!l.st && this.far('home') < 60, start: D.OPEN[work ? 'work' : 'school'][0] }; }
   // how many things wait for the hero: for the round mark on the button of the game
   badge() { const s = this.s; if (!s?.ph) return 0; return R.unread(s) + (L.age(s) >= R.SOCIAL ? R.waiting(s) : 0); }
   // a ready round button for the game; the mark on it is kept fresh by tick()
@@ -31,7 +31,7 @@ export class Phone {
   tick(dt) {
     const l = this.life, S = l.st; if (!l.on || !l.ready || !S || !this.s) return; const P = S.p, n = performance.now(); if (dt === undefined) dt = min(.3, (n - (this.t0 || n)) / 1000); this.t0 = n; this.p;
     if (this.last && !S.ride && !P.sat && !S.fly) { const d = hypot(P.x - this.last[0], P.z - this.last[1]); if (d < 3) R.walk(this.s, d); } this.last = [P.x, P.z];
-    this.sec -= dt; if (this.sec <= 0) { this.sec = 1; this.beat(); } if (this.shown) this['l_' + this.app]?.(dt);
+    this.sec -= dt; if (this.sec <= 0) { this.sec = 1; this.beat(); } if (this.shown && (this.app === 'cam' || !this.paced)) this['l_' + this.app]?.(dt); this.paced = false;
   }
   beat() {
     const l = this.life, s = this.s, p = this.p, P = l.st.p; R.newDay(s); R.record(s); R.jarOf(s); if (this.shown) p.use += 1; for (const k of new Set(['home', p.pr?.k || 'home'])) { const e = l.pl?.[k]; if (e && hypot(e.x - P.x, e.z - P.z) < 40) { const m = R.near(s, k); if (m) this.news(m); } }
@@ -100,7 +100,7 @@ export class Phone {
   // on a small screen the focus stays in the phone
   ring(v) { const L1 = [...this.q('.ph-scr').querySelectorAll('button:not([disabled]),iframe,[tabindex="0"]')].filter(b => b.offsetParent && !b.closest('[hidden]')), a = L1[0], z = L1[L1.length - 1]; if (!a) return; if (v.shiftKey && (document.activeElement === a || document.activeElement === this.q('.ph-dev'))) { v.preventDefault(); z.focus(); } else if (!v.shiftKey && document.activeElement === z) { v.preventDefault(); a.focus(); } }
   // while the phone covers a small screen, the city behind it needs only ten pictures a second: call it at the top of Life.frame
-  pace(dt) { if (!this.shown || !small() || this.app === 'cam') { const a = this.acc; this.acc = 0; return min(.1, dt + a); } this.acc += dt; if (this.acc < .092) return 0; const a = min(.1, this.acc); this.acc = 0; return a; }
+  pace(dt) { this.paced = true; if (this.shown && this.app !== 'cam') this['l_' + this.app]?.(dt); if (!this.shown || !small() || this.app === 'cam') { const a = this.acc; this.acc = 0; return min(.1, dt + a); } this.acc += dt; if (this.acc < .092) return 0; const a = min(.1, this.acc); this.acc = 0; return a; }
 
   // ——— lock, home, apps
   x_away() { this.close(); }
@@ -140,7 +140,7 @@ export class Phone {
     if (!this.app) return; const a = this.q('.ph-app'), b0 = a.querySelector('.ph-b'), y = keep && b0 ? b0.scrollTop : 0, f = keep && a.contains(document.activeElement) ? document.activeElement.dataset?.do : ''; a.dataset.a = this.app; a.innerHTML = this['a_' + this.app](); const b = a.querySelector('.ph-b'); if (b) { b.scrollTop = y; if (!b.hasAttribute('tabindex')) b.tabIndex = -1; } this['w_' + this.app]?.(a, keep); if (f) [...a.querySelectorAll('[data-do]')].find(x => x.dataset.do === f)?.focus({ preventScroll: true }); this.sg = this['s_' + this.app]?.(); this.bar();
   }
   // once a second: only what has changed is drawn again
-  fresh() { if (!this.q('.ph-lk').hidden) return; if (!this.app) { if (this.hs !== this.sigHome()) this.paint(); else { const e = document.getElementById('phStep'); if (e) e.textContent = this.life.num(this.p.steps); } return; } const g = this['s_' + this.app]?.(); if (g !== undefined && g !== this.sg && !this.busy0) this.render(true); }
+  fresh() { if (!this.q('.ph-lk').hidden) return; if (!this.app) { if (this.hs !== this.sigHome()) this.paint(); else { const e = document.getElementById('phStep'); if (e) e.textContent = this.life.num(this.p.steps); } return; } const g = this['s_' + this.app]?.(); if (g !== undefined && g !== this.sg) this.render(true); }
   down() { const b = this.q('.ph-app .ph-b'); if (b) b.scrollTop = b.scrollHeight; }
   // nobody looks into a phone at the wheel or on a bicycle
   moving() { const S = this.life.st; return !!S && (S.ride === 1 || S.ride === 2) && (!!S.path || abs(S.p.v) > 1); }
