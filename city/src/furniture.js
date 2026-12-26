@@ -18,8 +18,9 @@ const linen = () => { const c = document.createElement('canvas'), N = 512; c.wid
 const pics = {}; export const pic = k => pics[k] ||= (() => { const [n, , mir] = PIC[k], t = k === 'linen' ? linen() : typeof n === 'function' ? new THREE.CanvasTexture(n()) : TL.load(A((n[0] === '/' ? 'tex' : 'tex/in/') + n + '.webp')); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = mir ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
 // a picture drawn by the room itself: name, function that gives a canvas, size of one tile, o: { alpha: holes, two: seen from both sides, pile: soft edge light, spec }
 export const addPic = (k, draw, size = 0, o = {}) => { const old = pics[k]; if (old && PIC[k]?.[4] !== o.id) { old.dispose(); delete pics[k]; } PIC[k] = [draw, size, false, o, o.id]; };
-// pictures leave the memory of the graphics card together with the room; the files stay for the next visit
-export const freePics = async () => { for (const k in pics) pics[k].dispose(); for (const k in jobs) for (const e of await jobs[k].catch(() => [])) for (const n of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) e.m[n]?.dispose(); };
+// pictures leave the memory together with the room. They are also forgotten here: a squeezed picture has no copy left that could be
+// drawn again, so the next visit loads its file from the cache of the browser
+export const freePics = async () => { const P = Object.values(pics), J = Object.values(jobs); for (const L of [pics, jobs]) for (const k in L) delete L[k]; for (const t of P) t.dispose(); for (const j of J) for (const e of await j.catch(() => [])) { e.g.dispose(); for (const n of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) e.m[n]?.dispose(); } };
 const lin = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, M4 = new THREE.Matrix4(), E = new THREE.Euler(), QT = new THREE.Quaternion();
 const box8 = (w, h, d, r, s = 2) => { r = min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3); return r > .001 ? new RoundedBoxGeometry(w, h, d, s, r) : new THREE.BoxGeometry(w, h, d); };
 export class Kit {
