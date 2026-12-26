@@ -76,6 +76,10 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
   friends) or `{}`. `pool(life, { lesson })`: three lanes; `{ act: 'pool' }`, `{ act: 'swimles' }` (with the coach; offered under
   16 or if `lesson` is true) or `{}`. Men and women have their own hours, so everybody inside is of the sex of the hero. Clothes
   are decent: men shirt and long shorts, women covered (`wardrobe.js`: `sport`, `sportf`, `swim`, `swimf`).
+- `classroom(life, { uni, lesson, exam })` (also exported as `class`): school, or from 18 / with `uni` a seminar room. The teacher
+  writes on the board (`in_class.js`: every sign is a few lines, the chalk line grows under the hand), at school the hero raises
+  a hand and answers. Gives `{ act: 'lesson' }`, `{ act: 'lecture' }`, `{ act: 'exam' }` (sits at the desk, the caller opens the
+  test) or `{}`. `lesson: false` / `exam: false` hide a button.
 - `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
   through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
 - `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way

@@ -538,5 +538,89 @@
   "ms": "Berenang menguatkan belakang dan jantung.",
   "fr": "La natation renforce le dos et le cœur.",
   "de": "Schwimmen stärkt Rücken und Herz."
+ },
+ "rm_s1": {
+  "en": "Wa alaykumu s-salam! Come in, we are about to start.",
+  "ru": "Ва алейкум ассалям! Проходите, сейчас начнём.",
+  "tj": "Ва алайкум ассалом! Дароед, ҳозир сар мекунем.",
+  "ar": "وعليكم السلام! تفضّلوا، سنبدأ الآن.",
+  "id": "Waalaikumsalam! Silakan masuk, kita segera mulai.",
+  "tr": "Ve aleyküm selam! Buyurun, birazdan başlıyoruz.",
+  "zh": "瓦阿莱库姆赛俩目！请进，马上开始了。",
+  "ms": "Waalaikumussalam! Sila masuk, kita akan mula.",
+  "fr": "Wa alaykoum salam ! Entrez, nous allons commencer.",
+  "de": "Wa alaikum salam! Kommen Sie herein, wir fangen gleich an."
+ },
+ "rm_s2": {
+  "en": "Who knows the answer?",
+  "ru": "Кто знает ответ?",
+  "tj": "Ҷавобро кӣ медонад?",
+  "ar": "من يعرف الجواب؟",
+  "id": "Siapa tahu jawabannya?",
+  "tr": "Cevabı kim biliyor?",
+  "zh": "谁知道答案？",
+  "ms": "Siapa tahu jawapannya?",
+  "fr": "Qui connaît la réponse ?",
+  "de": "Wer weiß die Antwort?"
+ },
+ "rm_s3": {
+  "en": "Right! Well done.",
+  "ru": "Верно! Молодец.",
+  "tj": "Дуруст! Офарин.",
+  "ar": "صحيح! أحسنت.",
+  "id": "Benar! Bagus.",
+  "tr": "Doğru! Aferin.",
+  "zh": "对了！真棒。",
+  "ms": "Betul! Syabas.",
+  "fr": "Exact ! Bravo.",
+  "de": "Richtig! Gut gemacht."
+ },
+ "rm_s4": {
+  "en": "Write this down, you will need it.",
+  "ru": "Запишите, это вам пригодится.",
+  "tj": "Инро нависед, ба шумо лозим мешавад.",
+  "ar": "اكتبوا هذا، ستحتاجون إليه.",
+  "id": "Catat ini, nanti akan berguna.",
+  "tr": "Bunu yazın, lazım olacak.",
+  "zh": "记下来，以后用得着。",
+  "ms": "Catat ini, nanti berguna.",
+  "fr": "Notez cela, vous en aurez besoin.",
+  "de": "Schreiben Sie das auf, Sie werden es brauchen."
+ },
+ "rm_s5": {
+  "en": "Asking is no shame. Ask about everything that is unclear.",
+  "ru": "Спрашивать не стыдно. Спрашивайте всё, что непонятно.",
+  "tj": "Пурсидан айб нест. Ҳар чи нофаҳмо аст, пурсед.",
+  "ar": "السؤال ليس عيبًا. اسألوا عن كل ما هو غير واضح.",
+  "id": "Bertanya itu tidak memalukan. Tanyakan yang belum jelas.",
+  "tr": "Sormak ayıp değil. Anlaşılmayan her şeyi sorun.",
+  "zh": "提问不丢人。不明白的都可以问。",
+  "ms": "Bertanya tidak memalukan. Tanyalah apa yang belum jelas.",
+  "fr": "Il n’y a pas de honte à demander. Posez vos questions.",
+  "de": "Fragen ist keine Schande. Fragen Sie, wenn etwas unklar ist."
+ },
+ "rm_s6": {
+  "en": "Shall we do the homework together?",
+  "ru": "Сделаем домашнее задание вместе?",
+  "tj": "Вазифаи хонагиро якҷо иҷро кунем?",
+  "ar": "هل نحلّ الواجب معًا؟",
+  "id": "Kita kerjakan tugasnya bersama?",
+  "tr": "Ödevi birlikte yapalım mı?",
+  "zh": "我们一起做作业好吗？",
+  "ms": "Kita buat kerja rumah bersama?",
+  "fr": "On fait les devoirs ensemble ?",
+  "de": "Machen wir die Aufgaben zusammen?"
+ },
+ "rm_s7": {
+  "en": "Sit down. Read every question calmly.",
+  "ru": "Садитесь. Спокойно читайте каждый вопрос.",
+  "tj": "Шинед. Ҳар саволро ором хонед.",
+  "ar": "اجلسوا. اقرؤوا كل سؤال بهدوء.",
+  "id": "Silakan duduk. Baca setiap soal dengan tenang.",
+  "tr": "Oturun. Her soruyu sakince okuyun.",
+  "zh": "请坐。每道题都慢慢看清楚。",
+  "ms": "Sila duduk. Baca setiap soalan dengan tenang.",
+  "fr": "Asseyez-vous. Lisez calmement chaque question.",
+  "de": "Setzen Sie sich. Lesen Sie jede Frage in Ruhe."
  }
 }

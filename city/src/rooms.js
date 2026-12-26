@@ -1,7 +1,8 @@
-// The public rooms of a life: mosque(life, o), clinic(life, o), shop(life, o), gym(life, o), pool(life, o), later school and work. What happens there is told here,
+// The public rooms of a life: mosque(life, o), clinic(life, o), shop(life, o), gym(life, o), pool(life, o), classroom(life, o), later the work places. What happens there is told here,
 // how they look is built in in_*.js. Every function gives back a small object: what the person has done, {} when nothing. Money is not touched.
 import * as THREE from 'three';
-import { visit, years, portrait } from './visit.js';
+import { visit, years, tall, portrait } from './visit.js';
+import { WAVE, lines, writer } from './in_class.js';
 import { PRAYER, length } from './pray.js';
 import { Sipper, VESSELS, quat } from './hands.js';
 import { Kit } from './furniture.js';
@@ -101,5 +102,23 @@ export const pool = (life, o = {}) => { const t = (k, v) => life.t(k, v), f = li
   const lesson = o.lesson ?? young; ui.sign('pool', 'wave', t('x_pool'), [lane, 1.05, 1.2], () => swim(0)); if (lesson) ui.sign('les', 'talk', t('x_swimles'), [P.coach.x, 2.2, P.coach.z], () => swim(1)); R.seatAt = (x, z) => R.on || v.busy ? -1 : P.seats.findIndex((c, i) => i > 1 && hypot(c.x - x, c.z - z) < .4);
   await v.stay(() => [...(R.on ? [['stand', t('in_stand'), () => R.stand()]] : []), ...(out.act ? [] : [['wave', t('x_pool'), () => swim(0)]]), ...(out.act || !lesson ? [] : [['ball', t('x_swimles'), () => swim(1)]]), ...(!R.on && v.near(coach, 2.2) ? [['talk', t('rm_talk'), () => v.talk(coach, ['rm_w5', 'rm_w6', 'rm_w1'])]] : []), ['door', t('in_out'), () => ui.leave()]]);
   await v.exit(async () => { if (me.z < 1.5) { v.put(P.hall.x, P.hall.z, 0); v.over(0, up ? .2 : .13); } });
+}); };
+// ——— school and university. o.uni: a seminar of grown people (default: from 18), o.lesson and o.exam: false hides the button.
+// { act: 'lesson' } or { act: 'lecture' }: has sat through it, { act: 'exam' }: sits before the test, whoever called opens it
+export const classroom = (life, o = {}) => { const t = (k, v) => life.t(k, v), a = years(life.s), uni = !!(o.uni ?? a >= 18), n = (x, y) => x + Math.floor(Math.random() * (y - x + 1)), [x, y] = a < 9 ? [n(2, 9), n(1, 9)] : a < 13 ? [n(3, 9), n(3, 9)] : [n(11, 19), n(3, 9)], task = x + (a < 9 ? ' + ' : ' × ') + y + ' = ', answer = String(a < 9 ? x + y : x * y); return visit(life, 'class', { title: t(uni ? 'pl_uni' : 'pl_school'), wear: { hands: 1 }, room: { uni, small: a < 12, scale: uni ? 1 : tall(a) } }, async v => {
+  const { P, room: R, ui, me, b, out } = v, up = portrait(), D = P.door, Z = P.D / 2, T = v.by('teacher'), S = P.seats[P.me], what = t(uni ? 'x_lecture' : 'x_lesson'), name = small => ui.title('book', t(uni ? 'pl_uni' : 'pl_school'), small);
+  name(); await v.enter(q => ({ p: [-2.4 + q * .05, 1.8, -Z + 1.2 + q * .05], a: up ? [D.x - .3, 1.05, me.z] : [D.x - 1.7, 1, Z - 1.6], v: up ? 50 : 56 })); v.shot(null); me.a = PI + .5; v.over(PI + .45, up ? .24 : .16); await v.walk(P.hall); v.say(b, 'in_salam', 2.2); b.hello(1.7, 0, 1); await v.wait(1); T.hello(1.8, 0, 1); v.say(T, 'rm_s1', 4); name(t('in_tip')); setTimeout(() => ui.e && !v.busy && name(), 9000);
+  const desk = s => ({ p: [S.x + (up ? .62 : 1.02) - s * .02, 1.62, S.z + (up ? 1.75 : 1.5) - s * .012], a: [S.x - .42, 1.32, -Z], v: up ? 56 : 52 }), sitDown = async () => { if (!R.on) { v.shot(null); await v.sit(P.me); } };
+  // the teacher writes, the hero writes along; at school somebody must answer
+  const lesson = () => v.act(async () => { name(); T.fd = 0; const go = v.send(T, P.teach); await sitDown(); v.shot(desk); await go; b.look = null;
+    const pen = R.pen; pen.visible = true; let q = 0; const H = new Hold(b, 'pen', pen, () => { const p = R.page.clone(), l = q * .021; p.x += -.052 + l % .105 + sin(q * 9) * .003; p.z += Math.floor(l / .105) % 9 * .02 + sin(q * 13) * .004; return p; }, { turn: () => new THREE.Quaternion().setFromAxisAngle(V(0, 1), b.a).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-.62, 0, -.42))), elbow: [-.75, -.5, -.45] }), hand = dt => { q += dt; H.u = min(1, H.u + dt * 1.4); H.held = H.u >= 1 ? 1 : 0; b.look = Math.sin(q * .9) > -.1 ? R.page : T.head(); }; pen.position.copy(R.page); R.tick.push(hand);
+    const write = async (L, wx, wy) => { const W = writer(R, T, L, wx, wy, uni ? .55 : .7); T.job0 = W.step; await v.until(() => W.done, 16); if (ui.fast) for (let i = 0; i < 900 && !W.done; i++) W.step(.05); T.job0 = null; T.walkV = 0; W.lead.drop(); R.stick.visible = false; }, L = uni ? WAVE : lines(task), turnTo = (ang, sec) => { const a0 = T.a; return v.tween(sec, u => { T.a = a0 + (ang - a0) * ease(u); }); }; await write(L, uni ? 1.2 : 1.1, uni ? .24 : .5); turnTo(.35, .8).catch(() => {});
+    if (uni) { v.say(T, 'rm_s4', 3.6); await v.wait(1.4); v.shot(s => ({ p: [S.x + .98, 1.36, S.z - 1.32 + s * .02], a: [S.x + .02, .98, S.z], v: up ? 46 : 42 })); await v.wait(4.2); v.shot(desk); v.say(T, 'rm_s5', 3.6); await v.wait(2.6); }
+    else { v.say(T, 'rm_s2', 3); await v.wait(1.1); R.tick.splice(R.tick.indexOf(hand), 1); H.drop(); pen.position.copy(R.page); pen.quaternion.setFromEuler(new THREE.Euler(PI / 2, 0, 1.1)); v.shot(s => ({ p: [S.x + 1.0, 1.34, S.z - 1.5 + s * .02], a: [S.x + .02, 1.02, S.z + .1], v: up ? 48 : 44 })); b.look = T.head(); b.hello(1.9); await v.wait(1.7); ui.say(b, answer, 2.6); await v.wait(1.2); v.shot(desk); await turnTo(PI, .5); await write(lines(answer), 1.1 + L.w, .5); turnTo(.35, .7).catch(() => {}); v.say(T, 'rm_s3', 3.4); T.hello(1.5, .3, 1); await v.wait(2); }
+    if (R.tick.includes(hand)) R.tick.splice(R.tick.indexOf(hand), 1); H.drop(); pen.visible = false; b.look = null; out.act = uni ? 'lecture' : 'lesson'; v.send(T, T.home).then(() => { T.fd = 1; }, () => {}); v.shot(null); name(); });
+  const exam = () => v.act(async () => { ui.title('book', t('x_exam')); await sitDown(); v.shot(s => ({ p: [S.x + 1.0, 1.4, S.z - 1.5 + s * .02], a: [S.x + .02, 1, S.z], v: up ? 48 : 44 })); v.say(T, 'rm_s7', 4); await v.wait(2.8); out.act = 'exam'; }, 1);
+  const near = () => R.men.find(m => m !== T && v.near(m, 1.15)); R.seatAt = (px, pz) => R.on || v.busy ? -1 : hypot(S.x - px, S.z - pz) < .45 ? P.me : -1;
+  await v.stay(() => { const m = !R.on && (v.near(T, 1.9) ? T : near()); return [...(R.on ? [['stand', t('in_stand'), () => R.stand()]] : []), ...(out.act || o.lesson === false ? [] : [['book', what, lesson]]), ...(out.act || o.exam === false ? [] : [['know', t('x_exam'), exam]]), ...(m ? [['talk', t('rm_talk'), () => v.talk(m, m === T ? ['rm_s5', 'rm_s1'] : ['rm_s6'])]] : []), ['door', t('in_out'), () => ui.leave()]]; });
+  if (out.act === 'exam') return; await v.exit();
 }); };
 export { years };
