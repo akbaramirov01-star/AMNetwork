@@ -31,8 +31,10 @@ export function restore(s, txt) { if (s) { let a = null; try { a = JSON.parse(tx
 
 // ——— a new day: the counters start again, the steps of yesterday go into the week; days that passed unseen were ordinary days
 const usual = (s, d) => { const R = rng((num(s.seed, 1) % 99991) + d * 131); return round((3600 + (s.plan?.sport || 0) * 1700 + R() * 2600) / 10) * 10; };
+// a life that is continued begins its month again, so the calendar can go back: the past of the phone moves with it. What was today is yesterday, a loan keeps its days, a promise for "today" lapses without a reproach
+function rewind(p, by) { const f = d => max(0, d + by), n = p.nb; for (const x of [...p.box, ...n.posts, p.lend, n.deal]) if (x) x.d = f(x.d); for (const k in p.last) p.last[k] = f(p.last[k]); p.at = f(p.at); if (n.ad > 0) n.ad = f(n.ad); if (n.help > 0) n.help = f(n.help); p.pr = null; p.week = [...p.week, p.steps].slice(-6); }
 export function newDay(s) {
-  const p = s.ph, gone = num(s.days) - p.day; if (!gone) return false; if (gone > 0) { p.week.push(gone > 1 ? max(p.steps, usual(s, p.day)) : p.steps); for (let i = 1; i < min(gone, 7); i++) p.week.push(usual(s, p.day + i)); p.week = p.week.slice(-6); if (gone > 2) { p.at = max(p.at, s.days); if (p.pr) p.pr = null; } }
+  const p = s.ph, gone = num(s.days) - p.day; if (!gone) return false; if (gone < 0) rewind(p, gone - 1); if (gone > 0) { p.week.push(gone > 1 ? max(p.steps, usual(s, p.day)) : p.steps); for (let i = 1; i < min(gone, 7); i++) p.week.push(usual(s, p.day + i)); p.week = p.week.slice(-6); if (gone > 2) { p.at = max(p.at, s.days); if (p.pr) p.pr = null; } }
   p.day = num(s.days); p.n = 0; p.up = p.down = 0; p.steps = 0; p.m = 0; p.use = 0; p.nb.n = 0; p.o = [num(s.deeds), num(s.cnt?.read)]; return true;
 }
 export const stride = s => { const a = L.age(s); return a < 7 ? .44 : a < 13 ? .56 : s.sex === 'f' ? .67 : .73; };
