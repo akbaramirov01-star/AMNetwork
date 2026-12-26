@@ -125,6 +125,23 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 9: every house of Dushanbe (26 Dec 2026)
+
+Founder: "finish the map of Dushanbe to 100 %, all districts and streets; realistic trees and flagpole, remove the cartoon-like one". Google Maps
+and 2GIS may not be copied into a game; these open maps may:
+
+- **Houses**: Overture Maps, theme buildings, release 2026-12-16 (ODbL): what OpenStreetMap does not have yet comes from Microsoft ML
+  Buildings. 41,387 houses became 111,142. **Heights**: 3D-GloBFP (CC BY 4.0) as a hint (`guess` in `osm.js`), known floors always win.
+  **Places**: Overture, theme places (CDLA-Permissive-2.0 and others), 315 more cafes, shops, schools.
+- **How to do it again**: `tools/fetch-town.mjs` (OpenStreetMap) → the squares of Overture for the town with DuckDB over https into
+  `buildings.parquet`, `places.parquet`; 3D-GloBFP tiles from figshare into `glo/dush.pkl` → `tools/more-houses.py`, `tools/more-places.py` →
+  `tools/cut-town.mjs`, `tools/center-houses.mjs`. What lies on a street or on a known house is left out.
+- **Mahalla** (`yards.js`, `fence` in `citymesh.js`): walls of clay and brick with gates along the streets of low houses; they are thin houses of the
+  kind 10. Family houses have four facades and roofs of slate, painted steel and tiles (`tools/family.mjs`, pictures from Higgsfield).
+- A house keeps its looks when the window moves on: its number comes from its place in the town (`CityMesh.no`).
+- **Flagpole** (`mast.js`): 165 m of welded steel, a cloth of 60 x 30 m that moves and folds in the shader, a terrace of granite, lights at night.
+- Tests: `tests/city-town.test.cjs`.
+
 ## Version 8: a real car, opened by the hero, driven with a turning wheel (26 Dec 2026)
 
 Founder: "like in GTA or better: the hero opens the door, sits down exactly, starts the car and drives; real bends, a real

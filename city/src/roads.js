@@ -2,12 +2,12 @@
 import * as THREE from 'three';
 import { Pics } from './squeeze.js';
 import { surface, paint, Curb, crossing, lengthOf, shift, walkOn } from './pave.js';
-import { undm, area, within } from './osm.js';
+import { undm, area, within, SIDE } from './osm.js';
 import { M, uni, tex } from './mats.js';
 import { rng } from './land.js';
 import { A } from './asset.js';
 const { min, max, abs, round, floor, hypot, PI, cos, sin, sqrt, atan2 } = Math;
-export const SIDE = [0, 3, 2.8, 2.5, 2, 0, 0, 0];
+export { SIDE };
 export class Net {
   constructor(d) {
     this.r = d.r; this.x = []; this.z = []; this.to = []; const at = new Map(), node = p => { const k = round(p[0] * 10) + '_' + round(p[1] * 10); let i = at.get(k); if (i === undefined) { i = this.x.length; at.set(k, i); this.x.push(p[0]); this.z.push(p[1]); this.to.push([]); } return i; }; this.ways = d.w.map(w => ({ c: w[0], w: w[1] / 10, n: w[2], o: w[3], p: undm(w[4]), du: w[5] || 0 }));
