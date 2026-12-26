@@ -116,6 +116,16 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 7: the whole of Dushanbe, voices, real sounds (26 Dec 2026)
+
+- **The town in squares.** `tools/fetch-town.mjs` (map, piece by piece), `fetch-town-poi.mjs` (lights, crossings, stops, named places), `cut-town.mjs` (740 squares of 500 m, all houses for the far view, the net of roads), `town-places.mjs` (districts, microdistricts, 21 places in ten languages), `RR=9600 NN=2048 fetch-wide.mjs t dushanbe` (land and relief). Data: `data/t/dushanbe`, `data/wide/t_dushanbe.*`, © OpenStreetMap contributors, ODbL.
+- **Windows.** Nine squares are one window with the same shape as a ready city. `Street.stand()` builds a window on a shadow of the street in pieces of a few milliseconds, `take()` swaps it in; cars, people, the way, the goal move with it. `jumpTo()` goes straight to another quarter behind a curtain.
+- **Led cars and walkers** (`pilot.js`): the own car on its way and the taxi are drivers of the traffic with a route over lanes; a walker is led over pavements and crossings and waits at the kerb. `dual.js` sets the two halves of a wide street side by side.
+- **Phone** (`phone*.js`): map, taxi, messages, bank, camera, health and the pages of AM Network in a frame. **Mosque** from inside: door in the window of the place.
+- **Children** (`kid.js`): a card with the date of birth and no hint what it is for; some minutes later the age is asked once more; who made the date up quietly gets the time of a young person. Only the page for parents explains it; a change without the parents' code begins the next day. Everything stays on the device. Test: `tests/city-kid.test.cjs`.
+- **Sounds** (`sound.js`, `snd/`), all recordings CC0: BigSoundBank.com 0257, 0259, 0655, 0771, 0971, 0969, 1286, 1289, 1293, 1502, 1520, 1526, 2368, 2369, 2370, 3097, 3098, 3099, 3100, 3110, 3113, 0557; Freesound.org 237375, 346299, 420356, 592388, 151624, 865222, 790750, 563547, 404663, 333221, 523389, 169250, 446019, 444660, 553167, 406128, 66792, 319512, 153277, 435508, 429948, 637556, 331167, 613849. The engine is one recording held on one note (idle, 1440, 3000, 3750 revolutions) and mixed by speed, gear and gas. No music.
+- **Voices** (`snd/v/<language>`): 42 phrases in ten languages, a man and a woman, made with a speech model (Higgsfield, Eleven v4 Turbo) in our own two voices; every clip was checked by speech recognition against its text. Native speakers have not listened to them yet.
+
 ## Version 6: a living street (26 Dec 2026)
 
 - `src/traffic.js` (`Flow`): every street has lanes, every crossing smooth turns between them. A driver follows the car in
