@@ -1,5 +1,6 @@
 // The clinic: a light hall with the desk of the nurse, seats and a pharmacy window; behind a sliding door the room of the doctor.
 // The colour of the lower wall and the view belong to the country. No emblems, no names, no writing: only small drawn pictures.
+import { Pics } from './squeeze.js';
 import * as THREE from 'three';
 import { Kit, sheet, folds, addPic } from './furniture.js';
 import { clinicPlan, MOSQUE } from './plans.js';
@@ -8,7 +9,7 @@ import { A } from './asset.js';
 import { rng } from './land.js';
 import { vessel } from './table.js';
 import { Cord } from './hold.js';
-const { sin, cos, PI, min, max, abs, hypot, floor } = Math, Q = PI / 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = (r, g, b) => new THREE.Color(r, g, b), TL = new THREE.TextureLoader();
+const { sin, cos, PI, min, max, abs, hypot, floor } = Math, Q = PI / 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = (r, g, b) => new THREE.Color(r, g, b), TL = new Pics();
 export const VIEW = { tj: 'v_tj', tr: 'v_eu', ar: 'v_hot', pk: 'v_hot', se: 'v_gar', cn: 'v_gar', eu: 'v_eu' }, METAL = { c: 0xc9cdd0, r: .28, m: .85 }, WHITE = { c: 0xf6f7f6, r: .4 };
 const BAND = { tj: 0x8fc4c0, tr: 0x9dbad0, ar: 0xe0cba0, pk: 0xa9cfae, se: 0xa8d3b4, cn: 0xb7d0da, eu: 0xb5cfc4 };
 // square plates of the ceiling with fine holes
