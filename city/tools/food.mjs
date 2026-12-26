@@ -1,0 +1,8 @@
+// Dishes for the tables of the homes: photographs from above (made for AM Network, transparent round the food) cut to their edge and written small.
+// usage: node food.mjs <folder with the originals> <city/tex/in>. Needs sharp.
+import fs from 'fs'; import path from 'path'; import sharp from 'sharp'; const [, , from, to] = process.argv, S = 400; let sum = 0;
+for (const f of fs.readdirSync(from).filter(f => f.endsWith('.png'))) {
+  const { data, info } = await sharp(path.join(from, f)).ensureAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info; let x0 = w, x1 = 0, y0 = h, y1 = 0; const cx = new Int32Array(w), cy = new Int32Array(h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 128) { cx[x]++; cy[y]++; } for (let x = 0; x < w; x++) if (cx[x] > 3) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); } for (let y = 0; y < h; y++) if (cy[y] > 3) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  // a square round the food, two pixels of air
+  const s = Math.max(x1 - x0, y1 - y0) + 5, X = Math.round((x0 + x1 - s) / 2), Y = Math.round((y0 + y1 - s) / 2), pad = Math.max(0, -X, -Y, X + s - w, Y + s - h), out = path.join(to, 'd_' + f.replace('.png', '.webp')), b = await sharp(path.join(from, f)).ensureAlpha().extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer(); await sharp(b).extract({ left: X + pad, top: Y + pad, width: s, height: s }).resize(S, S).webp({ quality: 74, alphaQuality: 80, effort: 6 }).toFile(out); sum += fs.statSync(out).size;
+} console.log(fs.readdirSync(to).filter(f => f.startsWith('d_')).length, 'dishes', (sum / 1024).toFixed(0) + ' KB');
