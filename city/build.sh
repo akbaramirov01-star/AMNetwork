@@ -6,7 +6,7 @@ D=$(cd "$(dirname "$0")" && pwd); M=$1; V=${2:-$(date +%Y%m%d)}
 (cd "$D" && python3 - <<'P'
 import hashlib,json,os
 o={}
-for d in ('m','tex','img','data'):
+for d in ('m','tex','img','data','snd'):
     for r,_,fs in os.walk(d):
         for f in fs:
             p=os.path.join(r,f)
