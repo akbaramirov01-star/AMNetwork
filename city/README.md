@@ -96,6 +96,9 @@ Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map f
 - `src/green.js`: real blades of grass near the hero. `mats.js` `ROADS`: how old or smooth the roads of a country are;
   Dushanbe has dark even asphalt, fresh paint and yellow-black kerbs on the avenues, as in the founder's video.
 - `far.js` `lamps()`: street lamps and headlights light the road, people and walls at night.
+- `data/poi/` (made by `tools/fetch-poi.mjs`, OpenStreetMap): where traffic lights, crossings and bus stops really are, and the
+  shops, cafes, schools, clinics, hotels of the streets with their real names (plain words on a board, no logos). Bars, night
+  life, gambling, tobacco, banks are left out. No flags along the roads (the founder's wish), no red clock in Dushanbe.
 - `src/talk.js`: passers-by greet, warn a fast rider and talk: weather, hour, season, work, the way to every place.
   Prepared texts (`tl_*`), no live AI.
 - `src/sound.js`: wind, rain, cars, engine, steps, birds, fountain made by the browser; no music. Switch in the menu.
