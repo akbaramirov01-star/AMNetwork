@@ -1,7 +1,6 @@
 // The opening of a city: the whole of it from the sky, names over the roofs, then down along the street to the back of the hero.
 // While the three-dimensional city is being built, its real houses and streets light up on the screen, seen from the same point.
 import * as THREE from 'three';
-import { undm } from './osm.js';
 import { A, has } from './asset.js';
 const { min, max, sin, cos, PI, hypot, atan2, exp, abs, log, floor } = Math, D2 = PI / 180, ease = t => t * t * t * (t * (t * 6 - 15) + 10), mix = (a, b, t) => a + (b - a) * t, turn = (a, b, t) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * t; }, st01 = (a, b, x) => { const t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // where the camera stands at first: direction in degrees (0 = south of the city, looking north), height and distance in metres
@@ -32,19 +31,4 @@ export class Intro {
     if (t >= this.T) this.stop();
   }
   stop() { if (this.dead) return; this.dead = 1; const S = this.S; S.camera = this.cam0; S.sky3 = null; S.aloft = false; S.blurK = 0; S.keep = undefined; S.cam.near = .35; S.cam.fov = this.fov; S.cam.updateProjectionMatrix(); S.c.x = S.c.z = undefined; this.el.classList.add('off'); setTimeout(() => this.el.remove(), 500); this.o.done(); }
-}
-// the city by night from the sky: every light is a real house of the map, every line a real street
-export class Plan {
-  constructor(cv, id) { this.c = cv; this.id = id; this.p = 0; this.q = 0; this.i = 0; this.fit(); this.on = true; const f = t => { if (!this.on) return; this.draw(t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
-  fit() { const k = min(2, devicePixelRatio || 1); this.W = this.c.width = innerWidth * k; this.H = this.c.height = innerHeight * k; this.k = k; const g = this.g = this.c.getContext('2d'), s = g.createLinearGradient(0, 0, 0, this.H); s.addColorStop(0, '#060d12'); s.addColorStop(.42, '#0a1712'); s.addColorStop(1, '#050c08'); g.fillStyle = s; g.fillRect(0, 0, this.W, this.H); const C = this.cam = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 58 : FOV, this.W / this.H, 1, 60000), o = pose(this.id); C.position.set(...o.p); C.lookAt(...o.l); C.updateMatrixWorld(); this.M = new THREE.Matrix4().multiplyMatrices(C.projectionMatrix, C.matrixWorldInverse).elements; }
-  // screen point of a place on the ground
-  to(x, z, y = 0) { const m = this.M, w = m[3] * x + m[7] * y + m[11] * z + m[15]; if (w < 30) return null; return [((m[0] * x + m[4] * y + m[8] * z + m[12]) / w + 1) / 2 * this.W, (1 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w) / 2 * this.H, w]; }
-  async set(d) {
-    const L = []; for (const w of d.w || []) { if (w[0] > 5) continue; const P = undm(w[4]); for (let i = 1; i < P.length; i++) L.push([hypot(P[i][0], P[i][1]), 0, P[i - 1], P[i], w[0]]); } for (const b of d.b || []) { const p = undm(b[7])[0]; if (p) L.push([hypot(p[0], p[1]), 1, p, min(1, b[1] / 400)]); }
-    this.L = L.sort((a, b) => a[0] - b[0]); const f = 'data/wide/c_' + this.id + '.json'; if (!has(f)) return; try { const w = await (await fetch(A(f))).json(), M = []; for (const q of w.rd) { let x = 0, z = 0, a = null; for (let i = 2; i < q.length; i += 2) { x += q[i]; z += q[i + 1]; const n = [x, z]; if (a) M.push([hypot(x, z), 0, a, n, q[0]]); a = n; } } const r = atob(w.b), B = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) B[i] = r.charCodeAt(i); const D = new DataView(B.buffer); for (let i = 0; i < w.n; i++) { const x = D.getInt16(i * 8, true) / 4, z = D.getInt16(i * 8 + 2, true) / 4; if (max(abs(x), abs(z)) > d.r) M.push([hypot(x, z), 1, [x, z], min(1, (B[i * 8 + 7] / 14) ** 2 / 40)]); } const cut = this.L[this.i]?.[0] ?? 1e9; this.L = [...this.L.slice(0, this.i), ...[...this.L.slice(this.i), ...M.map(q => q[0] < cut ? [cut, ...q.slice(1)] : q)].sort((a, b) => a[0] - b[0])]; } catch (e) {}
-  }
-  draw() {
-    this.q += (this.p - this.q) * .06; if (!this.L) return; const g = this.g, k = this.k, R = 150 + (this.q ** 1.5) * 6200, end = performance.now() + 9; g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; while (this.i < this.L.length && this.L[this.i][0] < R) { const q = this.L[this.i++]; if (q[1] === 0) { const a = this.to(...q[2]), b = this.to(...q[3]); if (!a || !b || a[1] > this.H * 1.3 && b[1] > this.H * 1.3) continue; const c = q[4], w = (c < 2 ? 15 : c < 4 ? 9 : 6) * this.H / a[2]; g.strokeStyle = c < 2 ? 'rgba(255,196,104,.5)' : c < 4 ? 'rgba(240,178,96,.3)' : 'rgba(205,170,120,.16)'; g.lineWidth = max(.7 * k, w); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } else { const a = this.to(q[2][0], q[2][1], 6); if (!a) continue; const s = max(1.1 * k, 11 * this.H / a[2] * (.7 + q[3])), h = (q[2][0] * 7.3 + q[2][1] * 3.1) % 1; g.fillStyle = abs(h) < .3 ? 'rgba(255,226,170,.8)' : abs(h) < .7 ? 'rgba(255,190,110,.6)' : 'rgba(190,215,240,.4)'; g.fillRect(a[0], a[1] - s, s, s); } if (performance.now() > end) break; } g.globalCompositeOperation = 'source-over';
-  }
-  stop() { this.on = false; }
 }

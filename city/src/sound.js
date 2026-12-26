@@ -12,7 +12,7 @@ export class Sound {
   }
   burst(f, q, a, t, type = 'bandpass', pan = 0) { const c = this.c; if (!c || c.state !== 'running') return; const s = c.createBufferSource(), k = c.createBiquadFilter(), g = c.createGain(), n = c.currentTime; s.buffer = this.noise; k.type = type; k.frequency.value = f; k.Q.value = q; g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(a, n + .006); g.gain.exponentialRampToValueAtTime(.0001, n + t); s.connect(k); k.connect(g); g.connect(this.m); s.start(n, random() * 2, t + .05); }
   tone(f0, f1, a, t, type = 'sine', at = 0) { const c = this.c; if (!c || c.state !== 'running') return; const o = c.createOscillator(), g = c.createGain(), n = c.currentTime + at; o.type = type; o.frequency.setValueAtTime(f0, n); o.frequency.exponentialRampToValueAtTime(f1, n + t); g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(a, n + .012); g.gain.exponentialRampToValueAtTime(.0001, n + t); o.connect(g); g.connect(this.m); o.start(n); o.stop(n + t + .03); }
-  horn() { this.tone(392, 390, .09, .34, 'square'); this.tone(494, 492, .07, .34, 'square'); }
+  horn(d = 0) { const k = 1 / (1 + d * .09); this.tone(392, 390, .09 * k, .34, 'square'); this.tone(494, 492, .07 * k, .34, 'square'); }
   bell() { this.tone(2100, 2080, .1, .5); this.tone(3150, 3120, .05, .4, 'sine', .02); }
   thud(v) { this.burst(160, .8, min(.9, .25 + v * .05), .28, 'lowpass'); this.burst(2600, .7, min(.5, .1 + v * .03), .3); }
   splash() { this.burst(1100, .5, .5, .5); }

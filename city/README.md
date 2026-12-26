@@ -84,6 +84,26 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 6: a living street (26 Dec 2026)
+
+- `src/traffic.js` (`Flow`): every street has lanes, every crossing smooth turns between them. A driver follows the car in
+  front by speed (Treiber's intelligent driver model), slows down before a bend, stops at red, lets others pass, indicates,
+  changes the lane gently, sounds the horn when somebody blocks the way for long. U-turns only where there is room.
+  Cars that end in a dead end leave when nobody looks. Check it with positions, never by eye alone: no car off the road,
+  none inside another one, none over a red light.
+- `src/town.js`: traffic lights with seconds (not in countries that have none), shop signs in the language of the country
+  (words, never brands), awnings, shelters and bus stops, road signs, bins.
+- `src/green.js`: real blades of grass near the hero. `mats.js` `ROADS`: how old or smooth the roads of a country are;
+  Dushanbe has dark even asphalt, fresh paint and yellow-black kerbs on the avenues, as in the founder's video.
+- `far.js` `lamps()`: street lamps and headlights light the road, people and walls at night.
+- `src/talk.js`: passers-by greet, warn a fast rider and talk: weather, hour, season, work, the way to every place.
+  Prepared texts (`tl_*`), no live AI.
+- `src/sound.js`: wind, rain, cars, engine, steps, birds, fountain made by the browser; no music. Switch in the menu.
+- `img/city/`: pictures of the 23 cities for the opening and the chooser, made with AI (Higgsfield) and labelled so
+  (`ph_ai`). Dushanbe was drawn over a frame of our own 3D model, so that streets and buildings stand where they really are.
+  Every picture must show the real place; look at each one before it is published. No people, statues, brands or text.
+- The chooser marks Dushanbe as the most realistic city (`ct_vip`), the others as being improved (`ct_wip`).
+
 ## Version 5: the city from the sky, a camera like in a film, an ordinary day (26 Dec 2026)
 
 Founder: the level of the browser ride through New York he sent, Dushanbe first, no stinginess.
