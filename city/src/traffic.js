@@ -21,8 +21,10 @@ class Way {
   get h1() { const n = this.X.length - 1; return atan2(this.X[n] - this.X[n - 1], this.Z[n] - this.Z[n - 1]); }
 }
 export class Flow {
-  constructor(S, pieces) {
-    this.S = S; this.N = S.net; this.left = S.st.left ? -1 : 1; this.lanes = []; this.hit = new Map(); const IN = new Map(), OUT = new Map(), put = (m, k, v) => { m.has(k) ? m.get(k).push(v) : m.set(k, [v]); }; for (const [pi, p] of pieces.entries()) for (const d of [1, -1]) for (const L of this.make(p, d, pi)) { this.lanes.push(L); put(IN, L.n1, L); put(OUT, L.n0, L); } for (const [n, A] of IN) this.join(A, OUT.get(n) || [], n); this.lanes = this.lanes.filter(L => L.len > 3); this.near0 = this.lanes.filter(L => L.out.length); this.a = [0, 0]; this.b = [0, 0]; this.q = [0, 0];
+  constructor(S) { this.S = S; }
+  // all lanes and turns of a window
+  async plan(pieces, tk = () => null) {
+    const S = this.S; this.N = S.net; this.left = S.st.left ? -1 : 1; this.lanes = []; this.hit = new Map(); const IN = new Map(), OUT = new Map(), put = (m, k, v) => { m.has(k) ? m.get(k).push(v) : m.set(k, [v]); }; for (const [pi, p] of pieces.entries()) if (pi % 8 === 0 && await tk(), true) for (const d of [1, -1]) for (const L of this.make(p, d, pi)) { this.lanes.push(L); put(IN, L.n1, L); put(OUT, L.n0, L); } for (const [n, A] of IN) { this.join(A, OUT.get(n) || [], n); await tk(); } this.lanes = this.lanes.filter(L => L.len > 3); this.near0 = this.lanes.filter(L => L.out.length); this.a = [0, 0]; this.b = [0, 0]; this.q = [0, 0]; return this;
   }
   // lanes of one direction of one street between two crossings
   make(p, d, pi) {
@@ -41,6 +43,8 @@ export class Flow {
   cross(a, b) { const f = a.id < b.id, k = f ? a.id + '_' + b.id : b.id + '_' + a.id; let r = this.hit.get(k); if (r === undefined) { r = 0; const p = f ? a : b, q = f ? b : a; if (a !== b && a.A !== b.A) { const e = 2.1 * 2.1; for (let i = 0; i < p.X.length; i++) for (let j = 0; j < q.X.length; j++) if ((p.X[i] - q.X[j]) ** 2 + (p.Z[i] - q.Z[j]) ** 2 < e) { const x = i * p.d, y = j * q.d; if (!r) r = [x, x, y, y]; else { r[1] = max(r[1], x); r[2] = min(r[2], y); r[3] = max(r[3], y); } } } this.hit.set(k, r); } return r && !f ? [r[2], r[3], r[0], r[1]] : r; }
   choose(L) { const O = L.out; if (!O.length) return null; let s = 0; const W = O.map(o => { const w = (o.kind === 0 ? 3.2 : o.kind === 3 ? .1 : 1.1) * (o.B.out.length ? 1 : .05) * (o.B.c < 3 ? 1.4 : 1); s += w; return w; }); let r = random() * s, i = 0; while (i < O.length - 1 && (r -= W[i]) > 0) i++; return O[i]; }
   place(c, L, s) { c.L = L; c.s = s; c.pr = null; c.s0 = 0; c.nx = this.choose(L); c.off = c.ov = 0; c.dx = c.dz = 0; c.byOwn = 0; c.a = 0; c.hold = 0; c.ind = 0; c.slow = 0; c.lc = 2 + random() * 6; c.mood = .84 + random() * .3; c.done = null; c.stop0 = 0; c.pi = c.ro = 0; }
+  // the ground was changed under a driving car: its lane in the new window
+  adopt(c) { let b = null, bd = 4.6; const hx = sin(c.h), hz = cos(c.h); for (const L of this.lanes) { if (abs(L.X[0] - c.x) > L.len + 6 || abs(L.Z[0] - c.z) > L.len + 6) continue; for (let i = 0; i + 1 < L.X.length; i++) { const ux = L.X[i + 1] - L.X[i], uz = L.Z[i + 1] - L.Z[i], l = hypot(ux, uz) || 1e-6; if ((ux * hx + uz * hz) / l < .75) continue; const t = max(0, min(1, ((c.x - L.X[i]) * ux + (c.z - L.Z[i]) * uz) / (l * l))), d = hypot(c.x - L.X[i] - ux * t, c.z - L.Z[i] - uz * t); if (d < bd) { bd = d; b = [L, i * L.d + t * l, (c.x - L.X[i] - ux * t) * -uz / l + (c.z - L.Z[i] - uz * t) * ux / l]; } } } if (!b) { c.dead = 1; return; } const { v, a, mood, halt, wait } = c; this.place(c, b[0], b[1]); Object.assign(c, { v, a, mood, halt, wait }); c.off = b[2]; c.px = c.x; c.pz = c.z; }
   // a point s metres along the way of this car: behind it, on it, or on what follows
   to(c) { return !c.L.t && c.nx ? c.L.len - c.nx.sa : c.L.len; }
   pt(c, s, o) { if (s < c.s0 && c.pr) return c.pr.at(c.pe + s - c.s0, o); const E = this.to(c); if (s <= E || !c.L.t && !c.nx) return c.L.at(s, o); s -= E; if (c.L.t) { const B = c.L.B, q = s + c.L.sb, F = c.n2 ? B.len - c.n2.sa : B.len; return q <= F || !c.n2 ? B.at(q, o) : c.n2.at(q - F, o); } const K = c.nx; return s <= K.len ? K.at(s, o) : K.B.at(s - K.len + K.sb, o); }

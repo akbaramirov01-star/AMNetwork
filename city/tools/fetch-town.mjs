@@ -1,0 +1,10 @@
+// RAW=<folder> node city/tools/fetch-town.mjs dushanbe : the whole city from OpenStreetMap, piece by piece, into the folder RAW
+// (raw answers, about 3 km each). cut-town.mjs makes the tiles of the game from them.
+import fs from 'fs'; import { queries } from '../src/osm.js';
+export const TOWNS = { dushanbe: { lat: 38.5755, lon: 68.7868, x0: -7250, x1: 5250, z0: -6750, z1: 9250 } };
+const HOSTS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+if (process.argv[1].endsWith('fetch-town.mjs')) {
+  const id = process.argv[2], T = TOWNS[id], raw = process.env.RAW, R = 1600, J = []; for (let z = T.z0 + R; z - R < T.z1; z += R * 2) for (let x = T.x0 + R; x - R < T.x1; x += R * 2) J.push([x, z]);
+  const k = 111320, one = async ([x, z], w) => { const la = T.lat - z / k, lo = T.lon + x / k / Math.cos(T.lat * Math.PI / 180), Q = queries(la, lo, R + 25); for (let i = 0; i < 3; i++) { const f = `${raw}/${id}_${x}_${z}_${i}.json`; if (fs.existsSync(f)) continue; let a = null; for (let n = 0; !a && n < 8; n++) { try { const r = await fetch(HOSTS[(n + (n > 1 ? w : 0)) % 3], { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'city-game-data/1.0' }, body: 'data=' + encodeURIComponent(Q[i]), signal: AbortSignal.timeout(90000) }); if (r.ok) { const t = await r.text(); if (t.trim().startsWith('{') && !/"remark"/.test(t.slice(-300))) a = t; } else console.log(x, z, i, r.status); } catch (e) { console.log(x, z, i, e.message.slice(0, 40)); } if (!a) await new Promise(q => setTimeout(q, 4000 + n * 3000)); } if (!a) { console.log('FAILED', f); continue; } fs.writeFileSync(f, a); console.log('ok', x, z, i, (a.length / 1024 | 0) + 'KB'); await new Promise(q => setTimeout(q, 700)); } };
+  const go = async w => { while (J.length) await one(J.shift(), w); }; console.log(J.length, 'pieces'); await Promise.all([go(0), go(1)]); console.log('done');
+}

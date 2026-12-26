@@ -41,10 +41,11 @@ function look(t, a, id) {
 }
 const dm = p => { const o = []; let x = 0, z = 0; for (const q of p) { const a = round(q[0] * 10), b = round(q[1] * 10); o.push(a - x, b - z); x = a; z = b; } return o; };
 export const undm = a => { const o = []; let x = 0, z = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; z += a[i + 1]; o.push([x / 10, z / 10]); } return o; };
-export function parse(json, lat, lon, r) {
-  const P = project(lat, lon), names = [], nk = new Map(), geo = g => g.filter(Boolean).map(q => P(q.lat, q.lon)), name = t => { if (!t.name) return -1; const o = { '': String(t.name).slice(0, 80) }; for (const l of LG) if (t['name:' + l] && t['name:' + l] !== t.name) o[l] = String(t['name:' + l]).slice(0, 80); const k = JSON.stringify(o); if (!nk.has(k)) { nk.set(k, names.length); names.push(o); } return nk.get(k); };
+// o: one square of a whole town: ox, oz its middle in metres, road: how many streets use a node in the whole town
+export function parse(json, lat, lon, r, o = {}) {
+  const P0 = project(lat, lon), P = o.ox === undefined ? P0 : (la, lo) => { const q = P0(la, lo); return [q[0] - o.ox, q[1] - o.oz]; }, names = [], nk = new Map(), geo = g => g.filter(Boolean).map(q => P(q.lat, q.lon)), name = t => { if (!t.name) return -1; const o = { '': String(t.name).slice(0, 80) }; for (const l of LG) if (t['name:' + l] && t['name:' + l] !== t.name) o[l] = String(t['name:' + l]).slice(0, 80); const k = JSON.stringify(o); if (!nk.has(k)) { nk.set(k, names.length); names.push(o); } return nk.get(k); };
   const B = [], parts = [], W = [], A = [], T = [], G = [], seen = new Map(), shore = [], inR = q => abs(q[0]) < r && abs(q[1]) < r, polys = e => { if (e.type === 'way') { const g = geo(e.geometry || []); return g.length > 3 && hypot(g[0][0] - g[g.length - 1][0], g[0][1] - g[g.length - 1][1]) < .05 ? [[g]] : []; } const m = (e.members || []).filter(q => q.type === 'way' && q.geometry), out = rings(m.filter(q => q.role !== 'inner').map(q => geo(q.geometry))), inn = rings(m.filter(q => q.role === 'inner').map(q => geo(q.geometry))); return out.map(o => [o, ...inn.filter(i => within(o, ...i[0]))]); };
-  const road = {}; for (const e of json.elements) if (e.type === 'way' && e.tags?.highway) for (const n of new Set(e.nodes || [])) road[n] = (road[n] || 0) + 1;
+  const road = o.road || {}; if (!o.road) for (const e of json.elements) if (e.type === 'way' && e.tags?.highway) for (const n of new Set(e.nodes || [])) road[n] = (road[n] || 0) + 1;
   for (const e of json.elements) {
     const t = e.tags || {}; if (t.location === 'underground' || num(t.layer) < 0 && !t.highway || t.demolished || t.disused === 'yes') continue;
     const isB = t.building && t.building !== 'no' && t.building !== 'construction', isP = t['building:part'] && t['building:part'] !== 'no';
