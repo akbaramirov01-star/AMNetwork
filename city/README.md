@@ -69,6 +69,9 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
 - `clinic(life, { can, price, meds, medsPrice, why })`: hall, room of the doctor, pharmacy. The doctor listens with the
   stethoscope; if `can`, the player may accept the treatment (`price` is only shown on the button). `meds: false`: medicine
   cannot be bought, `why` is said at the window. Gives `{ healed: true }`, `{ meds: true }`, both or `{}`. No money is touched.
+- `shop(life)`: a covered market with a glass roof (`in_market.js`, seven styles): fruit, dried fruit, spices, bread, vegetables,
+  melons, a tea house, a shop. Sellers greet, one may taste. Gives `{ lunch: true }` (has eaten in the tea house),
+  `{ open: 'shop' }` (the caller opens the window with things to buy) or `{}`.
 - `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
   through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
 - `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
@@ -87,6 +90,9 @@ the way of a cup from the table to the mouth, `m/hand.bin`, `grips.js`). `tools/
 vessel is held: the fingertips touch it, nothing goes into it. Eating and drinking with the right hand.
 
 Things: `hold.js` lets anybody reach for a thing, carry it and give it to somebody else.
+
+Goods: `goods.js` heaps photographs from above with real relief (`tex/in/g_*`, 36 kinds, cut by `tools/goods.mjs` from pictures made
+for AM Network); all goods of one market lie on one picture and are drawn at once. Prices are numbers without a currency.
 
 The mosque: `ornament.js` draws stars, plants, tiles and carpets by formula, without any writing; `wardrobe.js` sews robes, caps
 and socks onto the bodies; `postures.js` and `pray.js` are the movements of the prayer. People are seen from behind and from

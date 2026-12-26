@@ -1,0 +1,6 @@
+// Goods of the covered markets: four photographs from above (made for AM Network), nine trays in each, cut apart and written small.
+// usage: node goods.mjs <folder with a.png b.png c.png d.png> <city/tex/in>. Needs sharp.
+import fs from 'fs'; import path from 'path'; import sharp from 'sharp'; const [, , from, to] = process.argv, S = 320, IN = .068; let sum = 0;
+const L = { a: ['apple', 'grape', 'pomeg', 'orange', 'lemon', 'banana', 'straw', 'mango', 'peach'], b: ['uryuk', 'raisin', 'walnut', 'almond', 'pista', 'date', 'tea', 'lentil', 'rice'], c: ['tomato', 'cucum', 'carrot', 'onion', 'potato', 'eggpl', 'chili', 'garlic', 'herbs'], d: ['olive', 'mushr', 'bokch', 'coco', 'pineap', 'lime', 'green', 'fig', 'lokum'] };
+for (const f in L) { const im = sharp(path.join(from, f + '.png')), { width: w } = await im.metadata(), c = w / 3; for (const [i, n] of L[f].entries()) { const x = Math.round((i % 3 + IN) * c), y = Math.round(((i / 3 | 0) + IN) * c), s = Math.round(c * (1 - 2 * IN)), out = path.join(to, 'g_' + n + '.webp'); await sharp(path.join(from, f + '.png')).extract({ left: x, top: y, width: s, height: s }).resize(S, S).webp({ quality: 66, effort: 6 }).toFile(out); sum += fs.statSync(out).size; } }
+console.log(Object.values(L).flat().length, 'goods', (sum / 1024).toFixed(0) + ' KB');
