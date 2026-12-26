@@ -56,9 +56,9 @@ export function people(s) {
 // ——— messages. who, from, to (hours), weight, when, answers: [family, trust, reaction, place, 'promise' | 'lend' | 'scam']
 const day0 = (s, c) => !c.off, off = (s, c) => c.off, A = L.age, pupil = s => A(s) >= 7 && A(s) < 18, moved = s => (s.log || []).some(l => l[1] === 'ms_move' && s.m - l[0] <= 1);
 export const MSG = {
-  gran1: ['gran', 7, 22, 9, s => !s.ph.box.length, [[.7, 0, 'glad'], [.7, 0, 'glad']]],
-  first: ['pal1', 7, 22, 8, s => !s.ph.box.length, [[0, .4, 'well'], [0, .3, 'thanks']]],
-  born: ['mom', 7, 21, 9, s => s.d === 1 && s.m % 12 === 0, [[.7, 0, 'glad'], [.7, 0, 'glad']]],
+  gran1: ['gran', 7, 22, 10, s => !s.ph.box.length, [[.7, 0, 'glad'], [.7, 0, 'glad']]],
+  first: ['pal1', 7, 22, 10, s => !s.ph.box.length, [[0, .4, 'well'], [0, .3, 'thanks']]],
+  born: ['mom', 7, 21, 9, s => s.d === 1 && s.m % 12 === 0 && s.m > s.from * 12, [[.7, 0, 'glad'], [.7, 0, 'glad']]],
   hurt: ['mom', 7, 21, 8, s => s.hurt > .5 || s.health < 35, [[.5, 0, 'calm'], [.4, 0, 'care', 'clinic']]],
   far: ['mom', 9, 21, 7, (s, c) => s.days - s.ph.at >= 2, [[.5, 0, 'wait', 'home', 'promise'], [.2, 0, 'see'], [-.4, 0, 'pity']]],
   rain: ['mom', 7, 13, 6, (s, c) => c.today && !c.snow && c.temp > 2, [[.6, 0, 'calm'], [.2, 0, 'shoes']]],
