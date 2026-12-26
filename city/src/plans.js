@@ -51,3 +51,10 @@ export function poolPlan() {
   F.solid(X - .3, -.5, .46, 5.2, 0, .5, 'bench'); for (const z of [-2.2, -1.4, 0, 1.2]) seats.push({ x: X - .32, z, a: -Q, k: 'seat', y: .46, tag: 'bench', at: [X - .92, z] }); F.solid(X - .25, 4.6, .44, 1.3, 0, 1.7, 'towels'); F.round(X - .5, -7.6, .3, 1.4, 'plant'); F.round(-X + .6, 7.6, .3, 1.4, 'plant');
   return { kind: 'pool', W: 2 * X, D: 2 * Z, H: 5, floor: F, door, water, lanes: [-4.2, -2.2, -.2], seats, me: 3, start: { x: door.x, z: Z + 1.1, a: PI }, inn: { x: door.x, z: Z - 1.8 }, out: { x: door.x, z: Z - 1.35 }, hall: { x: 3.7, z: 4.6 }, coach: { x: 2.5, z: 2.3, a: .5 }, edge: { x: 1.35, z: 2.7, a: -Q }, dry: { x: 3.4, z: .5, a: -2.2 } };
 }
+// ——— a classroom: the board in front, windows on the left, three rows of desks for two; uni: a seminar room for grown people
+export function classPlan(uni, small) {
+  const X = 4.8, Z = 4.5, F = new Floor(-X, -Z, X, Z, .13), door = { x: 3.6, z: Z, w: 1.05, h: 2.15 }, seats = [], desks = [], top = uni ? .74 : small ? .64 : .72, sit = uni ? .455 : small ? .37 : .44;
+  for (const z of [-1.05, .4, 1.85]) for (const x of [-2.95, -.6, 1.75]) { desks.push({ x, z }); F.solid(x, z, 1.34, .5, 0, top, 'desk'); F.solid(x, z + .5, 1.12, .42, 0, .85, 'chair'); for (const s of [-1, 1]) seats.push({ x: x + s * .32, z: z + .5, a: PI, k: 'seat', y: sit, tag: 'desk', at: [x + s * .93, z + .5] }); }
+  F.solid(3.3, -2.9, 1.3, .62, 0, .76, 'desk'); F.solid(X - .22, -.2, .42, 2.6, 0, 1.9, 'shelf'); F.round(-X + .45, -Z + .45, .27, 1.3, 'plant'); F.solid(-1.2, Z - .2, 3.2, .36, 0, 1, 'low');
+  return { kind: 'class', uni: !!uni, W: 2 * X, D: 2 * Z, H: 3.2, top, sit, floor: F, door, desks, seats, me: 9, start: { x: door.x, z: Z + 1, a: PI }, inn: { x: door.x, z: Z - 1.45 }, out: { x: door.x, z: Z - 1.3 }, hall: { x: 3.0, z: 1.1 }, board: { x: -.35, y0: .98, y1: 2.22, w: 3.9, z: -Z + .035 }, teach: { x: -1.35, z: -Z + .62, a: PI }, wait: { x: 1.1, z: -2.9, a: .25 } };
+}
