@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import './far.js';
 import { A } from './asset.js';
-export const uni = { uSun: { value: new THREE.Vector3(0, 1, 0) }, uNight: { value: 0 }, uTime: { value: 0 }, uSnow: { value: 0 }, uAut: { value: 0 }, uBare: { value: 0 }, uBloom: { value: 0 }, uWet: { value: 0 } };
+export const uni = { uSun: { value: new THREE.Vector3(0, 1, 0) }, uNight: { value: 0 }, uTime: { value: 0 }, uSnow: { value: 0 }, uAut: { value: 0 }, uBare: { value: 0 }, uBloom: { value: 0 }, uWet: { value: 0 }, uRoad: { value: new THREE.Vector3(1, 1, 0) } };
+// roads of a country: cracks and patches, how light the asphalt is, how fresh the paint is
+export const ROADS = { dushanbe: [.05, .6, .97], tj: [.35, .74, .7], uz: [.35, .8, .65], kz: [.45, .84, .55], ru: [.4, .8, .6], tr: [.5, .86, .35], eg: [.9, .95, .1], ma: [.5, .9, .4], ae: [.05, .72, .97], qa: [.05, .72, .97], pk: [.9, .95, .1], id: [.45, .82, .5], my: [.3, .78, .65], cn: [.15, .76, .85], jp: [.2, .8, .85], gb: [.5, .84, .5], fr: [.5, .88, .5], de: [.35, .84, .7], ba: [.6, .88, .35], us: [1, .98, .05] };
 const TL = new THREE.TextureLoader();
 export const tex = (n, srgb = true) => { const t = TL.load(A('tex/' + n + '.webp')); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 export const canvasTex = (w, h, draw, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
