@@ -80,9 +80,10 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
   writes on the board (`in_class.js`: every sign is a few lines, the chalk line grows under the hand), at school the hero raises
   a hand and answers. Gives `{ act: 'lesson' }`, `{ act: 'lecture' }`, `{ act: 'exam' }` (sits at the desk, the caller opens the
   test) or `{}`. `lesson: false` / `exam: false` hide a button.
-- `office(life, { job })`: the work place by profession (`plans.js` PLACE): office desk (most), clinic (doctor, nurse), class
+- `office(life, { job, can })`: the work place by profession (`plans.js` PLACE): office desk (most), clinic (doctor, nurse), class
   (teacher), counter of the market (seller, farmer), gym (athlete, footballer, coach), workshop (carpenter), kitchen (cook);
   the last three rooms are in `in_work.js`. Gives `{ act: 'shift' }` when the work is done, or `{}`.
+  `can: false`: today's work is done already, one may only walk round and talk.
 - `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
   through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
 - `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
