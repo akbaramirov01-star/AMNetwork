@@ -1969,7 +1969,7 @@
  },
  "ph_m_model": {
   "en": "Have you seen the new phone? Everyone wants one.",
-  "ru": "Видишь новый телефон? Все его хотят.",
+  "ru": "Вышел новый телефон, все его хотят. А ты?",
   "tj": "Телефони навро дидӣ? Ҳама онро мехоҳанд.",
   "ar": "هل رأيت الهاتف الجديد؟ الجميع يريده.",
   "id": "Sudah lihat HP yang baru? Semua orang mau punya.",
@@ -2134,6 +2134,42 @@
   "ms": "Biar dia baca arahan dulu.",
   "fr": "Qu’il lise d’abord les consignes.",
   "de": "Er soll erst die Anleitung lesen."
+ },
+ "ph_m_absent": {
+  "en": "Lessons have begun, and your place is empty. Is everything all right?",
+  "ru": "Уроки уже идут, а твоё место пустое. Всё в порядке?",
+  "tj": "Дарсҳо сар шуданд, вале ҷои ту холист. Ҳамааш хуб аст?",
+  "ar": "بدأت الدروس ومكانك فارغ. هل كل شيء بخير؟",
+  "id": "Pelajaran sudah mulai dan kursimu kosong. Semuanya baik-baik saja?",
+  "tr": "Dersler başladı ama yerin boş. Her şey yolunda mı?",
+  "zh": "已经开始上课了，你的座位还空着。一切都好吗？",
+  "ms": "Kelas dah bermula dan tempat duduk kamu kosong. Semuanya baik?",
+  "fr": "Les cours ont commencé et ta place est vide. Tout va bien ?",
+  "de": "Der Unterricht hat begonnen und dein Platz ist leer. Ist alles in Ordnung?"
+ },
+ "ph_m_absent_a": {
+  "en": "I am on my way!",
+  "ru": "Уже иду!",
+  "tj": "Дар роҳам!",
+  "ar": "أنا في الطريق!",
+  "id": "Aku sedang di jalan!",
+  "tr": "Yoldayım!",
+  "zh": "我在路上了！",
+  "ms": "Saya dalam perjalanan!",
+  "fr": "J’arrive !",
+  "de": "Ich bin unterwegs!"
+ },
+ "ph_m_absent_b": {
+  "en": "I can’t come today. I will learn it at home.",
+  "ru": "Сегодня не смогу. Выучу дома.",
+  "tj": "Имрӯз омада наметавонам. Дар хона меомӯзам.",
+  "ar": "لن أتمكن من الحضور اليوم. سأدرس في البيت.",
+  "id": "Hari ini aku tidak bisa datang. Nanti kupelajari di rumah.",
+  "tr": "Bugün gelemeyeceğim. Evde çalışırım.",
+  "zh": "今天来不了，我在家自学。",
+  "ms": "Hari ini saya tak dapat datang. Saya belajar di rumah.",
+  "fr": "Je ne peux pas venir aujourd’hui. J’apprendrai à la maison.",
+  "de": "Heute kann ich nicht kommen. Ich lerne es zu Hause."
  },
  "ph_m_neat": {
   "en": "Your last work was careful and clear. Keep it up.",
@@ -5240,7 +5276,7 @@
   "tr": "Haftada iki üç antrenman sizi güçlendirir.",
   "zh": "每周锻炼两三次，身体会更强壮。",
   "ms": "Dua atau tiga kali senaman seminggu akan menguatkan anda.",
-  "fr": "Deux ou trois séances par semaine vous rendront plus fort.",
+  "fr": "Deux ou trois séances par semaine vous donneront des forces.",
   "de": "Zwei bis drei Trainings pro Woche machen dich stärker."
  },
  "ph_ad_fine": {
@@ -5557,9 +5593,9 @@
  },
  "ph_nb_ok": {
   "en": "Agreed",
-  "ru": "Согласен, начнём",
-  "tj": "Розӣ, сар мекунем",
-  "ar": "موافق، لنبدأ",
+  "ru": "Принимаю правила",
+  "tj": "Қабул дорам",
+  "ar": "حسنًا، لنبدأ",
   "id": "Setuju",
   "tr": "Kabul",
   "zh": "同意",
@@ -6253,7 +6289,7 @@
  },
  "ph_dr_t": {
   "en": "You are on the road",
-  "ru": "Вы за рулём",
+  "ru": "Вы в дороге",
   "tj": "Шумо дар роҳед",
   "ar": "أنت على الطريق",
   "id": "Anda sedang berkendara",

@@ -6,7 +6,7 @@ import * as L from './life.js';
 import * as D from './day.js';
 import { family } from './plan.js';
 const { min, max, round, floor, sqrt, abs } = Math, cl = (x, a, b) => min(b, max(a, x)), pad = n => String(n).padStart(2, '0'), num = (v, d = 0) => isFinite(+v) ? +v : d;
-export const KEEP = 48, PER_DAY = 2, AGAIN = 30, GAIN = 1.5, SHOTS = 12, POSTS = 14, MONTHS = 24, GOAL = 8000, SOCIAL = 14, STAR = 1000;
+export const KEEP = 48, PER_DAY = 2, AGAIN = 30, GAIN = 1.5, SHOTS = 12, POSTS = 14, MONTHS = 24, GOAL = 8000, SOCIAL = 14, STAR = 1000, FROM = 7;
 
 // ——— the state in the save: s.ph, small and plain
 export const fresh = s => ({
@@ -66,6 +66,7 @@ export const MSG = {
   heat: ['dad', 9, 16, 6, (s, c) => c.temp > 31, [[.5, 0, 'care'], [.2, 0, 'calm']]],
   move: ['mom', 9, 21, 7, moved, [[.4, .1, 'calm'], [.4, .2, 'wise']]],
   late: ['mate', 10.5, 15, 7, (s, c) => c.duty, [[0, .2, 'ok', 'work'], [0, -.1, 'see']]],
+  absent: ['teach', 9.5, 14, 7, (s, c) => c.duty && !s.job, [[0, .2, 'ok', 'school'], [0, -.1, 'see']]],
   jumua: ['dad', 8, 11.8, 6, s => D.friday(s) && s.sex === 'm' && A(s) >= 10, [[0, 0, 'meet', 'mosque'], [0, 0, 'see']]],
   table: ['mom', 13, 18.5, 5, s => D.friday(s), [[.6, 0, 'wait', 'home', 'promise'], [.3, 0, 'see']]],
   pay: ['dad', 9, 20, 5, s => !!s.job && s.d <= 2, [[.5, .1, 'wise'], [.3, .4, 'bless'], [-.2, 0, 'think']]],
@@ -128,7 +129,7 @@ function put(s, k, w, v = 0) { const p = s.ph, m = { k, w, d: s.days, t: round(s
 export const fits = (s, c, k, P = people(s)) => { const m = MSG[k], l = s.ph.last[k]; return !!m && m[3] > 0 && s.t >= m[1] && s.t < m[2] && !!P[m[0]] && (l === undefined || abs(s.days - l) >= AGAIN) && !(c.home && m[5].some(a => a[3] === 'home')) && !!m[4](s, c); };
 // is there a message now? c: { temp, today (wet), snow, bloom, off, duty, home (the hero is there) }
 export function mail(s, c) {
-  const p = s.ph; newDay(s); if (quiet(s)) return null;
+  const p = s.ph; newDay(s); if (quiet(s) || A(s) < FROM) return null;
   if (p.lend && s.days >= p.lend.d) { const l = p.lend; p.lend = null; return put(s, 'back', l.w, l.n); }
   if (p.pr && s.days > p.pr.d) { const w = p.pr.w; p.pr = null; return put(s, w === 'kid' ? 'asleep' : 'broke', w); }
   if (p.n >= PER_DAY) return null; const one = !p.box.length, R = rng((num(s.seed, 1) % 9973) * 17 + s.days * 911 + p.n * 77), at = [7.6 + R() * 4.6, 14.5 + R() * 5][p.n]; if (!one && s.t < at) return null;
@@ -194,7 +195,7 @@ export function deal(s, i) { const n = s.ph.nb, d = n.deal; if (!d) return null;
 // ——— the street writes: 40 templates, chosen by the season, the weather and the hour; nothing is stored, the same day always shows the same posts
 // id: [picture, from, to, when, help]
 export const FEED = {
-  bread: ['bread', 6, 11], mitten: ['mitten', 9, 18, c => c.temp < 6, 1], lift: ['house', 10, 20], kittens: ['cat', 9, 20, null, 1], bloom: ['blossom', 8, 18, c => c.bloom > .2], snow: ['snow', 8, 18, c => c.snow || c.cover > .5], rainy: ['rain', 9, 20, c => c.today && !c.snow], sew: ['sew', 10, 19, null, 1], eighty: ['tree', 9, 18, c => c.temp > 4], class: ['book', 12, 19], melon: ['melon', 9, 19, (c, m) => m >= 6 && m <= 8], seat: ['bus', 9, 20], roof: ['sun', 6, 9], bike: ['bike', 10, 19, c => c.temp > 8], warm: ['box', 9, 19, c => c.temp < 12, 1], soup: ['pot', 11, 19, null, 1], corner: ['car', 7, 18], stars: ['night', 20, 23], loaf: ['bread', 14, 21], library: ['book', 9, 18], stairs: ['house', 8, 20], goal: ['ball', 9, 17, null, 1], dry: ['bird', 8, 18, null, 1], letter: ['letter', 13, 21], honey: ['jar', 10, 20, null, 1], bottle: ['drop', 10, 17, c => c.temp > 29], onion: ['pot', 11, 20], wire: ['wind', 8, 20, c => c.today], river: ['drop', 12, 20, c => c.temp > 6], shift: ['cup', 18, 23], forty: ['tree', 9, 18, (c, m) => [2, 3, 9, 10].includes(m)], honest: ['phone', 10, 21], swing: ['swing', 10, 19], friday: ['pot', 11, 19, (c, m, w) => w === 4], lost: ['letter', 8, 21, null, 1], new1: ['bag', 17, 22], nuts: ['nut', 9, 19, (c, m) => m === 8 || m === 9], lose: ['ball', 12, 21, null, 1], evening: ['lamp', 8, 14], ninety: ['cup', 8, 20],
+  bread: ['bread', 6, 11], mitten: ['mitten', 9, 18, c => c.temp < 6, 1], lift: ['house', 10, 20], kittens: ['cat', 9, 20, null, 1], bloom: ['blossom', 8, 18, c => c.bloom > .2], snow: ['snow', 8, 18, c => c.snow || c.cover > .5], rainy: ['rain', 9, 20, c => c.today && !c.snow], sew: ['sew', 10, 19, null, 1], eighty: ['sprout', 9, 18, c => c.temp > 4], class: ['book', 12, 19], melon: ['melon', 9, 19, (c, m) => m >= 6 && m <= 8], seat: ['bus', 9, 20], roof: ['sun', 6, 9], bike: ['bike', 10, 19, c => c.temp > 8], warm: ['box', 9, 19, c => c.temp < 12, 1], soup: ['pot', 11, 19, null, 1], corner: ['car', 7, 18], stars: ['night', 20, 23], loaf: ['bread', 14, 21], library: ['book', 9, 18], stairs: ['house', 8, 20], goal: ['ball', 9, 17, null, 1], dry: ['bird', 8, 18, null, 1], letter: ['letter', 13, 21], honey: ['jar', 10, 20, null, 1], bottle: ['drop', 10, 17, c => c.temp > 29], onion: ['pot', 11, 20], wire: ['wind', 8, 20, c => c.today], river: ['drop', 12, 20, c => c.temp > 6], shift: ['cup', 18, 23], forty: ['sprout', 9, 18, (c, m) => [2, 3, 9, 10].includes(m)], honest: ['phone', 10, 21], swing: ['swing', 10, 19], friday: ['pot', 11, 19, (c, m, w) => w === 4], lost: ['letter', 8, 21, null, 1], new1: ['bag', 17, 22], nuts: ['nut', 9, 19, (c, m) => m === 8 || m === 9], lose: ['ball', 12, 21, null, 1], evening: ['lamp', 8, 14], ninety: ['cup', 8, 20],
 };
 export function feed(s, now, back = 1) {
   const ids = Object.keys(FEED), out = []; for (let k = 0; k <= back; k++) { const d = s.days - k; if (d < 0) break; const c = now(-k), b = floor(d / 8), R = rng((num(s.seed, 1) % 9973) * 7 + b * 7717), P = ids.slice(); for (let i = P.length - 1; i > 0; i--) { const j = floor(R() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; } const Q = rng(d * 53 + 11), m = D.month({ ...s, m: s.d - k < 1 ? s.m - 1 : s.m });
