@@ -5,7 +5,8 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { uni } from './mats.js';
 import { A } from './asset.js';
-const { min, max, abs, sin, cos, PI, hypot, floor } = Math, L = new GLTFLoader(), jobs = {}, get = u => jobs[u] ||= L.loadAsync(u).catch(e => { delete jobs[u]; throw e; });
+import { pack } from './squeeze.js';
+const { min, max, abs, sin, cos, PI, hypot, floor } = Math, L = new GLTFLoader(), jobs = {}, get = u => jobs[u] ||= L.loadAsync(u).then(g => { pack(g.scene, /\/p_/.test(u)); return g; }).catch(e => { delete jobs[u]; throw e; });
 const real = (g, m) => { const o = new THREE.BufferGeometry(), v = new THREE.Vector3(), nm = new THREE.Matrix3().getNormalMatrix(m); for (const [k, a] of Object.entries(g.attributes)) { const n = a.itemSize, c = a.count, f = new Float32Array(c * n); for (let i = 0; i < c; i++) { if (k === 'position') { v.fromBufferAttribute(a, i).applyMatrix4(m); f.set([v.x, v.y, v.z], i * 3); } else if (k === 'normal') { v.fromBufferAttribute(a, i).applyMatrix3(nm).normalize(); f.set([v.x, v.y, v.z], i * 3); } else for (let j = 0; j < n; j++) f[i * n + j] = a.getComponent(i, j); } o.setAttribute(k === '_wheel' ? 'aWh' : k, new THREE.BufferAttribute(f, n)); } o.setIndex(g.index); return o; };
 // ——— vehicles
 // where the bonnet ends, the roof begins and ends (parts of the length), the height of the bonnet: a coloured film never covers the glass

@@ -1,13 +1,14 @@
 // The living room: in Tajikistan and Uzbekistan a red carpet, quilted kurpacha mattresses round a low table with bread, tea and fruit;
 // elsewhere a sofa and armchairs round a tea table. The size and the things depend on the home of the hero, the colours on the country.
 import * as THREE from 'three';
+import { Pics } from './squeeze.js';
 import { Kit, sheet, folds, quilt, cushion, dastarkhan, teaTable, TEA, books, doorLeaf, radiator, model } from './furniture.js';
 import { lay, vessel, tableOf, saucerH, TABLES } from './table.js';
 import { Sipper, VESSELS } from './hands.js';
 import { homePlan, family, seatFamily, turn } from './plan.js';
 import { A } from './asset.js';
 import { rng, step } from './land.js';
-const { sin, cos, PI, min, max, abs, hypot, floor } = Math, Q = PI / 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = (r, g, b) => new THREE.Color(r, g, b), TL = new THREE.TextureLoader(), hex = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
+const { sin, cos, PI, min, max, abs, hypot, floor } = Math, Q = PI / 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = (r, g, b) => new THREE.Color(r, g, b), TL = new Pics(), hex = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 // wall, floor, carpet, curtains, their edge, cloth of the sofa, view, wood or white frames
 const LOOK = {
   tj: { wall: 0xe8d9b9, floor: 'lam', rug: 'carpet', cur: 0x8a2630, edge: 0xd0a648, cloth: 0xffffff, view: 'v_tj', frame: 0xf2efe8, tint: [1, .82, .62], bounce: [.62, .2, .14] },

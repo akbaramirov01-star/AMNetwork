@@ -1,13 +1,14 @@
 // Furniture of the rooms. Things made by formula keep colour, roughness and metal in their corners, so a whole room is a few draw calls;
 // sofa, armchair, cabinet, chandelier, plant and fruit are free models (Poly Haven, CC0), the airliner seats were made for AM Network.
 import * as THREE from 'three';
+import { Pics, pack } from './squeeze.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng } from './land.js';
 import { A } from './asset.js';
-const { sin, cos, PI, min, max, abs, floor, ceil, round, hypot, sqrt } = Math, Q = PI / 2, V3 = THREE.Vector3, GL = new GLTFLoader(), jobs = {}, TL = new THREE.TextureLoader();
-export const model = n => jobs[n] ||= GL.loadAsync(A('m/in_' + n + '.glb')).then(g => { const L = []; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) L.push({ name: o.name, g: o.geometry, m: o.material, w: o.matrixWorld.clone() }); }); return L; }).catch(e => { delete jobs[n]; throw e; });
+const { sin, cos, PI, min, max, abs, floor, ceil, round, hypot, sqrt } = Math, Q = PI / 2, V3 = THREE.Vector3, GL = new GLTFLoader(), jobs = {}, TL = new Pics();
+export const model = n => jobs[n] ||= GL.loadAsync(A('m/in_' + n + '.glb')).then(g => { pack(g.scene); const L = []; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) L.push({ name: o.name, g: o.geometry, m: o.material, w: o.matrixWorld.clone() }); }); return L; }).catch(e => { delete jobs[n]; throw e; });
 // [picture, size of one tile in metres (0: the picture fits the thing), mirrored]
 export const PIC = { carpet: ['carpet', 0], rug: ['rug', 0], suzani: ['suzani', 0], velvet: ['velvet', .8], ikat: ['ikat', .62], cotton: ['cotton', .13], wood: ['wood', .9], lam: ['lam', 2], parq: ['parq', 1.7], stone: ['stone', .62], non: ['non', 0], hills: ['v_tj', 0], panel: ['panel', 0], linen: ['', .34],
   // pictures the street uses too

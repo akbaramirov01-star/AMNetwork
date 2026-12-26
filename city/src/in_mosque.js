@@ -1,6 +1,7 @@
 // A calm prayer hall as it is typical for the country: in Central Asia white walls, carved wooden columns and a painted ceiling, elsewhere a dome,
 // a ring of lamps, a carpet in the colours of the place. It is no real mosque. Ornaments are geometry and plants only (ornament.js), there is no writing.
 import * as THREE from 'three';
+import { Pics } from './squeeze.js';
 import { Kit, sheet, books, doorLeaf, addPic } from './furniture.js';
 import { mosquePlan, congregation } from './plans.js';
 import { girih, vine, field, saf, tiles, carve, coffer, vault, lattice, arch } from './ornament.js';
@@ -8,7 +9,7 @@ import { POSE, posture, pose, follow, mix, ease } from './pray.js';
 import { clock } from './in_home.js';
 import { A } from './asset.js';
 import { rng } from './land.js';
-const { sin, cos, PI, min, max, abs, hypot, floor, sqrt } = Math, Q = PI / 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = (r, g, b) => new THREE.Color(r, g, b), TL = new THREE.TextureLoader();
+const { sin, cos, PI, min, max, abs, hypot, floor, sqrt } = Math, Q = PI / 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = (r, g, b) => new THREE.Color(r, g, b), TL = new Pics();
 const GOLD = ['#3a2a10', '#c0923a', '#efd691'], WOOD = { deep: '#5b371b', mid: '#7b4d28', base: '#986534', dark: '#432812', light: '#bd8a50', grain: 1 }, GANCH = { t: '3.12.12', al: 60, deep: '#cfc8b8', mid: '#e0dacc', base: '#f3efe5', dark: '#b3ac9b', light: '#ffffff' }, STONE = { t: '4.8.8', al: 66, deep: '#c9b892', mid: '#dccdaa', base: '#eadfc4', dark: '#a8966c', light: '#fff7e2' };
 const RED = { bg: '#5a141a', in: '#7a1d22', dark: '#2a0a10', gold: '#d0a350', dim: '#a8453a', fl: '#ead8b0', leaf: '#40694b' }, GREEN = { bg: '#0b3b33', in: '#0f4a3e', dark: '#04201b', gold: '#cfae62', dim: '#2f8a70', fl: '#efe6c6', leaf: '#79a65a' }, BLUE = { bg: '#173552', in: '#1f476d', dark: '#0b1d33', gold: '#d2b064', dim: '#4a86b4', fl: '#f0e8d2', leaf: '#6fae9a' }, SAND = { bg: '#6d2a25', in: '#843b33', dark: '#38130f', gold: '#dcb873', dim: '#b9715c', fl: '#f0e2c4', leaf: '#5d7a55' };
 const NAVY = { bg: '#0f3566', rim: '#0a2342', leaf: '#2aa39a', leaf2: '#86d2c6', fl: '#f6efe0', eye: '#d9a93f', line: GOLD }, IVORY = { bg: '#f3ecdd', line: ['#7a5a20', '#c0923a', '#efd691'], leaf: '#1f7f8f', leaf2: '#2f6fae', fl: '#b8392f', eye: '#e9c662' }, TEAL = { bg: '#0f5a5c', rim: '#073638', leaf: '#8fc7a4', leaf2: '#d9e7c8', fl: '#f7f0dd', eye: '#d9a93f', line: GOLD };
