@@ -61,6 +61,11 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
 
 - `home(life, { things })`: the living room with the family. The room follows the country and `s.home` (Central Asia:
   carpet, kurpacha, dastarkhan; elsewhere sofas), the family follows the save. Gives `{ sat: true }` if one sat down.
+  Every country has its own table (`table.js`, 17 of them: plov and piala, samovar and borscht, tulip glass and simit,
+  dallah and dates, lamian, miso...), everything halal.
+- `mosque(life, { now, name, friday })`: a prayer hall typical for the country (seven styles, no real mosque). Shoes stay at
+  the door. `now`: a prayer in the congregation begins, `name`: its name on the screen, `friday`: first the sermon. Women
+  have their own hall. Gives `{ read: true }` (open the Quran page), `{ prayed: true, friday }` or `{}`; both can come together.
 - `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
   through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
 - `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
@@ -69,12 +74,23 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
 How it is made: `plan.js` floor plans, walking (A*, sliding along things, half a metre between people), stairs, the road of
 the bus on concrete only; `inside.js` the room itself, camera, walking, sitting; `bake.js` soft light counted once in the
 browser (sky, bounce, lamps), so day and night need no new files; `furniture.js` things by formula; `bodies.js` sitting,
-greeting, tea, hands; `in_home.js`, `in_hall.js`, `in_cabin.js` the three rooms; `boarding.js` the way over the field;
-`in_ui.js` the overlay `#ins` with its own style. Texts: `i18n/add-inside.json` (keys `in_...`, ten languages).
-Tests: `tests/city-inside.test.cjs`. No prayer scenes, no Quran as decoration, people greet and do not embrace.
+greeting; `in_home.js`, `in_hall.js`, `in_cabin.js`, `in_mosque.js` the rooms; `visit.js` what every visit to a public room
+has in common, `rooms.js` what happens there; `boarding.js` the way over the field;
+`in_ui.js` the overlay `#ins` with its own style. Texts: `i18n/add-inside.json` (keys `in_...`) and `i18n/add-rooms.json`
+(keys `rm_...`), ten languages. Tests: `tests/city-inside.test.cjs`.
+
+Hands: the bodies have no fingers, so whoever sits gets real hands (`hand.js` joints and vessels as numbers, `hands.js` skin and
+the way of a cup from the table to the mouth, `m/hand.bin`, `grips.js`). `tools/hands.mjs` makes the skin and finds how each
+vessel is held: the fingertips touch it, nothing goes into it. Eating and drinking with the right hand.
+
+The mosque: `ornament.js` draws stars, plants, tiles and carpets by formula, without any writing; `wardrobe.js` sews robes, caps
+and socks onto the bodies; `postures.js` and `pray.js` are the movements of the prayer. People are seen from behind and from
+far, no sound, nobody recites, no points for worship; in the hall of the women the camera looks up while they bow. The Quran
+is there to be read, never as decoration. People greet and do not embrace.
 
 Furniture (`m/in_*.glb`) and the wood and stone pictures in `tex/in`: Poly Haven (CC0), made small by `tools/inside.mjs` and
-`tools/inside-tex.mjs`; carpets, fabrics, window views and the airliner seats were generated for AM Network.
+`tools/inside-tex.mjs`; carpets, fabrics, window views, the airliner seats and the dishes (`tex/in/d_*`, made small by `tools/food.mjs`) were generated
+for AM Network.
 
 ## Both
 
