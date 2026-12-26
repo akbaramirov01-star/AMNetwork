@@ -91,6 +91,9 @@ Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map f
   changes the lane gently, sounds the horn when somebody blocks the way for long. U-turns only where there is room.
   Cars that end in a dead end leave when nobody looks. Check it with positions, never by eye alone: no car off the road,
   none inside another one, none over a red light.
+- `src/walk.js` (`Walks`): pavements on both sides of every street, corners, foot paths, crossings. Nobody walks along the
+  carriageway; a walker waits at the kerb for the light or for a gap, drivers let people at a crossing pass. Measured rules:
+  nobody on the road outside a crossing, nobody inside a house, nobody inside another person.
 - `src/town.js`: traffic lights with seconds (not in countries that have none), shop signs in the language of the country
   (words, never brands), awnings, shelters and bus stops, road signs, bins.
 - `src/green.js`: real blades of grass near the hero. `mats.js` `ROADS`: how old or smooth the roads of a country are;
