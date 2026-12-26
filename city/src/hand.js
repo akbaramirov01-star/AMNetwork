@@ -41,6 +41,9 @@ export const VESSELS = {
   fildzan: { prof: [[.0175, 0], [.0185, .005], [.0215, .009], ...S(5, u => [.0255 + .0075 * u ** .6, .014 + .038 * u])], w: .002, t: .041, hold: 'small' },
   yunomi: { prof: [[.027, 0], [.0285, .004], [.0315, .009], [.0335, .03], [.0345, .084]], w: .0036, t: .066, hold: 'side' },
   bei: { prof: [[.0155, 0], [.0165, .004], [.02, .008], ...S(5, u => [.0235 + .0095 * u ** .6, .013 + .031 * u])], w: .0018, t: .034, hold: 'small' },
+  // a bar of a dumbbell or a tool, a pen or a piece of chalk
+  bar: { prof: [[.0145, 0], [.0145, .13]], w: 0, t: 0, hold: 'fist' },
+  pen: { prof: [[.0042, 0], [.0042, .14]], w: 0, t: 0, hold: 'pen' },
   bite: { prof: [[.004, 0], [.016, .002], [.019, .007], [.016, .012], [.004, .014]], w: 0, t: 0, hold: 'pinch' },
 };
 export const height = v => VESSELS[v].prof[VESSELS[v].prof.length - 1][1], rim = v => VESSELS[v].prof[VESSELS[v].prof.length - 1][0];

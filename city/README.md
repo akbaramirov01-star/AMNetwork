@@ -72,6 +72,10 @@ back exactly as it was (frames, tone mapping, HUD, Back button):
 - `shop(life)`: a covered market with a glass roof (`in_market.js`, seven styles): fruit, dried fruit, spices, bread, vegetables,
   melons, a tea house, a shop. Sellers greet, one may taste. Gives `{ lunch: true }` (has eaten in the tea house),
   `{ open: 'shop' }` (the caller opens the window with things to buy) or `{}`.
+- `gym(life)`: machines, weights before a mirror, a small pitch. Gives `{ act: 'gym' }` (from 14), `{ act: 'team' }` (football with
+  friends) or `{}`. `pool(life, { lesson })`: three lanes; `{ act: 'pool' }`, `{ act: 'swimles' }` (with the coach; offered under
+  16 or if `lesson` is true) or `{}`. Men and women have their own hours, so everybody inside is of the sex of the hero. Clothes
+  are decent: men shirt and long shorts, women covered (`wardrobe.js`: `sport`, `sportf`, `swim`, `swimf`).
 - `airport(life)`: the hall. Gives `{ to, from, km, price, seat, place }` with a ticket through the gate, `{ pilot: true }`
   through the pilots' door, `{}` back to the street. It never touches the money: the caller takes the price.
 - `flight(life, { from, to, place, ap })`: the bus, the stairs, the cabin, the seat by the window; `back: true` is the way
@@ -89,7 +93,8 @@ Hands: the bodies have no fingers, so whoever sits gets real hands (`hand.js` jo
 the way of a cup from the table to the mouth, `m/hand.bin`, `grips.js`). `tools/hands.mjs` makes the skin and finds how each
 vessel is held: the fingertips touch it, nothing goes into it. Eating and drinking with the right hand.
 
-Things: `hold.js` lets anybody reach for a thing, carry it and give it to somebody else.
+Things: `hold.js` lets anybody reach for a thing, carry it and give it to somebody else (`Hold`), or leads a hand through a movement
+(`Lead`: dumbbells, a swimming board).
 
 Goods: `goods.js` heaps photographs from above with real relief (`tex/in/g_*`, 36 kinds, cut by `tools/goods.mjs` from pictures made
 for AM Network); all goods of one market lie on one picture and are drawn at once. Prices are numbers without a currency.
