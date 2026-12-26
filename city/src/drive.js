@@ -4,7 +4,7 @@ import { outOfCar, carsApart, G } from './phys.js';
 const { sin, cos, min, max, abs, hypot, sqrt, sign, exp, tan, PI, ceil } = Math, wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 export const car0 = o => { for (const k of ['vx', 'vz', 'w', 'ro', 'pi', 'dr', 'dp', 'hy', 'vy', 'sp', 'st', 'br', 'hit']) o[k] ||= 0; return o; };
 // how much room there is in front before the next person
-function people(S, o, L, W) { const fx = sin(o.h), fz = cos(o.h); let g = 1e9; for (const q of S.ppl) { if (q.dead || q.x === null) continue; const dx = q.x - o.x, dz = q.z - o.z, f = dx * fx + dz * fz, s = abs(dx * fz - dz * fx); if (f > 0 && f < 40 && s < W / 2 + .75) g = min(g, f - L / 2); } return g; }
+function people(S, o, L, W) { const fx = sin(o.h), fz = cos(o.h); let g = 1e9; for (const q of S.ppl) { if (q.dead || q.x === null) continue; const dx = q.x - o.x, dz = q.z - o.z, f = dx * fx + dz * fz, s = abs(dx * fz - dz * fx); if (f > 0 && f < 260 && s < W / 2 + .75) g = min(g, f - L / 2); } return g; }
 // ——— the kinds of cars. m: kilograms, T: torque (Nm), P: power (W), red: most revolutions, G: gears, fd: final drive, r: wheel, d: driven
 // axle, mu: grip of the tyres, cg: height of the centre of mass, a: share of the wheelbase in front of it, L: wheelbase, lock: steering wheel to one side
 const CAR = {
@@ -24,7 +24,7 @@ export function drive(S, o, In, dt) {
   for (let i = 0; i < n; i++) {
     let fx = sin(o.h), fz = cos(o.h), u = o.vx * fx + o.vz * fz, v = o.vx * fz - o.vz * fx; const au = abs(u), code = S.s.get(o.x, o.z), soft = code === 4 || code === 0, mu = c.mu * (soft ? .56 - wet * .18 : 1 - wet * .26) * (1 - snow * .55);
     // the foot: people in front and the last metre before standing still
-    let gas = In.gas; const room = u > .3 ? people(S, o, L, W) : 1e9, stop = room < u * u / (13 * mu) + 1.5; if (stop) { gas = -1; o.safe = .6; } o.safe = max(0, (o.safe || 0) - h);
+    let gas = In.gas; const room = u > .3 || u > -.1 && In.gas > 0 && o.gear > 0 ? people(S, o, L, W) : 1e9, stop = room < u * u / (13 * mu) + 1.5; if (stop) { gas = -1; o.safe = .6; } o.safe = max(0, (o.safe || 0) - h);
     // forwards, backwards: the brake pedal held a little longer while the car stands puts it into reverse
     if (o.gear > 0 && gas < -.05 && au < .35 && !stop) { o.rt = (o.rt || 0) + h; if (o.rt > .32) { o.gear = -1; o.rt = 0; } } else if (o.gear < 0 && gas > .05 && u > -.4) o.gear = 1; else if (gas > -.05) o.rt = 0; const back = o.gear < 0, thr = back ? max(0, -gas) : max(0, gas), brk = back ? max(0, gas) : max(0, -gas);
     // the hands on the wheel: they turn fast at walking pace and calmly at speed; let go, the wheel comes back by itself while the car rolls

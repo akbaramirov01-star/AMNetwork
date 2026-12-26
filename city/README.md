@@ -125,6 +125,30 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 8: a real car, opened by the hero, driven with a turning wheel (26 Dec 2026)
+
+Founder: "like in GTA or better: the hero opens the door, sits down exactly, starts the car and drives; real bends, a real
+steering wheel, real cars, real sounds; no cartoon".
+
+- **The car** (`auto.js`, `m/r_e.glb`): a real model with doors, bonnet, boot, wheels, brakes, steering wheel, pedals and needles as
+  separate parts. "Mercedes-Benz E W212" by Peter_D, Sketchfab, CC BY 4.0; the marks of the maker are cut out and ours put in.
+  Made by `tools/hero.mjs` (with `carlib.mjs`): `OBJ=<folder with the source> OUT=<folder> node hero.mjs e`. A new car needs an entry
+  in `C` (hero.mjs), in `SPEC` and `BODY` (auto.js). Own number plate, dial with speed and gear, map with the way on the screen,
+  live mirrors (one small picture for both, every third or fifth frame), lamps that know what they are by their colour, dents.
+- **The driver** (`rider.js`, `hands.js`): takes the handle, opens, sits down, shuts, belt, starter, hands on the rim; the hands walk
+  round the wheel, the foot changes from gas to brake; the same way out. In his own eyes the head is left out of the body
+  (`blind`), a long coat is replaced by a cloth over the legs (`lap`).
+- **Driving** (`drive.js`): engine curve, automatic gears, engine brake, weight that moves, tyres that slip, wet and snow, hand
+  brake; the wheel turns 400 degrees to each side and comes back by itself. The car always stops in front of people. Kinds of cars in
+  `CAR`. Tests: `tests/city-drive.test.cjs`.
+- **Hands on the glass** (`controls.js`): the finger turns the wheel in a circle, over several rounds; seen from the seat the 3D wheel itself
+  is under the finger. Indicators go out after the bend. Keys: W S A D, space, Q E, C, H, F.
+- **Sounds** (`sound.js`, `snd/car/`): starter, idling, horn, door recorded at the real cars or at one of the same maker, made by
+  `tools/car-sounds.py`; authors on `/city/credits.html` (CC BY must stay named there).
+- **Test drive** (`Life.drive`): the button on the first screen puts the player into the car at once; nothing of it is saved (`s.try`).
+- **Grass** (`green.js`): tufts of real blades. **Streets** (`roads.js`): a long street without a corner is found along its whole length; the own
+  car waits at the kerb (`valet`).
+
 ## Version 7: the whole of Dushanbe, voices, real sounds (26 Dec 2026)
 
 - **The town in squares.** `tools/fetch-town.mjs` (map, piece by piece), `fetch-town-poi.mjs` (lights, crossings, stops, named places), `cut-town.mjs` (740 squares of 500 m, all houses for the far view, the net of roads), `town-places.mjs` (districts, microdistricts, 21 places in ten languages), `RR=9600 NN=2048 fetch-wide.mjs t dushanbe` (land and relief). Data: `data/t/dushanbe`, `data/wide/t_dushanbe.*`, © OpenStreetMap contributors, ODbL.
