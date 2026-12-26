@@ -125,6 +125,23 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 10: doors of real houses, real cars everywhere (26 Dec 2026)
+
+- `src/doors.js`: every mosque, school, clinic, market, bank … of the map under the feet has an entrance one sees (a portal with a carved
+  door and a dome for a mosque, glass doors with a name for the others, the real Terminal 1 of the airport). Whoever walks into a door is
+  inside (`walkIn` in `lifeui.js`), no card in between. The mosque of a life is the real one nearest to the home (`q` in `data/t/dushanbe/p.json`).
+- `tools/real.mjs`, `tools/real-cars.mjs` -> `m/r_s90.glb` (and `r_s90m.glb` for phones), `src/grand.js`: a detailed model of an artist becomes
+  the car of the hero: doors, lids, wheels, pedals, mirrors as parts, the marks of the maker cut away or smoothed over, the daylight that
+  reaches every point baked into it, two screens drawn by us. `within()` in `auto.js` leaves out what cannot be seen from the seat.
+- `tools/traffic.mjs`, `tools/traffic-cars.mjs`, `tools/inside-cars.mjs` -> `m/<kind>.glb`, `.lod.glb`, `cabin.glb`, `src/cars.js`: eleven real cars for the
+  traffic without pictures: a colour and a role in every point, one shader. Windows one looks through, one light cabin with a man or a woman
+  at the wheel for all of them, number plates in the manner of the country, bonnet and roof of a taxi found along the gaps of the panels.
+- `src/sheen.js`: paint, glass and chrome mirror the street (a small cube of pictures round the hero, one side in a frame); dark ground under
+  every car; the coarse shadow of the sun no longer draws grids on them.
+- `src/unmesh.js`: the shapes are packed; they are unpacked in plain JavaScript, because the page forbids WebAssembly on purpose.
+- `src/post.js` (`scale`), `World.pace`: a busy phone draws fewer points and enlarges them along their edges (FSR 1.0) instead of getting blurred.
+- Licences and authors of all models: `/city/credits.html`. A model whose author is not certain is not used.
+
 ## Version 9: every house of Dushanbe (26 Dec 2026)
 
 Founder: "finish the map of Dushanbe to 100 %, all districts and streets; realistic trees and flagpole, remove the cartoon-like one". Google Maps

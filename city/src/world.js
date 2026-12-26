@@ -208,11 +208,14 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
     this.draw(dt);
   }
   draw(dt) { this.comp ? this.comp.render(dt) : this.r.render(this.scene, this.cam); }
+  // the points of the screen itself that are filled: up to two and a half for every point of the page
+  fine() { return min(devicePixelRatio || 1, 2.5); }
   // keep the picture smooth: a little fewer pixels when the phone is busy, more when it is free
-  pace(dt) {
-    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, this.high ? 2 : 2), low = min(1, max(1.2, dpr > 2 ? 1.35 : 1) / top);
+  // post: the camera of the mode that is played. It draws fewer points and enlarges them itself (post.js); without it the whole canvas gets coarser
+  pace(dt, post) {
+    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (post) { const R = this.fine(); if (abs(this.r.getPixelRatio() - R) > .01) this.r.setPixelRatio(R); if (!p.post) { p.post = 1; p.k = min(1, R > 1.3 ? 1.9 / R : 1); } post.scale(p.k); } if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, this.high ? 2 : 2), low = post ? max(.5, min(.8, 1.15 / this.fine())) : min(1, max(1.2, dpr > 2 ? 1.35 : 1) / top); if (!post && p.post) { p.post = 0; p.k = low; this.r.setPixelRatio(top * p.k); }
     // the middle frame decides, so that one hiccup of loading never makes the picture coarse; it always climbs back
-    if (m > 1 / 27) p.k = max(low, p.k * .88); else if (m < 1 / 40) p.k = min(1, p.k * 1.08); if (abs(o - p.k) > .02) { this.r.setPixelRatio(top * p.k); this.comp?.setPixelRatio(this.r.getPixelRatio()); } p.bad = m > 1 / 18 && p.k <= low + .02 ? p.bad + 1 : 0; p.slow = p.bad > 2;
+    if (m > 1 / 27) p.k = max(low, p.k * .88); else if (m < 1 / 40) p.k = min(1, p.k * 1.08); if (post) post.scale(p.k); else if (abs(o - p.k) > .02) { this.r.setPixelRatio(top * p.k); this.comp?.setPixelRatio(this.r.getPixelRatio()); } p.bad = m > 1 / 18 && p.k <= low + .02 ? p.bad + 1 : 0; p.slow = p.bad > 2;
   }
   shot() { const h = [this.spots.mesh.visible, this.mark.visible]; this.spots.mesh.visible = this.mark.visible = false; this.comp ? this.comp.render(0) : this.r.render(this.scene, this.cam); const u = this.canvas.toDataURL('image/jpeg', .92); [this.spots.mesh.visible, this.mark.visible] = h; return u; }
   // small pictures of the buildings for the toolbar, made from the same models
