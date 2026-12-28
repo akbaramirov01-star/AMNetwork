@@ -1,4 +1,5 @@
 // Vehicles, people and trees of the real cities. Models: /city/m (made with Higgsfield for AM Network: no brands, no faces).
+import { weave } from './weave.js';
 import { water, NEAR } from './fountain.js';
 import { has3d, BAND } from './neartrees.js';
 import * as THREE from 'three';
@@ -47,7 +48,7 @@ export class Fleet {
 export const PAINT = [[.92, .92, .91], [.9, .9, .9], [.72, .73, .75], [.42, .43, .45], [.075, .08, .09], [.05, .05, .055], [.42, .05, .045], [.05, .13, .3], [.78, .74, .66], [.14, .2, .16], [.3, .42, .55]];
 // ——— people: one skeleton, three movements, any clothes
 let clips = null; export const loadClips = async () => clips ||= await (await fetch(A('m/clips.json'))).json().then(c => { for (const k in c) { for (const t of c[k].T) t.v = Float32Array.from(t.v); if (c[k].h0) continue; const v = c[k].T.find(t => t.p === 't').v; let q = 0; for (let i = 1; i < v.length; i += 3) q += v[i]; c[k].h0 = q / (v.length / 3); } return c; });
-export async function person(name) { const [g] = await Promise.all([get(A('m/p_' + name + '.glb')), loadClips()]); g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.material.envMapIntensity = .6; } }); return g.scene; }
+export async function person(name) { const [g] = await Promise.all([get(A('m/p_' + name + '.glb')), loadClips()]); g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.material.envMapIntensity = .6; weave(o.material); } }); return g.scene; }
 const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qc = new THREE.Quaternion();
 let RATE = (k, v) => v / (k === 'walk' ? .75 : 3.5); export const paceOf = f => { RATE = f; };
 const ACT = { jump: 1, sit: 1, wave: 1, swim: 1 };
