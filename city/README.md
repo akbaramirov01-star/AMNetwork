@@ -144,6 +144,21 @@ Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map f
 | Istanbul IST, **mostly typical** | place, length of the front (577 m), the roof over the kerb (55 m deep) and the garages from the map; vaults on a net of 36 m and round skylights after a description | shape of the pillars, upper road, facade, letters, heights; the control tower is not drawn |
 | Moscow SVO, terminals B and C, **typical** | places, outlines and length of both fronts; the manner of the Russian constructivists after a description | the whole pattern in red, black and white, fins of terminal C, letters on the roof, canopy |
 | Khujand LBD, **typical** | places and outlines, park with its paths, road, car park | the whole front: white plates with blue stripes and turquoise glass, portal, canopy, letters |
+| Marrakesh RAK: close | place, outline, garden, car park; net of white concrete rhombs as high as the house with arabesque screens, hall of glass in its shade | number and size of the rhombs, the pattern itself, heights, letters |
+| Berlin BER: close | place, outline, size of the flat roof (map: 36 m high, here 32), columns far before the glass, regular grid, sand-coloured stone, walnut inside | distance of the columns, upper road, letters; piers behind are plain |
+| Paris CDG, Terminal 1: close | the drum of raw concrete, 190 m wide, on its place in the ring of roads, open upper decks; the satellites stand as plain houses | number of storeys, entrance and its roof (the real one is reached by ramps), letters |
+| London LHR, Terminal 5: close | place, 390 m front, one arch of roof, leaning glass wall, white steel legs with great joints, bridges to the car park, plane trees | number of legs and bridges, heights, letters |
+| New York JFK, terminal of 1962: close in shape | place, outline; wings of white concrete, shell like a beak over the door, forked legs, dark glass; the newer terminal stands behind as a plain house | exact curves of the shells, legs, name over the door; its historic name is an airline's and is not used |
+| Kuala Lumpur KUL: close | place, outline; roof of shells on a net of 38 m, white cones as pillars, glass walls, garages, trees | height and curve of the shells, trees, letters |
+| Shanghai PVG, Terminal 1: close in shape | place, 410 m front; roof like the wing of a gull, leaning blue glass, white rods under the roof | only the first wing is drawn as such; number of rods; the great station opposite is left out |
+| Xi'an XIY, Terminal 5: after descriptions | place, 525 m front; modern white house, eaves and brackets in the manner of Tang halls | the whole roof and its second storey, pillars, letters; houses opposite are plain |
+| Doha DOH: typical in detail | place, outline, garages; roofs in waves, blue glass, palms | number and height of the waves, pillars, letters |
+| Jakarta CGK, Terminal 3: typical | place, nearly 400 m front, garages; steel roof over glass | curve of the roof, leaning pillars, band with a woven pattern |
+| Lahore LHE: typical, in the Mughal manner | place, 316 m front, car park; "Mughal and Spanish features" after a description | brick, arches, portal, pavilions on the roof, letters |
+| Cairo CAI, Terminal 3: typical | place, outline of the hall; "lines of dunes and tents" after a description | everything else |
+| Tokyo HND, Terminal 3: typical | place, outline, station and halls opposite as plain houses | steps of the front, wooden soffits, canopy, letters |
+| Kazan KZN: typical | place, outline, garden, car park | roof, pillars, band of rhombs in the manner of Tatar ornament, letters |
+| Sarajevo SJJ: typical | place, outline, car park | lamellas, blue glass, canopy, letters |
 
 The square before a terminal that lies outside the drawn quarter is a window of its own (`data/port/<id>.json`, made by `tools/fetch-port.mjs`,
 `portui.js`): one comes there by the edge road of the city or after the landing, and goes back on foot, by car or by taxi behind a short curtain.
@@ -152,7 +167,8 @@ leaves it, and only then the places of his life are looked up (`places1`, `fromP
 
 Looked at: builder's project page (vinci-construction-projets.com), Wikimedia Commons, categories "Dushanbe International Airport" and "Dubai International Airport". Samarkand, Almaty, Tashkent: one photograph
 each on Wikimedia Commons ("Samarkand airport (SKD - UTSS) 31.05.2022", "Terminal 2 Almaty International Airport") and a press picture of Uzbekistan
-Airports. Istanbul, Moscow: descriptions in words only (architects' and trade pages). Khujand: no description found; a small news picture was seen once.
+Airports. The fifteen after Moscow: OpenStreetMap for every outline, general
+knowledge of well-known buildings and descriptions in words; no pictures were opened for them. Istanbul, Moscow: descriptions in words only (architects' and trade pages). Khujand: no description found; a small news picture was seen once.
 Wikimedia limits automatic requests: look at its pages by hand, do not fetch them with scripts. The house whose
 foundation was laid in October 2026 is not drawn.
 
