@@ -1,0 +1,107 @@
+# Amanah: master plan of the two games
+
+Single source of requirements for everyone who works on the games (Claude Code, Codex, people). Status: draft of 28 December 2026, waits for the founder's decisions (last section).
+This repository is public: no prices of negotiations, personal data, keys or internal papers here.
+
+## 1. Two games
+
+| | Amanah Life (`Live a life`) | Amanah City (`Build a city`) |
+|---|---|---|
+| Idea | one person, one real city, from childhood to the grandchildren | a settlement that becomes a metropolis, months of play instead of two hours |
+| Rules | `city/src/life.js` | `city/src/sim.js` |
+| World | `street.js`, `roads.js`, `town.js`, `tiles.js`, real map of Dushanbe | `world.js`, `land.js`, `build.js`, grid 26 × 26 |
+| Next step | reference quarter of Dushanbe | version 3, see section 6 |
+
+Shared and never copied: language files, sounds, `asset.js`, child protection `kid.js`, saves stay on the device.
+Fixed rules: no music, gambling, riba, purchases, ads, faces, flags along roads, the word "president" or points for faith. Quran and hadith only from the sources of the site.
+
+## 2. Audit
+
+| Area | Today | Verdict |
+|---|---|---|
+| City | whole Dushanbe from open data (111,142 houses), 22 other cities smaller | keep |
+| Light | reflections, garlands, light in the air, colours of a film (`mirror.js`, `garland.js`, `post.js`) | keep, tune on real phones |
+| Sharpness | was cut to about 490 points across on busy phones and could stay in the coarsest mode | fixed: never below 720; effects go first (`World.hd`, `Street.lower`) |
+| Smoothness | shadows, road mirror and paint reflections often fell into the same picture | spread out; still to be measured on real phones |
+| Cars | two real cabins, tyre and gearbox model (`drive.js`) | keep; steering feel to be tuned with the founder |
+| Fountains | flat animated pictures (`t_jet`) | replace in the reference quarter: drops as particles, rings on the water |
+| People of the street | nameless, forgotten when they leave the window; ready phrases (`talk.js`) | extend: 10–20 permanent people with names |
+| Professions | differ mostly by pay; small tasks in rooms (`in_work.js`) | deepen three first: doctor, teacher, driver |
+| Next generation | `life.js heir()` starts an empty new life in the same city: family, home, trees, waqf are lost | replace |
+| Album | none | new |
+| Size | game folder 160 MB without studio files; loaded in parts | set a budget for the first start |
+
+## 3. The five ideas, tied to code
+
+1. **The world remembers.** `s.mem`: list of facts `{m, k, x, z, who}`. Planted trees store the month; `setProps` draws their size from the age. Permanent people age with `s.m`.
+2. **Own fate.** Origin of the family, one gift, one difficulty at the start; events in `EV` ask for facts in `s.mem`, so early choices return years later.
+3. **Joys of childhood.** Football in the yard, first bicycle, holidays at the grandparents, first snow, first wages. Each is played, not a button.
+4. **Family album.** `W.shot()` already takes pictures. Small WebP pictures in IndexedDB, 60 at most, with date and one line of text; the child in `kid.js` never uploads anything.
+5. **Legacy.** `heir(s)` receives the chosen child, home, business, trees, waqf, album and the people who knew the parent. Limits so that wealth does not explode; inheritance is told in general words, no fatwa.
+
+## 4. People who really talk
+
+Everyday behaviour runs on the device. A model is asked only when the player speaks. The model returns text and at most one proposal from a fixed list; the game checks it and only the game changes money, things or trust.
+
+Path: microphone button held → speech to text → model → voice. Server: a new route next to `ai_scoring/`, keys only there, daily limit in the database, no recording kept.
+
+| Item | Price (official pages, 28 Dec 2026) |
+|---|---|
+| GPT-6 Luna | $0.10 in, $0.50 out per million tokens |
+| Claude Haiku 5.5 | $0.10 in, $0.50 out (prompts up to 100,000 tokens) |
+| gpt-transcribe | $0.0045 a minute |
+| gpt-4o-mini-tts | $12 per million audio tokens |
+| GPT-Live | $0.05 a minute of active audio |
+
+One answer of about 1,500 tokens in and 100 out costs about $0.0002 with either model: the voice is the expensive part, not the thinking. The choice between the two is made by a blind test of 50 lines each in Tajik, Russian and English, with the delay measured.
+Tajik: Azure lists speech recognition for `tg-TJ` in some modes, but no Tajik voice. Until there is one, Tajik answers are text plus our recorded phrases.
+Children: prepared phrases only, no free AI talk, no microphone. A person of the game never claims to be real or a scholar; questions of religion lead to the pages of the site.
+
+## 5. Reference quarter (stage 1, Amanah Life)
+
+Rudaki avenue with the yard of the hero: home, yard, park with a fountain, market, mosque, clinic as workplace, 12 permanent people, one full day.
+
+Done when: 30 pictures a second at 720 points on the founder's phone for ten minutes; every action done with the hands; a person met yesterday says something about yesterday; a tree planted at eight is tall at twenty; ten pictures of the album; three outside players finish a day without help.
+
+Order: smoothness on a real phone → permanent people and memory → tree, album, legacy → childhood scenes → fountain → talk with AI for adults.
+
+Beta for Ramadan: this quarter, one day, one childhood, legacy. Not in it: AI voice in Tajik, all 23 cities on this level, own flying. AM Zakat, Academy, Quran and hadith have priority over the game.
+
+## 6. Amanah City version 3
+
+Problem: six levels are finished in about two hours. The grid has 26 × 26 fields and nineteen kinds of buildings.
+
+- Own entry, own save and own app icon; the present save is carried over.
+- 30 levels in six eras, each level with three to five tasks; growth limited by needs, not by waiting for a clock.
+- Zones instead of single houses: homes, trade, industry. Houses grow by themselves, from one floor to towers, when water, power, school, clinic, park and jobs are near.
+- Trade grows with them: stall, shop, market, shopping centre.
+- Large projects in stages: stadium, university hospital, airport, metro, bridge, grand mosque, library, solar field, water works.
+- Real difficulty: traffic, wear of roads, water in summer, prices from supply and demand, budget by districts, waste, air.
+- Map 64 × 64 opened in pieces; districts with own needs; river, hills and weather matter.
+- After level 30: free city, tasks that change with the seasons, twin cities.
+- Done when: an experienced player needs at least 30 hours for level 30, and simulated careful play never gets stuck (test in `tests/city-sim.test.cjs`).
+
+## 7. Working with two assistants
+
+- Development branch: `claude/website-review-feedback-Od5gA`; Codex works in its own branch `codex/<task>`. Nobody merges into `main` or publishes without the founder.
+- One file has one owner at a time. Proposal: Claude `street.js`, `post.js`, `mirror.js`, cars, `life.js`, memory and legacy; Codex `sim.js`, `world.js`, `build.js` and version 3 of the city.
+- Before work: `git fetch`, read the journal below. After work: tests, one line in the journal. Built files (`city.js`, `files.json`, `index.html`) are made only by whoever integrates.
+- Checks: `node --test tests/city-*.test.cjs`, a picture of every changed scene, a try with the real page (its CSP forbids WebAssembly and inline scripts).
+
+## 8. Risks
+
+| Risk | Answer |
+|---|---|
+| No real phone in the workshop | the menu now shows pictures a second and points; the founder sends a screenshot |
+| Phone browsers have little memory | budget for textures, coarse mode only after two real crashes |
+| Cost of AI talk | daily limit per person and in all, talk works without AI |
+| Two assistants in one file | owners per file |
+| Scope before Ramadan | only section 5 |
+
+## 9. Journal
+
+- 28 Dec 2026, Claude: light of the evening, small electric car, HD floor, audit and this plan. In the branch, not published.
+
+## 10. Decisions of the founder
+
+1. Publish the present state of the branch? 2. Order of the two games. 3. Owners of the files. 4. AI talk for adults: yes or no, and the monthly limit.

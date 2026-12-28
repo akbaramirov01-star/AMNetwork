@@ -3,11 +3,11 @@
 import * as THREE from 'three';
 import { sheen, shaded } from './sheen.js';
 const { min, max, PI, round, sin, cos } = Math, St = THREE.MeshStandardMaterial, Ph = THREE.MeshPhysicalMaterial;
-export const CABIN = /^(shell|dash|panelF|panelR|seatF|seatR|console|wheelhub)$/, CLEAR = /glass$|^crystal$|^taildiff$/;
+export const CABIN = /^(shell|dash|panelF|panelR|seatF|seatR|console|wheelhub|trim|trimS|trimW|clothW|clothG|roofc|wood|floor|belt|buttons)$/, CLEAR = /glass$|^crystal$|^taildiff$/;
 // daylight of the point, reflections of the street; inside: the sun comes only where the sky is seen, so no light leaks through the roof
 const light = (q, key, more = '', emi = '', inside = false) => { const old = q.onBeforeCompile; q.onBeforeCompile = (s, r) => { old.call(q, s, r);
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 color; varying float vAo; varying vec3 vCar; uniform mat4 uCar;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = color.r; vCar = (uCar * modelMatrix * vec4(position, 1.)).xyz;'); shaded(s, inside ? .0044 : .0034);
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo; varying vec3 vCar; uniform float uBrk, uNt, uRev, uHl; uniform vec2 uInd;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (inside ? 'totalEmissiveRadiance *= (.1 + 1.25 * pow(vAo, .62)) * (1. - metalnessFactor * .75);\n' : '') + emi)
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo; varying vec3 vCar; uniform float uBrk, uNt, uRev, uHl; uniform vec2 uInd;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (inside ? 'totalEmissiveRadiance *= diffuseColor.rgb * (.1 + 1.25 * pow(vAo, .62)) * (1. - metalnessFactor * .75);\n' : '') + emi)
     .replace('#include <aomap_fragment>', `float ao1 = pow(vAo, ${inside ? '.75' : '1.25'}), nv1 = saturate(dot(geometryNormal, geometryViewDir)); reflectedLight.indirectDiffuse *= ao1; reflectedLight.indirectSpecular *= saturate(pow(nv1 + ao1, exp2(-16. * material.roughness - 1.)) - 1. + ao1);
 #ifdef USE_CLEARCOAT
 clearcoatSpecularIndirect *= mix(1., ao1, .85);
@@ -18,7 +18,7 @@ const GLASS = 'vec3 gs = totalSpecular; float gm = max(gs.r, max(gs.g, gs.b)); g
 const pane = (c, o, key, r = .012) => { const q = new Ph({ color: c, metalness: 0, roughness: r, transparent: true, opacity: o, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); q.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', GLASS); }; return light(q, 'pane' + key, '', key === 'red' ? 'totalEmissiveRadiance += ' + RED + ' * .3;' : ''); };
 export function cloth(A, m) {
   const n = m.name, T = o => ({ map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, ...o }), std = (o, key = 'std', emi) => light(new St(o), key, LIM, emi); let q;
-  if (CABIN.test(n)) { q = new St(T({ color: 0xffffff, metalness: 1, roughness: 1 })); q.emissiveMap = m.map; q.emissive = new THREE.Color(0, 0, 0); if (q.normalScale) q.normalScale.set(1, -1).multiplyScalar(.9); light(q, 'cab', LIM, '', true); (A.cabM ||= []).push(q); return q; }
+  if (CABIN.test(n)) { q = new St(T({ color: { trim: 0x1b1c1f, trimS: 0x0b0c0e, trimW: 0xc9c5bd, clothW: 0xa9a7a1, clothG: 0x5f6165, roofc: 0xc4c1ba, belt: 0xffffff }[n] ?? 0xffffff, metalness: m.metalnessMap ? 1 : 0, roughness: m.roughnessMap ? 1 : { trimS: .22, trim: .8, wood: .55 }[n] ?? .9 })); if (n === 'buttons') { q.alphaTest = .5; q.polygonOffset = true; q.polygonOffsetFactor = q.polygonOffsetUnits = -2; } q.emissive = new THREE.Color(0, 0, 0); if (q.normalScale) q.normalScale.set(1, -1).multiplyScalar(.9); light(q, 'cab' + [m.map, m.normalMap, m.roughnessMap].map(v => v ? 1 : 0).join(''), LIM, '', true); (A.cabM ||= []).push(q); return q; }
   switch (n) {
     case 'body': q = A.paintM = light(new Ph({ color: 0xffffff, metalness: .5, roughness: .42, clearcoat: 1, clearcoatRoughness: .025 }), 'paint', LIM, ''); break;
     case 'gloss': q = light(new Ph({ color: 0x060607, roughness: .4, clearcoat: 1, clearcoatRoughness: .04 }), 'gloss', LIM); break;
@@ -32,7 +32,7 @@ export function cloth(A, m) {
     case 'turnR': case 'turnM': case 'turnF': q = std({ color: n === 'turnF' ? 0x8a4210 : 0x9c5a22, roughness: .28, normalMap: m.normalMap, metalness: .1 }, 'turn' + (m.normalMap ? 'n' : ''), 'totalEmissiveRadiance += ' + TURN + ';'); break;
     case 'head': q = std(T({ color: 0xffffff, metalness: 1, roughness: 1 }), 'head', 'totalEmissiveRadiance += vec3(1.6, 1.56, 1.46) * uHl * smoothstep(.35, .7, diffuseColor.b) * step(1.9, vCar.z);'); break;
     case 'drl': q = std({ color: 0xd9dde0, roughness: .35, normalMap: m.normalMap }, 'drl', 'totalEmissiveRadiance += vec3(1.75, 1.78, 1.8) * step(.1, uHl);'); break;
-    case 'cluster': case 'screen': { const [W, H] = n === 'screen' ? [512, 604] : [1024, 372], c = document.createElement('canvas'); c.width = W; c.height = H; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (n !== 'screen') { t.repeat.set(1 / .937, 1 / .34); t.offset.set(-.04 / .937, -.284 / .34); } q = new THREE.MeshBasicMaterial({ map: t, color: 0xffffff }); const s = { c, g: c.getContext('2d'), t, W, H }; A[n === 'screen' ? 'scr' : 'dial'] = s; s.g.fillStyle = '#04070a'; s.g.fillRect(0, 0, W, H); A.free.push(t); break; }
+    case 'cluster': case 'screen': { const px = A.S.px, [W, H] = px ? px[n] : n === 'screen' ? [512, 604] : [1024, 372], c = document.createElement('canvas'); c.width = W; c.height = H; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (n !== 'screen' && !px) { t.repeat.set(1 / .937, 1 / .34); t.offset.set(-.04 / .937, -.284 / .34); } q = new THREE.MeshBasicMaterial({ map: t, color: 0xffffff }); const s = { c, g: c.getContext('2d'), t, W, H }; A[n === 'screen' ? 'scr' : 'dial'] = s; s.g.fillStyle = '#04070a'; s.g.fillRect(0, 0, W, H); A.free.push(t); break; }
     default: console.warn('car: no material for', n); q = std({ color: 0x777777, roughness: .6 });
   }
   return q;
