@@ -96,8 +96,10 @@ const smooth = u => u * u * (3 - 2 * u);
 export const DOOR = { y: 3.46, top: 5.32, z: 14.45, w: .96 }, TOP = 3, FOOT = TOP + STEP.n * STEP.d, STOP = { x: 14.2, z: 15.6 };
 // (BUS: the floor of the bus over the ground)
 export const BUS = .33;
+// (RAIL: how much nearer to the rail than the middle one climbs, so that the hand lies on it with a bent elbow)
+export const RAIL = .33;
 // everybody walks along one line, from the aisle of the bus to the first metres of the cabin; and the height of the floor under it
-export const lane = () => { const { x, z: q } = STOP, z = DOOR.z; return [[x + .3, q - 4.4], [x + .3, q - .75], [x - .6, q], [x - 1.9, q], [x - 3, q - .15], [FOOT + 1.5, z + .05], [FOOT + .4, z], [TOP, z], [1.3, z], [.45, z - .35], [.3, z - 1.25]]; };
+export const lane = () => { const { x, z: q } = STOP, z = DOOR.z; return [[x + .3, q - 4.4], [x + .3, q - .75], [x - .6, q], [x - 1.9, q], [x - 3, q - .15], [FOOT + 1.5, z - .2], [FOOT + .4, z - RAIL], [TOP - .05, z - RAIL], [TOP - .75, z - .06], [1.3, z], [.45, z - .35], [.3, z - 1.25]]; };
 export const level = x => x > STOP.x - 1.28 ? BUS : x > STOP.x - 1.75 ? BUS * smooth((x - STOP.x + 1.75) / .47) : climb(FOOT - x);
 // ——— is there concrete under a point: aprons and taxiways of the map, the slab under a plane; a runway is closed for a bus
 export const ground = (ap, own) => { const S = own ? [own, ...ap.sd] : ap.sd; return (x, z) => !ap.rw.some(r => { const X = x - r.p[0], Z = z - r.p[1], u = X * r.ux + Z * r.uz; return u > -120 && u < r.L + 120 && abs(-X * r.uz + Z * r.ux) < r.w / 2 + 58; }) && (!ap.free(x, z) || S.some(q => { const X = x - q.x, Z = z - q.z, a = X * sin(q.h) + Z * cos(q.h), b = X * cos(q.h) - Z * sin(q.h); return a > -52 && a < min(44, max(24, (q.w || 99) + 8)) && abs(b) < 25; })); };
