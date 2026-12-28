@@ -250,7 +250,12 @@ function loop(now) {
   if (mode === 'title') { W.view.ta += dt * .035; W.frame(dt, 1, 30); W.pace(dt); return; }
   if (mode === 'life') {
     played += modal ? 0 : dt;
-    if (!life.ready && !life.ap) return;
+    if (!life.ready && !life.ap) {
+      // Ui.run owns the clock between landing and street readiness. The
+      // boarding bus has no inn. Never run Life.prototype.frame while loading.
+      if (life.inside && Object.prototype.hasOwnProperty.call(life, 'frame')) life.frame(dt);
+      return;
+    }
     if (modal || !life.ready) life.frame(dt);
     else W.frames.measure(life, W.r.info, dt);
     W.pace(dt, life.ap?.post || life.inn?.post || life.st?.post);
@@ -272,7 +277,7 @@ function loop(now) {
   Object.assign(W.view, { x: -30, z: 0, tx: -30, tz: 0, d: 250, td: 230, a: .5, ta: .5 }); W.day = .32; show(); input(cv); life = new Life({ W, t, esc, num, sgn, LS, open, close, close0, toast, buzz, modal: () => modal, small: () => !!kid?.small(), lang: () => lang, langs: () => opts(), setLang: l => setLang(l), setMode: m => { mode = m; document.body.classList.add('life'); $('hud').hidden = $('bar').hidden = $('sheet').hidden = true; if (!history.state?.g) history.pushState({ g: 1 }, ''); }, toTitle: () => { W.wake(); mode = 'title'; document.body.classList.remove('life'); title(); }, toRule: enterCity, keep: l => keepMore(l), shareShot: (u, n) => share(u, n) }); fetch(A('data/airports.json')).then(r => r.json()).then(a => { life.airs = a; }).catch(() => {}); kid = new Kid({ lang: () => lang, busy: () => !!modal || !!life?.busy?.() || !!life?.inn || !!life?.ap || !!life?.phone?.on,  LS, t, esc, buzz, after: () => { if (mode === 'title') title(); } }); lifeInput(cv); title(); addEventListener('resize', () => { W.resize(); W.active?.size(); life.st?.size(); life.ap?.size(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { W.frames.pause(); save(); life.save(); } }); setInterval(pauseChecks, 15000);
   last = performance.now(); requestAnimationFrame(loop); setTimeout(() => { $('load').classList.add('out'); setTimeout(() => $('load').remove(), 700); }, 900); const small = () => { if (W.nap) return setTimeout(small, 3000); /* the hills sleep while a life is lived */ try { thumbs = W.thumbs(Object.keys(TALL).map(k => [k, k, 1, 0, TALL[k]])); if (mode === 'play') bar(); } catch (e) { console.warn(e); } }; setTimeout(small, 1500);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {}); setTimeout(keep, 6000);
-  history.replaceState({ g: 0 }, ''); addEventListener('popstate', () => { if (mode === 'life') { history.pushState({ g: 1 }, ''); if (!life.ready) return; if (modal === 'ev' || modal === 'day') return; if (modal) close(); else if (life.mk) life.make(); else { life.quit(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } return; } if (mode !== 'play') { if (modal) { history.pushState({ g: 1 }, ''); close(); return; } if (!stay) history.back(); return; } history.pushState({ g: 1 }, ''); if (busy) return; if (modal && modal !== 'ev') close(); else if (modal) return; else if (tool) pickTool(null); else if (view !== 'city') go('city'); else { save(); W.clear(); s = null; show(); title(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } });
+  history.replaceState({ g: 0 }, ''); addEventListener('popstate', () => { if (mode === 'life') { history.pushState({ g: 1 }, ''); if (!life.ready && !life.inside) return; if (modal === 'ev' || modal === 'day') return; if (modal) close(); else if (life.mk) life.make(); else { life.quit(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } return; } if (mode !== 'play') { if (modal) { history.pushState({ g: 1 }, ''); close(); return; } if (!stay) history.back(); return; } history.pushState({ g: 1 }, ''); if (busy) return; if (modal && modal !== 'ev') close(); else if (modal) return; else if (tool) pickTool(null); else if (view !== 'city') go('city'); else { save(); W.clear(); s = null; show(); title(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } });
   if (new URLSearchParams(location.search).get('mode') === 'build') enterCity();
   window.CITY = { get s() { return s; }, get kidd() { return kid; }, get life() { return life; }, get mode() { return mode; }, W, S, tree, start, tick: month1, put, go, hud, next, get view() { return view; } };
 })();
