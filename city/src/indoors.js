@@ -5,27 +5,26 @@ import { Inside } from './inside.js';
 import { Boarding } from './boarding.js';
 import { Ui, GONE } from './in_ui.js';
 import { turn } from './plan.js';
-import { hero, look, tall, walk, hurry, free } from './visit.js';
+import { hero, look, tall, walk, hurry, free, Visit } from './visit.js';
+import { homeDeeds } from './deeds.js';
 const { atan2, PI, hypot, floor, random } = Math;
 // ——— at home. o.things: opens the old window with the things to do at home; without it life.enter('home', 1) is called
 export async function home(life, o = {}) {
   const s = life.s, ui = new Ui(life), st = life.st, t = (k, v) => life.t(k, v), out = {}; let room = null;
   try {
-    await ui.dark(t('H' + s.home)); life.frame = () => {}; room = life.inn = new Inside(life.W, 'home', s.city, { look: look(life, s.city), life: s, day: st?.day, wet: st?.rainT > 0 }); ui.room = room; await room.build(v => ui.bar(v * .92)); await hero(life, room, { hands: 1 }); ui.bar(1);
-    const P = room.plan, me = room.p, b = room.me, D = P.door, T = P.table, Z = P.D / 2, by = w => room.men.find(m => m.who === w), dad = by('father') || room.men[0], mum = by('mother') || room.men[1], door = room.doors[0], say = (who, k, sec) => who && ui.say(who, t(k), sec); let leaving = false, told = 0;
+    await ui.dark(t('H' + s.home)); life.frame = () => {}; room = life.inn = new Inside(life.W, 'home', s.city, { look: look(life, s.city), life: s, day: st?.day, wet: st?.rainT > 0, t, lang: life.lang() }); ui.room = room; await room.build(v => ui.bar(v * .92)); await hero(life, room, { hands: 1 }); ui.bar(1);
+    const P = room.plan, me = room.p, b = room.me, D = P.door, T = P.table, Z = P.D / 2, by = w => room.men.find(m => m.who === w), dad = by('father') || room.men[0], mum = by('mother') || room.men[1], door = room.doors[0], say = (who, k, sec) => who && ui.say(who, t(k), sec); let told = 0;
     // first the door from inside, then over the shoulder of the one who came
-    Object.assign(me, { x: P.start.x, z: P.start.z, a: PI, v: 0, y: .012 }); b.on = 1; room.film = 1; room.cutC = 1; const eye = [D.x - 1.75, 1.5, Z - 3.05], to = [D.x - .02, 1.02, Z]; let q = 0; room.shot0 = { t: 0, T: 99, f: (u, dt) => { q += dt; return { p: [eye[0] - q * .05, eye[1], eye[2] + q * .02], a: [to[0] + (me.x - to[0]) * .55, to[1], to[2] + (me.z - to[2]) * .4], v: 44 }; } }; ui.run(dt => { hurry(ui, room); room.frame(dt); }); ui.leave = () => { if (!leaving) { leaving = true; ui.fast = true; ui.acts(null); ui.win(''); } }; ui.skip(true); room.frame(.001); ui.light();
+    Object.assign(me, { x: P.start.x, z: P.start.z, a: PI, v: 0, y: .012 }); b.on = 1; room.film = 1; room.cutC = 1; const eye = [D.x - 1.75, 1.5, Z - 3.05], to = [D.x - .02, 1.02, Z]; let q = 0; room.shot0 = { t: 0, T: 99, f: (u, dt) => { q += dt; return { p: [eye[0] - q * .05, eye[1], eye[2] + q * .02], a: [to[0] + (me.x - to[0]) * .55, to[1], to[2] + (me.z - to[2]) * .4], v: 44 }; } }; const v = new Visit(life, ui, room, {}, out); ui.skip(true); room.frame(.001); ui.light();
     await ui.wait(.55); door.to = 1; await ui.wait(.5); await walk(ui, room, P.inn.x, P.inn.z); door.to = 0; room.shot0 = null; me.a = atan2(T.x - me.x, T.z - me.z); { const up = innerHeight > innerWidth ? .32 : .2; Object.assign(room.c, { a: me.a + PI + .1, ta: me.a + PI + .1, tp: up, p: up, look: 9 }); } room.cutC = 1; room.eyes1 = 9;
     say(b, 'in_salam', 2.6); b.hello(2, .15); await ui.wait(1.5); dad?.hello(2.4); room.men.slice(1).forEach((m, i) => m.hello(2, .35 + i * .3)); say(dad, 'in_reply', 3.2); await ui.wait(2.1); say(mum, 'in_come', 3.4);
-    if (!leaving) free(ui, room);
-    ui.title('home', t('H' + s.home), t('in_tip')); setTimeout(() => ui.e && ui.title('home', t('H' + s.home)), 9000);
+    ui.title('home', t('H' + s.home), t('in_tip')); setTimeout(() => ui.e && !v.busy && ui.title('home', t('H' + s.home)), 9000);
     // the free place of the hero: a tap on it or on the button
-    const seat = P.seats[P.me]; room.seatAt = (x, z) => hypot(x - seat.x, z - seat.z) < .55 && !room.on ? P.me : -1; const talk = ['in_eat', 'in_day', 'in_glad', 'in_honest', 'in_tea', 'in_hello2', 'in_help', 'in_rest']; room.onSit = () => { ui.next = 1.1; ui.buzz(10); if (!told) { told = 1; out.sat = true; o.sat?.(); } };
-    ui.each = dt => { if (room.on?.ph !== 'on') return; ui.next -= dt; if (ui.next < 0) { const i = ui.line = (ui.line || 0) + 1, who = i % 4 === 0 && room.men[2] || (i % 2 ? mum : dad); say(who, talk[(i - 1) % talk.length], 4); if (who) { who.at0 = 'me'; who.next = 4; } ui.next = 6.5; } };
-    ui.tap = (x, y) => { if (room.film || ui.open) return; const h = room.pick(x, y); if (!h) return; if (room.on) { if (hypot(h.x - me.x, h.z - me.z) > 1) room.stand(() => room.go(h.x, h.z)); return; } room.beam(h.x, h.z); room.go(h.x, h.z, () => room.beam(null)); };
-    const things = () => { if (o.things) o.things(); else life.enter?.('home', 1); };
-    if (!leaving) ui.acts(() => [room.on ? ['stand', t('in_stand'), () => room.stand()] : ['sit', t('in_sit'), () => { room.beam(null); room.sit(P.me); }], ['home', t('in_things'), things], ['door', t('in_out'), () => ui.leave()]]);
-    let bye; const gone = new Promise(r => { bye = r; }); ui.onKill = () => bye(); ui.leave = () => { if (!leaving) { leaving = true; bye(); } }; if (!leaving) await gone; if (ui.dead) throw GONE;
+    const seat = P.seats[P.me]; room.seatAt = (x, z) => hypot(x - seat.x, z - seat.z) < .55 && !room.on ? P.me : -1; const talk = ['in_eat', 'in_day', 'in_glad', 'in_honest', 'in_tea', 'in_hello2', 'in_help', 'in_rest']; room.onSit = () => { if (room.on?.i !== P.me) return; ui.next = 1.1; ui.buzz(10); if (!told) { told = 1; out.sat = true; o.sat?.(); } };
+    const each = dt => { if (room.on?.ph !== 'on' || room.on.i !== P.me) return; ui.next -= dt; if (ui.next < 0) { const i = ui.line = (ui.line || 0) + 1, who = i % 4 === 0 && room.men[2] || (i % 2 ? mum : dad); say(who, talk[(i - 1) % talk.length], 4); if (who) { who.at0 = 'me'; who.next = 4; } ui.next = 6.5; } };
+    // what can really be done at home stands in deeds.js; the old window keeps what is only a choice
+    const things = () => { if (o.things) o.things(); else life.enter?.('home', 1); }, deeds = homeDeeds(v);
+    await v.stay(() => [...deeds.near(), room.on ? ['stand', t('in_stand'), () => room.stand()] : ['sit', t('in_sit'), () => { room.beam(null); room.sit(P.me); }], ...deeds.acts(), ['home', t('in_things'), things], ['door', t('in_out'), () => ui.leave()]], each); deeds.end();
     // out: up, a word to the family, through the door
     ui.acts(null); ui.pad(false); ui.title('home', ''); ui.skip(true); ui.each = null; room.beam(null); room.film = 1; if (room.on) await new Promise(r => { room.stand(r); if (ui.fast) { room.on = null; room.me.u = 0; r(); } }); say(b, 'in_go', 2.2); room.eyes1 = 9; await walk(ui, room, P.out.x, P.out.z); say(mum || dad, 'in_bye', 2.6); mum?.hello(2.2); dad?.hello(2.2, .3); door.to = 1; await ui.wait(.7); room.path = { ...room.floor.line([[me.x, me.z], [D.x, Z + .2], [D.x, Z + 1]], .2), r: .2, lock: 1 }; hurry(ui, room); await ui.wait(.9); await ui.dark('');
   } catch (e) { if (e !== GONE) console.warn(e); } finally { life.inn = null; if (!ui.dead) room?.leave(); ui.room = null; ui.drop(); }
