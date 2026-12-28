@@ -12,7 +12,7 @@ export const deedUI = {
   // may the hero do this now? If not, one line says why
   may(k) { const s = this.s, c = L.can(s, k); if (!c) return true; this.toast(this.t(WHY[c] || 'act_none', { n: L.ACT[k].know }), 'bad'); return false; },
   // the end of a deed: only here it counts. part: how much of it was done, 0 … 1
-  did(k, part = 1) { const s = this.s; if (!(part > 0) || L.act(s, k, part)) return false; const x = L.ACT[k]; this.buzz([10, 30, 10]); this.toast('✓ ' + this.t('x_' + k), 'good'); if (x.h) this.spend(x.h, x.sport ? 'sport' : ''); this.save(); this.hud(); return true; },
+  did(k, part = 1) { const s = this.s; if (!(part > 0) || L.act(s, k, part)) return false; const x = L.ACT[k]; this.buzz([10, 30, 10]); this.toast('✓ ' + this.t('x_' + k), 'good'); if (x.h) this.spend(x.h, x.sport ? 'sport' : ''); this.watch(k === 'tree' ? { tree: 1 } : {}); this.save(); this.hud(); return true; },
   // deeds of the open air: opened from the card of a place on the street
   yard(k) { return k === 'tree' ? () => { if (this.may('tree')) plantTree(this); } : null; },
   // a page of the site in the phone of the hero

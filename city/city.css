@@ -215,3 +215,7 @@ body.trying .mt,body.trying .cash,body.trying .me i,body.trying #lnav,body.tryin
 @media(max-width:700px){#carapp{left:12px;right:12px;width:auto;max-height:54vh}body.carapp #lhud{opacity:0;pointer-events:none}}
 #cbm{pointer-events:auto;cursor:pointer}
 #cbg{position:absolute;left:0;top:0}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:8px 0 18px}.alb figure{margin:0;background:#fffdf6;color:#1d2a22;padding:7px 7px 10px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.alb img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:3px;background:#dfe5dc}.alb figcaption{display:grid;gap:1px;padding:7px 3px 0;font-size:14px;line-height:1.25}.alb figcaption b{color:#1d2a22}.alb small{color:#5b6a60;font-size:12.5px}
+/* the frame of the window of the plane */
+#fly.win::after{content:"";position:absolute;inset:0;margin:auto;background:none;animation:none;opacity:1;width:min(72vh,86vw);height:min(84vh,112vw);transform:none;border-radius:42%/34%;box-shadow:0 0 0 200vmax #d9d5cb,inset 0 0 0 14px #c9c4b8,inset 0 0 38px 22px rgba(30,28,22,.55);pointer-events:none}
+#fly.win::before{display:none}#fly.win .ib{color:#fff}

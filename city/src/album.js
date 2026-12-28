@@ -1,0 +1,28 @@
+// The album of the family and the next generation. The rules are in memory.js; here are the pictures and the pages.
+// Pictures are taken from the street of the player, stay in this browser (IndexedDB) and are never sent anywhere.
+import * as M from './memory.js';
+import * as L from './life.js';
+import { A } from './asset.js';
+const PIC = { school: 'school', snow: 'park', tree: 'park', book: 'home', wage: 'work', grad: 'grad', wed: 'wed', child: 'born', home: 'h2', zakat: 'zakat', waqf: 'waqf', trip: 'fly', dream: 'capital', own: 'shop', born: 'born', bike: 'park', goal: 'park' };
+let db = null; const open = () => db ||= new Promise((ok, no) => { try { const r = indexedDB.open('amn-life-album', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });
+const ask = async (mode, f) => { try { const d = await open(); return await new Promise(ok => { const r = f(d.transaction('p', mode).objectStore('p')); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); } catch (e) { return null; } };
+// what has already happened in this life, read from the state itself
+export function due(s, x = {}) { const a = L.age(s), R = []; if (a >= 7 && a < 18) R.push('school'); if (x.snow && a < 18) R.push('snow'); if (x.tree) R.push('tree'); if (s.books && Object.keys(s.books).length) R.push('book'); if (s.earned > 0) R.push('wage'); if (s.log.some(l => l[1] === 'ms_grad')) R.push('grad'); if (s.wed) R.push('wed'); if (s.kids.length) R.push('child'); if (s.home >= 2) R.push('home'); if (s.paid > 0) R.push('zakat'); if (s.jar > 0) R.push('waqf'); if (s.flew && Object.keys(s.flew).length > 1) R.push('trip'); if (s.dreamOk) R.push('dream'); if (s.biz) R.push('own'); return R; }
+export const Album = {
+  // a look at the state: something new is written down, and one picture is taken of the street as it is now
+  watch(x) { const s = this.s; if (!s || s.try) return; let id = 0; for (const k of due(s, { snow: (this.st?.season?.snow || 0) > .5, ...x })) id = M.moment(s, k) || id; if (id) this.snap(id); },
+  snap(id) { const S = this.st, c = S?.r?.domElement; if (!S || !this.ready || this.inn) return; try { S.draw(); const w = 640, h = 400, k = document.createElement('canvas'); k.width = w; k.height = h; const q = Math.max(w / c.width, h / c.height), W = c.width * q, H = c.height * q; k.getContext('2d').drawImage(c, (w - W) / 2, (h - H) / 2, W, H); k.toBlob(b => { if (b) { ask('readwrite', o => o.put(b, id)); const old = this.s.mem.a; if (old.length >= M.SHOTS) { const min = Math.min(...old.map(a => a[3])); ask('readwrite', o => o.delete(IDBKeyRange.upperBound(min, true))); } } }, 'image/webp', .82); } catch (e) {} },
+  async album() {
+    const s = M.fresh(this.s) && this.s, L0 = [...s.mem.a].sort((a, b) => b[0] - a[0]), gen = g => g === (s.gen || 0) ? this.T('al_me') : this.T('al_gen', { n: g + 1 }); let g0 = -1, h = ''; for (const a of L0) { if (a[2] !== g0) { g0 = a[2]; h += (h ? '</div>' : '') + '<h3>' + gen(g0) + '</h3><div class="alb">'; } h += '<figure><img src="' + A('img/' + (PIC[a[1]] || 'home') + '.webp') + '" data-id="' + a[3] + '" alt="" loading="lazy"><figcaption><b>' + this.T('al_' + a[1]) + '</b><small>' + this.T('al_age', { n: a[4] }) + '</small></figcaption></figure>'; }
+    const U = []; this.open('<h2>' + this.T('al_t') + '</h2>' + (h ? h + '</div>' : '<p class="mut">' + this.T('al_none') + '</p>') + '<p class="mut">' + this.T('al_here') + '</p>', [[this.t('close'), () => { U.forEach(u => URL.revokeObjectURL(u)); this.close(); }, 'gold']], 'me1');
+    for (const i of document.querySelectorAll('#dlg .alb img')) { const b = await ask('readonly', o => o.get(+i.dataset.id)); if (b instanceof Blob && i.isConnected) { const u = URL.createObjectURL(b); U.push(u); i.src = u; } }
+  },
+  // who goes on after the last page: one of the children, or somebody new in the same town
+  heirs() {
+    const s = this.s, H = M.heirs(s), go = (i, sex) => { const n = M.next(s, i, sex); n.city = s.city; this.begin(n, 'born', this.t('lf_new')); }; if (!H.length) return this.begin(M.next(s), 'born', this.t('lf_new'));
+    const part = M.part(s), pick = { i: 0, sex: 'm' }, draw = () => { this.open('<h2>' + this.T('lg_t') + '</h2><p>' + this.T('lg_p') + '</p><h3>' + this.T('lg_who') + '</h3><div class="row2">' + H.map(h => '<button class="chip' + (h.i === pick.i ? ' on' : '') + '" data-i="' + h.i + '" aria-pressed="' + (h.i === pick.i) + '">' + this.T('fm_kid', { n: h.y }) + '</button>').join('') + '</div><div class="row2">' + [['m', 'lf_boy'], ['f', 'lf_girl']].map(q => '<button class="chip' + (q[0] === pick.sex ? ' on' : '') + '" data-s="' + q[0] + '" aria-pressed="' + (q[0] === pick.sex) + '">' + this.T(q[1]) + '</button>').join('') + '</div><ul class="tk"><li class="ok"><i>' + this.svg('ok', 18) + '</i><span>' + this.T('lg_part') + '</span><b>' + this.num(part) + '</b></li><li class="ok"><i>' + this.svg('ok', 18) + '</i><span>' + this.T('lg_name') + '</span></li><li class="ok"><i>' + this.svg('ok', 18) + '</i><span>' + this.T('lg_tree') + '</span></li>' + (s.biz ? '<li class="ok"><i>' + this.svg('ok', 18) + '</i><span>' + this.T('lg_shop') + '</span></li>' : '') + '</ul><p class="mut">' + this.T('lg_note') + '</p>', [[this.t('lg_go'), () => go(pick.i, pick.sex), 'gold']], 'me1'); document.querySelectorAll('#dlg [data-i],#dlg [data-s]').forEach(b => { b.onclick = () => { if (b.dataset.i) pick.i = +b.dataset.i; else pick.sex = b.dataset.s; draw(); }; }); }; draw();
+  }
+};
+// a saved life with its memory
+export function withMemory(s, txt) { if (!s) return s; let a = null; try { a = JSON.parse(txt); } catch (e) {} return M.load(a, s); }
+export { M as memory };
