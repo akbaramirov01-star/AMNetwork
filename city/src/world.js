@@ -209,7 +209,8 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   }
   draw(dt) { this.comp ? this.comp.render(dt) : this.r.render(this.scene, this.cam); }
   // the points of the screen itself that are filled: up to two and a half for every point of the page
-  fine() { return min(devicePixelRatio || 1, 2.5); }
+  // points for one point of the screen: up to Full HD across; how much of it is drawn follows the speed of the phone (pace)
+  fine() { return min(devicePixelRatio || 1, max(2, 1080 / min(innerWidth, innerHeight))); }
   // the picture is never drawn with less than HD: 720 points along the short side (or all the screen has)
   hd() { return min(1, 720 / (min(innerWidth, innerHeight) * this.fine())); }
   // one line for the menu: a screenshot of it tells how the game runs on this phone
@@ -217,7 +218,7 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   // keep the picture smooth: a little fewer pixels when the phone is busy, more when it is free
   // post: the camera of the mode that is played. It draws fewer points and enlarges them itself (post.js); without it the whole canvas gets coarser
   pace(dt, post) {
-    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (post) { const R = this.fine(); if (abs(this.r.getPixelRatio() - R) > .01) this.r.setPixelRatio(R); if (!p.post) { p.post = 1; p.k = this.high ? min(1, R > 1.3 ? 1.9 / R : 1) : this.hd(); } post.scale(p.k); } if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, this.high ? 2 : 2), low = post ? this.hd() : min(1, 720 / (min(innerWidth, innerHeight) * top)); this.fps = Math.round(1 / m); if (!post && p.post) { p.post = 0; p.k = low; this.r.setPixelRatio(top * p.k); }
+    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (post) { const R = this.fine(); if (abs(this.r.getPixelRatio() - R) > .01) this.r.setPixelRatio(R); if (!p.post) { p.post = 1; p.k = this.high ? min(1, R > 1.3 ? 1.9 / R : 1) : this.hd(); } post.scale(p.k); } if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, max(2, 1080 / min(innerWidth, innerHeight))), low = post ? this.hd() : min(1, 720 / (min(innerWidth, innerHeight) * top)); this.fps = Math.round(1 / m); if (!post && p.post) { p.post = 0; p.k = low; this.r.setPixelRatio(top * p.k); }
     // the middle frame decides, so that one hiccup of loading never makes the picture coarse; it always climbs back
     if (m > 1 / 33) p.k = max(low, p.k * .88); else if (m < 1 / 50) p.k = min(1, p.k * 1.06); if (post) post.scale(p.k); else if (abs(o - p.k) > .02) { this.r.setPixelRatio(top * p.k); this.comp?.setPixelRatio(this.r.getPixelRatio()); } p.bad = m > 1 / 31 && p.k <= low + .02 ? p.bad + 1 : 0; p.slow = p.bad > 1; /* then effects go, one after another, not the sharpness */
   }
