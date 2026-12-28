@@ -1,10 +1,13 @@
 # Shorts from films 3–5 (22 Dec 2026) — 9:16, 1080×1920
 Built with `docs/content/filmkit/shorts.py`. One caption works for YouTube Shorts, TikTok and Instagram Reels.
 YouTube: set the full film as "Related video". TikTok and Instagram: AI label on. No music added.
+Every handover includes: video, cover (9:16), title, description, hashtags, YouTube tags, first comment (founder, 28 Dec).
 
 ## Film: Every Prophet Warned (Dajjal)
 **1. dajjal-1-fire** — Title: His garden is fire
 > He will come with a garden and a fire. Which one would you run to? The full film is on our YouTube. #Dajjal #IslamicReminder #MuslimTikTok
+
+Cover: `short-dajjal-1-cover.jpg`. YouTube tags: dajjal, dajjal in islam, garden and fire dajjal, signs of the last day, end times islam, major signs of qiyamah, hadith about dajjal, sahih muslim, islamic reminder, islamic shorts, islamic animation, muslim family, surah al kahf, AM Academy
 
 **2. dajjal-2-day** — Title: One day as long as a year
 > They did not ask "how do we hide?" They asked how to pray. The full film is on our YouTube. #Dajjal #Salah #IslamicStories
