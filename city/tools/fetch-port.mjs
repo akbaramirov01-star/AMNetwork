@@ -3,7 +3,9 @@
 import fs from 'fs'; import { queries, join, parse, project } from '../src/osm.js'; import { CITIES } from './fetch-city.mjs';
 // the middle of the square before the terminal, half its side in metres
 export const PORT = { dubai: [25.24815, 55.35345, 420],
-  khujand: [40.2198, 69.6967, 420], samarkand: [39.6961, 66.9909, 420], tashkent: [41.2628, 69.2678, 420], almaty: [43.3478, 77.0121, 420], istanbul: [41.2560, 28.7440, 500], moscow: [55.9801, 37.4130, 450] };
+  khujand: [40.2198, 69.6967, 420], samarkand: [39.6961, 66.9909, 420], tashkent: [41.2628, 69.2678, 420], almaty: [43.3478, 77.0121, 420], istanbul: [41.2560, 28.7440, 500], moscow: [55.9801, 37.4130, 450],
+  kazan: [55.6078, 49.2995, 420], doha: [25.2613, 51.6135, 470], cairo: [30.1118, 31.4010, 480], marrakesh: [31.6016, -8.0258, 420], lahore: [31.5198, 74.4095, 450], sarajevo: [43.8262, 18.3364, 400], berlin: [52.3645, 13.5055, 450],
+  paris: [49.0144, 2.5418, 420], london: [51.4717, -0.4880, 450], newyork: [40.6460, -73.7782, 430], jakarta: [-6.1185, 106.6656, 520], kualalumpur: [2.7527, 101.7055, 480], tokyo: [35.5458, 139.7680, 450], shanghai: [31.1515, 121.8000, 520], xian: [34.4539, 108.7771, 620] };
 const HOSTS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'], raw = process.env.RAW || '/tmp', dir = new URL('../data/', import.meta.url).pathname;
 const ask = async (q, n0 = 0) => { for (let k = 0; k < 8; k++) { try { const x = await fetch(HOSTS[(k + n0) % 3], { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'city-game-data/1.0' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(70000) }); if (x.ok) return await x.json(); console.log(x.status); } catch (e) { console.log(e.message); } await new Promise(z => setTimeout(z, 3500)); } return null; };
 if (process.argv[1].endsWith('fetch-port.mjs')) for (const id of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(PORT)) {
