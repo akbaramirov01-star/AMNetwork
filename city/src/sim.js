@@ -1,6 +1,6 @@
 // Rules of the game: plain data in, plain data out (tested by tests/city-sim.test.cjs).
 // Six eras: settlement, village, town, city (elections), country (regions), world (diplomacy).
-import { N, inside, isWater, rng } from './land.js';
+import { N, inside as central, isWater, rng } from './land.js';
 export const COST = { road: 10, home: 70, farm: 130, well: 160, solar: 210, market: 220, work: 260, school: 480, clinic: 520, mosque: 520, park: 90, waqf: 750, zakat: 260, wind: 460, factory: 640, uni: 1100, hall: 900, station: 420, port: 820, embassy: 1500 };
 export const MATS = { home: 4, farm: 3, well: 8, solar: 10, market: 8, work: 5, school: 16, clinic: 18, mosque: 18, park: 2, waqf: 24, zakat: 10, wind: 16, factory: 22, uni: 36, hall: 32, station: 14, port: 28, embassy: 40 };
 export const JOBS = { farm: 8, market: 14, work: 24, school: 8, clinic: 10, mosque: 2, zakat: 4, waqf: 3, wind: 2, factory: 40, uni: 20, hall: 12, station: 10, port: 26, embassy: 10 };
@@ -16,10 +16,23 @@ export const NAT = [{ id: 1, rel: 48, want: 'food' }, { id: 2, rel: 55, want: 'g
 export const AID = 520, TALK = 110, FUND = 12000, SHARE = 1500, LOAN = 600, STOCK = 400;
 const { min, max, round, floor, abs } = Math, cl = (x, a, b) => min(b, max(a, x));
 // Global tile IDs belong to the 64×64 map. Terrain, picking and construction
-// still use the open central district's 26×26 coordinates, at 16 m per tile.
+// use the original local origin at 16 m per tile, including negative indices.
 export const GRID = 64, OFFSET = (GRID - N) / 2;
 export const key = (i, j) => (i + OFFSET) + '_' + (j + OFFSET);
 export const coords = k => k.split('_').map(n => Number(n) - OFFSET);
+// Row-major, north at the top. Existing saves acquire access from their
+// current milestone. No second set of unlock flags can drift out of sync.
+const edges = [-OFFSET, 0, N, GRID - OFFSET];
+export const districts = [11, 5, 14, 3, 1, 7, 17, 9, 20].map((level, id) => {
+  const x = id % 3, z = floor(id / 3);
+  return { id, level, x: edges[x], z: edges[z], endX: edges[x + 1], endZ: edges[z + 1] };
+});
+const band = n => n < 0 ? 0 : n < N ? 1 : 2;
+const inGrid = n => Number.isInteger(n) && n >= -OFFSET && n < GRID - OFFSET;
+export const district = (i, j) => inGrid(i) && inGrid(j) ? districts[band(i) + 3 * band(j)] : null;
+export const unlocked = (s, i, j) => district(i, j)?.level <= s.level;
+export const zones = ['home', 'market', 'work'];
+export const zoneLimit = 16;
 export const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 export const START = 2600, PER_ERA = 5, LEVELS = 6 * PER_ERA;
 export const firstLevel = era => 1 + (era - 1) * PER_ERA;
@@ -28,12 +41,14 @@ export function create(seed = Date.now() % 1e9) { return { v: 3, grid: GRID, lev
 export const count = s => { const c = {}; for (const k in s.tiles) { const t = s.tiles[k].t; c[t] = (c[t] || 0) + 1; } return c; };
 // the bigger the city, the dearer the land and the work
 export const price = (s, t, water) => round(COST[t] * (1 + max(0, s.pop - 60) / 420) * (water ? 6 : 1) / 10) * 10;
-export const riverSide = (i, j) => DIRS.some(d => inside(i + d[0], j + d[1]) && isWater(i + d[0], j + d[1]));
+export const riverSide = (i, j) => DIRS.some(d => district(i + d[0], j + d[1]) && isWater(i + d[0], j + d[1]));
 export function can(s, t, i, j) {
-  if (!inside(i, j)) return 'far';
-  const at = s.tiles[key(i, j)];
+  const area = district(i, j);
+  if (!area) return 'far';
+  if (s.level < area.level) return 'district';
+  const id = key(i, j), at = s.tiles[id] || s.zones?.[id];
   if (t === 'del') return at ? '' : 'busy';
-  if (OPEN[t] > s.lvl) return 'lock';
+  if (!own(OPEN, t) || OPEN[t] > s.lvl) return 'lock';
   if (at) return 'busy';
   const w = isWater(i, j);
   if (w && t !== 'road') return 'water';
@@ -47,17 +62,153 @@ export function facing(s, i, j) { for (let d = 0; d < 4; d++) { const n = s.tile
 export function place(s, t, i, j) {
   const e = can(s, t, i, j); if (e) return e;
   s.money -= price(s, t, isWater(i, j)); s.mats -= MATS[t] || 0;
-  s.tiles[key(i, j)] = { t, r: max(0, facing(s, i, j)), s: (s.seed + i * 7919 + j * 104729) % 9973, ...(t === 'home' ? { l: 1, p: 0, h: 0 } : {}) };
+  construct(s, t, i, j);
   if (t === 'zakat' && !s.zk) { s.zk = 1; s.fund += 220; }
   if (t === 'hall' && !s.vote) s.vote = { at: s.month + 6, prom: [], base: 0, nat: 0 };
   return '';
 }
-export function remove(s, i, j) { const k = key(i, j), t = s.tiles[k]; if (!t) return false; s.money += round(COST[t.t] * (isWater(i, j) ? 6 : 1) / 2); s.mats = min(STOCK, s.mats + floor((MATS[t.t] || 0) / 2)); s.pop -= t.p || 0; delete s.tiles[k]; return true; }
+function construct(s, t, i, j) {
+  s.tiles[key(i, j)] = { t, r: max(0, facing(s, i, j)), s: ((s.seed + i * 7919 + j * 104729) % 9973 + 9973) % 9973, ...(t === 'home' ? { l: 1, p: 0, h: 0 } : {}) };
+}
+
+// Reserve a rectangle atomically. Nothing occupied, wet or locked is
+// overwritten. Charge once, before building, so a plan cannot cause debt.
+export function quoteZone(s, t, a, b) {
+  if (!zones.includes(t) || OPEN[t] > s.lvl) return { error: 'lock' };
+  if (!district(...a) || !district(...b)) return { error: 'far' };
+  const w = abs(a[0] - b[0]) + 1, h = abs(a[1] - b[1]) + 1;
+  if (w * h > zoneLimit) return { error: 'limit' };
+  const plots = [];
+  let ready = 0;
+  for (let j = min(a[1], b[1]); j <= max(a[1], b[1]); j++) {
+    for (let i = min(a[0], b[0]); i <= max(a[0], b[0]); i++) {
+      const id = key(i, j);
+      if (!unlocked(s, i, j)) return { error: 'district', level: district(i, j).level };
+      if (s.tiles[id] || s.zones?.[id]) return { error: 'busy' };
+      if (isWater(i, j)) return { error: 'water' };
+      if (facing(s, i, j) >= 0) ready++;
+      plots.push([i, j]);
+    }
+  }
+  const unit = price(s, t), money = unit * plots.length, mats = MATS[t] * plots.length;
+  const error = money > s.money ? 'money' : mats > s.mats ? 'mats' : '';
+  return { error, plots, ready, unit, money, mats };
+}
+export function zone(s, t, a, b) {
+  const q = quoteZone(s, t, a, b);
+  if (q.error) return q.error;
+  s.money -= q.money; s.mats -= q.mats;
+  s.zones ||= {};
+  for (const [i, j] of q.plots) s.zones[key(i, j)] = { t, cost: q.unit };
+  return '';
+}
+function develop(s, ev) {
+  if (!s.zones) return;
+  for (const id in s.zones) {
+    const [i, j] = coords(id);
+    if (facing(s, i, j) < 0) continue;
+    construct(s, s.zones[id].t, i, j);
+    s.tiles[id].zone = true;
+    delete s.zones[id];
+    ev.push(['built', id]);
+  }
+  if (!Object.keys(s.zones).length) delete s.zones;
+}
+export function remove(s, i, j) {
+  const k = key(i, j), pending = s.zones?.[k];
+  if (pending) {
+    s.money += pending.cost; s.mats = min(STOCK, s.mats + MATS[pending.t]);
+    delete s.zones[k];
+    if (!Object.keys(s.zones).length) delete s.zones;
+    return true;
+  }
+  const t = s.tiles[k]; if (!t) return false; s.money += round(COST[t.t] * (isWater(i, j) ? 6 : 1) / 2); s.mats = min(STOCK, s.mats + floor((MATS[t.t] || 0) / 2)); s.pop -= t.p || 0; delete s.tiles[k]; return true; }
 const near = (s, i, j, t, r) => { for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const n = s.tiles[key(i + a, j + b)]; if (n && n.t === t) return true; } return false; };
 export const winter = s => { const m = s.month % 12; return m >= 4 && m <= 6; };
+// Existing schools and clinics keep serving residents while a wing is built.
+// Stages live on the original lot. Removing the building removes the upgrade.
+export const wings = {
+  school: { capacity: 260, costs: [[140, 6], [260, 12], [180, 4]] },
+  clinic: { capacity: 300, costs: [[200, 8], [420, 16], [280, 6]] }
+};
+export function districtServices(s) {
+  const areas = districts.map(() => ({ residents: 0, school: 0, clinic: 0 }));
+  for (const [id, b] of Object.entries(s.tiles)) {
+    if (b.t !== 'home' && !own(wings, b.t)) continue;
+    const area = areas[district(...coords(id)).id];
+    if (b.t === 'home') area.residents += b.p;
+    else area[b.t] += wings[b.t].capacity * (b.wing === 3 ? 2 : 1);
+  }
+  for (const area of areas) area.residents = round(area.residents);
+  return areas;
+}
+// Planning snapshot only. Count the starting infrastructure once in the
+// centre. Regional imports and city programmes do not create local buildings.
+export function districtNeeds(s) {
+  const areas = districtServices(s), cold = winter(s);
+  const net = districts.map(d => d.id === 4 ? { water: 24, power: 110, jobs: 6 } : { water: 0, power: 0, jobs: 0 });
+  const solar = cold ? 105 : 150;
+  for (const id in s.tiles) {
+    const k = s.tiles[id].t, p = net[district(...coords(id)).id];
+    if (k === 'well') p.water += 130;
+    if (k === 'solar') p.power += solar;
+    if (k === 'wind') p.power += 320;
+    p.power -= USE[k] || 0;
+    p.jobs += JOBS[k] || 0;
+  }
+  return areas.map(({ residents, school, clinic }, id) => {
+    if (districts[id].level > s.level) return [];
+    const p = net[id], gaps = [];
+    const add = (kind, missing, tool, supply) => {
+      if (missing > 0) gaps.push({ kind, missing, tool, units: Math.ceil(missing / supply) });
+    };
+    add('water', residents - p.water, 'well', 130);
+    add('power', round(residents * (cold ? 1.25 : 1)) - p.power, 'solar', solar);
+    add('school', residents - school, 'school', wings.school.capacity);
+    add('clinic', residents - clinic, 'clinic', wings.clinic.capacity);
+    add('jobs', round(residents * .5) - p.jobs, 'work', JOBS.work);
+    return gaps;
+  });
+}
+export function wingPlan(s, id) {
+  const b = s.tiles[id];
+  if (!b || !own(wings, b.t) || !unlocked(s, ...coords(id))) return null;
+  const spec = wings[b.t], stage = b.wing || 0;
+  const [money, mats] = spec.costs[stage] || [0, 0];
+  const area = district(...coords(id)).id, local = {};
+  let university = false;
+  for (const [k, tile] of Object.entries(s.tiles)) {
+    if (tile.t === 'uni') university = true;
+    if (district(...coords(k)).id === area) local[tile.t] = true;
+  }
+  const needs = [];
+  if (stage < 3) {
+    if (facing(s, ...coords(id)) < 0) needs.push('road');
+    if (!local.home) needs.push('home');
+    if (stage >= 1 && !local.well) needs.push('well');
+    if (stage >= 1 && !(local.solar || local.wind)) needs.push('power');
+    if (stage === 2 && b.t === 'school' && !local.park) needs.push('park');
+    if (stage === 2 && b.t === 'clinic' && !university) needs.push('uni');
+  }
+  return { area, stage, money, mats, needs, capacity: spec.capacity,
+    payable: stage < 3 && !needs.length && s.money >= money && s.mats >= mats };
+}
+export function advanceWing(s, id, expected) {
+  const q = wingPlan(s, id);
+  if (!q?.payable || q.stage !== expected) return false;
+  s.money -= q.money;
+  s.mats -= q.mats;
+  s.tiles[id].wing = q.stage + 1;
+  return true;
+}
 export function stats(s) {
-  const c = count(s); let farm = 0, jobs = 6, cap = 0, use = 0, up = 0;
-  for (const k in s.tiles) { const t = s.tiles[k], [i, j] = coords(k); if (t.t === 'farm') farm += round(60 * (riverSide(i, j) ? 1.5 : 1) * (1 + s.rain * .35) * (winter(s) ? .75 : 1)); if (t.t === 'home') cap += CAP[t.l]; jobs += JOBS[t.t] || 0; use += USE[t.t] || 0; up += UPKEEP[t.t] || 0; }
+  const c = count(s); let extraSchool = 0, extraClinic = 0, farm = 0, jobs = 6, cap = 0, use = 0, up = 0;
+  for (const k in s.tiles) { const t = s.tiles[k], [i, j] = coords(k);
+    if (t.wing === 3) {
+      if (t.t === 'school') extraSchool += wings.school.capacity;
+      if (t.t === 'clinic') extraClinic += wings.clinic.capacity;
+    }
+    if (t.t === 'farm') farm += round(60 * (riverSide(i, j) ? 1.5 : 1) * (1 + s.rain * .35) * (winter(s) ? .75 : 1)); if (t.t === 'home') cap += CAP[t.l]; jobs += JOBS[t.t] || 0; use += USE[t.t] || 0; up += UPKEEP[t.t] || 0; }
   const G = s.reg ? s.reg.reduce((o, r) => { if (r.p.road) { const n = Object.keys(r.p).length; o[REG[r.id - 1].gives] = (o[REG[r.id - 1].gives] || 0) + n; o.n += n; } return o; }, { n: 0 }) : { n: 0 };
   const food = 24 + farm + (G.food || 0) * 30, water = 24 + 130 * (c.well || 0), supply = 110 + 150 * (c.solar || 0) * (winter(s) ? .7 : 1) + 320 * (c.wind || 0) + (G.power || 0) * 60, pop = round(s.pop);
   const need = round(pop * (winter(s) ? 1.25 : 1) + use), workers = round(pop * .5), employed = min(workers, jobs), staff = workers ? min(1, workers / jobs) : 0, on = min(1, supply / max(1, need));
@@ -67,8 +218,8 @@ export function stats(s) {
   const jam = max(0, pop / 34 - (c.road || 0) * .55 - (c.station || 0) * 12 - P.roads * 4), skill = 1 + (c.uni ? .16 : 0) + P.edu * .05;
   const line = { rent: round(24 + 26 * (c.market || 0) + 30 * (c.port || 0) + 12 * (c.work || 0)), fee: round(employed * feeR * skill), goods: round(sold * 7), reg: round(G.n * 11 + (G.money || 0) * 20), trade: s.nat ? s.nat.reduce((o, n) => o + (n.deal && !n.low ? 85 : 0), 0) : 0, waqf, up: -round(up + .7 * (c.road || 0)), prog: -prog };
   let income = 0; for (const k in line) income += line[k]; if (s.locked) income -= round(abs(income) * .3);
-  const seat = (c.school || 0) * 260 + P.edu * 60, bed = (c.clinic || 0) * 300 + P.health * 60;
-  return { c, food, water, power: round(supply), use: need, spare: round(supply - need), jobs, cap, pop, workers, employed, income: round(income), line, waqf, mats, made, want, sold, jam, families: round(pop / 5), unemp: workers ? 1 - employed / workers : 0, okSchool: seat >= pop, okClinic: bed >= pop, okGoods: s.lvl < 4 || sold >= want * .8, on, need: s.reg ? round(s.reg.reduce((o, r) => o + r.need * REG[r.id - 1].pop, 0) / REG.reduce((o, r) => o + r.pop, 0)) : 0, proj: G.n, roads: s.reg ? s.reg.filter(r => r.p.road).length : 0 };
+  const seat = (c.school || 0) * wings.school.capacity + extraSchool + P.edu * 60, bed = (c.clinic || 0) * wings.clinic.capacity + extraClinic + P.health * 60;
+  return { c, seat, bed, food, water, power: round(supply), use: need, spare: round(supply - need), jobs, cap, pop, workers, employed, income: round(income), line, waqf, mats, made, want, sold, jam, families: round(pop / 5), unemp: workers ? 1 - employed / workers : 0, okSchool: seat >= pop, okClinic: bed >= pop, okGoods: s.lvl < 4 || sold >= want * .8, on, need: s.reg ? round(s.reg.reduce((o, r) => o + r.need * REG[r.id - 1].pop, 0) / REG.reduce((o, r) => o + r.pop, 0)) : 0, proj: G.n, roads: s.reg ? s.reg.filter(r => r.p.road).length : 0 };
 }
 // one short sentence for the player: what is needed most
 export function advice(s, q = stats(s)) {
@@ -214,7 +365,8 @@ export function growthNeed(s, i, j, q = stats(s)) {
   return '';
 }
 export function tick(s) {
-  const R = rng(s.seed + s.tick * 7877 + 13); s.tick++; const ev = [], q = stats(s), P = max(1, q.pop);
+  const R = rng(s.seed + s.tick * 7877 + 13); s.tick++; const ev = []; develop(s, ev);
+  const q = stats(s), P = max(1, q.pop);
   // people
   const stock = min(1, (q.food + s.food * .5) / P), supply = min(1, q.water / P, stock), work = q.workers < 4 ? 1 : min(1, .4 + .6 * q.jobs / (q.workers * 1.02)), mood = .8 + .2 * min(1, s.trust / 70), light = min(1, .6 + .4 * q.on), way = max(.82, 1 - q.jam * .012);
   const live = supply < 1 ? supply * .96 : min(1, work * mood * light * way * (q.okGoods ? 1 : .95));
@@ -300,7 +452,7 @@ export function load(txt, strict = false) {
     if (raw.v === 3 && Object.keys(defaults).some(k => !own(raw, k))) return null;
     for (const k of Object.keys(defaults)) if (typeof defaults[k] === 'number' && !finite(s[k])) return null;
     for (const k of ['acc', 'heal']) if (k in s && (!finite(s[k]) || s[k] < 0 || s[k] >= 1)) return null;
-    if (!between(s.needy, 0, N * N * CAP[CAP.length - 1]) || s.pop < 0 || s.pop > N * N * CAP[CAP.length - 1]) return null;
+    if (!between(s.needy, 0, GRID * GRID * CAP[CAP.length - 1]) || s.pop < 0 || s.pop > GRID * GRID * CAP[CAP.length - 1]) return null;
     // Copy into a fresh dictionary. In-place +19 would overwrite legacy
     // cells in the 19..25 overlap before they were read.
     if (raw.v === 3 && raw.grid !== GRID) return null;
@@ -309,13 +461,23 @@ export function load(txt, strict = false) {
     for (const [k, t] of Object.entries(raw.tiles)) {
       const [i, j] = raw.v === 3 ? coords(k) : k.split('_').map(Number);
       const expected = raw.v === 3 ? key(i, j) : i + '_' + j;
-      if (!Number.isInteger(i) || !Number.isInteger(j) || k !== expected || !inside(i, j) || !record(t) || typeof t.t !== 'string' || !own(COST, t.t)) {
+      if (!Number.isInteger(i) || !Number.isInteger(j) || k !== expected || !(raw.v === 3 ? unlocked(s, i, j) : central(i, j)) || !record(t) || typeof t.t !== 'string' || !own(COST, t.t)) {
         if (strict) return null;
         continue;
       }
+      if (own(t, 'wing') && (raw.v !== 3 || !own(wings, t.t) || !between(t.wing, 1, 3))) return null;
       s.tiles[key(i, j)] = t;
       if (!between(t.r, 0, 3) || !between(t.s, 0, 9972)) return null;
       if (t.t === 'home' && (!between(t.l, 1, CAP.length - 1) || !finite(t.p) || t.p < 0 || t.p > CAP[t.l])) return null;
+    }
+    if (own(raw, 'zones')) {
+      if (raw.v !== 3 || !record(raw.zones)) return null;
+      for (const [id, z] of Object.entries(raw.zones)) {
+        const [i, j] = coords(id);
+        if (id !== key(i, j) || !unlocked(s, i, j) || isWater(i, j) || s.tiles[id]) return null;
+        if (!record(z) || !zones.includes(z.t) || OPEN[z.t] > s.lvl ||
+            !between(z.cost, COST[z.t], price({ pop: GRID * GRID * CAP.at(-1) }, z.t)) || z.cost % 10) return null;
+      }
     }
     if (raw.v === 1) {
       // v1 also records permanent achievements after the building is removed.

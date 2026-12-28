@@ -8,10 +8,11 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { N, T, HALF, RIVER, rng, fbm, step, riverX, riverD, height, cx, inside, isWater } from './land.js';
+import { N, T, HALF, RIVER, rng, fbm, step, riverX, riverD, cx, isWater } from './land.js';
 import { M, uni, tex, canvasTex } from './mats.js';
 import { model, variants, tree, car, streetLamp, rotor, boat, scaffold, TINTS } from './build.js';
-import { DIRS, key, coords } from './sim.js';
+import { valley as height, extent, colors } from './districts.js';
+import { DIRS, key, coords, districts } from './sim.js';
 import { squeezer, pack } from './squeeze.js';
 import { dev } from './asset.js';
 const { sin, cos, PI, min, max, abs } = Math, D = THREE.MathUtils.degToRad, Y = new THREE.Vector3(0, 1, 0);
@@ -21,7 +22,7 @@ const mat = (x, y, z, r = 0, s = 1, sy = s) => new THREE.Matrix4().compose(new T
 // copies of one model, drawn in a single call per material
 class Pool {
   constructor(scene, geo, mats, cap = 24, tinted = false, shadow = true) { this.scene = scene; this.src = geo; this.mats = mats; this.tinted = tinted; this.shadow = shadow; this.ids = []; this.mk(cap); }
-  mk(cap) { const g = this.src.clone(), o = this.mesh; if (this.tinted) { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3); if (o) a.array.set(o.geometry.attributes.aTint.array); g.setAttribute('aTint', a); } const m = new THREE.InstancedMesh(g, this.mats, cap); if (o) { m.instanceMatrix.array.set(o.instanceMatrix.array); this.scene.remove(o); o.dispose(); } m.count = this.ids.length; m.castShadow = this.shadow; m.receiveShadow = true; m.frustumCulled = false; this.mesh = m; this.cap = cap; this.scene.add(m); }
+  mk(cap) { const g = this.src.clone(), o = this.mesh; if (this.tinted) { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3); if (o) a.array.set(o.geometry.attributes.aTint.array); g.setAttribute('aTint', a); } const m = new THREE.InstancedMesh(g, this.mats, cap); if (o) { m.instanceMatrix.array.set(o.instanceMatrix.array); if (o.instanceColor) { m.setColorAt(0, new THREE.Color()); m.instanceColor.array.set(o.instanceColor.array); } this.scene.remove(o); o.geometry.dispose(); o.dispose(); } if (o) m.renderOrder = o.renderOrder; m.count = this.ids.length; m.castShadow = this.shadow; m.receiveShadow = true; m.frustumCulled = false; this.mesh = m; this.cap = cap; this.scene.add(m); }
   add(id, mx, c) { if (this.ids.length >= this.cap) this.mk(this.cap * 2); const i = this.ids.push(id) - 1; this.mesh.count = i + 1; this.set(i, mx, c); return i; }
   set(i, mx, c) { this.mesh.setMatrixAt(i, mx); this.mesh.instanceMatrix.needsUpdate = true; if (c && this.tinted) { const a = this.mesh.geometry.attributes.aTint; a.setXYZ(i, ...c); a.needsUpdate = true; } }
   del(id) { const i = this.ids.indexOf(id); if (i < 0) return; const l = this.ids.length - 1; if (i !== l) { this.mesh.getMatrixAt(l, m4); this.mesh.setMatrixAt(i, m4); if (this.tinted) { const a = this.mesh.geometry.attributes.aTint; a.setXYZ(i, a.getX(l), a.getY(l), a.getZ(l)); a.needsUpdate = true; } this.ids[i] = this.ids[l]; } this.ids.pop(); this.mesh.count = l; this.mesh.instanceMatrix.needsUpdate = true; }
@@ -46,6 +47,11 @@ export class World {
     this.glowMat = new THREE.PointsMaterial({ map: gt, size: 5, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0, fog: false }); this.glow = new THREE.Points(new THREE.BufferGeometry(), this.glowMat); this.glow.frustumCulled = false; s.add(this.glow);
     const sq = canvasTex(64, 64, (g, w) => { g.fillStyle = 'rgba(255,255,255,.34)'; g.beginPath(); g.roundRect(3, 3, 58, 58, 9); g.fill(); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 3; g.stroke(); });
     const tg = new THREE.PlaneGeometry(T * .96, T * .96); tg.rotateX(-PI / 2); this.spots = new Pool(s, tg, new THREE.MeshBasicMaterial({ map: sq, color: 0xf1cf74, transparent: true, opacity: .62, depthWrite: false, fog: false }), 128, false, false); this.spots.mesh.renderOrder = 3;
+    this.plots = new Pool(s, tg, new THREE.MeshBasicMaterial({ map: sq, transparent: true, depthWrite: false, fog: false }), 32, false, false);
+    this.plots.mesh.renderOrder = 2;
+    // Up to nine outlines in a single draw. Only shown with a building tool.
+    this.borders = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xf9db83, transparent: true, opacity: .72, depthWrite: false }));
+    this.borders.visible = false; s.add(this.borders);
     this.mark = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ map: sq, transparent: true, depthWrite: false, fog: false })); this.mark.visible = false; this.mark.renderOrder = 4; s.add(this.mark);
     this.life(); this.view = { x: -40, z: 20, d: 330, a: .72, tx: -40, tz: 20, td: 330, ta: .72 }; this.day = .3; this.envAt = 9; this.sh = 0;
     this.quality(high); this.resize(); this.light0();
@@ -93,7 +99,12 @@ export class World {
   resize() { const w = innerWidth, h = innerHeight; this.r.setSize(w, h, false); this.comp?.setPixelRatio(this.r.getPixelRatio()); this.comp?.setSize(w, h); this.cam.aspect = w / h; this.cam.fov = w < h ? 46 : 36; this.cam.updateProjectionMatrix(); }
   stars() { const n = 1400, p = new Float32Array(n * 3), R = rng(5); for (let i = 0; i < n; i++) { const a = R() * 6.283, e = Math.asin(R() * .97 + .03); p.set([cos(a) * cos(e) * 4300, sin(e) * 4300, sin(a) * cos(e) * 4300], i * 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); this.starM = new THREE.PointsMaterial({ color: 0xffffff, size: 1.7, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }); this.scene.add(new THREE.Points(g, this.starM)); }
   land() {
-    const S = this.high ? 330 : 220, P = 2.5, R = 2500, n = S + 1, pos = new Float32Array(n * n * 3), w = i => { const u = i / S * 2 - 1; return Math.sign(u) * (Math.pow(abs(u), P) * (R - 300) + abs(u) * 300); };
+    const S = this.high ? 330 : 220, n = S + 1, pos = new Float32Array(n * n * 3);
+    // Keep enough cross-sections along the river without adding vertices.
+    const w = i => {
+      const u = i / S * 2 - 1, f = abs(u);
+      return Math.sign(u) * (f <= .68 ? f * 800 : 544 + 1956 * ((f - .68) / .32) ** 2);
+    };
     for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++, k += 3) { const x = w(i), z = w(j); pos[k] = x; pos[k + 1] = height(x, z); pos[k + 2] = z; }
     const ix = new Uint32Array(S * S * 6); for (let j = 0, k = 0; j < S; j++) for (let i = 0; i < S; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; ix.set([a, c, b, b, c, d], k); k += 6; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals();
@@ -134,7 +145,7 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
     const put = (k, x, z, s, t) => { const o = { k, x, z, s, t, i: 0, r: R() * 6.3 }; L[k].push(o); if (t) { if (!this.treeAt.has(t)) this.treeAt.set(t, []); this.treeAt.get(t).push(o); } };
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { if (isWater(i, j)) continue; const x = cx(i), z = cx(j), f = fbm(x * .017 + 5, z * .017, 3), c = f > .53 ? 3 : f > .45 ? 1 : R() < .16 ? 1 : 0; for (let k = 0; k < c; k++) put(f > .57 && R() < .4 ? 'pine' : R() < .74 ? 'round' : 'poplar', x + (R() - .5) * 13, z + (R() - .5) * 13, .75 + R() * .5, key(i, j)); }
     for (let z = -250; z < 250; z += 9) for (const s of [-1, 1]) if (R() < .5) { const x = riverX(z) + s * (RIVER + 8.5 + R() * 2.5); if (abs(x) < HALF) put(R() < .75 ? 'poplar' : 'round', x, z + R() * 4, .85 + R() * .5, key(Math.floor((x + HALF) / T), Math.floor((z + HALF) / T))); }
-    const far = this.high ? 1500 : 620; for (let n = 0, g = 0; n < far && g < far * 7; g++) { const a = R() * 6.283, d = 235 + Math.pow(R(), 1.35) * 620, x = cos(a) * d * 1.12, z = sin(a) * d * 1.12; if (max(abs(x), abs(z)) < HALF + 8 || riverD(x, z) < RIVER + 9) continue; const y = height(x, z); if (y > 150 || fbm(x * .011, z * .011 + 9, 3) < .43) continue; put(y > 42 || R() < .3 ? 'pine' : 'round', x, z, .95 + R() * .75); n++; }
+    const far = this.high ? 1500 : 620; for (let n = 0, g = 0; n < far && g < far * 7; g++) { const a = R() * 6.283, d = 235 + Math.pow(R(), 1.35) * 620, x = cos(a) * d * 1.12, z = sin(a) * d * 1.12; if (max(abs(x), abs(z)) < HALF + 8 || riverD(x, z) < RIVER + 9) continue; const y = height(x, z); if (y > 150 || fbm(x * .011, z * .011 + 9, 3) < .43) continue; put(y > 42 || R() < .3 ? 'pine' : 'round', x, z, .95 + R() * .75, max(abs(x), abs(z)) < extent ? key(Math.floor((x + HALF) / T), Math.floor((z + HALF) / T)) : null); n++; }
     this.treePools = {}; for (const k in L) { const g = tree(k, 11, this.high ? 1 : .55), p = this.treePools[k] = new Pool(this.scene, g.geo, g.mats, L[k].length); for (const o of L[k]) o.i = p.add(o, mat(o.x, height(o.x, o.z), o.z, o.r, o.s, o.s * (.9 + (o.r % 1) * .25))); p.mesh.computeBoundingSphere(); }
   }
   trees(k, show) { for (const o of this.treeAt.get(k) || []) this.treePools[o.k].set(o.i, show ? mat(o.x, height(o.x, o.z), o.z, o.r, o.s) : mat(0, -90, 0, 0, .001)); this.sh = 0; }
@@ -142,10 +153,42 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   put(k, t, grow = true) {
     const [i, j] = coords(k); if (t.t === 'road') { this.roads.set(k, 1); this.trees(k, false); this.dirty = true; return; }
     this.drop(k, true); const l = t.l || 1, v = t.s % variants(t.t, l), id = t.t + l + '_' + v, md = model(t.t, l, v); const p = this.pools[id] ||= new Pool(this.scene, md.geo, md.mats, 12, true), up = grow === 'up'; const c = TINTS[t.s % TINTS.length], r = [0, PI / 2, PI, -PI / 2][t.r];
+    // Reuse the scaffold pool during construction, including on reload.
+    if (t.wing === 1 || t.wing === 2) {
+      grow = false;
+      this.scaf.add(k, mat(cx(i), 0, cx(j), 0, 1, md.h * (t.wing === 1 ? .5 : 1)));
+    }
     this.meta[k] = { id, i, j, r, c, h: md.h }; p.add(k, mat(cx(i), .02, cx(j), r, 1, grow ? .02 : 1), c); this.trees(k, false); if (grow) { this.anim.push({ k, t: 0 }); this.scaf.add(k, mat(cx(i), 0, cx(j), 0, 1, max(3, md.h * .92))); } this.sh = 0;
   }
   drop(k, keep) { if (this.roads.delete(k)) { this.dirty = true; this.trees(k, true); return; } const m = this.meta[k]; if (!m) return; this.pools[m.id].del(k); delete this.meta[k]; this.anim = this.anim.filter(a => a.k !== k); this.scaf.del(k); if (!keep) this.trees(k, true); this.sh = 0; }
-  clear() { for (const k of [...Object.keys(this.meta), ...this.roads.keys()]) this.drop(k); this.dirty = true; }
+  planning(s, active) {
+    this.borders.visible = !!active;
+    if (!active || this.borderLevel === s.level) return;
+    this.borderLevel = s.level;
+    const vertices = [];
+    for (const d of districts) if (s.level >= d.level) {
+      const x = cx(d.x) - T / 2, z = cx(d.z) - T / 2, X = cx(d.endX) - T / 2, Z = cx(d.endZ) - T / 2;
+      vertices.push(x,.32,z, X,.32,z, X,.32,z, X,.32,Z, X,.32,Z, x,.32,Z, x,.32,Z, x,.32,z);
+    }
+    this.borders.geometry.dispose();
+    this.borders.geometry = new THREE.BufferGeometry();
+    this.borders.geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  }
+  permits(s) {
+    const p = this.plots;
+    p.ids.length = p.mesh.count = 0;
+    for (const id in s.zones) {
+      const [i, j] = coords(id);
+      const index = p.add(id, mat(cx(i), .27, cx(j)));
+      p.mesh.setColorAt(index, new THREE.Color(colors[s.zones[id].t]));
+    }
+    if (p.mesh.instanceColor) p.mesh.instanceColor.needsUpdate = true;
+  }
+  focusDistrict(d) {
+    const x = cx((d.x + d.endX - 1) / 2), z = cx((d.z + d.endZ - 1) / 2);
+    Object.assign(this.view, { x, tx: x, z, tz: z, a: 0, ta: 0, d: 225, td: 225 });
+  }
+  clear() { this.borders.visible = false; this.permits({}); for (const k of [...Object.keys(this.meta), ...this.roads.keys()]) this.drop(k); this.dirty = true; }
   makeRoads() {
     this.dirty = false; const B = { asphalt: [], paving: [], mark: [], conc: [] }, lamps = [], has = (i, j) => this.roads.has(key(i, j));
     const box = (m, x, y, z, w, h, d) => { const g = new THREE.BoxGeometry(w, h, d).toNonIndexed(), P = g.attributes.position, Q = g.attributes.normal, u = g.attributes.uv, s = M[m].userData.size; g.translate(x, y + h / 2, z); for (let i = 0; i < P.count; i++) { const n = abs(Q.getY(i)) > .5; u.setXY(i, (n ? P.getX(i) : P.getX(i) + P.getZ(i)) / s, (n ? P.getZ(i) : P.getY(i)) / s); } B[m].push(g); };
@@ -189,7 +232,7 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
     if (abs(this.envAt - el) > 3.5) { this.envAt = el; this.envNight.material.opacity = night * .94; const old = this.env; this.env = this.pm.fromScene(this.envScene, 0, 1, 6000); this.scene.environment = this.env.texture; this.scene.environmentIntensity = .5 + night * .12; old?.dispose(); }
   }
   // ——— camera and touch
-  clamp() { const v = this.view; v.tx = min(HALF + 30, max(-HALF - 30, v.tx)); v.tz = min(HALF + 30, max(-HALF - 30, v.tz)); v.td = min(620, max(62, v.td)); }
+  clamp() { const v = this.view; v.tx = min(extent, max(-extent, v.tx)); v.tz = min(extent, max(-extent, v.tz)); v.td = min(620, max(62, v.td)); }
   pan(dx, dy) { const v = this.view, k = v.td * 2 * Math.tan(D(this.cam.fov / 2)) / innerHeight, c = cos(v.ta), s = sin(v.ta), p = this.pitch(v.td), fy = dy * k / sin(p), fx = dx * k; v.tx -= fx * c + fy * s; v.tz -= -fx * s + fy * c; this.clamp(); }
   zoom(f) { this.view.td *= f; this.clamp(); }
   turn(a) { this.view.ta += a; }
@@ -219,8 +262,22 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   info1(S) { const c = S?.post?.c, g = this.r.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return VER + ' · ' + this.frames.summary() + ' · ' + (c ? c.width + '×' + c.height : this.canvas.width + '×' + this.canvas.height) + ' · ' + (S?.step || 0) + '/' + dev.lite + ' · ' + String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '').replace(/[<>&]/g, '').slice(0, 40); }
   // keep the picture smooth: a little fewer pixels when the phone is busy, more when it is free
   // post: the camera of the mode that is played. It draws fewer points and enlarges them itself (post.js); without it the whole canvas gets coarser
+  preparePost(post) {
+    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 };
+    if (post) {
+      const R = this.fine();
+      if (abs(this.r.getPixelRatio() - R) > .01) this.r.setPixelRatio(R);
+      if (!p.post) {
+        p.post = 1;
+        p.k = this.high ? min(1, R > 1.3 ? 1.9 / R : 1) : this.hd();
+      }
+      post.scale(p.k);
+    }
+    return p;
+  }
   pace(dt, post) {
-    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (post) { const R = this.fine(); if (abs(this.r.getPixelRatio() - R) > .01) this.r.setPixelRatio(R); if (!p.post) { p.post = 1; p.k = this.high ? min(1, R > 1.3 ? 1.9 / R : 1) : this.hd(); } post.scale(p.k); } if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, max(2, 1080 / min(innerWidth, innerHeight))), low = post ? this.hd() : min(1, 720 / (min(innerWidth, innerHeight) * top)); if (!post && p.post) { p.post = 0; p.k = low; this.r.setPixelRatio(top * p.k); }
+    const p = this.preparePost(post);
+    if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, max(2, 1080 / min(innerWidth, innerHeight))), low = post ? this.hd() : min(1, 720 / (min(innerWidth, innerHeight) * top)); if (!post && p.post) { p.post = 0; p.k = low; this.r.setPixelRatio(top * p.k); }
     // the middle frame decides, so that one hiccup of loading never makes the picture coarse; it always climbs back
     if (m > 1 / 33) p.k = max(low, p.k * .88); else if (m < 1 / 50) p.k = min(1, p.k * 1.06); if (post) post.scale(p.k); else if (abs(o - p.k) > .02) { this.r.setPixelRatio(top * p.k); this.comp?.setPixelRatio(this.r.getPixelRatio()); } p.bad = m > 1 / 31 && p.k <= low + .02 ? p.bad + 1 : 0; p.slow = p.bad > 1; /* then effects go, one after another, not the sharpness */
   }
