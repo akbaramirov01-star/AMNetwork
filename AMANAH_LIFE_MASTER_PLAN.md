@@ -152,6 +152,18 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 Update your base to the head of `claude/website-review-feedback-Od5gA` (version 20261228p) before you go on. `main.js`, `sim.js`, `build.js`, `world.js`, `map.js` are yours. New files that stay with Claude: `album.js`, `folk.js`, `weave.js`, `arch.js`, `flowers.js`, `gauges.js`, `carapp.js`, `metal.js`, `neartrees.js`, `fountain.js`, `ministry.js`, `front*.js`, `port*.js`.
 
+## 10b. Vehicle contact slice: temporary owner is Codex (agreed 28 December 2026)
+
+Codex e98bdf6 is merged and built as 20261229a (134 tests, not published). For the slice "vehicle contact" Codex owns, until his hand-over commit:
+
+- new `city/src/vehicle-contact.js` and its tests;
+- `city/src/drive.js`: `car0`, `spec`, `blow`, `drive`, `lean`. `walk` and `leap` (the person on foot) keep their behaviour;
+- in `city/src/street.js` only `camera(dt)` and `cockpit(o, dt)`, plus the call sites of `drive`, `lean` and the new module. `lift`, `sole` and `floor` keep signature and result, because feet, neighbours and planted trees use them.
+
+Claude does not touch these parts meanwhile. Claude keeps `auto.js`, `grand.js`, `cars.js`, `sheen.js`, `mirror.js`, `metal.js`, `wreck.js`, `sound.js`, `gauges.js`, `controls.js`, materials, bodies, glass, reflections, sound. If one of them needs a value, pass it on the car object `o` and name it in the journal.
+
+Must hold: a car can never run over a person or go through a wall; `o.wy` (four wheel heights), `o.ro`, `o.pi`, `o.hy`, `o.st`, `o.sp` keep meaning and sign (`auto.js`, `cars.js`, `controls.js` read them); the camera stays calm for people who get motion sick (no roll of the horizon in the chase view, small in the cockpit); same result at 30 and 60 steps a second; kerb, aryk, brake, turn and reverse each with a deterministic test; `tests/city-drive.test.cjs` stays green. Record the same route in chase and cockpit before and after, with p95 and draw calls.
+
 ## 11. Hand-over to Codex (28 December 2026)
 
 Order: Claude finishes a round and writes it into the journal; Codex starts from that commit, makes its improvements in its own branch and writes a line in the journal; Claude looks through them, builds, tests and merges; the founder decides about publishing.
