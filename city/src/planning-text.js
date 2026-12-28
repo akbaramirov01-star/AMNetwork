@@ -53,3 +53,18 @@ export const planning = {
     'Bauen', 'Nächster Monat', 'Warten auf Straße', 'Du zahlst einmal. Der Bau beginnt im Monat nach dem Anschluss an eine angrenzende Straße.',
     'Entferne die Fläche vor Baubeginn, um die Kosten zurückzuerhalten.', 'Wähle bis zu 16 Felder.')
 };
+
+const project = (title, school, clinic, foundation, wing, opening, opened, local, short, missing, city, pay, funds, empty) =>
+  ({ title, school, clinic, stages: [foundation, wing, opening], opened, local, short, missing, city, pay, funds, empty });
+export const projects = {
+  en: project('Major projects', 'School expansion', 'University hospital', 'Foundation', 'New wing', 'Opening', 'Open', 'District capacity', 'Shortfall', 'Still needed', 'Citywide', 'Fund stage', 'Available', 'Build a school or clinic first.'),
+  ru: project('Крупные проекты', 'Расширение школы', 'Университетская больница', 'Фундамент', 'Новый корпус', 'Открытие', 'Открыто', 'Мест в районе', 'Не хватает мест', 'Ещё нужно', 'В городе', 'Оплатить этап', 'В наличии', 'Сначала постройте школу или клинику.'),
+  tj: project('Лоиҳаҳои калон', 'Васеъ кардани мактаб', 'Беморхонаи донишгоҳӣ', 'Таҳкурсӣ', 'Бинои нав', 'Ифтитоҳ', 'Кушода шуд', 'Ҷойҳо дар ноҳия', 'Камбуди ҷой', 'Ҳанӯз лозим аст', 'Дар шаҳр', 'Пардохти марҳила', 'Мавҷуд', 'Аввал мактаб ё дармонгоҳ созед.'),
+  ar: project('مشاريع كبرى', 'توسعة المدرسة', 'مستشفى جامعي', 'الأساسات', 'الجناح الجديد', 'الافتتاح', 'مفتوح', 'السعة في الحي', 'العجز', 'المطلوب', 'في المدينة', 'تمويل المرحلة', 'المتاح', 'ابنِ مدرسة أو عيادة أولاً.'),
+  id: project('Proyek besar', 'Perluasan sekolah', 'Rumah sakit universitas', 'Fondasi', 'Gedung baru', 'Pembukaan', 'Dibuka', 'Kapasitas distrik', 'Kekurangan', 'Masih diperlukan', 'Di kota', 'Danai tahap', 'Tersedia', 'Bangun sekolah atau klinik dahulu.'),
+  tr: project('Büyük projeler', 'Okul genişletme', 'Üniversite hastanesi', 'Temel', 'Yeni bina', 'Açılış', 'Açıldı', 'Bölge kapasitesi', 'Eksik kapasite', 'Gerekenler', 'Şehirde', 'Aşamayı finanse et', 'Mevcut', 'Önce bir okul veya klinik inşa edin.'),
+  zh: project('大型项目', '扩建学校', '大学附属医院', '地基', '新楼', '开业', '已开放', '区内容量', '缺口', '仍需', '全市', '支付本阶段费用', '可用', '请先建造学校或诊所。'),
+  ms: project('Projek besar', 'Peluasan sekolah', 'Hospital universiti', 'Asas', 'Bangunan baharu', 'Pembukaan', 'Dibuka', 'Kapasiti daerah', 'Kekurangan', 'Masih diperlukan', 'Di bandar', 'Biayai peringkat', 'Tersedia', 'Bina sekolah atau klinik dahulu.'),
+  fr: project('Grands projets', 'Extension scolaire', 'Hôpital universitaire', 'Fondations', 'Nouvelle aile', 'Ouverture', 'Ouvert', 'Places du quartier', 'Places manquantes', 'Il manque', 'En ville', 'Financer', 'Disponible', 'Construisez d’abord une école ou une clinique.'),
+  de: project('Großprojekte', 'Schulerweiterung', 'Universitätsklinikum', 'Fundament', 'Neubau', 'Eröffnung', 'Geöffnet', 'Plätze im Bezirk', 'Fehlende Plätze', 'Noch nötig', 'Stadtweit', 'Phase finanzieren', 'Verfügbar', 'Zuerst eine Schule oder Klinik bauen.')
+};

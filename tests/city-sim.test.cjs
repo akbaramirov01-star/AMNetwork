@@ -350,3 +350,97 @@ test('all ten planner locales cover the same instructions and zoning types', asy
   assert.deepEqual(Object.keys(planning).sort(), [...LANGS].sort());
   for (const l of LANGS) for (const k of Object.keys(planning.en)) assert.ok(planning[l][k]?.trim(), l + ' ' + k);
 });
+
+test('school and university hospital keep the base service until opening, across saves', async () => {
+  const S = await imp('sim.js');
+  for (const type of ['school', 'clinic']) {
+    let s = base(S);
+    Object.assign(s, { lvl: 4, level: 16 });
+    const id = S.key(5, 11);
+    for (const [x, kind] of [type, 'home', 'well', 'solar'].entries())
+      assert.equal(S.place(s, kind, 5 + x, 11), '');
+    const field = type === 'school' ? 'seat' : 'bed', cap = S.wings[type].capacity;
+    const db = storage({ amn_life_v1: 'unchanged' });
+    let money = s.money, mats = s.mats;
+    for (let stage = 0; stage < 3; stage++) {
+      assert.equal(S.stats(s)[field], cap);
+      if (stage === 2) {
+        const required = type === 'school' ? 'park' : 'uni';
+        assert.deepEqual(S.wingPlan(s, id).needs, [required]);
+        assert.equal(S.advanceWing(s, id, stage), false);
+        assert.equal(S.place(s, required, 9, 11), '');
+        money -= S.price(s, required); mats -= S.MATS[required];
+      }
+      const q = S.wingPlan(s, id);
+      assert.ok(S.advanceWing(s, id, stage));
+      assert.equal(S.advanceWing(s, id, stage), false);
+      assert.equal(s.money, money -= q.money);
+      assert.equal(s.mats, mats -= q.mats);
+      assert.ok(S.citySlot(db).save(s));
+      s = S.citySlot(db).state;
+      assert.equal(s.tiles[id].wing, stage + 1);
+    }
+    assert.equal(S.advanceWing(s, id, 3), false);
+    assert.equal(S.stats(s)[field], 2 * cap);
+    assert.equal(S.districtServices(s)[4][type], 2 * cap);
+    assert.equal(S.count(s)[type], 1);
+    assert.ok(S.remove(s, 5, 11));
+    assert.equal(S.stats(s)[field], 0);
+    assert.equal(S.wingPlan(s, id), null);
+  }
+});
+
+test('project checks district utilities, access and budget again before charging', async () => {
+  const S = await imp('sim.js'), s = base(S);
+  Object.assign(s, { lvl: 3, level: 11 });
+  const id = S.key(5, 11);
+  for (const [t, i, j] of [['school',5,11], ['road',-1,12], ['well',-1,11], ['home',-1,13]])
+    assert.equal(S.place(s, t, i, j), '');
+  assert.deepEqual(S.wingPlan(s, id).needs, ['home']);
+  assert.equal(S.place(s, 'home', 6, 11), '');
+  assert.ok(S.advanceWing(s, id, 0));
+  assert.deepEqual(S.wingPlan(s, id).needs, ['well', 'power']);
+  assert.equal(S.place(s, 'well', 7, 11), '');
+  assert.equal(S.place(s, 'solar', 8, 11), '');
+  S.remove(s, 5, 12);
+  assert.deepEqual(S.wingPlan(s, id).needs, ['road']);
+  assert.equal(S.place(s, 'road', 5, 12), '');
+  for (const k of ['money', 'mats']) {
+    const prev = s[k]; s[k] = 0;
+    const before = JSON.stringify(s);
+    assert.equal(S.advanceWing(s, id, 1), false);
+    assert.equal(JSON.stringify(s), before);
+    s[k] = prev;
+  }
+  for (const bad of [0, 1.5, 4, '3', null]) {
+    s.tiles[id].wing = bad;
+    assert.equal(S.load(JSON.stringify(s), true), null);
+  }
+  delete s.tiles[id].wing;
+  s.tiles[S.key(6, 11)].wing = 3;
+  assert.equal(S.load(JSON.stringify(s), true), null);
+});
+
+test('each project has three named stages in every planner language', async () => {
+  const { projects } = await imp('planning-text.js');
+  assert.deepEqual(Object.keys(projects).sort(), [...LANGS].sort());
+  for (const l of LANGS) {
+    assert.equal(projects[l].stages.length, 3);
+    for (const text of Object.values(projects[l]).flat()) assert.ok(text.trim());
+  }
+});
+
+test('district figures keep neighbouring homes and expanded school places separate', async () => {
+  const S = await imp('sim.js'), s = base(S);
+  Object.assign(s, { lvl: 3, level: 11 });
+  for (const x of [-1, 0]) {
+    S.place(s, 'road', x, 12);
+    S.place(s, 'home', x, 11);
+    s.tiles[S.key(x, 11)].p = x === -1 ? 5 : 3;
+  }
+  assert.equal(S.place(s, 'school', 0, 13), '');
+  s.tiles[S.key(0, 13)].wing = 3;
+  const areas = S.districtServices(s);
+  assert.deepEqual(areas[3], { residents: 5, school: 0, clinic: 0 });
+  assert.deepEqual(areas[4], { residents: 3, school: 520, clinic: 0 });
+});

@@ -153,6 +153,11 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   put(k, t, grow = true) {
     const [i, j] = coords(k); if (t.t === 'road') { this.roads.set(k, 1); this.trees(k, false); this.dirty = true; return; }
     this.drop(k, true); const l = t.l || 1, v = t.s % variants(t.t, l), id = t.t + l + '_' + v, md = model(t.t, l, v); const p = this.pools[id] ||= new Pool(this.scene, md.geo, md.mats, 12, true), up = grow === 'up'; const c = TINTS[t.s % TINTS.length], r = [0, PI / 2, PI, -PI / 2][t.r];
+    // Reuse the scaffold pool during construction, including on reload.
+    if (t.wing === 1 || t.wing === 2) {
+      grow = false;
+      this.scaf.add(k, mat(cx(i), 0, cx(j), 0, 1, md.h * (t.wing === 1 ? .5 : 1)));
+    }
     this.meta[k] = { id, i, j, r, c, h: md.h }; p.add(k, mat(cx(i), .02, cx(j), r, 1, grow ? .02 : 1), c); this.trees(k, false); if (grow) { this.anim.push({ k, t: 0 }); this.scaf.add(k, mat(cx(i), 0, cx(j), 0, 1, max(3, md.h * .92))); } this.sh = 0;
   }
   drop(k, keep) { if (this.roads.delete(k)) { this.dirty = true; this.trees(k, true); return; } const m = this.meta[k]; if (!m) return; this.pools[m.id].del(k); delete this.meta[k]; this.anim = this.anim.filter(a => a.k !== k); this.scaf.del(k); if (!keep) this.trees(k, true); this.sh = 0; }

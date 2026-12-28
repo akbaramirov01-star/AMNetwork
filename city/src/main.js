@@ -6,7 +6,7 @@ import { Life } from './lifeui.js';
 import { dev, A } from './asset.js';
 import HASH from './assets.gen.js';
 import { colors, drawDistricts } from './districts.js';
-import { planning } from './planning-text.js';
+import { planning, projects } from './planning-text.js';
 import { Kid } from './kid.js';
 const $ = id => document.getElementById(id), LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const LANGS = { tj: 'Тоҷикӣ', ru: 'Русский', en: 'English', ar: 'العربية', id: 'Indonesia', tr: 'Türkçe', zh: '中文', ms: 'Melayu', fr: 'Français', de: 'Deutsch' };
@@ -181,11 +181,19 @@ function planner() {
       '<b>' + esc(l[k]) + '</b><small>' + (locked ? svg('lock', 12) + S.firstLevel(S.OPEN[k]) : num(S.price(s, k)) + ' · ' + svg('mats', 12) + S.MATS[k]) + '</small></button>';
   }).join('');
   const tracks = '19fr 26fr 19fr';
+  const shortages = S.districtServices(s).map((area, i) => {
+    if (!area.residents) return '';
+    const gaps = ['school', 'clinic'].filter(k => area.residents > area[k]);
+    if (!gaps.length) return '';
+    return '<p>' + esc(t('tw_dist', { n: num(i + 1) })) + ' · ' +
+      gaps.map(k => esc(t('b_' + k)) + ' ' + num(area.residents - area[k])).join(' · ') + '</p>';
+  }).join('');
   open('<h2>' + esc(l.map) + ' · ' + areaCount() + '</h2><p class="mut">' + esc(l.choose) + '</p>' +
     '<div dir="ltr" style="position:relative;width:min(100%,32vh,320px);min-width:240px;aspect-ratio:1;margin:auto;border-radius:15px;overflow:hidden">' +
     '<canvas id="districtMap" style="position:absolute;inset:0;width:100%;height:100%"></canvas>' +
     '<div style="position:absolute;inset:0;display:grid;grid-template-columns:' + tracks + ';grid-template-rows:' + tracks + '">' + cells + '</div></div>' +
-    '<h3>' + esc(l.zone) + '</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">' + types + '</div><p class="mut">' + esc(l.drag) + '</p>', [[t('back'), close]]);
+    (shortages ? '<details><summary>' + esc(projects[lang].short) + '</summary>' + shortages + '</details>' : '') +
+    '<h3>' + esc(l.zone) + '</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">' + types + '</div><p class="mut">' + esc(l.drag) + '</p>', [[t('back'), close], [projects[lang].title, () => projectPanel(), 'gold']]);
   drawDistricts($('districtMap'), s);
   $('dlg').querySelectorAll('[data-area]').forEach(b => b.onclick = () => {
     const d = S.districts[+b.dataset.area];
@@ -197,6 +205,49 @@ function planner() {
     if (s.lvl < S.OPEN[k]) return toast(t('lv_lock', { n: S.firstLevel(S.OPEN[k]) }));
     close0(); pickTool('zone-' + k);
   });
+}
+function projectPanel(selected) {
+  const l = projects[lang], areas = S.districtServices(s);
+  const ids = Object.keys(s.tiles).filter(id => Object.hasOwn(S.wings, s.tiles[id].t));
+  if (!ids.length) return open('<h2>' + esc(l.title) + '</h2><p>' + esc(l.empty) + '</p>', [[t('back'), planner]]);
+  const id = selected || ids.find(k => [1, 2].includes(s.tiles[k].wing)) || ids[0];
+  const q = S.wingPlan(s, id), type = s.tiles[id].t, area = areas[q.area];
+  const done = q.stage === 3, total = area[type], stock = (money, mats) =>
+    svg('coin', 16) + ' ' + num(money) + ' · ' + svg('mats', 16) + ' ' + num(mats);
+  const options = ids.map(k => {
+    const b = s.tiles[k];
+    return '<option value="' + k + '"' + (k === id ? ' selected' : '') + '>' + esc(l[b.t]) +
+      ' (' + k.replace('_', ', ') + ') · ' + (b.wing || 0) + '/3</option>';
+  }).join('');
+  const steps = l.stages.map((label, i) => {
+    const paid = i < q.stage;
+    return '<div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:7px 0;color:' +
+      (paid ? '#8ee6ae' : i === q.stage ? '#ffda86' : 'inherit') + '"><b>' +
+      (paid ? '✓' : i + 1) + ' ' + esc(label) + '</b><span>' + stock(...S.wings[type].costs[i]) + '</span></div>';
+  }).join('');
+  const needs = q.needs.map(k => k === 'power' ? t('b_solar') + ' / ' + t('b_wind') :
+    k === 'uni' ? t('b_uni') + ' (' + l.city + ')' : t('b_' + k));
+  if (s.money < q.money && !done) needs.push(t('t_money'));
+  if (s.mats < q.mats && !done) needs.push(t('t_mats'));
+  const finalNeed = type === 'school' ? t('b_park') : t('b_uni') + ' (' + l.city + ')';
+  const buttons = [[t('back'), close]];
+  if (q.payable) buttons.push([l.pay, () => {
+    if (!S.advanceWing(s, id, q.stage)) return projectPanel(id);
+    W.put(id, s.tiles[id], false);
+    save(); hud(); prices(); buzz(16);
+    projectPanel(id);
+  }, 'gold']);
+  open('<h2>' + esc(l.title) + '</h2><select id="wingSite" aria-label="' + esc(l.title) +
+    '" style="width:100%;padding:10px;border-radius:10px;background:#20382e;color:white;font:inherit">' + options + '</select>' +
+    '<p>' + esc(t('tw_dist', { n: num(q.area + 1) })) + ' · ' + esc(t('pop')) + ' ' + num(area.residents) +
+    '<br>' + esc(l.local) + ' ' + num(total) + (done ? '' : ' → ' + num(total + q.capacity)) +
+    '<br>' + esc(l.short) + ' ' + num(Math.max(0, area.residents - total)) + '</p>' +
+    (q.stage < 2 ? '<p class="mut">' + esc(l.stages[2]) + ' · ' + esc(finalNeed) + '</p>' : '') +
+    '<progress style="width:100%;accent-color:#80dca2" max="3" value="' + q.stage + '"></progress>' + steps +
+    '<p>' + esc(l.funds) + ' · ' + stock(s.money, s.mats) + '</p>' +
+    (done ? '<b>✓ ' + esc(l.opened) + '</b>' : needs.length ? '<b>' + esc(l.missing) + '</b><p>' + esc(needs.join(' · ')) + '</p>' : ''),
+    buttons, 'project');
+  $('wingSite').onchange = e => projectPanel(e.target.value);
 }
 function zoneDialog(type, a, b) {
   const l = planning[lang], q = S.quoteZone(s, type, a, b);
@@ -292,6 +343,7 @@ function tap(x, y) {
   if (tool) { put(tool, i, j); return; }
   const id = S.key(i, j), b = s.tiles[id], z = s.zones?.[id];
   if (z) return toast(planning[lang][z.t] + ' · ' + (S.facing(s, i, j) < 0 ? planning[lang].wait : planning[lang].ready));
+  if (b && Object.hasOwn(S.wings, b.t)) return projectPanel(id);
   if (b?.zone && b.t !== 'home') return toast(planning[lang][b.t] + ' · ' + t('b_' + b.t) + '. ' + t('d_' + b.t));
   if (!b || b.t === 'road') return;
   if (b.t !== 'home') return toast(t('b_' + b.t) + '. ' + t('d_' + b.t));
