@@ -8,17 +8,19 @@ const badge = (m, b) => /chrome|metal|black/.test(m) && abs(b.lo[0] + b.hi[0]) <
 export const gen = (o) => ({ plate: o.plate, near: 34000, far: 8000, src: o.src, rot: o.rot || 0, len: o.len, gen: { r: o.r, xin: o.xin }, role: (m, c, g, n, b, s) => {
   const [x, y, z, nx, ny, nz] = g, X = Math.abs(x), hx = s[0] / 2, yy = y / s[1], zz = z / s[2], mx = Math.max(...c), mn = Math.min(...c), sat = (mx - mn) / Math.max(mx, .01), cool = c[2] > c[0] + .012; void nx; void nz;
   if (m === 'whl') { const h = o.hub || CARS[o.id].gen.hub, d = Math.hypot(y - o.r, z - (z > 0 ? h[0] : h[1])) / o.r; return d > (o.rim || .7) || X < o.xin + .05 ? [7, [.07, .07, .072]] : mx < .3 ? [8, [.12, .12, .125]] : [8, c.map(v => Math.min(.86, v * 1.02))]; }
+  if (o.cr) { const h = o.hub || CARS[o.id].gen.hub; if (h && y < o.r * 2.3 && X < hx * .925) for (const q of [h[0], h[1]]) if (Math.hypot(y - o.r, z - q) < o.r * 1.32) return [0, [.02, .02, .02]]; } // the hollow of a wheel is black
   if (X > hx * .87 && yy > .55 && yy < .76 && z > 0) return mx < .2 && nz < -.3 ? [0, [.05, .05, .055]] : 1; // the mirrors
   if (z < 0 && c[0] > .24 && c[0] > 1.55 * Math.max(c[1], c[2])) return 5;
   if (zz > .33 && yy > .3 && yy < .62 && c[0] > .5 && c[0] > c[2] * 1.7 && X > hx * .5) return 6;
   if (zz < -.4 && yy > .5 && yy < .74 && (nz > -.2 && ny > .3 || yy > .565 && mx > .1 && !(o.body && yy > .66))) return 1; if (o.body && zz < -.4 && yy > .36 && yy < .56 && (c[0] + c[1] + c[2]) / 3 > .1 && sat < .3) return 1; if (zz < -.4 && yy > .5 && yy < .64 && mx < .62) return o.body ? 0 : [3, [.7, .7, .72]];
   if (o.body) { const lb = (o.body[0] + o.body[1] + o.body[2]) / 3, l = (c[0] + c[1] + c[2]) / 3, q = Math.hypot(c[0] / l - o.body[0] / lb, c[1] / l - o.body[1] / lb, c[2] / l - o.body[2] / lb), like = q < .09 && l > lb * .4 && l < lb * 1.5; if (ny > .7 && yy > .9 && zz < .02 && zz > -.4) return 1; const win = o.win?.(X / hx, yy, zz, g, c); if (win) return 2; const lp = o.lamp || [.36, .44, .56, .5]; if (zz > lp[0] && yy > lp[1] && yy < lp[2] && X > hx * lp[3] && !like) return 4; if (like) return 1; if (l < .3) return [0, c.map(v => Math.min(v, .1))]; return sat < .12 && l > lb * 1.2 ? 3 : l < lb * .62 ? [0, c.map(v => Math.min(v, .12))] : 1; }
   if (ny > .55 && yy > .86 && !o.body) return 1; // the roof
+  if (o.bon && zz > o.bon && zz < .44 && yy > .5 && ny > .5) return 1; // the bonnet, up to the foot of the windscreen
   const lamp = o.lamp || [.35, .39, .56, .48]; if (zz > lamp[0] && yy > lamp[1] && yy < lamp[2] && X > hx * lamp[3] && mx < (o.lw || .7) && ny < .8) return 4;
   if (yy > (o.belt || .6) && y > .8) { if (mx > (o.pw || .8) && sat < .1 && !(cool && sat > .05)) return 1; if (mx < .24) return ny > .8 && yy > .9 ? 2 : [0, [.02, .02, .022]]; if (cool || mx < .7) return 2; return 1; }
   if (mx > .74 && sat < .16) return 1; if (yy < .16 && ny < -.5) return [0, [.03, .03, .03]];
-  if (mx < .3) return [0, c.map(v => Math.min(v, .08))]; return zz > .42 && X < hx * .56 && yy > .16 && yy < .56 ? 3 : 1; } });
-export const AS = { lux: 'e212', ev: 'esedan', evsuv: 'leaf', suv: 'tucson', sedan: 's90', hatch: 'mazda3', hatch90: 'esteem', sedan90: 'nexia', van: 'ducato', gt: 'e46', saab: 'saab', mini: 'he', lsuv: 'q7', sedan80: 'vaz', duster: 'duster', camry1: 'camry1', camry2: 'camry2', camry3: 'camry3', camry4: 'camry4', monj: 'monj' };
+  if (mx < .3) return [0, c.map(v => Math.min(v, .08))]; const cr = o.cr || [.16, .56, .56]; return zz > .42 && X < hx * cr[2] && yy > cr[0] && yy < cr[1] ? 3 : 1; } });
+export const AS = { lux: 'e212', ev: 'esedan', evsuv: 'leaf', suv: 'tucson', sedan: 's90', hatch: 'mazda3', hatch90: 'esteem', sedan90: 'nexia', van: 'ducato', gt: 'e46', saab: 'saab', mini: 'he', lsuv: 'q7', sedan80: 'vaz', duster: 'duster', camry1: 'camry1', camry2: 'camry2', camry3: 'camry3', camry4: 'camry4', monj: 'monj', bmw5: 'bmw5', rx: 'rx', astra: 'astra', cclass: 'cclass', byd: 'byd', aion: 'aion' };
 export const CARS = {
   // Nissan Leaf 2018 by yokada000: like the small electric taxis of Dushanbe
   leaf: { plate: [[.47, 2.168], [.78, -2.058]], src: '424e21ec', rot: -PI / 2, len: 4.33, cut: [1.372, (x, z) => abs(x) < .66], role: (m, c, g, n, b, s) => { const [r, v, l] = c, mx = max(r, v, l), sa = mx - min(r, v, l); if (sa > .18 && r > .5) return g[2] < 0 ? [T, RED] : [I, ORA]; const w = abs(g[0]) > s[0] * .5 - .32 && g[1] < .68 && [1.27, -1.42].some(z => hypot(g[2] - z, g[1] - .32) < .335); if (w) return hypot(g[2] - (g[2] > 0 ? 1.27 : -1.42), g[1] - .32) > .222 && mx < .6 ? Y : mx > .5 ? R : D; if (mx > .82) return P; if (mx > .55) return g[2] > 1.4 && g[1] > .55 ? [H, LAMP] : K; if (g[1] > 1.372) return P; if (abs(g[0]) < .32 && g[2] > 1.85 && g[1] > .36 && g[1] < .82 && mx < .82) return [D, [.035, .037, .04]]; if (g[1] > .86 && mx < .5) return G; return g[1] > 1.35 ? P : D; } },
@@ -56,3 +58,10 @@ CARS.monj = gen({ id: 'monj', src: 'monj', len: 4.77, r: .374, xin: .62, plate: 
 CARS.camry1 = gen({ id: 'camry1', src: 'camry1', len: 4.815, r: .327, xin: .62, plate: [[.45, 2.4], [.86, -2.3]] });
 CARS.camry3 = gen({ id: 'camry3', src: 'camry3', len: 4.85, r: .333, xin: .62, plate: [[.45, 2.4], [.88, -2.3]] });
 CARS.camry4 = gen({ id: 'camry4', src: 'camry4', len: 4.885, r: .34, xin: .62, plate: [[.42, 2.4], [.86, -2.3]] });
+// 28 Dec 2026, made like the Camrys: BMW 5 of 2008, Lexus RX of 2010, Opel Astra G, Mercedes C of 2012, BYD Qin and Aion S
+CARS.bmw5 = gen({ id: 'bmw5', src: 'bmw5', len: 4.841, r: .335, xin: .62, plate: [[.42, 2.4], [.78, -2.3]], cr: [.37, .56, .4], lw: .66, lamp: [.405, .41, .545, .5], bon: .2 });
+CARS.rx = gen({ id: 'rx', src: 'rx', len: 4.77, r: .372, xin: .62, plate: [[.5, 2.35], [.88, -2.3]], cr: [.36, .56, .5], lw: .72, lamp: [.385, .42, .58, .5], bon: .22 });
+CARS.astra = gen({ id: 'astra', src: 'astra', len: 4.11, r: .305, xin: .6, plate: [[.45, 2.05], [.8, -2]], cr: [.4, .5, .3], lw: .74, lamp: [.4, .4, .55, .5], bon: .24 });
+CARS.cclass = gen({ id: 'cclass', src: 'cclass', len: 4.591, r: .325, xin: .62, plate: [[.42, 2.25], [.8, -2.2]], cr: [.36, .58, .46], lw: .66, lamp: [.405, .39, .545, .5], bon: .22 });
+CARS.byd = gen({ id: 'byd', src: 'byd', len: 4.765, r: .335, xin: .62, plate: [[.45, 2.35], [.55, -2.3]], cr: [0, 0, 0], lw: .7, lamp: [.38, .42, .56, .46], bon: .205 });
+CARS.aion = gen({ id: 'aion', src: 'aion', len: 4.768, r: .335, xin: .62, plate: [[.45, 2.35], [.55, -2.3]], cr: [0, 0, 0], lw: .7, lamp: [.38, .42, .58, .46], bon: .225 });
