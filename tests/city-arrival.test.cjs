@@ -13,7 +13,7 @@ function game() {
     W: { high: true, anim: [], frames: { leave() {} }, pace() {} }
   });
   vm.runInContext(src.slice(src.indexOf('let odd ='), src.indexOf('(async function init()')), context);
-  return { life, step: context.loop };
+  return { life, step: context.loop, W: context.W };
 }
 
 test('DYU to DXB keeps the cabin, boarding bus and arrivals clock alive until exit', () => {
@@ -39,4 +39,20 @@ test('DYU to DXB keeps the cabin, boarding bus and arrivals clock alive until ex
   delete life.frame;
   step(160);
   assert.deepEqual(calls, ['flight', 'cabin', 'bus', 'arrivals']);
+});
+
+test('standard quality reserves idle throttling for a stationary street, not the intro or flight', () => {
+  for (const scene of ['intro', 'ap', 'inside', 'idle']) {
+    const { life, step, W } = game();
+    W.high = false;
+    W.r = { info: {} };
+    W.frames.measure = (l, info, dt) => l.frame(dt);
+    let frames = 0;
+    life.frame = () => frames++;
+    life.ready = scene === 'intro' || scene === 'idle';
+    if (life.ready) life.st = { p: { v: 0 } };
+    if (scene !== 'idle') life[scene] = true;
+    for (let i = 1; i <= 300; i++) step(i * 16);
+    assert.equal(frames, scene === 'idle' ? 275 : 300, scene);
+  }
 });

@@ -243,7 +243,9 @@ function loop(now) {
   const street = mode === 'life' && life.st;
   if (!street || !life.ready) W.frames.leave();
   else if (modal || kid.open) W.frames.pause();
-  if (street && !modal && (street.ride || street.path || street.en || Math.abs(street.p.v) > .05)) still = 0;
+  // The player can be stationary while the camera or a travel sequence moves.
+  const travelling = mode === 'life' && (life.intro || life.ap || (life.inside && !life.ready));
+  if (!modal && (travelling || (street && (street.ride || street.path || street.en || Math.abs(street.p.v) > .05)))) still = 0;
   if (still === 0) { loop.t = now; still = 1; } const quiet = !W.high && (modal || now - (loop.t || 0) > 4000) && !W.anim.length && W.rk === undefined; if (quiet && (odd ^= 1)) return;
   const raw = (now - last) / 1000 || .016, d1 = Math.min(.1, raw), /* uneven pictures would shake the car: the step of time is smoothed, the sum stays true */ dt = d1 > .06 ? d1 : Math.max(.004, Math.min(.06, (loop.d = (loop.d || d1) + (d1 - (loop.d || d1)) * .25) + (loop.e = Math.max(-.02, Math.min(.02, loop.e || 0))) * .2)); loop.e += d1 - dt; last = now;
   if (mode !== 'title' && kid.tick(raw)) { shutKid(); return; } if (kid.open && mode !== 'title') return;
