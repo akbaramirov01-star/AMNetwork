@@ -252,6 +252,9 @@ function loop(now) {
   if (mode === 'title') { W.view.ta += dt * .035; W.frame(dt, 1, 30); W.pace(dt); return; }
   if (mode === 'life') {
     played += modal ? 0 : dt;
+    // begin() can draw the intro itself before the first ready frame. Set the
+    // street scale during loading so that Post.size allocates its targets once.
+    if (!life.ap && !life.inside && street?.post && !street.post.c) W.preparePost(street.post);
     if (!life.ready && !life.ap) {
       // Ui.run owns the clock between landing and street readiness. The
       // boarding bus has no inn. Never run Life.prototype.frame while loading.

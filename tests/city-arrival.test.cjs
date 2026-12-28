@@ -56,3 +56,28 @@ test('standard quality reserves idle throttling for a stationary street, not the
     assert.equal(frames, scene === 'idle' ? 275 : 300, scene);
   }
 });
+
+test('a delayed street prepares its HD target before the intro without sampling loading frames', () => {
+  const { life, step, W } = game();
+  const world = fs.readFileSync(require.resolve('../city/src/world.js'), 'utf8');
+  const methods = world.slice(world.indexOf('  fine()'), world.indexOf('  shot()'));
+  const Camera = vm.runInNewContext('(class {' + methods + '})', {
+    innerWidth: 430, innerHeight: 932, devicePixelRatio: 3,
+    abs: Math.abs, min: Math.min, max: Math.max, performance, FrameStats: class {}
+  });
+  Object.setPrototypeOf(W, Camera.prototype);
+  delete W.pace;
+  W.high = false;
+  let ratio = 1.75, resizes = 0;
+  W.r = { getPixelRatio: () => ratio, setPixelRatio(v) { ratio = v; resizes++; } };
+  const post = { scale(k) { this.k = k; } };
+  life.st = { post, p: { v: 0 } };
+  for (let i = 1; i <= 80; i++) step(i * 16);
+  const target = () => Math.round(430 * ratio * (post.k || 1) / 2) * 2;
+  assert.equal(target(), 720);
+  assert.equal(W.pc.L.length, 0);
+  post.c = {};
+  W.pace(.016, post);
+  assert.equal(target(), 720);
+  assert.equal(resizes, 1);
+});
