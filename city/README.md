@@ -125,6 +125,16 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 11: light of the evening (28 Dec 2026)
+
+- `src/mirror.js`: planar reflections. The street is drawn once more from below the road (half the points, on phones a third and every second
+  picture) and laid on asphalt, pavement and paint; smeared on damp ground, sharp in puddles. Dry evening: washed streets, dry day: switched off.
+- `src/garland.js`: warm strings of lamps over the big streets and round the trunks beside them, one cloud of points.
+- `src/post.js` (`mV`, `air`, `uG`): light of lamps and headlights in the air, shafts of the sun through the trees, blue shadows and gold lights at night.
+- `m/r_he.glb`, `m/mini.glb`: a small electric car with its cabin, the first car a hero can buy.
+- `cars.js plate()`: number plates per city. Sources: Wikipedia, "Vehicle registration plates of" the country (read 28 Dec 2026); the green plates of electric cars in Dushanbe after the founder's video. Letters and numbers are random. Not confirmed by the pages: Jakarta's electric plate, Xi'an's letter, details of the New York plate.
+- `street.js lower()`: a busy phone gets rarer reflections first, then coarser light, then fewer effects.
+
 ## Version 10: doors of real houses, real cars everywhere (26 Dec 2026)
 
 - `src/doors.js`: every mosque, school, clinic, market, bank … of the map under the feet has an entrance one sees (a portal with a carved
