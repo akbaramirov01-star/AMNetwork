@@ -24,7 +24,7 @@ export async function visit(life, kind, q, story) {
   } catch (e) { if (e !== GONE) console.warn(e); } finally { life.inn = null; if (!ui.dead) room?.leave(); ui.room = null; ui.drop(); }
   return out;
 }
-class Visit {
+export class Visit {
   constructor(life, ui, room, q, out) { Object.assign(this, { life, s: life.s, ui, room, q, out, P: room.plan, me: room.p, b: room.me, busy: 0, going: false, lines: {} }); ui.run(dt => { hurry(ui, room); room.frame(dt); }); ui.leave = () => this.hurryOut(); life.goOut = () => ui.leave(); }
   t(k, v) { return this.life.t(k, v); }
   by(w) { return this.room.men.find(m => m.who === w); }
@@ -61,7 +61,7 @@ class Visit {
   // the free part: acts() gives the buttons of this moment; ends when leave() or end() is called
   async stay(acts, each) {
     const { ui, room, me } = this; if (this.going) return; /* what else can be done in this place */ { const own = acts; acts = () => { const L = own(), m = this.life.more?.(room.kind); if (m) L.splice(max(0, L.length - 1), 0, ['make', this.t('in_more'), m]); return L; }; } this.list = acts; room.shot0 = null; free(ui, room); let bye; const gone = new Promise(r => { bye = r; }); ui.onKill = () => bye(); this.end = () => { this.going = true; bye(); }; ui.leave = () => { if (this.busy) { if (this.answer) { const a = this.answer; this.answer = null; a(false); } ui.fast = true; return; } this.end(); };
-    ui.tap = (x, y) => { if (room.film || ui.open || this.busy) return; const h = room.pick(x, y); if (!h) return; if (room.on) { if (hypot(h.x - me.x, h.z - me.z) > 1) room.stand(() => room.go(h.x, h.z)); return; } room.beam(h.x, h.z); room.go(h.x, h.z, () => room.beam(null)); }; ui.each = each || null; ui.acts(() => this.busy ? [] : acts()); await gone; if (ui.dead) throw GONE;
+    ui.tap = (x, y) => { if (room.film || ui.open || this.busy || room.touch?.(x, y)) return; const h = room.pick(x, y); if (!h) return; if (room.on) { if (hypot(h.x - me.x, h.z - me.z) > 1) room.stand(() => room.go(h.x, h.z)); return; } room.beam(h.x, h.z); room.go(h.x, h.z, () => room.beam(null)); }; ui.each = each || null; ui.acts(() => this.busy ? [] : acts()); await gone; if (ui.dead) throw GONE;
   }
   // a question inside a film: [[icon, text, answer], ...]; the film waits for the button, a skipped one takes the first answer
   ask(L) { const { ui } = this; if (ui.dead) return Promise.reject(GONE); if (ui.fast) { ui.fast = false; } ui.skip(false); return new Promise((ok, no) => { const go = a => { this.answer = null; for (const q of ui.says) q.t = 0; ui.acts(null); ui.skip(true); ok(a); }; this.answer = go; ui.waits.push({ t: 1e9, f: () => false, ok, no }); ui.acts(() => L.map(([ic, text, a]) => [ic, text, () => go(a)])); }); }
