@@ -137,8 +137,23 @@ Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map f
 |---|---|---|
 | Dushanbe DYU | places and outlines of all five houses; the ribbed grey shell with the mouth of red glass, slanted struts and net of diamonds; canopy; older house with dark bays, blue corners, swinging canopy, eight-sided tower, letters in Tajik and English; stone house with columns; hourglass tower; garden with hedges and conifers, car park, road | number of doors, exact heights (map: 11 m and 33 m), the sign "Terminal 1" on the canopy, side windows, back walls, bollards, trolleys, taxi row, details of the stone houses |
 
-Looked at: builder's project page (vinci-construction-projets.com), Wikimedia Commons, category "Dushanbe International Airport". The house whose
+| Dubai DXB, Terminal 1 | place, outline and length of the front (650 m), roads, car parks, line and station of the metro (OpenStreetMap); roof of folded white plates that ends in a round silver pipe, dark glass, yellow-black kerb, rows of red trolleys, hanging blue and turquoise signs, sand-coloured taxis with red roofs; the shell of the station with its white ring, viaduct with a red band | number and place of the doors, heights, upper storey with its ribbon of windows, the large letters on the roof, size of the shell, palms between the roads; the airfield behind is not drawn |
+
+The square before a terminal that lies outside the drawn quarter is a window of its own (`data/port/<id>.json`, made by `tools/fetch-port.mjs`,
+`portui.js`): one comes there by the edge road of the city or after the landing, and goes back on foot, by car or by taxi behind a short curtain.
+Dushanbe needs none, its airport is part of the town. The halls behind the glass are computed in the shader (kind 8 in `fronts.js`).
+
+Looked at: builder's project page (vinci-construction-projets.com), Wikimedia Commons, categories "Dushanbe International Airport" and "Dubai International Airport". The house whose
 foundation was laid in October 2026 is not drawn.
+
+## Version 14: seen on a big screen (28 Dec 2026)
+
+- `ministry.js`: the ministry on Somoni avenue after photographs; the map's own block is hidden (`SET … hide`), its walls stay solid.
+- `fountain.js`: drops thrown up with v² = 2gh, wind, rings on the water; beyond 58 m the old picture.
+- `tools/shop-glass.mjs` draws the glass of the shop fronts (alpha of `tex/f/g_*`); `tools/clear-streets.mjs dushanbe write` cuts houses back from the roadway (run after `cut-town` and `home-widths`).
+- `street.js back()`: the look back laid into the mirrors of the photographed cabin; `controls.js lay()`: the map laid into the four corners of its screen.
+- `tools/traffic.mjs`: in dense generated meshes triangles between seen ones are kept (they were holes); a roof is always paint.
+- Menu: language, start screen, leave the game. `relang()` writes a running life anew.
 
 ## Version 13: wheels feel the ground (28 Dec 2026)
 
