@@ -5,6 +5,7 @@ import * as L from './life.js';
 import { SITE } from './books.js';
 import { shelf, reader } from './reader.js';
 import { Reading } from './reading.js';
+import { plantTree } from './plant.js';
 const { PI, max, min, round } = Math, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const WHY = { act: 'act_none', money: 't_money', know: 'j_know' };
 export const deedUI = {
@@ -12,6 +13,8 @@ export const deedUI = {
   may(k) { const s = this.s, c = L.can(s, k); if (!c) return true; this.toast(this.t(WHY[c] || 'act_none', { n: L.ACT[k].know }), 'bad'); return false; },
   // the end of a deed: only here it counts. part: how much of it was done, 0 … 1
   did(k, part = 1) { const s = this.s; if (!(part > 0) || L.act(s, k, part)) return false; const x = L.ACT[k]; this.buzz([10, 30, 10]); this.toast('✓ ' + this.t('x_' + k), 'good'); if (x.h) this.spend(x.h, x.sport ? 'sport' : ''); this.save(); this.hud(); return true; },
+  // deeds of the open air: opened from the card of a place on the street
+  yard(k) { return k === 'tree' ? () => { if (this.may('tree')) plantTree(this); } : null; },
   // a page of the site in the phone of the hero
   site(u) { const p = this.phone; if (!p) return; p.open('am'); setTimeout(() => { if (p.on) p.x_page(u); }, 420); },
 };

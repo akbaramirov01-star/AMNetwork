@@ -31,7 +31,7 @@ export const townUI = {
     const S = this.st; for (const k in this.pl) { const e = this.pl[k]; e.x -= dx; e.z -= dz; e.d = null; if (e.b) e.b = [e.b[0] - dx, e.b[1] - dz]; } if (this.job) { this.job.x -= dx; this.job.z -= dz; } if (Array.isArray(this.tx?.k)) { this.tx.k[0] -= dx; this.tx.k[1] -= dz; } if (this.mk) { this.mk.from[0] -= dx; this.mk.from[1] -= dz; if (this.mk.at) { this.mk.at[0] -= dx; this.mk.at[1] -= dz; } this.mk.b = -1; } this.map = S.mapc; this.k = 550 / S.d.r; this.put1(); this.doorsIn(); this.shops0(); this.phone?.shift?.(dx, dz);
   },
   // things the player put into the city are kept in metres of the town
-  put1() { const S = this.st, [x, z] = S.c0, R = S.d.r; S.setProps(this.stuff.map(p => [p[0], p[1] - x, p[2] - z, p[3], p[4]]).filter(p => abs(p[1]) < R && abs(p[2]) < R)); },
+  put1() { const S = this.st, [x, z] = S.c0, R = S.d.r; S.mon = this.s.m; S.setProps(this.stuff.map(p => [p[0], p[1] - x, p[2] - z, p[3], p[4]]).filter(p => abs(p[1]) < R && abs(p[2]) < R)); },
   // a sight keeps its number of the first quarter; in other quarters its place is its name
   sightId(q, i) { const S = this.st, [x, z] = S.c0; if (!x && !z) return i; const X = q[1] + x, Z = q[2] + z, j = S.d0.p.findIndex(p => p[4] && abs(p[1] - X) < 4 && abs(p[2] - Z) < 4); return j >= 0 ? j : 1e6 + (floor(X / 8) + 1200) * 4000 + floor(Z / 8) + 1200; },
   // behind a curtain straight to the goal
