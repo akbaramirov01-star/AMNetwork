@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 28 Dec 2026, Claude, version 20261228p (branch, not published): all 23 airports from the street (`front_rest.js`), magnolias and ashes with autumn, mountains in the window of the plane (`airport.js`), family album and next generation (`album.js`), twelve neighbours with memory (`folk.js`), 618 new spoken phrases in eight languages, taxi driver speaks, cloth of people (`weave.js`), directions of passers-by repaired. Open: boat in Istanbul, clock and two towers of Dushanbe (place unknown), work as taxi driver, fines, money per country, cabins of the new cars, speed on a real phone.
+
 - 28 Dec 2026, Claude, version 20261228n (branch, not published): after photographs and films of the founder: a night from the sky (`wide.js sparks`, `uSky`), the arch anew (`arch.js`), flower beds (`flowers.js`), pyramid fountains, a heavy flag (`mast.js`); in the car: AM Network on the screen with map, Quran (recitations of the Quran Foundation, live), prayer times, travel dua (`carapp.js`), needles that sweep at the start (`gauges.js`), camera behind while reversing (`street.js rear`).
 - 28 Dec 2026, Claude, version 20261228m (branch, not published): the city is chosen first and all cities are alike, the nearest to the visitor is offered (`lifeui.js cityPick`, no special mark for Dushanbe: decision of the founder, the audience is international); six new cars for all cities (`bmw5 rx astra cclass byd aion`); real trunks near the hero (`neartrees.js`); fronts under the boards of real shops (`town.js fronts`, `tex/f/shops.webp`); clean window masks (`tools/clean-masks.mjs`); metal that folds and pieces that break off (`metal.js`); airports of Khujand, Samarkand, Tashkent, Almaty, Istanbul, Moscow (`front_six.js`).
 - 28 Dec 2026, Claude, version 20261228k (published with the founder's word): airports of Dushanbe and Dubai from the street (`fronts.js`, `front_dyu.js`, `front_dxb.js`, `ports.js`); walking to a place works again (two methods had one name); no seam in the sky.
@@ -127,7 +129,7 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 10a. State for Codex, 28 December 2026 evening
 
-Update your base to the head of `claude/website-review-feedback-Od5gA` (version 20261228n) before you go on. `main.js`, `sim.js`, `build.js`, `world.js`, `map.js` are yours. New files that stay with Claude: `arch.js`, `flowers.js`, `gauges.js`, `carapp.js`, `metal.js`, `neartrees.js`, `fountain.js`, `ministry.js`, `front*.js`, `port*.js`. A helper is still drawing fifteen airports (`front*.js`, `ports.js`, `data/port/`).
+Update your base to the head of `claude/website-review-feedback-Od5gA` (version 20261228p) before you go on. `main.js`, `sim.js`, `build.js`, `world.js`, `map.js` are yours. New files that stay with Claude: `album.js`, `folk.js`, `weave.js`, `arch.js`, `flowers.js`, `gauges.js`, `carapp.js`, `metal.js`, `neartrees.js`, `fountain.js`, `ministry.js`, `front*.js`, `port*.js`.
 
 ## 11. Hand-over to Codex (28 December 2026)
 
