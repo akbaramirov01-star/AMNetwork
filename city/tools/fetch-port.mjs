@@ -2,7 +2,8 @@
 // in the same shape as a city (data/<id>.json) -> data/port/<id>.json. c: where its middle lies, in metres from the middle of the city.
 import fs from 'fs'; import { queries, join, parse, project } from '../src/osm.js'; import { CITIES } from './fetch-city.mjs';
 // the middle of the square before the terminal, half its side in metres
-export const PORT = { dubai: [25.24815, 55.35345, 420] };
+export const PORT = { dubai: [25.24815, 55.35345, 420],
+  khujand: [40.2198, 69.6967, 420], samarkand: [39.6961, 66.9909, 420], tashkent: [41.2628, 69.2678, 420], almaty: [43.3478, 77.0121, 420], istanbul: [41.2560, 28.7440, 500], moscow: [55.9801, 37.4130, 450] };
 const HOSTS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'], raw = process.env.RAW || '/tmp', dir = new URL('../data/', import.meta.url).pathname;
 const ask = async (q, n0 = 0) => { for (let k = 0; k < 8; k++) { try { const x = await fetch(HOSTS[(k + n0) % 3], { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'city-game-data/1.0' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(70000) }); if (x.ok) return await x.json(); console.log(x.status); } catch (e) { console.log(e.message); } await new Promise(z => setTimeout(z, 3500)); } return null; };
 if (process.argv[1].endsWith('fetch-port.mjs')) for (const id of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(PORT)) {
