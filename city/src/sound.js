@@ -6,7 +6,7 @@ const { min, max, abs, hypot, random, sin, cos, exp, floor, atan2, PI } = Math, 
 // how a car is driven: electric, hybrid, diesel, petrol
 const EV = /^ev/, HY = /^hyb/, DI = /^(offroad|van|bus|truck)/, GEAR = [118, 66, 45, 33, 26, 21];
 // starter, idling and horn were recorded at the real car or at one of the same maker (tools and credits: credits.html)
-const PACK = { lux: 'e', grand: 'e', mini: 'byd', lsuv: 'rx', suv: 'santafe', sedan: 'camry', hatch: 'astra', hatch90: 'vectra', sedan90: 'avante', gt: 'bmw', super: 'bmw', ssuv: 'bmw', offroad: 'corolla', mpv: 'sonata', ev: 'aion', evsuv: 'byd' }, own = (k, w) => { const n = 'car/' + (PACK[k] || '-') + '_' + w; return has('snd/' + n + '.mp3') ? n : null; };
+const PACK = { lux: 'e', grand: 'e', mini: 'byd', duster: 'santafe', saab: 'vectra', sedan80: 'astra', lsuv: 'rx', suv: 'santafe', sedan: 'camry', hatch: 'astra', hatch90: 'vectra', sedan90: 'avante', gt: 'bmw', super: 'bmw', ssuv: 'bmw', offroad: 'corolla', mpv: 'sonata', ev: 'aion', evsuv: 'byd' }, own = (k, w) => { const n = 'car/' + (PACK[k] || '-') + '_' + w; return has('snd/' + n + '.mp3') ? n : null; };
 const BAZ2 = /istanbul|sarajevo|kazan|moscow|almaty|berlin|paris|london/;
 export class Sound {
   constructor(LS) {
