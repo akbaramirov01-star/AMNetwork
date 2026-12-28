@@ -138,12 +138,22 @@ Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map f
 | Dushanbe DYU | places and outlines of all five houses; the ribbed grey shell with the mouth of red glass, slanted struts and net of diamonds; canopy; older house with dark bays, blue corners, swinging canopy, eight-sided tower, letters in Tajik and English; stone house with columns; hourglass tower; garden with hedges and conifers, car park, road | number of doors, exact heights (map: 11 m and 33 m), the sign "Terminal 1" on the canopy, side windows, back walls, bollards, trolleys, taxi row, details of the stone houses |
 
 | Dubai DXB, Terminal 1 | place, outline and length of the front (650 m), roads, car parks, line and station of the metro (OpenStreetMap); roof of folded white plates that ends in a round silver pipe, dark glass, yellow-black kerb, rows of red trolleys, hanging blue and turquoise signs, sand-coloured taxis with red roofs; the shell of the station with its white ring, viaduct with a red band | number and place of the doors, heights, upper storey with its ribbon of windows, the large letters on the roof, size of the shell, palms between the roads; the airfield behind is not drawn |
+| Samarkand SKD | place, outline, width (201 m), roads and garden; two roofs that sweep down, cross in the middle and stand on the ground (the open book), nested ribs before blue glass, name under the arch | that the street side looks like the side towards the field, which the photograph shows; heights, doors, bodies behind |
+| Almaty ALA, new terminal | place, outline, road and car park; hall of glass between slanted pillars with standing seams, roof that rises outwards with a soffit like wood, open gallery and white shell beside it, name in Kazakh and English | length of the hall (one is drawn, 38 m), heights, everything further along the front |
+| Tashkent TAS, international terminal | place, outline; roof of metal plates that rises over the road, round pillars, dark hall, portals of white steel over the road, trees | number and distance of portals and pillars, their coloured fields, letters on the roof; the covered walks of the car park are left out |
+| Istanbul IST, **mostly typical** | place, length of the front (577 m), the roof over the kerb (55 m deep) and the garages from the map; vaults on a net of 36 m and round skylights after a description | shape of the pillars, upper road, facade, letters, heights; the control tower is not drawn |
+| Moscow SVO, terminals B and C, **typical** | places, outlines and length of both fronts; the manner of the Russian constructivists after a description | the whole pattern in red, black and white, fins of terminal C, letters on the roof, canopy |
+| Khujand LBD, **typical** | places and outlines, park with its paths, road, car park | the whole front: white plates with blue stripes and turquoise glass, portal, canopy, letters |
 
 The square before a terminal that lies outside the drawn quarter is a window of its own (`data/port/<id>.json`, made by `tools/fetch-port.mjs`,
 `portui.js`): one comes there by the edge road of the city or after the landing, and goes back on foot, by car or by taxi behind a short curtain.
-Dushanbe needs none, its airport is part of the town. The halls behind the glass are computed in the shader (kind 8 in `fronts.js`).
+Dushanbe needs none, its airport is part of the town. After a landing only the square is built (`Street.first`); the city follows when the hero
+leaves it, and only then the places of his life are looked up (`places1`, `fromPort`). The halls behind the glass are computed in the shader (kind 8 in `fronts.js`).
 
-Looked at: builder's project page (vinci-construction-projets.com), Wikimedia Commons, categories "Dushanbe International Airport" and "Dubai International Airport". The house whose
+Looked at: builder's project page (vinci-construction-projets.com), Wikimedia Commons, categories "Dushanbe International Airport" and "Dubai International Airport". Samarkand, Almaty, Tashkent: one photograph
+each on Wikimedia Commons ("Samarkand airport (SKD - UTSS) 31.05.2022", "Terminal 2 Almaty International Airport") and a press picture of Uzbekistan
+Airports. Istanbul, Moscow: descriptions in words only (architects' and trade pages). Khujand: no description found; a small news picture was seen once.
+Wikimedia limits automatic requests: look at its pages by hand, do not fetch them with scripts. The house whose
 foundation was laid in October 2026 is not drawn.
 
 ## Version 14: seen on a big screen (28 Dec 2026)
