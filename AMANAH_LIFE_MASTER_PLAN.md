@@ -1,7 +1,18 @@
-# Amanah: master plan of the two games
+# Amanah: master plan of the games
 
-Single source of requirements for everyone who works on the games (Claude Code, Codex, people). Status: draft of 28 December 2026, waits for the founder's decisions (last section).
+Single source of requirements for everyone who works on the games (Claude Code, Codex, people). Status: agreed on 28 December 2026, decisions in the last section.
 This repository is public: no prices of negotiations, personal data, keys or internal papers here.
+
+## 0. One project, four products
+
+AM Network is the project. The products bring people of different ages to it; every product names AM Network as its home, and none hides another.
+
+| Product | Task | People | Pages |
+|---|---|---|---|
+| **AM Zakat** (main) | connects people in need with givers | givers, charities, people in need | `/givers/`, `/apply/`, `/cabinet/`, `/zakat/` |
+| **AM Daily** (working name) | worship every day | every Muslim | `/today/`, `/quran/`, `/hadith/`, `/prayer-times/`, … |
+| **AM Academy** | halal money made clear | learners from school age | `/academy/` |
+| **AM Games** | honesty, care and Zakat through play | children, teenagers, families | `/games/`, `/city/` |
 
 ## 1. Two games
 
@@ -100,8 +111,12 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 28 Dec 2026, Claude: number plates of 23 cities after the sources (`cars.js plate`), the four products on the homepage. In the branch.
 - 28 Dec 2026, Claude: light of the evening, small electric car, HD floor, audit and this plan. In the branch, not published.
 
 ## 10. Decisions of the founder
 
-1. Publish the present state of the branch? 2. Order of the two games. 3. Owners of the files. 4. AI talk for adults: yes or no, and the monthly limit.
+- 28 Dec 2026: Amanah Life first (memory, album, legacy, for Ramadan), everything in order; Amanah City version 3 goes to Codex (ChatGPT).
+- 28 Dec 2026: talk with AI for adults: yes. Limit: 50 US dollars a month in all, a hard stop on the server; below it the game goes back to prepared phrases.
+- 28 Dec 2026: AM Network is the project, the products are clearly separate (section 0).
+- Open: publishing the present state of the branch; the name "AM Daily".

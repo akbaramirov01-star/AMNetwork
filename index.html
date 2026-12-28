@@ -967,7 +967,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 .picon{background:none!important;border:0!important;width:auto!important;height:auto!important;padding:0!important}
 .picon img{width:72px;height:72px;border-radius:18px;display:block;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 1px rgba(201,168,76,.3)}
 /* products: always visible, a bit livelier */
-.pcard{padding:26px}
+.pcard{padding:26px;display:flex;flex-direction:column}.pcard .pdemo-btn{margin-top:auto;align-self:flex-start}.pcard .pfeats{margin-bottom:20px}.pcard .pwho{font-size:13.5px;color:var(--text);margin:0 0 10px}.psub{font-size:16px;color:var(--text2);line-height:1.6;margin:0 0 24px;max-width:60ch}.gm-ic{border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 .pcard:hover{border-color:rgba(201,168,76,.5)}
 @media (max-width:600px){.pcard{padding:20px}.section{padding:52px 5vw}}
 </style>
@@ -1075,10 +1075,13 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 
 <!-- PRODUCTS -->
 <section class="section" id="products">
-  <h2 class="sec-title" data-t="prod_title">Two products. One mission.</h2>
+  <h2 class="sec-title" data-t="prod_title">One project. Four products.</h2>
+  <p class="psub" data-t="prod_sub">AM Network is the project. Each product has its own task and its own people.</p>
   <div class="products">
-    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/s4.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p1_title">AM Zakat</div><h3 data-t="p1_h">Help that finds its way</h3><p data-t="p1_p">A platform that connects people who need help with the people and charities who give Zakat and Sadaqah. AI reviews every request; the giver verifies it and helps directly.</p><ul class="pfeats"><li data-t="p1_f1">Requests from any country, in 10 languages</li><li data-t="p1_f2">AI review: Zakat category and what to check</li><li data-t="p1_f3">Money goes from giver to recipient — never through us</li><li data-t="p1_f4">Nothing taken from Zakat</li></ul><a class="pdemo-btn" href="/faq/"><span data-t="p1_demo">Questions and answers</span> →</a></div>
-    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/academy.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p2_title">AM Academy</div><h3 data-t="p2_h">Financial freedom</h3><p data-t="p2_p">Sharia-compliant financial literacy in plain language, explained for four audiences. Every statement links to a source.</p><ul class="pfeats"><li data-t="p2_f1">5 free courses</li><li data-t="p2_f2">Certificate after passing at 85%</li><li data-t="p2_f3">Explained for your level — 4 audiences</li><li data-t="p2_f4">Halal investment screening</li></ul><a class="pdemo-btn" href="/academy/" target="_blank">🎓 <span data-t="p2_demo">Start learning free</span> →</a></div>
+    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/s4.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p1_title">AM Zakat</div><p class="pwho" data-t="w1">For those who give and those who need help</p><h3 data-t="p1_h">Help that finds its way</h3><p data-t="p1_p">A platform that connects people who need help with the people and charities who give Zakat and Sadaqah. AI reviews every request; the giver verifies it and helps directly.</p><ul class="pfeats"><li data-t="p1_f1">Requests from any country, in 10 languages</li><li data-t="p1_f2">AI review: Zakat category and what to check</li><li data-t="p1_f3">Money goes from giver to recipient — never through us</li><li data-t="p1_f4">Nothing taken from Zakat</li></ul><a class="pdemo-btn" href="/faq/"><span data-t="p1_demo">Questions and answers</span> →</a></div>
+    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/quran.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p3_title">AM Daily</div><p class="pwho" data-t="w2">For every Muslim, every day</p><h3 data-t="p3_h">Worship at hand</h3><p data-t="p3_p">Quran, hadith, prayer times, qibla and dhikr in one place. Free, without sign-up.</p><ul class="pfeats"><li data-t="p3_f1">Quran with translation and audio</li><li data-t="p3_f2">Prayer times and qibla for your city</li><li data-t="p3_f3">Works without internet</li></ul><a class="pdemo-btn" href="/today/"><span data-t="p3_b">Open the tools</span> →</a></div>
+    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img src="/icons/ui/academy.webp?v=2" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p2_title">AM Academy</div><p class="pwho" data-t="w3">For those who learn, from school age up</p><h3 data-t="p2_h">Financial freedom</h3><p data-t="p2_p">Sharia-compliant financial literacy in plain language, explained for four audiences. Every statement links to a source.</p><ul class="pfeats"><li data-t="p2_f1">5 free courses</li><li data-t="p2_f2">Certificate after passing at 85%</li><li data-t="p2_f3">Explained for your level — 4 audiences</li><li data-t="p2_f4">Halal investment screening</li></ul><a class="pdemo-btn" href="/academy/" target="_blank">🎓 <span data-t="p2_demo">Start learning free</span> →</a></div>
+    <div class="pcard reveal"><div class="picon" aria-hidden="true"><img class="gm-ic" src="/games/img/city.webp" alt="" width="72" height="72" loading="lazy"></div><div class="plabel" data-t="p4_title">AM Games</div><p class="pwho" data-t="w4">For children, teenagers and families</p><h3 data-t="p4_h">Learn by playing</h3><p data-t="p4_p">Games that teach honesty, care and Zakat. No ads, no gambling, no music.</p><ul class="pfeats"><li data-t="p4_f1">Amanah Life: live a whole life</li><li data-t="p4_f2">Amanah City: build a city</li><li data-t="p4_f3">Five short games about the Quran and Names</li></ul><a class="pdemo-btn" href="/games/"><span data-t="p4_b">Play</span> →</a></div>
   </div>
 </section>
 
@@ -1125,6 +1128,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
     <p class="tl-tr" data-t="dv_q1">Take from their wealth a charity by which you purify them and cause them increase.</p>
     <footer><span data-t="dv_s1">Surah At-Tawbah, 9:103</span> · <a href="/why-zakat/" data-t="why_link">Why Zakat and Sadaqah matter</a></footer>
   </blockquote>
+  <div class="plabel">AM Daily</div>
   <h2 class="sec-title" data-t="tools_title">Free tools for every day.</h2>
   <p class="tl-body" data-t="tools_body">Free for every Muslim, no sign-up needed.</p>
   <ul class="tl-grid tl-scroll" id="tlScroll">
@@ -1140,9 +1144,15 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
       <li><a href="/names/"><img class="tl-ic" src="/icons/ui/names.webp?v=2" alt="" width="64" height="64"><span data-t="nav_names">99 Names of Allah</span></a></li>
     <li><a href="/live/"><img class="tl-ic" src="/icons/ui/live.webp?v=2" alt="" width="64" height="64"><span data-t="nav_live">Live: Makkah &amp; Madinah</span></a></li>
   </ul>
+  <button class="tl-all" type="button" data-amn-menu><span data-t="tools_all">All tools</span> →</button>
+</section>
+
+<!-- AM GAMES -->
+<section class="section" id="games">
+  <div class="plabel">AM Games</div>
+  <h2 class="sec-title" data-t="p4_h">Learn by playing</h2>
   <a class="gm-card" href="/city/"><img src="/games/img/city.webp" alt="" width="900" height="473" loading="lazy"><span><b data-t="gm_t">Amanah City</b><small data-t="gm_d">A big 3D city game: build homes, a school and a waqf, check requests and leave no family in need.</small></span></a>
   <p class="gm-links"><a href="/city/" data-t="gm_b">Play</a><a href="/games/" data-t="gm_all">All games</a></p>
-  <button class="tl-all" type="button" data-amn-menu><span data-t="tools_all">All tools</span> →</button>
 </section>
 
 <!-- FAQ -->
@@ -1309,7 +1319,7 @@ button:focus-visible,a:focus-visible,.fq:focus-visible,.lang-sel:focus-visible{o
 <!-- Bump ?v= whenever i18n-data.js content changes — this file is cached
      separately from the HTML on purpose, so without a version bump browsers
      silently keep serving stale translations after an update. -->
-<script src="/i18n-data.js?v=b0421844de"></script>
+<script src="/i18n-data.js?v=7f8a280e16"></script>
 <script>
 // <!--AMNET_DATA_START-->
 // (T, C, CURR now load from /i18n-data.js so this ~190KB payload is cached separately from the HTML)

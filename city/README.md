@@ -132,6 +132,7 @@ Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map f
 - `src/garland.js`: warm strings of lamps over the big streets and round the trunks beside them, one cloud of points.
 - `src/post.js` (`mV`, `air`, `uG`): light of lamps and headlights in the air, shafts of the sun through the trees, blue shadows and gold lights at night.
 - `m/r_he.glb`, `m/mini.glb`: a small electric car with its cabin, the first car a hero can buy.
+- `cars.js plate()`: number plates per city. Sources: Wikipedia, "Vehicle registration plates of" the country (read 28 Dec 2026); the green plates of electric cars in Dushanbe after the founder's video. Letters and numbers are random. Not confirmed by the pages: Jakarta's electric plate, Xi'an's letter, details of the New York plate.
 - `street.js lower()`: a busy phone gets rarer reflections first, then coarser light, then fewer effects.
 
 ## Version 10: doors of real houses, real cars everywhere (26 Dec 2026)
