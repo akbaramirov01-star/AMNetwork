@@ -1,0 +1,11 @@
+// RAW=<folder> node city/tools/fetch-port.mjs [id ...] : the real streets and houses in front of the terminal of every city, from OpenStreetMap,
+// in the same shape as a city (data/<id>.json) -> data/port/<id>.json. c: where its middle lies, in metres from the middle of the city.
+import fs from 'fs'; import { queries, join, parse, project } from '../src/osm.js'; import { CITIES } from './fetch-city.mjs';
+// the middle of the square before the terminal, half its side in metres
+export const PORT = { dubai: [25.24815, 55.35345, 420] };
+const HOSTS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'], raw = process.env.RAW || '/tmp', dir = new URL('../data/', import.meta.url).pathname;
+const ask = async (q, n0 = 0) => { for (let k = 0; k < 8; k++) { try { const x = await fetch(HOSTS[(k + n0) % 3], { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'city-game-data/1.0' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(70000) }); if (x.ok) return await x.json(); console.log(x.status); } catch (e) { console.log(e.message); } await new Promise(z => setTimeout(z, 3500)); } return null; };
+if (process.argv[1].endsWith('fetch-port.mjs')) for (const id of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(PORT)) {
+  const [la, lo, r] = PORT[id], f = raw + '/port_' + id + '.json'; let j = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : null; if (!j) { const got = []; for (const q of queries(la, lo, r)) { const a = await ask(q); if (!a) break; got.push(a); await new Promise(z => setTimeout(z, 1500)); } if (got.length < 3) { console.log(id, 'FAILED'); continue; } j = join(got); fs.writeFileSync(f, JSON.stringify(j)); }
+  const c = parse(j, la, lo, r), [cla, clo] = CITIES[id], p = project(cla, clo)(la, lo); c.id = id; c.port = 1; c.c = p.map(v => Math.round(v)); fs.mkdirSync(dir + 'port', { recursive: true }); const s = JSON.stringify(c); fs.writeFileSync(dir + 'port/' + id + '.json', s); console.log(id, (s.length / 1024 | 0) + 'KB', 'houses', c.b.length, 'roads', c.w.length, 'at', c.c);
+}
