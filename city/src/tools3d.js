@@ -24,7 +24,7 @@ export function can(k = 1) {
   g.add(mesh(tube([[0, .17, .085], [0, .238, .07], [0, CAN.h, .03], [0, CAN.h, -.045], [0, .235, -.098], [0, .15, -.118], [0, .09, -.106]], .0095, 10, 40), rim)); g.scale.setScalar(k); return g;
 }
 // ——— grips. A grip is { p: the wrist, y: the back of the hand, z: the fingers, a: their angles } in the space of the thing, k: size of the hand, s: size of the thing
-function round1(c, x, z, r, thing, k, o = {}) { const q = axes([z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]], z), d = o.d ?? .08, h = (r + (o.up ?? .0135) * k), p = c.map((v, i) => v + q.y[i] * h - q.z[i] * d * k), f = { p, ...q, k }; return { p, y: q.y, z: q.z, a: fit(f, thing, OPEN, FIST, { left: o.left }) }; }
+export function round1(c, x, z, r, thing, k, o = {}) { const q = axes([z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]], z), d = o.d ?? .08, h = (r + (o.up ?? .0135) * k), p = c.map((v, i) => v + q.y[i] * h - q.z[i] * d * k), f = { p, ...q, k }; return { p, y: q.y, z: q.z, a: fit(f, thing, OPEN, FIST, { left: o.left }) }; }
 export function spadeGrips(k, s) { const r1 = .0145 * s, r2 = .0165 * s, y = GRIP * s, top = bar([-.06 * s, y, 0], [.06 * s, y, 0], r1), shaft = bar([0, .42 * s, 0], [0, .9 * s, 0], r2); return { top: round1([0, y, 0], [1, 0, 0], [0, -.45, .9], r1, top, k), low: round1([0, .54 * s, 0], [0, 1, 0], [-1, 0, .12], r2, shaft, k, { left: true }) }; }
 export function canGrip(k, s) { const r = .0095 * s, y = CAN.h * s, t = bar([0, y, -.045 * s], [0, y, .03 * s], r); return round1([0, y, -.006 * s], [0, 0, 1], [.25, -1, 0], r, t, k); }
 // both hands under a ball of roots; side 1: the left one

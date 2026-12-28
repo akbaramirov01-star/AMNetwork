@@ -348,16 +348,16 @@
   "de": "Boarding"
  },
  "in_airtip": {
-  "en": "Tickets on the left, the gate by the glass wall.",
-  "ru": "Билеты слева, выход к автобусу у стеклянной стены.",
-  "tj": "Чиптаҳо дар тарафи чап, даромадгоҳ назди девори шишагин.",
-  "ar": "التذاكر على اليسار، والبوابة عند الجدار الزجاجي.",
-  "id": "Tiket di sebelah kiri, gerbang di dekat dinding kaca.",
-  "tr": "Biletler solda, kapı cam duvarın yanında.",
-  "zh": "左边售票，登机口在玻璃墙旁。",
-  "ms": "Tiket di sebelah kiri, pintu berlepas di tepi dinding kaca.",
-  "fr": "Les billets à gauche, la porte près du mur de verre.",
-  "de": "Tickets links, das Gate an der Glaswand."
+  "en": "Tickets and check-in on the left, then passport control on the right.",
+  "ru": "Билеты и регистрация слева, потом паспортный контроль справа.",
+  "tj": "Чипта ва бақайдгирӣ дар чап, баъд назорати шиноснома дар рост.",
+  "ar": "التذاكر وتسجيل الوصول على اليسار، ثم مراقبة الجوازات على اليمين.",
+  "id": "Tiket dan lapor masuk di kiri, lalu pemeriksaan paspor di kanan.",
+  "tr": "Bilet ve check-in solda, sonra pasaport kontrolü sağda.",
+  "zh": "左边售票和办理登机，然后右边护照检查。",
+  "ms": "Tiket dan daftar masuk di kiri, kemudian kawalan pasport di kanan.",
+  "fr": "Billets et enregistrement à gauche, puis contrôle des passeports à droite.",
+  "de": "Tickets und Check-in links, dann die Passkontrolle rechts."
  },
  "in_buy": {
   "en": "Buy a ticket",
