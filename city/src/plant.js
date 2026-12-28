@@ -41,7 +41,7 @@ export async function plantTree(life) {
   } catch (e) { if (e !== GONE) console.warn(e); } finally { delete S.roam; S.deed = null; S.beam?.(null); for (const o of [ring, ghost]) if (o) S.scene.remove(o); film?.drop(); if (!ui.dead) ui.drop(); S.stick = [0, 0]; life.hands?.frame?.(0); if (life.on && life.st === S && life.s === s) { life.asig = ''; if (done) life.did('tree'); life.save(); life.hud(); } }
 }
 // remembered in metres of the town
-function keep(life, kind, [X, Z]) { const L0 = life.stuff; while (L0.length >= 160) { const i = L0.findIndex(p => !p[3]); L0.splice(max(0, i), 1); } L0.push(['t', X, Z, kind, life.s.m]); life.put1(); life.keepEdit(); }
+function keep(life, kind, [X, Z]) { const L0 = life.stuff; while (L0.length >= 160) { const i = L0.findIndex(p => !p[3]); L0.splice(max(0, i), 1); } L0.push(['t', X, Z, kind, (life.s.w0 || 0) + life.s.m]); life.put1(); life.keepEdit(); }
 // how high the lawn lies here
 const RAY = new THREE.Raycaster();
 export function groundY(S, x, z) { RAY.set(V(x, 1.2, z), V(0, -1, 0)); RAY.far = 3; const L0 = []; S.scene.traverseVisible(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !o.material.transparent && o.geometry?.index && o.geometry.attributes.position.count < 4e5 && !(o.geometry.boundingSphere && !o.geometry.boundingSphere.clone().applyMatrix4(o.matrixWorld).containsPoint(V(x, 0, z)))) L0.push(o); }); let y = 0; for (const o of L0) { const h = RAY.intersectObject(o, false)[0]; if (h && h.point.y < .3) y = max(y, h.point.y); } return y; }

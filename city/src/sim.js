@@ -1,5 +1,5 @@
 // Rules of the game: plain data in, plain data out (tested by tests/city-sim.test.cjs).
-// Six levels: settlement, village, town, city (elections), country (regions), world (diplomacy).
+// Six eras: settlement, village, town, city (elections), country (regions), world (diplomacy).
 import { N, inside, isWater, rng } from './land.js';
 export const COST = { road: 10, home: 70, farm: 130, well: 160, solar: 210, market: 220, work: 260, school: 480, clinic: 520, mosque: 520, park: 90, waqf: 750, zakat: 260, wind: 460, factory: 640, uni: 1100, hall: 900, station: 420, port: 820, embassy: 1500 };
 export const MATS = { home: 4, farm: 3, well: 8, solar: 10, market: 8, work: 5, school: 16, clinic: 18, mosque: 18, park: 2, waqf: 24, zakat: 10, wind: 16, factory: 22, uni: 36, hall: 32, station: 14, port: 28, embassy: 40 };
@@ -15,11 +15,16 @@ export const PROJ = { road: [560, 20], water: [420, 8], school: [520, 14], clini
 export const NAT = [{ id: 1, rel: 48, want: 'food' }, { id: 2, rel: 55, want: 'goods' }, { id: 3, rel: 40, want: 'power' }, { id: 4, rel: 52, want: 'mats' }, { id: 5, rel: 36, want: 'goods' }, { id: 6, rel: 44, want: 'food' }];
 export const AID = 520, TALK = 110, FUND = 12000, SHARE = 1500, LOAN = 600, STOCK = 400;
 const { min, max, round, floor, abs } = Math, cl = (x, a, b) => min(b, max(a, x));
-export const key = (i, j) => i + '_' + j;
+// Global tile IDs belong to the 64×64 map. Terrain, picking and construction
+// still use the open central district's 26×26 coordinates, at 16 m per tile.
+export const GRID = 64, OFFSET = (GRID - N) / 2;
+export const key = (i, j) => (i + OFFSET) + '_' + (j + OFFSET);
+export const coords = k => k.split('_').map(n => Number(n) - OFFSET);
 export const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-export const START = 2600;
-const fresh2 = () => ({ lvl: 1, mats: 60, goods: 0, food: 60, fee: 1, prog: { edu: 0, health: 0, roads: 0 }, hist: [], vote: null, won: 0, locked: 0, reg: null, nat: null, fundw: 0, ev: null, lastEv: 0, late: 0, done: 0, dirty: 0 });
-export function create(seed = Date.now() % 1e9) { return { v: 2, seed, tiles: {}, money: START, fund: 0, trust: 60, pop: 0, needy: 0, month: 0, loan: 0, reqs: [], rid: 1, helped: 0, rain: 0, tick: 0, ...fresh2() }; }
+export const START = 2600, PER_ERA = 5, LEVELS = 6 * PER_ERA;
+export const firstLevel = era => 1 + (era - 1) * PER_ERA;
+const eraDefaults = () => ({ lvl: 1, mats: 60, goods: 0, food: 60, fee: 1, prog: { edu: 0, health: 0, roads: 0 }, hist: [], vote: null, won: 0, locked: 0, reg: null, nat: null, fundw: 0, ev: null, lastEv: 0, late: 0, done: 0, dirty: 0 });
+export function create(seed = Date.now() % 1e9) { return { v: 3, grid: GRID, level: 1, seed, tiles: {}, money: START, fund: 0, trust: 60, pop: 0, needy: 0, month: 0, loan: 0, reqs: [], rid: 1, helped: 0, rain: 0, tick: 0, ...eraDefaults() }; }
 export const count = s => { const c = {}; for (const k in s.tiles) { const t = s.tiles[k].t; c[t] = (c[t] || 0) + 1; } return c; };
 // the bigger the city, the dearer the land and the work
 export const price = (s, t, water) => round(COST[t] * (1 + max(0, s.pop - 60) / 420) * (water ? 6 : 1) / 10) * 10;
@@ -52,7 +57,7 @@ const near = (s, i, j, t, r) => { for (let a = -r; a <= r; a++) for (let b = -r;
 export const winter = s => { const m = s.month % 12; return m >= 4 && m <= 6; };
 export function stats(s) {
   const c = count(s); let farm = 0, jobs = 6, cap = 0, use = 0, up = 0;
-  for (const k in s.tiles) { const t = s.tiles[k], [i, j] = k.split('_').map(Number); if (t.t === 'farm') farm += round(60 * (riverSide(i, j) ? 1.5 : 1) * (1 + s.rain * .35) * (winter(s) ? .75 : 1)); if (t.t === 'home') cap += CAP[t.l]; jobs += JOBS[t.t] || 0; use += USE[t.t] || 0; up += UPKEEP[t.t] || 0; }
+  for (const k in s.tiles) { const t = s.tiles[k], [i, j] = coords(k); if (t.t === 'farm') farm += round(60 * (riverSide(i, j) ? 1.5 : 1) * (1 + s.rain * .35) * (winter(s) ? .75 : 1)); if (t.t === 'home') cap += CAP[t.l]; jobs += JOBS[t.t] || 0; use += USE[t.t] || 0; up += UPKEEP[t.t] || 0; }
   const G = s.reg ? s.reg.reduce((o, r) => { if (r.p.road) { const n = Object.keys(r.p).length; o[REG[r.id - 1].gives] = (o[REG[r.id - 1].gives] || 0) + n; o.n += n; } return o; }, { n: 0 }) : { n: 0 };
   const food = 24 + farm + (G.food || 0) * 30, water = 24 + 130 * (c.well || 0), supply = 110 + 150 * (c.solar || 0) * (winter(s) ? .7 : 1) + 320 * (c.wind || 0) + (G.power || 0) * 60, pop = round(s.pop);
   const need = round(pop * (winter(s) ? 1.25 : 1) + use), workers = round(pop * .5), employed = min(workers, jobs), staff = workers ? min(1, workers / jobs) : 0, on = min(1, supply / max(1, need));
@@ -83,23 +88,66 @@ export function advice(s, q = stats(s)) {
   if (q.pop > q.cap * .9) return 'home';
   return 'good';
 }
-// tasks of the levels: [text key, number, how much is done]
+// Five milestones per era. Reuse the translated building names and quest
+// templates. Each goal reads the city as it stands, with no elapsed-time gate.
+const building = k => ['b_' + k, 0, (s, q) => q.c[k]];
+const pop = n => ['pop', n, (s, q) => q.pop], homes = n => ['homes', n, (s, q) => q.c.home || 0];
+const income = n => ['inc', n, (s, q) => q.income], helped = n => ['help', n, s => s.helped];
+const projects = n => ['proj', n, (s, q) => q.proj], deals = n => ['deal', n, s => s.nat?.filter(c => c.deal).length || 0];
+const waterFood = ['wf', 0, (s, q) => q.c.well && q.c.farm], work = ['work', 0, (s, q) => q.c.market && q.c.work];
+const services = ['sc', 0, (s, q) => q.c.school && q.c.clinic], jobs = ['jobs', 0, (s, q) => q.pop > 60 && q.unemp < .1];
+const roads = ['roads', 0, (s, q) => q.roads === REG.length], electionWon = ['elect', 0, s => s.won >= (s.lvl >= 5 ? 2 : 1)];
+const embassy = ['emb', 0, (s, q) => q.c.embassy], friends = ['friend', 0, s => s.nat?.every(n => n.treaty)];
 const TASK = [null,
-  [['homes', 4, (s, q) => q.c.home || 0], ['wf', 0, (s, q) => q.c.well && q.c.farm], ['pop', 22, (s, q) => q.pop]],
-  [['work', 0, (s, q) => q.c.market && q.c.work], ['mosque', 0, (s, q) => q.c.mosque], ['help', 2, s => s.helped], ['pop', 90, (s, q) => q.pop]],
-  [['sc', 0, (s, q) => q.c.school && q.c.clinic], ['jobs', 0, (s, q) => q.pop > 60 && q.unemp < .1], ['help', 6, s => s.helped], ['inc', 200, (s, q) => q.income], ['pop', 220, (s, q) => q.pop]],
-  [['elect', 0, s => s.won > 0], ['uni', 0, (s, q) => q.c.uni], ['waqf', 0, (s, q) => q.c.waqf], ['pop', 480, (s, q) => q.pop]],
-  [['roads', 0, (s, q) => q.roads === 5], ['proj', 20, (s, q) => q.proj], ['rneed', 0, (s, q) => s.reg && q.need < 10], ['elect', 0, s => s.won > 1]],
-  [['emb', 0, (s, q) => q.c.embassy], ['deal', 4, s => s.nat ? s.nat.filter(n => n.deal).length : 0], ['fund', 0, s => s.fundw >= FUND], ['friend', 0, s => s.nat && s.nat.every(n => n.treaty)]],
+  [building('road'), homes(1), pop(2)],
+  [building('well'), homes(2), pop(5)],
+  [waterFood, homes(3), pop(10)],
+  [building('work'), homes(4), pop(16)],
+  [homes(4), waterFood, pop(22)],
+
+  [work, building('solar'), pop(22)],
+  [building('park'), homes(5), pop(36)],
+  [building('zakat'), helped(1), pop(50)],
+  [building('mosque'), income(85), pop(70)],
+  [work, building('mosque'), helped(2), pop(90)],
+
+  [building('school'), homes(6), pop(100)],
+  [services, jobs, pop(120)],
+  [building('station'), helped(3), pop(145)],
+  [jobs, income(160), helped(4), pop(180)],
+  [services, jobs, helped(6), income(200), pop(220)],
+
+  [building('wind'), building('factory'), pop(240)],
+  [building('hall'), building('waqf'), pop(280)],
+  [electionWon, helped(8), pop(320)],
+  [building('uni'), income(300), pop(400)],
+  [electionWon, building('uni'), building('waqf'), pop(480)],
+
+  [building('port'), projects(2), income(350)],
+  [roads, projects(6), helped(10)],
+  [roads, projects(10), income(450)],
+  [projects(15), electionWon, helped(12)],
+  [roads, projects(20), ['rneed', 0, (s, q) => s.reg && q.need < 10], electionWon],
+
+  [embassy, deals(1), income(500)],
+  [embassy, deals(2), projects(21)],
+  [deals(3), projects(22), helped(15)],
+  [deals(4), friends, income(600)],
+  [embassy, deals(4), friends, ['fund', 0, s => s.fundw >= FUND]]
 ];
 const PRIZE = [0, 500, 700, 1000, 1800, 3000, 5000];
-export const tasks = (s, q = stats(s)) => TASK[s.lvl].map(t => { const v = t[2](s, q), ok = t[1] ? v >= t[1] : !!v; return { k: t[0], n: t[1], v: t[1] ? min(t[1], max(0, floor(+v || 0))) : 0, ok }; });
-// returns the new level (or 7 when the whole road is finished), 0 when nothing changed
+export const tasks = (s, q = stats(s)) => TASK[s.level].map(([k, n, read]) => {
+  const value = read(s, q);
+  return { k, n, v: n ? cl(floor(value), 0, n) : 0, ok: !!s.done || (n ? value >= n : !!value) };
+});
+// Advance one milestone per action. Only an era change triggers the map,
+// ceremony and budget grant. Return 7 on completion as in v2.
 export function levelUp(s) {
   if (s.done || !tasks(s).every(t => t.ok)) return 0;
+  if (s.level % PER_ERA) { s.level++; return 0; }
   s.money += PRIZE[s.lvl]; s.mats = min(STOCK, s.mats + 40);
-  if (s.lvl === 6) { s.done = 1; return 7; }
-  s.lvl++; if (s.lvl === 5 && !s.reg) s.reg = REG.map(r => ({ id: r.id, need: r.need, p: {} })); if (s.lvl === 6 && !s.nat) s.nat = NAT.map(n => ({ id: n.id, rel: n.rel, talk: 0 }));
+  if (s.lvl === 6) { s.level = LEVELS; s.done = 1; return 7; }
+  s.lvl++; s.level = firstLevel(s.lvl); if (s.lvl === 5 && !s.reg) s.reg = REG.map(r => ({ id: r.id, need: r.need, p: {} })); if (s.lvl === 6 && !s.nat) s.nat = NAT.map(n => ({ id: n.id, rel: n.rel, talk: 0 }));
   if (s.lvl === 5 && s.vote) { s.vote = { at: s.month + 24, prom: [], base: 0, nat: 1 }; }
   return s.lvl;
 }
@@ -147,6 +195,24 @@ const EV = {
 export const choices = k => EV[k].n;
 export function decide(s, a, R = rng(s.seed + s.tick * 97 + a)) { if (!s.ev) return ''; const r = EV[s.ev.k].f(s, a, R); s.trust = cl(s.trust + (r === 'good' ? 3 : r === 'bad' ? -6 : 0), 5, 100); s.ev = null; s.lastEv = s.month; return r; }
 // one lunar month. Events for the screen: ['year', n, zakat, open], ['dry'], ['rain'], ['ramadan'], ['eid'], ['left'], ['up', key, level], ['vote'], ['ev'], ['winter'], ['spring'], ['soon']
+// Return the first missing service for both the home inspector and the
+// simulation. An upgrade requires spare capacity AND access in this district.
+export function growthNeed(s, i, j, q = stats(s)) {
+  const t = s.tiles[key(i, j)];
+  if (t?.t !== 'home' || t.l >= CAP.length - 1) return null;
+  if (s.lvl <= t.l) return 'level';
+  if (q.water <= q.pop || !near(s, i, j, 'well', 5)) return 'well';
+  if (q.food <= q.pop) return 'farm';
+  if (q.spare <= 0 || !(near(s, i, j, 'solar', 6) || near(s, i, j, 'wind', 6))) return 'solar';
+  if (q.jobs < q.workers || !(near(s, i, j, 'market', 4) || near(s, i, j, 'work', 4) || near(s, i, j, 'factory', 4))) return 'work';
+  if (!near(s, i, j, 'park', 3)) return 'park';
+  if (t.l >= 2) {
+    if (!q.okSchool || !near(s, i, j, 'school', 6)) return 'school';
+    if (!q.okClinic || !near(s, i, j, 'clinic', 6)) return 'clinic';
+  }
+  if (t.p < CAP[t.l] * .8) return 'pop';
+  return '';
+}
 export function tick(s) {
   const R = rng(s.seed + s.tick * 7877 + 13); s.tick++; const ev = [], q = stats(s), P = max(1, q.pop);
   // people
@@ -155,11 +221,9 @@ export function tick(s) {
   let pop = 0;
   for (const k in s.tiles) {
     const t = s.tiles[k]; if (t.t !== 'home') continue;
-    const [i, j] = k.split('_').map(Number), want = CAP[t.l] * live; t.p += (want - t.p) * (want > t.p ? .4 : .2); if (abs(want - t.p) < .4) t.p = want;
+    const [i, j] = coords(k), want = CAP[t.l] * live; t.p += (want - t.p) * (want > t.p ? .4 : .2); if (abs(want - t.p) < .4) t.p = want;
     pop += t.p;
-    const nice = (near(s, i, j, 'park', 2) ? 1 : 0) + (near(s, i, j, 'mosque', 5) ? 1 : 0) + (near(s, i, j, 'school', 6) ? 1 : 0) + (near(s, i, j, 'clinic', 6) ? 1 : 0) + (near(s, i, j, 'market', 4) ? 1 : 0) + (near(s, i, j, 'uni', 8) ? 1 : 0) - (near(s, i, j, 'work', 1) ? 1 : 0) - (near(s, i, j, 'factory', 2) ? 2 : 0);
-    const next = t.l + 1, fit = t.l < 3 && s.lvl > t.l && t.p > CAP[t.l] * .8 && nice >= (t.l === 1 ? 1 : 3) && (t.l === 1 ? q.pop >= 20 : q.pop >= 120) && q.water > P * 1.08 && q.food > P * 1.08;
-    t.h = fit ? t.h + 1 : 0; if (t.h >= 3 && R() < .55) { t.l = next; t.h = 0; ev.push(['up', k, next]); }
+    if (growthNeed(s, i, j, q) === '') { t.l++; t.h = 0; ev.push(['up', k, t.l]); }
   }
   s.pop = pop;
   // stores and money
@@ -207,10 +271,87 @@ export function answer(s, id, help) {
 export const GIFT = 250;
 export function gift(s) { if (s.money < GIFT) return 'money'; s.money -= GIFT; s.fund += GIFT; return ''; }
 export function borrow(s) { if (s.loan > 0) return false; s.loan = LOAN; s.money += LOAN; return true; }
-export function load(txt) {
+// Both historical versions wrote amn_city_v1. Keep lvl as the era used by
+// buildings, the economy and the maps. Never replay an era bonus on import.
+const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const between = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const finite = Number.isFinite;
+function validCampaign(s) {
+  if (!between(s.done, 0, 1) || !between(s.lvl, 1, 6) || !between(s.level, 1, LEVELS) || Math.ceil(s.level / PER_ERA) !== s.lvl || (s.done && s.level !== LEVELS)) return false;
+  if (!between(s.fee, 0, 2) || !record(s.prog) || !['edu', 'health', 'roads'].every(k => between(s.prog[k], 0, 2))) return false;
+  if (!Array.isArray(s.hist) || !s.hist.every(h => Array.isArray(h) && h.length === 2 && h.every(finite))) return false;
+  if (!Array.isArray(s.reqs) || !s.reqs.every(r => record(r) && Number.isSafeInteger(r.id) && finite(r.age) && finite(r.n) && r.n > 0 && (r.ok ? TRUE.some(([k]) => k === r.k) : FALSE.includes(r.k)))) return false;
+  if (s.vote !== null && (!record(s.vote) || !finite(s.vote.at) || !finite(s.vote.base) || !Array.isArray(s.vote.prom) || !s.vote.prom.every(p => PROM.includes(p)))) return false;
+  if (s.ev !== null && (!record(s.ev) || typeof s.ev.k !== 'string' || !own(EV, s.ev.k) || EV[s.ev.k].l > s.lvl || (EV[s.ev.k].c && !['a', 'b', 'c'].every(k => between(s.ev[k], 1, NAT.length))))) return false;
+  if (s.reg !== null || s.lvl >= 5) {
+    if (!Array.isArray(s.reg) || s.reg.length !== REG.length || !s.reg.every((r, i) => r.id === i + 1 && finite(r.need) && record(r.p) && Object.keys(r.p).every(k => own(PROJ, k)))) return false;
+  }
+  if (s.nat !== null || s.lvl === 6) {
+    if (!Array.isArray(s.nat) || s.nat.length !== NAT.length || !s.nat.every((n, i) => n.id === i + 1 && finite(n.rel) && finite(n.talk))) return false;
+  }
+  return true;
+}
+export function load(txt, strict = false) {
   try {
-    let s = JSON.parse(txt); if (!s || !(s.v === 1 || s.v === 2) || typeof s.tiles !== 'object' || !isFinite(s.money) || !isFinite(s.pop)) return null;
-    if (s.v === 1) { const c = Object.values(s.tiles).map(t => t.t), l = c.includes('waqf') ? 4 : c.includes('school') || c.includes('clinic') ? 3 : c.some(t => OPEN[t] === 2) ? 2 : 1; s = { ...s, ...fresh2(), v: 2, lvl: l, mats: 120 }; delete s.goal; }
-    for (const k in s.tiles) { const [i, j] = k.split('_').map(Number); if (!inside(i, j) || !(s.tiles[k].t in COST)) delete s.tiles[k]; } return s;
-  } catch (e) { return null; }
+    const raw = JSON.parse(txt);
+    if (!record(raw) || ![1, 2, 3].includes(raw.v) || !record(raw.tiles) || !finite(raw.money) || !finite(raw.pop) || !Number.isSafeInteger(raw.seed)) return null;
+    const defaults = create(raw.seed), s = { ...defaults, ...raw };
+    if (raw.v === 3 && Object.keys(defaults).some(k => !own(raw, k))) return null;
+    for (const k of Object.keys(defaults)) if (typeof defaults[k] === 'number' && !finite(s[k])) return null;
+    for (const k of ['acc', 'heal']) if (k in s && (!finite(s[k]) || s[k] < 0 || s[k] >= 1)) return null;
+    if (!between(s.needy, 0, N * N * CAP[CAP.length - 1]) || s.pop < 0 || s.pop > N * N * CAP[CAP.length - 1]) return null;
+    // Copy into a fresh dictionary. In-place +19 would overwrite legacy
+    // cells in the 19..25 overlap before they were read.
+    if (raw.v === 3 && raw.grid !== GRID) return null;
+    s.grid = GRID;
+    s.tiles = {};
+    for (const [k, t] of Object.entries(raw.tiles)) {
+      const [i, j] = raw.v === 3 ? coords(k) : k.split('_').map(Number);
+      const expected = raw.v === 3 ? key(i, j) : i + '_' + j;
+      if (!Number.isInteger(i) || !Number.isInteger(j) || k !== expected || !inside(i, j) || !record(t) || typeof t.t !== 'string' || !own(COST, t.t)) {
+        if (strict) return null;
+        continue;
+      }
+      s.tiles[key(i, j)] = t;
+      if (!between(t.r, 0, 3) || !between(t.s, 0, 9972)) return null;
+      if (t.t === 'home' && (!between(t.l, 1, CAP.length - 1) || !finite(t.p) || t.p < 0 || t.p > CAP[t.l])) return null;
+    }
+    if (raw.v === 1) {
+      // v1 also records permanent achievements after the building is removed.
+      const goal = raw.goal || 0;
+      s.lvl = max(s.lvl, goal >= 7 ? 4 : goal >= 6 ? 3 : goal >= 4 ? 2 : 1, ...Object.values(s.tiles).map(t => OPEN[t.t]));
+      s.mats = 120;
+    }
+    if (raw.v < 3) { s.level = s.done ? LEVELS : firstLevel(s.lvl); s.v = 3; }
+    return validCampaign(s) ? s : null;
+  } catch { return null; }
+}
+
+// Take a snapshot at the title. A corrupt/future slot requires an explicit
+// restart. Never replace a different tab's newer city or write a legacy slot.
+export function citySlot(storage) {
+  const key = 'amn_city_v3';
+  let last, txt;
+  try {
+    last = storage.getItem(key);
+    txt = last ?? storage.getItem('amn_city_v1');
+  } catch { return { state: null, occupied: false, save: () => false }; }
+  const state = load(txt, true), occupied = txt !== null;
+  let blocked = occupied && !state;
+  return {
+    state, occupied,
+    save(s, replace = false) {
+      if (blocked && !replace) return false;
+      try {
+        if (storage.getItem(key) !== last) return false;
+        // A still-open old build can save between the title and Continue.
+        if (last === null && storage.getItem('amn_city_v1') !== txt) return false;
+        const data = JSON.stringify(s);
+        storage.setItem(key, data);
+        last = data; blocked = false;
+        return true;
+      } catch { return false; }
+    }
+  };
 }
