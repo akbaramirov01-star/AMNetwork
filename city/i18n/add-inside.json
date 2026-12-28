@@ -348,28 +348,16 @@
   "de": "Boarding"
  },
  "in_airtip": {
-  "en": "Tickets on the left, the gate by the glass wall.",
-  "ru": "Билеты слева, выход к автобусу у стеклянной стены.",
-  "tj": "Чиптаҳо дар тарафи чап, даромадгоҳ назди девори шишагин.",
-  "ar": "التذاكر على اليسار، والبوابة عند الجدار الزجاجي.",
-  "id": "Tiket di sebelah kiri, gerbang di dekat dinding kaca.",
-  "tr": "Biletler solda, kapı cam duvarın yanında.",
-  "zh": "左边售票，登机口在玻璃墙旁。",
-  "ms": "Tiket di sebelah kiri, pintu berlepas di tepi dinding kaca.",
-  "fr": "Les billets à gauche, la porte près du mur de verre.",
-  "de": "Tickets links, das Gate an der Glaswand."
- },
- "in_buy": {
-  "en": "Buy a ticket",
-  "ru": "Купить билет",
-  "tj": "Чипта харидан",
-  "ar": "شراء تذكرة",
-  "id": "Beli tiket",
-  "tr": "Bilet al",
-  "zh": "买票",
-  "ms": "Beli tiket",
-  "fr": "Acheter un billet",
-  "de": "Ticket kaufen"
+  "en": "Tickets and check-in on the left, then passport control on the right.",
+  "ru": "Билеты и регистрация слева, потом паспортный контроль справа.",
+  "tj": "Чипта ва бақайдгирӣ дар чап, баъд назорати шиноснома дар рост.",
+  "ar": "التذاكر وتسجيل الوصول على اليسار، ثم مراقبة الجوازات على اليمين.",
+  "id": "Tiket dan lapor masuk di kiri, lalu pemeriksaan paspor di kanan.",
+  "tr": "Bilet ve check-in solda, sonra pasaport kontrolü sağda.",
+  "zh": "左边售票和办理登机，然后右边护照检查。",
+  "ms": "Tiket dan daftar masuk di kiri, kemudian kawalan pasport di kanan.",
+  "fr": "Billets et enregistrement à gauche, puis contrôle des passeports à droite.",
+  "de": "Tickets und Check-in links, dann die Passkontrolle rechts."
  },
  "in_todesk": {
   "en": "To the ticket desk",
@@ -491,18 +479,6 @@
   "fr": "Retour",
   "de": "Zurück"
  },
- "in_good": {
-  "en": "Here is your ticket. Gate {n}, the bus is waiting.",
-  "ru": "Вот ваш билет. Выход {n}, автобус уже ждёт.",
-  "tj": "Марҳамат, чиптаи шумо. Даромадгоҳи {n}, автобус мунтазир аст.",
-  "ar": "تفضّل تذكرتك. البوابة {n}، والحافلة بانتظارك.",
-  "id": "Ini tiket Anda. Gerbang {n}, bus sudah menunggu.",
-  "tr": "Buyurun biletiniz. Kapı {n}, otobüs bekliyor.",
-  "zh": "这是您的机票。{n}号登机口，摆渡车在等您。",
-  "ms": "Ini tiket anda. Pintu {n}, bas sedang menunggu.",
-  "fr": "Voici votre billet. Porte {n}, le bus vous attend.",
-  "de": "Hier ist Ihr Ticket. Gate {n}, der Bus wartet schon."
- },
  "in_noticket": {
   "en": "First buy a ticket at the desk, please.",
   "ru": "Сначала купите билет в кассе, пожалуйста.",
@@ -526,18 +502,6 @@
   "ms": "Tiket anda, silakan.",
   "fr": "Votre billet, s'il vous plaît.",
   "de": "Ihr Ticket, bitte."
- },
- "in_here": {
-  "en": "Here you are.",
-  "ru": "Вот, пожалуйста.",
-  "tj": "Марҳамат.",
-  "ar": "تفضّل.",
-  "id": "Ini, silakan.",
-  "tr": "Buyurun.",
-  "zh": "给您。",
-  "ms": "Ini dia.",
-  "fr": "Le voici.",
-  "de": "Bitte sehr."
  },
  "in_trip": {
   "en": "Thank you, have a good journey!",
