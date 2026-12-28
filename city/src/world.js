@@ -1,4 +1,5 @@
 // Everything you see: valley, sky and light, roads, buildings, trees, cars, camera.
+import { FrameStats } from './frame-stats.js';
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -10,7 +11,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { N, T, HALF, RIVER, rng, fbm, step, riverX, riverD, height, cx, inside, isWater } from './land.js';
 import { M, uni, tex, canvasTex } from './mats.js';
 import { model, variants, tree, car, streetLamp, rotor, boat, scaffold, TINTS } from './build.js';
-import { DIRS, key } from './sim.js';
+import { DIRS, key, coords } from './sim.js';
 import { squeezer, pack } from './squeeze.js';
 import { dev } from './asset.js';
 const { sin, cos, PI, min, max, abs } = Math, D = THREE.MathUtils.degToRad, Y = new THREE.Vector3(0, 1, 0);
@@ -139,7 +140,7 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   trees(k, show) { for (const o of this.treeAt.get(k) || []) this.treePools[o.k].set(o.i, show ? mat(o.x, height(o.x, o.z), o.z, o.r, o.s) : mat(0, -90, 0, 0, .001)); this.sh = 0; }
   // ——— buildings
   put(k, t, grow = true) {
-    const [i, j] = k.split('_').map(Number); if (t.t === 'road') { this.roads.set(k, 1); this.trees(k, false); this.dirty = true; return; }
+    const [i, j] = coords(k); if (t.t === 'road') { this.roads.set(k, 1); this.trees(k, false); this.dirty = true; return; }
     this.drop(k, true); const l = t.l || 1, v = t.s % variants(t.t, l), id = t.t + l + '_' + v, md = model(t.t, l, v); const p = this.pools[id] ||= new Pool(this.scene, md.geo, md.mats, 12, true), up = grow === 'up'; const c = TINTS[t.s % TINTS.length], r = [0, PI / 2, PI, -PI / 2][t.r];
     this.meta[k] = { id, i, j, r, c, h: md.h }; p.add(k, mat(cx(i), .02, cx(j), r, 1, grow ? .02 : 1), c); this.trees(k, false); if (grow) { this.anim.push({ k, t: 0 }); this.scaf.add(k, mat(cx(i), 0, cx(j), 0, 1, max(3, md.h * .92))); } this.sh = 0;
   }
@@ -149,7 +150,7 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
     this.dirty = false; const B = { asphalt: [], paving: [], mark: [], conc: [] }, lamps = [], has = (i, j) => this.roads.has(key(i, j));
     const box = (m, x, y, z, w, h, d) => { const g = new THREE.BoxGeometry(w, h, d).toNonIndexed(), P = g.attributes.position, Q = g.attributes.normal, u = g.attributes.uv, s = M[m].userData.size; g.translate(x, y + h / 2, z); for (let i = 0; i < P.count; i++) { const n = abs(Q.getY(i)) > .5; u.setXY(i, (n ? P.getX(i) : P.getX(i) + P.getZ(i)) / s, (n ? P.getZ(i) : P.getY(i)) / s); } B[m].push(g); };
     for (const k of this.roads.keys()) {
-      const [i, j] = k.split('_').map(Number), x = cx(i), z = cx(j), n = DIRS.map(d => has(i + d[0], j + d[1])), c = n.filter(Boolean).length, w = isWater(i, j), y = 0;
+      const [i, j] = coords(k), x = cx(i), z = cx(j), n = DIRS.map(d => has(i + d[0], j + d[1])), c = n.filter(Boolean).length, w = isWater(i, j), y = 0;
       if (w) { box('conc', x, -1.1, z, T, 1.12, T); const ew = n[1] || n[3]; for (const s of [-1, 1]) for (const e of [-1, 1]) box('conc', x + (ew ? s * 4 : e * 5), -7, z + (ew ? e * 5 : s * 4), 1.6, 6, 1.6); }
       box('asphalt', x, y, z, 8, .1, 8);
       DIRS.forEach((d, q) => { const h = q % 2 === 0, ox = d[0] * 6, oz = d[1] * 6; if (n[q]) { box('asphalt', x + ox, y, z + oz, h ? 8 : 4, .1, h ? 4 : 8); if (c > 2) for (let e = 0; e < 6; e++) box('mark', x + d[0] * 5.2 + (h ? (e - 2.5) * 1.3 : 0), y + .1, z + d[1] * 5.2 + (h ? 0 : (e - 2.5) * 1.3), h ? .6 : 1.9, .012, h ? 1.9 : .6); else for (const e of [1.6, 5.2]) box('mark', x + d[0] * e, y + .1, z + d[1] * e, h ? .16 : 1.9, .012, h ? 1.9 : .16); } else { box('paving', x + ox, y, z + oz, h ? 8 : 4, .24, h ? 4 : 8); if (w) box('conc', x + d[0] * 7.8, .24, z + d[1] * 7.8, h ? 16 : .4, 1, h ? .4 : 16); } });
@@ -164,7 +165,7 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   // ——— cars drive on the right and turn where the road goes
   traffic(n, dt) {
     const rs = this.roads; n = min(n, Math.floor(rs.size * .8), this.high ? 46 : 26);
-    if (this.fleet.length < n && Math.random() < dt * 2) { const ks = [...rs.keys()], k = ks[Math.floor(Math.random() * ks.length)].split('_').map(Number), o = this.ways(k); if (o.length) this.fleet.push({ at: k, to: o[Math.floor(Math.random() * o.length)], f: null, u: .5, v: 6.5 + Math.random() * 3.5, m: Math.floor(Math.random() * 3), c: [[.75, .75, .77], [.09, .1, .12], [.5, .07, .06], [.08, .17, .36], [.85, .84, .8], [.16, .3, .22]][Math.floor(Math.random() * 6)] }); }
+    if (this.fleet.length < n && Math.random() < dt * 2) { const ks = [...rs.keys()], k = coords(ks[Math.floor(Math.random() * ks.length)]), o = this.ways(k); if (o.length) this.fleet.push({ at: k, to: o[Math.floor(Math.random() * o.length)], f: null, u: .5, v: 6.5 + Math.random() * 3.5, m: Math.floor(Math.random() * 3), c: [[.75, .75, .77], [.09, .1, .12], [.5, .07, .06], [.08, .17, .36], [.85, .84, .8], [.16, .3, .22]][Math.floor(Math.random() * 6)] }); }
     while (this.fleet.length > n + 3) this.fleet.pop();
     for (const p of this.cars) { p.ids.length = 0; p.mesh.count = 0; }
     for (const c of this.fleet) {
@@ -214,11 +215,12 @@ diffuseColor.rgb = c;`).replace('#include <roughnessmap_fragment>', '#include <r
   // the picture is never drawn with less than HD: 720 points along the short side (or all the screen has)
   hd() { return min(1, 720 / (min(innerWidth, innerHeight) * this.fine())); }
   // one line for the menu: a screenshot of it tells how the game runs on this phone
-  info1(S) { const c = S?.post?.c, g = this.r.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return VER + ' · ' + (this.fps || 0) + ' fps · ' + (c ? c.width + '×' + c.height : this.canvas.width + '×' + this.canvas.height) + ' · ' + (S?.step || 0) + '/' + dev.lite + ' · ' + String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '').replace(/[<>&]/g, '').slice(0, 40); }
+  frames = new FrameStats();
+  info1(S) { const c = S?.post?.c, g = this.r.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return VER + ' · ' + this.frames.summary() + ' · ' + (c ? c.width + '×' + c.height : this.canvas.width + '×' + this.canvas.height) + ' · ' + (S?.step || 0) + '/' + dev.lite + ' · ' + String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '').replace(/[<>&]/g, '').slice(0, 40); }
   // keep the picture smooth: a little fewer pixels when the phone is busy, more when it is free
   // post: the camera of the mode that is played. It draws fewer points and enlarges them itself (post.js); without it the whole canvas gets coarser
   pace(dt, post) {
-    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (post) { const R = this.fine(); if (abs(this.r.getPixelRatio() - R) > .01) this.r.setPixelRatio(R); if (!p.post) { p.post = 1; p.k = this.high ? min(1, R > 1.3 ? 1.9 / R : 1) : this.hd(); } post.scale(p.k); } if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, max(2, 1080 / min(innerWidth, innerHeight))), low = post ? this.hd() : min(1, 720 / (min(innerWidth, innerHeight) * top)); this.fps = Math.round(1 / m); if (!post && p.post) { p.post = 0; p.k = low; this.r.setPixelRatio(top * p.k); }
+    const p = this.pc ||= { L: [], k: 1, t0: performance.now(), bad: 0 }; if (post) { const R = this.fine(); if (abs(this.r.getPixelRatio() - R) > .01) this.r.setPixelRatio(R); if (!p.post) { p.post = 1; p.k = this.high ? min(1, R > 1.3 ? 1.9 / R : 1) : this.hd(); } post.scale(p.k); } if (dt > .25 || performance.now() - p.t0 < 5000) { p.L.length = 0; return; } p.L.push(dt); if (p.L.length < 50) return; const m = p.L.sort((a, b) => a - b)[30]; p.L = []; const o = p.k, dpr = devicePixelRatio || 1, top = min(dpr, max(2, 1080 / min(innerWidth, innerHeight))), low = post ? this.hd() : min(1, 720 / (min(innerWidth, innerHeight) * top)); if (!post && p.post) { p.post = 0; p.k = low; this.r.setPixelRatio(top * p.k); }
     // the middle frame decides, so that one hiccup of loading never makes the picture coarse; it always climbs back
     if (m > 1 / 33) p.k = max(low, p.k * .88); else if (m < 1 / 50) p.k = min(1, p.k * 1.06); if (post) post.scale(p.k); else if (abs(o - p.k) > .02) { this.r.setPixelRatio(top * p.k); this.comp?.setPixelRatio(this.r.getPixelRatio()); } p.bad = m > 1 / 31 && p.k <= low + .02 ? p.bad + 1 : 0; p.slow = p.bad > 1; /* then effects go, one after another, not the sharpness */
   }
