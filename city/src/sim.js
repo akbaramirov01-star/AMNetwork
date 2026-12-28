@@ -142,6 +142,34 @@ export function districtServices(s) {
   for (const area of areas) area.residents = round(area.residents);
   return areas;
 }
+// Planning snapshot only. Count the starting infrastructure once in the
+// centre. Regional imports and city programmes do not create local buildings.
+export function districtNeeds(s) {
+  const areas = districtServices(s), cold = winter(s);
+  const net = districts.map(d => d.id === 4 ? { water: 24, power: 110, jobs: 6 } : { water: 0, power: 0, jobs: 0 });
+  const solar = cold ? 105 : 150;
+  for (const id in s.tiles) {
+    const k = s.tiles[id].t, p = net[district(...coords(id)).id];
+    if (k === 'well') p.water += 130;
+    if (k === 'solar') p.power += solar;
+    if (k === 'wind') p.power += 320;
+    p.power -= USE[k] || 0;
+    p.jobs += JOBS[k] || 0;
+  }
+  return areas.map(({ residents, school, clinic }, id) => {
+    if (districts[id].level > s.level) return [];
+    const p = net[id], gaps = [];
+    const add = (kind, missing, tool, supply) => {
+      if (missing > 0) gaps.push({ kind, missing, tool, units: Math.ceil(missing / supply) });
+    };
+    add('water', residents - p.water, 'well', 130);
+    add('power', round(residents * (cold ? 1.25 : 1)) - p.power, 'solar', solar);
+    add('school', residents - school, 'school', wings.school.capacity);
+    add('clinic', residents - clinic, 'clinic', wings.clinic.capacity);
+    add('jobs', round(residents * .5) - p.jobs, 'work', JOBS.work);
+    return gaps;
+  });
+}
 export function wingPlan(s, id) {
   const b = s.tiles[id];
   if (!b || !own(wings, b.t) || !unlocked(s, ...coords(id))) return null;

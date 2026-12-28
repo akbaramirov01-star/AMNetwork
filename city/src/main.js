@@ -6,7 +6,7 @@ import { Life } from './lifeui.js';
 import { dev, A } from './asset.js';
 import HASH from './assets.gen.js';
 import { colors, drawDistricts } from './districts.js';
-import { planning, projects } from './planning-text.js';
+import { planning, projects, needs as localNeeds } from './planning-text.js';
 import { Kid } from './kid.js';
 const $ = id => document.getElementById(id), LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const LANGS = { tj: 'Тоҷикӣ', ru: 'Русский', en: 'English', ar: 'العربية', id: 'Indonesia', tr: 'Türkçe', zh: '中文', ms: 'Melayu', fr: 'Français', de: 'Deutsch' };
@@ -181,24 +181,31 @@ function planner() {
       '<b>' + esc(l[k]) + '</b><small>' + (locked ? svg('lock', 12) + S.firstLevel(S.OPEN[k]) : num(S.price(s, k)) + ' · ' + svg('mats', 12) + S.MATS[k]) + '</small></button>';
   }).join('');
   const tracks = '19fr 26fr 19fr';
-  const shortages = S.districtServices(s).map((area, i) => {
-    if (!area.residents) return '';
-    const gaps = ['school', 'clinic'].filter(k => area.residents > area[k]);
+  const need = localNeeds[lang];
+  const shortages = S.districtNeeds(s).map((gaps, i) => {
     if (!gaps.length) return '';
-    return '<p>' + esc(t('tw_dist', { n: num(i + 1) })) + ' · ' +
-      gaps.map(k => esc(t('b_' + k)) + ' ' + num(area.residents - area[k])).join(' · ') + '</p>';
+    const rows = gaps.map(({ kind, missing, tool, units }) => {
+      const lock = S.OPEN[tool] > s.lvl ? ' · ' + t('lvl', { n: S.firstLevel(S.OPEN[tool]) }) : '';
+      return '<button class="b" data-area="' + i + '" data-fix="' + tool +
+        '" style="width:100%;margin:4px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">' +
+        '<span>' + esc(kind === 'power' ? t('power') : need[kind]) + ' −' + num(missing) + '</span>' +
+        '<b style="color:#ffda86">' + esc(t('b_' + tool)) + ' × ' + num(units) + esc(lock) + '</b></button>';
+    });
+    return '<h3>' + esc(t('tw_dist', { n: num(i + 1) })) + '</h3>' + rows.join('');
   }).join('');
   open('<h2>' + esc(l.map) + ' · ' + areaCount() + '</h2><p class="mut">' + esc(l.choose) + '</p>' +
     '<div dir="ltr" style="position:relative;width:min(100%,32vh,320px);min-width:240px;aspect-ratio:1;margin:auto;border-radius:15px;overflow:hidden">' +
     '<canvas id="districtMap" style="position:absolute;inset:0;width:100%;height:100%"></canvas>' +
     '<div style="position:absolute;inset:0;display:grid;grid-template-columns:' + tracks + ';grid-template-rows:' + tracks + '">' + cells + '</div></div>' +
-    (shortages ? '<details><summary>' + esc(projects[lang].short) + '</summary>' + shortages + '</details>' : '') +
+    (shortages ? '<details id="districtNeeds"><summary style="cursor:pointer;padding:10px 0;color:#ffda86">' + esc(need.title) + '</summary>' + shortages + '</details>' : '') +
     '<h3>' + esc(l.zone) + '</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">' + types + '</div><p class="mut">' + esc(l.drag) + '</p>', [[t('back'), close], [projects[lang].title, () => projectPanel(), 'gold']]);
   drawDistricts($('districtMap'), s);
   $('dlg').querySelectorAll('[data-area]').forEach(b => b.onclick = () => {
     const d = S.districts[+b.dataset.area];
     if (d.level > s.level) return toast(t('lv_lock', { n: d.level }));
-    close0(); fling = null; still = 0; W.focusDistrict(d); pickTool(null);
+    const fix = b.dataset.fix;
+    if (fix && S.OPEN[fix] > s.lvl) return toast(t('lv_lock', { n: S.firstLevel(S.OPEN[fix]) }));
+    close0(); fling = null; still = 0; W.focusDistrict(d); pickTool(fix || null);
   });
   $('dlg').querySelectorAll('[data-zone]').forEach(b => b.onclick = () => {
     const k = b.dataset.zone;

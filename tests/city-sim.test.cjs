@@ -444,3 +444,31 @@ test('district figures keep neighbouring homes and expanded school places separa
   assert.deepEqual(areas[3], { residents: 5, school: 0, clinic: 0 });
   assert.deepEqual(areas[4], { residents: 3, school: 520, clinic: 0 });
 });
+
+test('local gaps track winter, completed sites and jobs without changing the save', async () => {
+  const S = await imp('sim.js'), s = base(S);
+  Object.assign(s, { lvl: 3, level: 11, month: 0 });
+  for (let i = -4; i < 0; i++) {
+    S.place(s, 'road', i, 12);
+    S.place(s, 'home', i, 11);
+    Object.assign(s.tiles[S.key(i, 11)], { l: 3, p: 35 });
+  }
+  const before = JSON.stringify(s);
+  const gaps = () => Object.fromEntries(S.districtNeeds(s)[3].map(g => [g.kind, g.missing]));
+  assert.deepEqual(gaps(), { water: 140, power: 140, jobs: 70, school: 140, clinic: 140 });
+  assert.equal(S.districtNeeds(s)[3][0].units, 2);
+  assert.equal(JSON.stringify(s), before);
+  assert.equal(S.place(s, 'solar', -1, 13), '');
+  assert.equal(gaps().power, undefined);
+  s.month = 4;
+  assert.equal(gaps().power, 70);
+  S.place(s, 'well', -2, 13);
+  S.place(s, 'work', -3, 13);
+  S.place(s, 'school', -4, 13);
+  assert.deepEqual(gaps(), { water: 10, power: 80, jobs: 38, clinic: 140 });
+  assert.deepEqual(S.districtNeeds(s)[4], []);
+  assert.equal(S.districtNeeds({ ...s, level: 1 })[3].length, 0);
+  const { needs } = await imp('planning-text.js');
+  assert.deepEqual(Object.keys(needs).sort(), [...LANGS].sort());
+  for (const l of LANGS) for (const k of Object.keys(needs.en)) assert.ok(needs[l][k]?.trim());
+});

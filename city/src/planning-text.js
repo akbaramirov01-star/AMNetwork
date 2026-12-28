@@ -68,3 +68,17 @@ export const projects = {
   fr: project('Grands projets', 'Extension scolaire', 'Hôpital universitaire', 'Fondations', 'Nouvelle aile', 'Ouverture', 'Ouvert', 'Places du quartier', 'Places manquantes', 'Il manque', 'En ville', 'Financer', 'Disponible', 'Construisez d’abord une école ou une clinique.'),
   de: project('Großprojekte', 'Schulerweiterung', 'Universitätsklinikum', 'Fundament', 'Neubau', 'Eröffnung', 'Geöffnet', 'Plätze im Bezirk', 'Fehlende Plätze', 'Noch nötig', 'Stadtweit', 'Phase finanzieren', 'Verfügbar', 'Zuerst eine Schule oder Klinik bauen.')
 };
+
+const need = (title, water, jobs, school, clinic) => ({ title, water, jobs, school, clinic });
+export const needs = {
+  en: need('Local shortfalls', 'Water', 'Jobs', 'School places', 'Medical capacity'),
+  ru: need('Чего не хватает в районах', 'Вода', 'Рабочие места', 'Места в школах', 'Места в клиниках'),
+  tj: need('Камбудиҳои ноҳияҳо', 'Об', 'Ҷойҳои корӣ', 'Ҷойҳо дар мактаб', 'Ҷойҳо дар дармонгоҳ'),
+  ar: need('احتياجات الأحياء', 'المياه', 'الوظائف', 'المقاعد الدراسية', 'سعة العيادات'),
+  id: need('Kekurangan di distrik', 'Air', 'Lapangan kerja', 'Kursi sekolah', 'Kapasitas klinik'),
+  tr: need('Bölgesel eksikler', 'Su', 'İş imkânı', 'Okul kontenjanı', 'Klinik kapasitesi'),
+  zh: need('各区缺口', '供水', '岗位', '学位', '诊所容量'),
+  ms: need('Kekurangan daerah', 'Air', 'Pekerjaan', 'Tempat sekolah', 'Kapasiti klinik'),
+  fr: need('Besoins des quartiers', 'Eau', 'Emplois', 'Places scolaires', 'Capacité médicale'),
+  de: need('Engpässe in den Bezirken', 'Wasser', 'Arbeitsplätze', 'Schulplätze', 'Klinikplätze')
+};
