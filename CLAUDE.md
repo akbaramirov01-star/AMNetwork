@@ -231,16 +231,16 @@ Continue where we left off. Next task: [describe current task]
 **Branch:** claude/practical-ramanujan-vz9aaf
 
 **Recent commits:**
+- b1f9724 Media: first Dajjal Short handed over, publishing dates moved three days
+- b8574ef Media: Dajjal film published on YouTube, one-video-at-a-time handover rule, links for the queue
+- 5170291 Media: publishing plan moved one day, nothing published yet
+- 9fc16b1 Session recovery block refreshed by hook
 - f793043 Session recovery block refreshed by hook
-- cb4aa09 Media: stricter face detection for Shorts
-- 8aad7ec Media: Shorts tool and texts, sound balance fix, publishing queue for the three films
-- cc5e4c3 Media: film assembler, edits for films 2 and 3, covers and publishing texts
-- cfda170 Media: third film retakes, clip lists
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-24 10:40:49 UTC
+**Hook generated:** 2026-12-28 20:45:23 UTC
 <!-- post-compact-recovery-end -->
