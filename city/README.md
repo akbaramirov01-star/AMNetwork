@@ -125,6 +125,21 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 14: the airport, done by hand (28 Dec 2026)
+
+- **The way** (`journey.js`, things in the hand `luggage.js`, movement of the finger `do.js`, halls `in_hall.js` + `in_port.js`): machine at the
+  entrance, tickets, scales, boarding pass, passport, customs, tray and frame, waiting hall, gate; after the landing belt, stairs, bus, passport,
+  own suitcase, exit. Every part can be skipped; the ticket is paid only when the bus leaves. The dua stays until the traveller goes on.
+- **The fronts** (`fronts.js` = parts and one material, `ports.js` = which terminal stands where, `front_*.js` = one airport each): outlines from
+  OpenStreetMap/Overture, shapes and colours after photographs that were only looked at. Test `city-ports`.
+
+| Airport | Follows the real building | Guessed |
+|---|---|---|
+| Dushanbe DYU | places and outlines of all five houses; the ribbed grey shell with the mouth of red glass, slanted struts and net of diamonds; canopy; older house with dark bays, blue corners, swinging canopy, eight-sided tower, letters in Tajik and English; stone house with columns; hourglass tower; garden with hedges and conifers, car park, road | number of doors, exact heights (map: 11 m and 33 m), the sign "Terminal 1" on the canopy, side windows, back walls, bollards, trolleys, taxi row, details of the stone houses |
+
+Looked at: builder's project page (vinci-construction-projets.com), Wikimedia Commons, category "Dushanbe International Airport". The house whose
+foundation was laid in October 2026 is not drawn.
+
 ## Version 13: wheels feel the ground (28 Dec 2026)
 
 - `src/aryk.js`: open water channels (aryks) with little bridges along the quieter streets of Dushanbe (`aryk: 1` in `styles.js`), a map of half metres (`Level`) says
