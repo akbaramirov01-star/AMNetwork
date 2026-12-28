@@ -34,7 +34,11 @@ export class Sound {
   far(d, r = 9) { return 1 / (1 + (d / r) ** 1.7); }
   side(x, z) { const S = this.S; if (!S) return 0; const P = S.p, a = atan2(x - P.x, z - P.z) - (S.c.a + PI); return -sin(a) * .85; }
   // the own horn
-  toot(k) { this.play(own(k, 'horn') || 'horn1', .55, { bus: this.car }); }
+  // the own horn sounds at once and as long as the button is held: the steady middle of the recording goes round
+  ready(k) { const n = own(k, 'horn') || 'horn1'; if (this.ok) this.get(n); return n; }
+  toot(k, on = 1) { if (!on) { const h = this.hn; this.hn = null; if (h) { const c = this.c, t = max(c.currentTime, h.t + .16); h.g.gain.setTargetAtTime(0, t, .025); h.s.stop(t + .2); } return; } if (!this.ok || this.hn) return; const b = this.get(this.ready(k)) || this.get('horn1'); if (!b) return; const c = this.c, s = c.createBufferSource(), g = c.createGain(), D = b.getChannelData(0), R = b.sampleRate; b.on ??= (() => { let p = 0; for (let i = 0; i < D.length; i += 7) p = max(p, abs(D[i])); let a = 0; while (a < D.length && abs(D[a]) < p * .25) a++; let z = D.length - 1; while (z > a && abs(D[z]) < p * .3) z--; return [max(0, a / R - .004), z / R]; })(); const [a, z] = b.on, L = z - a; s.buffer = b; s.loop = true; s.loopStart = a + L * .3; s.loopEnd = a + L * .72; g.gain.value = .6; s.connect(g); g.connect(this.car); s.start(0, a); this.hn = { s, g, t: c.currentTime }; }
+  // a kerb under the wheel, a wheel that falls into the channel
+  bump(v, deep) { this.play(deep ? 'crash3' : 'hbrake', deep ? .5 + v * .3 : .25 + v * .4, { bus: this.car, rate: deep ? .7 : .55 }); }
   horn(d = 0, x, z, k = 'horn1') { this.play(k, .5 * this.far(d, 14), { pan: x === undefined ? 0 : this.side(x, z), rate: .96 + random() * .08 }); }
   bell() { if (!this.ok) return; const c = this.c; for (const [f, at] of [[2100, 0], [2640, .05], [2100, .28], [2640, .33]]) { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .4); o.connect(g); g.connect(this.world); o.start(t); o.stop(t + .45); } }
   // a blow: a scratch, a dent, a crash with glass

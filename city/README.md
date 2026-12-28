@@ -125,6 +125,14 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 13: wheels feel the ground (28 Dec 2026)
+
+- `src/aryk.js`: open water channels (aryks) with little bridges along the quieter streets of Dushanbe (`aryk: 1` in `styles.js`), a map of half metres (`Level`) says
+  what is under a wheel or a foot; the pavement is raised behind the kerb. `drive.js` gives every wheel its own height: kerb, channel, lean of the whole car.
+- `blow()` in `drive.js`: impulse with masses, point of contact and rubbing; the other car slides and turns (`Street.slide`). The car never leaves the ground.
+- Buttons answer to `pointerdown`, so several fingers work at once; the horn sounds while it is held; pedals: high = light foot, low = whole foot. Reverse only after the pedal was let go.
+- Far models with 7,000 triangles, the nearest cars of all get the detailed shape (`tools/traffic.mjs`).
+
 ## Version 12: walking, more cars (28 Dec 2026)
 
 - `src/gait.js`: the foot that carries the body stands still (slip 0 in the middle, before 0.5 to 1 m/s), stride and pace grow with the speed, the pelvis
