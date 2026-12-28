@@ -223,7 +223,7 @@ test('v1 and v2 move every valley cell once, preserving terrain, neighbours and 
     assert.deepEqual(again.state, s); assert.ok(again.save(again.state));
     assert.equal(data.amn_city_v1, text);
     assert.deepEqual(JSON.parse(data.amn_city_v3), s);
-    assert.equal(S.can(s, 'road', -1, 0), 'far');
+    assert.equal(S.can(s, 'road', -20, 0), 'far');
   }
 });
 
@@ -241,4 +241,112 @@ test('a riverside farm retains its bonus, bridge removal refunds the water price
   assert.ok(S.remove(s, i + 1, 12));
   assert.equal(s.money, legacy.money + 3 * S.COST.road);
   assert.equal(S.facing(s, i, 12), -1);
+});
+
+test('the nine districts cover all 4096 cells exactly once and open at their own milestones', async () => {
+  const S = await imp('sim.js'), L = await imp('land.js'), D = await imp('districts.js');
+  const s = S.create(0), seen = new Set();
+  assert.equal(S.districts.length, 9);
+  for (const d of S.districts) {
+    for (let i = d.x; i < d.endX; i++) for (let j = d.z; j < d.endZ; j++) {
+      assert.equal(S.district(i, j), d);
+      const id = S.key(i, j), x = L.cx(i), z = L.cx(j);
+      assert.ok(!seen.has(id)); seen.add(id);
+      assert.ok(id.split('_').every(v => +v >= 0 && +v < 64));
+      assert.deepEqual(S.coords(id), [i, j]);
+      if (L.inside(i, j)) assert.equal(D.valley(x, z), L.height(x, z));
+      if (!L.isWater(i, j)) assert.equal(D.valley(x, z), 0);
+      s.level = d.level - 1;
+      assert.equal(S.can(s, 'road', i, j), 'district');
+      s.level++;
+      assert.equal(S.can(s, 'road', i, j), '');
+    }
+  }
+  assert.equal(seen.size, 4096);
+  for (const x of [-20, 45, 1.5, NaN]) assert.equal(S.can(s, 'road', x, 0), 'far');
+  assert.equal(S.district(0, 0).level, 1);
+  assert.equal(S.district(-1, 0).level, 3);
+});
+
+test('old v3 resumes without a new migration and builds across the former west boundary', async () => {
+  const S = await imp('sim.js');
+  const s = S.create(0);
+  assert.equal(S.place(s, 'road', 0, 0), '');
+  const json = JSON.stringify(s), old = S.load(json, true);
+  assert.deepEqual(old, s);
+  assert.equal(S.place(old, 'home', -1, 0), 'district');
+  old.level = 3;
+  assert.equal(S.place(old, 'home', -1, 0), '');
+  assert.equal(old.tiles['18_19'].r, 1);
+  assert.ok(old.tiles['18_19'].s >= 0);
+  assert.deepEqual(S.load(JSON.stringify(old), true), old);
+  assert.equal(S.load(JSON.stringify({ ...old, level: 2 }), true), null);
+});
+
+test('prepaid residential, trade and industrial zones grow only by roads across reloads', async () => {
+  const S = await imp('sim.js'), s = S.create(7);
+  Object.assign(s, { level: 6, lvl: 2, mats: 200, money: 6000 });
+  const db = storage({ amn_life_v1: 'other' }), slot = S.citySlot(db);
+  let budget = s.money, stock = s.mats;
+  for (const [i, t] of S.zones.entries()) {
+    const x = -11 + i * 2;
+    assert.equal(S.place(s, 'road', x, 12), '');
+    budget -= S.price(s, 'road');
+    const a = [x, 11], b = [x, 10], q = S.quoteZone(s, t, a, b);
+    assert.equal(q.ready, 1);
+    assert.equal(S.zone(s, t, a, b), '');
+    budget -= 2 * S.price(s, t); stock -= 2 * S.MATS[t];
+    assert.equal(S.place(s, 'road', x, 11), 'busy');
+    assert.equal(S.count(s)[t], undefined);
+  }
+  assert.equal(s.money, budget); assert.equal(s.mats, stock);
+  assert.ok(slot.save(s));
+  const copy = S.citySlot(db).state;
+  assert.deepEqual(copy, s);
+  const events = S.tick(copy);
+  assert.equal(events.filter(e => e[0] === 'built').length, 3);
+  assert.equal(Object.keys(copy.zones).length, 3);
+  for (const [i, t] of S.zones.entries()) {
+    assert.equal(S.count(copy)[t], 1);
+    assert.ok(copy.tiles[S.key(-11 + i * 2, 11)].zone);
+    assert.equal(S.place(copy, 'road', -11 + i * 2, 9), '');
+  }
+  assert.equal(S.tick(copy).filter(e => e[0] === 'built').length, 3);
+  assert.equal(copy.zones, undefined);
+  assert.equal(S.tick(copy).filter(e => e[0] === 'built').length, 0);
+  for (const t of S.zones) assert.equal(S.count(copy)[t], 2);
+  assert.deepEqual(S.load(JSON.stringify(copy), true), copy);
+});
+
+test('a rejected rectangle never charges or partially paints, cancelling returns the quoted cost', async () => {
+  const S = await imp('sim.js'), L = await imp('land.js'), s = S.create(12);
+  const wet = Array.from({ length: 26 }, (_, i) => i).find(i => L.isWater(i, 12));
+  function reject(t, a, b, reason) {
+    const before = JSON.stringify(s);
+    assert.equal(S.zone(s, t, a, b), reason); assert.equal(JSON.stringify(s), before);
+  }
+  reject('market', [3, 3], [3, 4], 'lock');
+  reject('road', [3, 3], [3, 4], 'lock');
+  reject('home', [0, 2], [-1, 2], 'district');
+  reject('home', [wet - 1, 12], [wet, 12], 'water');
+  reject('home', [0, 0], [4, 4], 'limit');
+  reject('home', [1, 4], [1, 45], 'far');
+  reject('work', [3, 3], [6, 6], 'money');
+  s.mats = 0; reject('home', [1, 1], [1, 1], 'mats');
+  s.mats = 30;
+  assert.equal(S.zone(s, 'home', [2, 2], [2, 2]), '');
+  reject('home', [1, 2], [2, 2], 'busy');
+  const id = S.key(2, 2);
+  for (const bad of [{ t: 'home', cost: -70 }, { t: 'port', cost: 820 }, { t: 'home', cost: 99 }]) {
+    assert.equal(S.load(JSON.stringify({ ...s, zones: { [id]: bad } }), true), null);
+  }
+  s.pop = 200;
+  assert.ok(S.remove(s, 2, 2)); assert.equal(s.money, S.START); assert.equal(s.mats, 30);
+  assert.equal(S.remove(s, 2, 2), false);
+});
+
+test('all ten planner locales cover the same instructions and zoning types', async () => {
+  const { planning } = await imp('planning-text.js');
+  assert.deepEqual(Object.keys(planning).sort(), [...LANGS].sort());
+  for (const l of LANGS) for (const k of Object.keys(planning.en)) assert.ok(planning[l][k]?.trim(), l + ' ' + k);
 });

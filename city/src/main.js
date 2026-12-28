@@ -5,7 +5,8 @@ import { tree } from './build.js';
 import { Life } from './lifeui.js';
 import { dev, A } from './asset.js';
 import HASH from './assets.gen.js';
-import { N, isWater, inside } from './land.js';
+import { colors, drawDistricts } from './districts.js';
+import { planning } from './planning-text.js';
 import { Kid } from './kid.js';
 const $ = id => document.getElementById(id), LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const LANGS = { tj: 'Тоҷикӣ', ru: 'Русский', en: 'English', ar: 'العربية', id: 'Indonesia', tr: 'Türkçe', zh: '中文', ms: 'Melayu', fr: 'Français', de: 'Deutsch' };
@@ -49,7 +50,7 @@ const ask = () => open('<p>' + esc(t('new_q')) + '</p>', [[t('yes'), () => { clo
 function enterCity() { close0(); ($('tCont') || $('tNew')).click(); }
 function start(st, replace = false) {
   queue = []; saveWarning = false;
-  const fresh = !st.tick && !Object.keys(st.tiles).length; s = st; mode = 'play'; view = 'city'; $('hud').classList.remove('map'); W.active = null; checked = {}; acc = 0; tool = null; speed = 1; busy = 0; fling = null; maps.country && (maps.country.sig = ''); maps.world && (maps.world.sig = ''); W.clear(); for (const k in s.tiles) W.put(k, s.tiles[k], false);
+  const fresh = !st.tick && !Object.keys(st.tiles).length; s = st; mode = 'play'; view = 'city'; $('hud').classList.remove('map'); W.active = null; checked = {}; acc = 0; tool = null; speed = 1; busy = 0; fling = null; maps.country && (maps.country.sig = ''); maps.world && (maps.world.sig = ''); W.clear(); W.permits(s); for (const k in s.tiles) W.put(k, s.tiles[k], false);
   Object.assign(W.view, { d: 420, a: 1.3, tx: -56, tz: -8, td: fresh ? 200 : 260, ta: .65 }); W.day = .36; W.rainT = 0; season(true); $('title').hidden = true; $('hud').hidden = $('bar').hidden = false; $('hud').classList.remove('off'); $('bar').classList.remove('off'); bar(); hud(); sheet(); save(replace); if (!history.state?.g) history.pushState({ g: 1 }, ''); if (fresh) help(); else if (s.ev) decision();
 }
 function season(now) { const m = s.month % 12, o = { snow: S.winter(s) ? 1 : 0, aut: m === 2 || m === 3 ? 1 : 0 }; W.weather(o); if (now) Object.assign(W.season, { snow: o.snow, aut: o.aut }); W.boatN = (s.lvl > 1 ? 1 : 0) + (s.lvl > 3 ? 1 : 0) + (S.count(s).port ? 3 : 0); }
@@ -63,7 +64,7 @@ const save = (replace = false) => {
 };
 // ——— windows
 function open(html, btns = [], cls = '') { modal = cls || 'x'; const d = $('dlg'); d.className = 'dlg ' + cls; d.innerHTML = '<div class="dlg-in" role="dialog" aria-modal="true" tabindex="-1">' + html + (btns.length ? '<div class="dlg-b"></div>' : '') + '</div>'; for (const [x, f, c] of btns) { const b = document.createElement('button'); b.className = 'b ' + (c || ''); b.textContent = x; b.onclick = f; d.querySelector('.dlg-b').append(b); } d.hidden = false; d.firstChild.focus({ preventScroll: true }); }
-function close() { modal = null; $('dlg').hidden = true; $('dlg').innerHTML = ''; if (mode === 'play') next(); else if (mode === 'life') { if (life.ap && $('fly').hidden) life.ground(); life.next(); } }
+function close() { if (modal === 'zoning') W.hints([]); modal = null; $('dlg').hidden = true; $('dlg').innerHTML = ''; if (mode === 'play') next(); else if (mode === 'life') { if (life.ap && $('fly').hidden) life.ground(); life.next(); } }
 function toast(x, c = '') { const e = document.createElement('div'); e.className = 'toast ' + c; e.textContent = x; $('toasts').append(e); while ($('toasts').children.length > 2) $('toasts').firstChild.remove(); setTimeout(() => e.classList.add('out'), 3600); setTimeout(() => e.remove(), 4100); }
 const help = () => open('<h2>' + esc(t('help')) + '</h2><ol>' + [2, 3, 4, 1].map(n => '<li>' + esc(t('h' + n)) + '</li>').join('') + '</ol>', [[t('ok'), close, 'gold']]);
 function menu() {
@@ -110,7 +111,10 @@ const medal = (n, z) => '<span class="medal" style="--z:' + z + 'px"><svg viewBo
 function rise() {
   const before = s.level, l = S.levelUp(s);
   if (!l) {
-    if (before !== s.level) { save(); hud(); toast(levelText(), 'good'); }
+    if (before !== s.level) {
+      save(); hud(); spots(); $('areas').querySelector('i').textContent = areaCount();
+      toast(levelText() + (S.districts.some(d => d.level === s.level) ? ' · ' + planning[lang].map + ' ' + areaCount() : ''), 'good');
+    }
     return false;
   }
   busy = 1; close0(); pickTool(null); save(); hud(); go('city', true); W.wave(); buzz([20, 60, 30]); $('hud').classList.add('off'); $('bar').classList.add('off'); W.view.ta += 1.1; W.view.td = Math.min(W.view.td, 230);
@@ -158,13 +162,89 @@ function pins(force) {
   for (const p of m.pins(s)) { let e = $('pin' + p.id); const nat = view === 'world', name = p.id ? t((nat ? 'N' : 'R') + p.id) : t('title'), v = p.id ? (nat ? Math.round(s.nat[p.id - 1].rel) : Math.round(s.reg[p.id - 1].need) + '%') : '', lv = !p.id ? 'cap' : nat ? (s.nat[p.id - 1].rel < 40 ? 'hi' : s.nat[p.id - 1].rel < 60 ? 'md' : 'lo') : s.reg[p.id - 1].need > 25 ? 'hi' : s.reg[p.id - 1].need > 12 ? 'md' : 'lo'; if (!e) { e = document.createElement('button'); e.id = 'pin' + p.id; e.onclick = () => { if (!p.id) { go('city'); return; } pick2 = p.id; m.look(p.id); buzz(6); sheet(); pins(); }; box.append(e); } const h = esc(name) + (v !== '' ? '<b>' + v + '</b>' : ''); if (e.dataset.h !== h + lv + (pick2 === p.id)) { e.dataset.h = h + lv + (pick2 === p.id); e.innerHTML = h; e.w = 0; e.className = 'pin ' + lv + (pick2 && pick2 === p.id ? ' sel' : ''); } const hw = (e.w ||= e.offsetWidth) / 2 + 6; e.style.transform = 'translate(' + Math.min(innerWidth - hw, Math.max(hw, p.at[0])).toFixed(1) + 'px,' + p.at[1].toFixed(1) + 'px) translate(-50%,-100%)'; e.hidden = !p.at[2]; }
 }
 // ——— panels
-function bar() {
-  const L = ORDER.filter(k => k === 'del' || !s || S.OPEN[k] <= s.lvl + 1); $('bar').innerHTML = '<div class="tip" id="tip" hidden></div><div class="tools" role="toolbar">' + L.map(k => { const lock = s && k !== 'del' && S.OPEN[k] > s.lvl; return '<button class="tool' + (lock ? ' lock' : '') + '" data-t="' + k + '" aria-pressed="false">' + (thumbs[k] ? '<img src="' + thumbs[k] + '" alt="" width="60" height="60">' : '<span class="ti">' + svg(I[k] ? k : 'city', 32) + '</span>') + '<b>' + esc(t('b_' + k)) + '</b><i></i></button>'; }).join('') + '</div>' + (s && s.lvl > 4 ? '<nav class="views">' + ['city', 'country', 'world'].filter(v => v !== 'world' || s.lvl > 5).map(v => '<button data-v="' + v + '">' + svg(v, 20) + '<span>' + esc(t('view_' + v)) + '</span></button>').join('') + '</nav>' : '');
-  $('bar').querySelectorAll('.tool').forEach(b => { b.onclick = () => { const k = b.dataset.t; if (b.classList.contains('lock')) { toast(t('lv_lock', { n: S.firstLevel(S.OPEN[k]) })); return; } pickTool(tool === k ? null : k); }; }); $('bar').querySelectorAll('[data-v]').forEach(b => { b.onclick = () => go(b.dataset.v); }); pickTool(tool);
+const zoneType = k => k?.startsWith('zone-') ? k.slice(5) : null;
+const areaCount = () => S.districts.filter(d => d.level <= s.level).length + '/9';
+function planner() {
+  const l = planning[lang], count = Array(9).fill(0);
+  for (const k in s.tiles) count[S.district(...S.coords(k)).id]++;
+  const here = S.district(...(W.pick(innerWidth / 2, innerHeight / 2) || []))?.id;
+  const cells = S.districts.map(d => {
+    const locked = d.level > s.level;
+    const caption = locked ? svg('lock', 14) + num(d.level) : count[d.id] ? svg('city', 15) + num(count[d.id]) : ['↖','↑','↗','←','◎','→','↙','↓','↘'][d.id];
+    return '<button data-area="' + d.id + '" aria-label="' + esc(l.map + ' ' + (d.id + 1) + ' · ' + t('lvl', { n: d.level })) +
+      '" style="display:grid;place-items:center;border:1px solid #fff4;background:transparent;box-shadow:' + (here === d.id ? 'inset 0 0 0 2px #f4ce76' : 'none') + ';color:' + (locked ? '#cbdacf' : '#fff') + '"><span style="display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:8px;background:#082418cf;font-size:12px">' + caption + '</span></button>';
+  }).join('');
+  const types = S.zones.map(k => {
+    const locked = s.lvl < S.OPEN[k];
+    return '<button class="b" data-zone="' + k + '" style="padding:6px 2px;display:grid;justify-items:center;gap:2px;border-top:3px solid ' + colors[k] + ';font-size:13px">' +
+      (thumbs[k] ? '<img src="' + thumbs[k] + '" width="44" height="44" alt="">' : '') +
+      '<b>' + esc(l[k]) + '</b><small>' + (locked ? svg('lock', 12) + S.firstLevel(S.OPEN[k]) : num(S.price(s, k)) + ' · ' + svg('mats', 12) + S.MATS[k]) + '</small></button>';
+  }).join('');
+  const tracks = '19fr 26fr 19fr';
+  open('<h2>' + esc(l.map) + ' · ' + areaCount() + '</h2><p class="mut">' + esc(l.choose) + '</p>' +
+    '<div dir="ltr" style="position:relative;width:min(100%,32vh,320px);min-width:240px;aspect-ratio:1;margin:auto;border-radius:15px;overflow:hidden">' +
+    '<canvas id="districtMap" style="position:absolute;inset:0;width:100%;height:100%"></canvas>' +
+    '<div style="position:absolute;inset:0;display:grid;grid-template-columns:' + tracks + ';grid-template-rows:' + tracks + '">' + cells + '</div></div>' +
+    '<h3>' + esc(l.zone) + '</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">' + types + '</div><p class="mut">' + esc(l.drag) + '</p>', [[t('back'), close]]);
+  drawDistricts($('districtMap'), s);
+  $('dlg').querySelectorAll('[data-area]').forEach(b => b.onclick = () => {
+    const d = S.districts[+b.dataset.area];
+    if (d.level > s.level) return toast(t('lv_lock', { n: d.level }));
+    close0(); fling = null; still = 0; W.focusDistrict(d); pickTool(null);
+  });
+  $('dlg').querySelectorAll('[data-zone]').forEach(b => b.onclick = () => {
+    const k = b.dataset.zone;
+    if (s.lvl < S.OPEN[k]) return toast(t('lv_lock', { n: S.firstLevel(S.OPEN[k]) }));
+    close0(); pickTool('zone-' + k);
+  });
 }
-function pickTool(k) { tool = k; line = null; W.hover(null); $('bar').querySelectorAll('.tool').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === k)); const p = $('tip'); if (!p) return; p.hidden = !k; if (k) { p.innerHTML = '<span><b>' + esc(t('b_' + k)) + '.</b> ' + esc(t('d_' + k)) + '</span><button aria-label="' + esc(t('close')) + '">' + svg('x', 20) + '</button>'; p.querySelector('button').onclick = () => pickTool(null); buzz(5); } spots(); prices(); }
-function spots() { const l = []; if (tool && tool !== 'road' && tool !== 'del' && mode === 'play') for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const e = S.can(s, tool, i, j); if (!e || e === 'money' || e === 'mats') l.push([i, j]); } W.hints(l); }
-function prices() { if (mode !== 'play') return; $('bar').querySelectorAll('.tool').forEach(b => { const k = b.dataset.t; if (k === 'del') return; const l = b.classList.contains('lock'), p = S.price(s, k), m = S.MATS[k] || 0; b.querySelector('i').innerHTML = l ? svg('lock', 13) + ' ' + S.firstLevel(S.OPEN[k]) : num(p) + (m ? '<s class="' + (m > s.mats ? 'no' : '') + '">' + svg('mats', 12) + m + '</s>' : ''); b.classList.toggle('poor', !l && (p > s.money || m > s.mats)); }); $('bar').querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view)); }
+function zoneDialog(type, a, b) {
+  const l = planning[lang], q = S.quoteZone(s, type, a, b);
+  if (!q.plots) {
+    W.hints([]);
+    return toast(q.level ? t('lv_lock', { n: q.level }) : q.error === 'limit' ? l.limit : t('t_' + q.error), 'bad');
+  }
+  W.hints(q.plots);
+  const confirm = () => {
+    const error = S.zone(s, type, a, b);
+    close0(); W.hints([]);
+    if (error) return toast(t('t_' + error), 'bad');
+    W.permits(s); buzz(15); after();
+  };
+  const buttons = [[t('no'), close]];
+  if (!q.error) buttons.push([l.build, confirm, 'gold']);
+  open('<h2 style="color:' + colors[type] + '">' + esc(l[type]) + ' × ' + num(q.plots.length) + '</h2><p>' +
+    svg('coin', 18) + ' ' + num(q.money) + ' · ' + svg('mats', 18) + ' ' + num(q.mats) + '</p><p>' +
+    esc(l.ready) + ' · ' + q.ready + '<br>' + esc(l.wait) + ' · ' + (q.plots.length - q.ready) + '</p><p class="mut">' +
+    esc(l.pay + ' ' + l.undo) + '</p>' + (q.error ? '<b>' + esc(t('t_' + q.error)) + '</b>' : ''), buttons, 'zoning');
+}
+function bar() {
+  const L = ORDER.filter(k => k === 'del' || !s || S.OPEN[k] <= s.lvl + 1); $('bar').innerHTML = '<div class="tip" id="tip" hidden></div><div class="tools" role="toolbar"><button id="areas" class="tool"><span class="ti">' + svg('country', 32) + '</span><b>' + esc(planning[lang].map) + '</b><i>' + areaCount() + '</i></button>' + L.map(k => { const lock = s && k !== 'del' && S.OPEN[k] > s.lvl; return '<button class="tool' + (lock ? ' lock' : '') + '" data-t="' + k + '" aria-pressed="false">' + (thumbs[k] ? '<img src="' + thumbs[k] + '" alt="" width="60" height="60">' : '<span class="ti">' + svg(I[k] ? k : 'city', 32) + '</span>') + '<b>' + esc(t('b_' + k)) + '</b><i></i></button>'; }).join('') + '</div>' + (s && s.lvl > 4 ? '<nav class="views">' + ['city', 'country', 'world'].filter(v => v !== 'world' || s.lvl > 5).map(v => '<button data-v="' + v + '">' + svg(v, 20) + '<span>' + esc(t('view_' + v)) + '</span></button>').join('') + '</nav>' : '');
+  $('areas').onclick = planner;
+  $('bar').querySelectorAll('[data-t]').forEach(b => { b.onclick = () => { const k = b.dataset.t; if (b.classList.contains('lock')) { toast(t('lv_lock', { n: S.firstLevel(S.OPEN[k]) })); return; } pickTool(tool === k ? null : k); }; }); $('bar').querySelectorAll('[data-v]').forEach(b => { b.onclick = () => go(b.dataset.v); }); pickTool(tool);
+}
+function pickTool(k) { const z = zoneType(k); tool = k; line = null; W.hover(null); $('bar').querySelectorAll('.tool').forEach(b => b.setAttribute('aria-pressed', b.id === 'areas' ? !!z : b.dataset.t === k)); const p = $('tip'); if (!p) return; p.hidden = !k; if (k) { p.innerHTML = '<span><b>' + esc(z ? planning[lang][z] : t('b_' + k)) + '.</b> ' + esc(z ? planning[lang].drag : t('d_' + k)) + '</span><button aria-label="' + esc(t('close')) + '">' + svg('x', 20) + '</button>'; p.querySelector('button').onclick = () => pickTool(null); buzz(5); } spots(); prices(); }
+function spots() {
+  W.planning(s, tool);
+  const list = [];
+  // Only road neighbours can accept ordinary buildings. Empty districts
+  // have no work here, even after all 4096 plots become accessible.
+  if (tool && !zoneType(tool) && tool !== 'road' && tool !== 'del' && mode === 'play') {
+    const seen = new Set();
+    for (const id of W.roads.keys()) {
+      const [x, z] = S.coords(id);
+      for (const [dx, dz] of S.DIRS) {
+        const i = x + dx, j = z + dz, k = S.key(i, j);
+        if (seen.has(k)) continue;
+        seen.add(k);
+        const e = S.can(s, tool, i, j);
+        if (!e || e === 'money' || e === 'mats') list.push([i, j]);
+      }
+    }
+  }
+  W.hints(list);
+}
+function prices() { if (mode !== 'play') return; $('bar').querySelectorAll('.tool').forEach(b => { const k = b.dataset.t; if (!k || k === 'del') return; const l = b.classList.contains('lock'), p = S.price(s, k), m = S.MATS[k] || 0; b.querySelector('i').innerHTML = l ? svg('lock', 13) + ' ' + S.firstLevel(S.OPEN[k]) : num(p) + (m ? '<s class="' + (m > s.mats ? 'no' : '') + '">' + svg('mats', 12) + m + '</s>' : ''); b.classList.toggle('poor', !l && (p > s.money || m > s.mats)); }); $('bar').querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view)); }
 function hud() {
   if (mode !== 'play') return; const q = S.stats(s), n = s.reqs.length, a = S.advice(s, q), L = S.tasks(s, q), dn = L.filter(x => x.ok).length, now = L.find(x => !x.ok), prog = L.reduce((o, x) => o + (x.ok ? 1 : x.n ? x.v / x.n * .9 : 0), 0) / L.length;
   $('hud').innerHTML = '<div class="stats">' + [['people', num(q.pop), 'pop', t('pop')], ['coin', num(s.money), 'money', t('money'), t('month_plus', { n: (q.income >= 0 ? '+' : '−') + num(Math.abs(q.income)) })], ['need', num(s.needy), 'need', t('need')], ['trust', num(s.trust), 'trust', t('trust')]].map(x => '<div class="st st-' + x[2] + (x[2] === 'money' && q.income < 0 ? ' neg' : '') + '" title="' + esc(x[3]) + '">' + svg(x[0], 20) + '<span><b>' + x[1] + '</b><small>' + esc(x[2] === 'money' ? x[4] : x[3]) + '</small></span></div>').join('') + '</div>' +
@@ -178,8 +258,10 @@ function hud() {
 let queue = [], stay = 0, life = null, kid = null;
 function next() { if (modal || busy || mode !== 'play') return; if (rise()) return; const q = queue.shift(); if (q) q(); }
 function month1() {
-  for (const e of S.tick(s)) {
-    if (e[0] === 'up') W.put(e[1], s.tiles[e[1]], true); else if (e[0] === 'left') toast(t('zk_wrong'), 'bad'); else if (e[0] === 'vote') queue.push(voteDay); else if (e[0] === 'ev') queue.push(decision); else if (e[0] === 'soon') toast(t('t_vote')); else if (e[0] === 'winter' || e[0] === 'spring') toast(t('s_' + e[0]));
+  const events = S.tick(s);
+  if (events.some(e => e[0] === 'built')) W.permits(s);
+  for (const e of events) {
+    if (e[0] === 'up' || e[0] === 'built') W.put(e[1], s.tiles[e[1]], true); else if (e[0] === 'left') toast(t('zk_wrong'), 'bad'); else if (e[0] === 'vote') queue.push(voteDay); else if (e[0] === 'ev') queue.push(decision); else if (e[0] === 'soon') toast(t('t_vote')); else if (e[0] === 'winter' || e[0] === 'spring') toast(t('s_' + e[0]));
     else if (e[0] === 'year') { const x = e[3] ? t('yr_t', { n: num(e[2]) }) : t('yr_no'); if (e[1] === 1 || !e[3] && s.lvl > 1) queue.push(() => open('<h2>' + esc(t('yr')) + '</h2><p>' + esc(x) + '</p>', [[t('yr_ok'), close, 'gold']])); else if (e[3]) toast(t('fund') + ': +' + num(e[2]), 'good'); } else { if (e[0] === 'rain') W.weather({ rain: 1 }); toast(t('e_' + e[0])); }
   }
   season(); if (view === 'city' && !modal) float(); if (W.active) W.active.set(s); save(); hud(); if (view !== 'city') sheet(); if (tool) spots(); next();
@@ -188,36 +270,73 @@ function month1() {
 function float() { const b = $('float'), L = Object.keys(s.tiles).filter(k => ['market', 'factory', 'port', 'home', 'station'].includes(s.tiles[k].t)); for (let n = 0; n < 5 && L.length; n++) { const k = L.splice(Math.floor(Math.random() * L.length), 1)[0], [i, j] = S.coords(k), [x, y, on] = W.screen(i, j, 14); if (!on || x < 20 || x > innerWidth - 20 || y < 160 || y > innerHeight - 170) continue; const e = document.createElement('span'); e.textContent = '+' + (s.tiles[k].t === 'home' ? Math.max(1, Math.round((s.tiles[k].p || 1) * 1.1)) : 26); e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.animationDelay = n * .12 + 's'; b.append(e); setTimeout(() => e.remove(), 2200); } }
 const lineTo = (a, b) => { const o = [], h = Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]), n = h ? b[0] - a[0] : b[1] - a[1], d = Math.sign(n) || 1; for (let k = 0; k !== n + d; k += d) o.push(h ? [a[0] + k, a[1]] : [a[0], a[1] + k]); return o; };
 function put(k, i, j, quiet) {
-  if (k === 'del') { if (S.remove(s, i, j)) { W.drop(S.key(i, j)); buzz(18); after(); } return true; }
+  if (!S.unlocked(s, i, j)) {
+    const area = S.district(i, j);
+    if (!quiet) toast(area ? t('lv_lock', { n: area.level }) : t('t_far'), 'bad');
+    return area ? 'district' : 'far';
+  }
+  if (zoneType(k)) return zoneDialog(zoneType(k), [i, j], [i, j]);
+  if (k === 'del') {
+    const id = S.key(i, j), pending = s.zones?.[id];
+    if (S.remove(s, i, j)) {
+      if (pending) W.permits(s); else W.drop(id);
+      buzz(18); after();
+    }
+    return true;
+  }
   const e = S.place(s, k, i, j); if (e) { if (!quiet) { toast(e === 'lock' ? t('lv_lock', { n: S.firstLevel(S.OPEN[k]) }) : t('t_' + e), 'bad'); buzz(30); } return e; } W.put(S.key(i, j), s.tiles[S.key(i, j)], true); buzz(9); after(); return '';
 }
 const after = () => { save(); hud(); spots(); next(); };
 function tap(x, y) {
-  const p = W.pick(x, y); if (!p) return; const [i, j] = p; if (!inside(i, j)) { if (tool) toast(t('t_far'), 'bad'); return; }
+  const p = W.pick(x, y); if (!p) return; const [i, j] = p; if (!S.district(i, j)) { if (tool) toast(t('t_far'), 'bad'); return; }
   if (tool) { put(tool, i, j); return; }
-  const b = s.tiles[S.key(i, j)];
+  const id = S.key(i, j), b = s.tiles[id], z = s.zones?.[id];
+  if (z) return toast(planning[lang][z.t] + ' · ' + (S.facing(s, i, j) < 0 ? planning[lang].wait : planning[lang].ready));
+  if (b?.zone && b.t !== 'home') return toast(planning[lang][b.t] + ' · ' + t('b_' + b.t) + '. ' + t('d_' + b.t));
   if (!b || b.t === 'road') return;
   if (b.t !== 'home') return toast(t('b_' + b.t) + '. ' + t('d_' + b.t));
   const need = S.growthNeed(s, i, j);
   const hint = need === 'level' ? t('lv_lock', { n: S.firstLevel(b.l + 1) }) :
     need === 'pop' ? t('q_pop', { n: Math.ceil(S.CAP[b.l] * .8) }) : need ? t('b_' + need) : '';
-  toast(t('b_home') + ' · ' + t('pop') + ' ' + num(b.p) + '/' + S.CAP[b.l] + (hint ? ' · ↑ ' + hint : ''));
+  toast((b.zone ? planning[lang].home : t('b_home')) + ' · ' + t('pop') + ' ' + num(b.p) + '/' + S.CAP[b.l] + (hint ? ' · ↑ ' + hint : ''));
 }
 // ——— fingers and mouse
 function input(c) {
   const P = new Map(); let moved = 0, two = null, st = null, lt = 0, vel = [0, 0, 0]; const A = () => W.active || W;
   c.addEventListener('contextmenu', e => e.preventDefault());
-  c.addEventListener('pointerdown', e => { if (mode !== 'play' || busy) return; still = 0; fling = null; c.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); if (P.size === 1) { moved = 0; vel = [0, 0, performance.now()]; st = [e.clientX, e.clientY]; if (tool === 'road' && e.button === 0 && view === 'city') { const p = W.pick(e.clientX, e.clientY); line = p && inside(...p) ? { a: p, l: [p] } : null; } } else { line = null; W.hints([]); two = null; moved = 99; } });
+  c.addEventListener('pointerdown', e => { if (mode !== 'play' || busy || modal) return; still = 0; fling = null; c.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); if (P.size === 1) { moved = 0; vel = [0, 0, performance.now()]; st = [e.clientX, e.clientY]; if ((tool === 'road' || zoneType(tool)) && e.button === 0 && view === 'city') { const p = W.pick(e.clientX, e.clientY); line = p && S.district(...p) ? { a: p, end: p, l: [p] } : null; } } else { line = null; W.hints([]); two = null; moved = 99; } });
   c.addEventListener('pointermove', e => {
-    if (mode !== 'play') return; const p = P.get(e.pointerId);
-    if (!p) { if (tool && e.pointerType === 'mouse') { const h = W.pick(e.clientX, e.clientY); W.hover(h && inside(...h) ? h : null, h && inside(...h) && !S.can(s, tool, ...h)); } return; }
+    if (mode !== 'play' || modal) return; const p = P.get(e.pointerId);
+    if (!p) { if (tool && e.pointerType === 'mouse') { const h = W.pick(e.clientX, e.clientY); W.hover(h && S.district(...h) ? h : null, h && (zoneType(tool) ? !S.quoteZone(s, zoneType(tool), h, h).error : !S.can(s, tool, ...h))); } return; }
     still = 0; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved = Math.max(moved, Math.hypot(e.clientX - st[0], e.clientY - st[1]));
     if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y), g = Math.atan2(a.y - b.y, a.x - b.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; if (two) { A().zoom(two.d / Math.max(20, d)); let q = g - two.g; if (q > Math.PI) q -= 2 * Math.PI; if (q < -Math.PI) q += 2 * Math.PI; A().turn(q); A().pan(mx - two.mx, my - two.my); } two = { d, g, mx, my }; return; }
-    if (p.b === 2 || p.b === 1 || e.ctrlKey) { A().turn(-dx * .006); A().zoom(1 + dy * .004); return; }
-    if (line) { const h = W.pick(e.clientX, e.clientY); if (h) { line.l = lineTo(line.a, h).filter(q => inside(...q)); W.hints(line.l); } return; }
+    if (p.b === 2 || p.b === 1 || e.ctrlKey) { line = null; W.hints([]); A().turn(-dx * .006); A().zoom(1 + dy * .004); return; }
+    if (line) { const h = W.pick(e.clientX, e.clientY); if (h) {
+      line.end = h;
+      if (zoneType(tool)) W.hints(S.quoteZone(s, zoneType(tool), line.a, h).plots || []);
+      else { line.l = lineTo(line.a, h).filter(q => S.district(...q)); W.hints(line.l.filter(q => S.unlocked(s, ...q))); }
+    } return; }
     if (moved > 7) { A().pan(dx, dy); const n = performance.now(), k = Math.max(8, n - vel[2]); vel = [vel[0] * .6 + dx / k * 400, vel[1] * .6 + dy / k * 400, n]; }
   });
-  const up = e => { if (!P.delete(e.pointerId) || mode !== 'play') return; two = null; if (P.size) return; if (line) { const l = line.l; line = null; W.hints([]); let bad = ''; if (l.length === 1) { put('road', ...l[0]); return; } for (const q of l) { const r = S.can(s, 'road', ...q); if (r === 'busy') continue; if (r) { bad = r; break; } put('road', ...q, true); } if (bad) toast(t('t_' + bad), 'bad'); return; }
+  const up = e => { if (!P.delete(e.pointerId) || mode !== 'play') return; two = null; if (P.size) return; if (line) {
+    const { a, end, l } = line; line = null; W.hints([]);
+    if (e.type !== 'pointerup' || modal) return;
+    if (zoneType(tool)) return zoneDialog(zoneType(tool), a, end);
+    const locked = l.find(q => !S.unlocked(s, ...q));
+    if (locked) return toast(t('lv_lock', { n: S.district(...locked).level }), 'bad');
+    if (l.length === 1) return put('road', ...l[0]);
+    // A drag is one action. Rebuild hints, save and award a milestone once.
+    let changed = false;
+    for (const q of l) {
+      const r = S.place(s, 'road', ...q);
+      if (r === 'busy') continue;
+      if (r) { toast(t('t_' + r), 'bad'); break; }
+      const id = S.key(...q);
+      W.put(id, s.tiles[id], true); changed = true;
+    }
+    if (changed) { buzz(9); after(); }
+    return;
+  }
     if (moved > 7) { if (performance.now() - vel[2] < 60 && Math.hypot(vel[0], vel[1]) > 120) fling = { x: vel[0], y: vel[1] }; return; } if (e.type !== 'pointerup' || e.button !== 0) return; const n = performance.now(); if (!tool && n - lt < 300) { A().zoom(.62); lt = 0; return; } lt = n; if (view === 'city') tap(e.clientX, e.clientY); };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   c.addEventListener('wheel', e => { e.preventDefault(); still = 0; if (mode === 'play') A().zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .0032)); }, { passive: false });
