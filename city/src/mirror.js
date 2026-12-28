@@ -23,7 +23,7 @@ export class Mirror {
     MR.uRefM.value.copy(BIAS).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
     // nothing below the road gets into the picture
     P.setFromNormalAndCoplanarPoint(a.set(0, 1, 0), b.set(0, Y, 0)).applyMatrix4(c.matrixWorldInverse); const j = c.projectionMatrix.elements; C4.set(P.normal.x, P.normal.y, P.normal.z, P.constant); Q.set((Math.sign(C4.x) + j[8]) / j[0], (Math.sign(C4.y) + j[9]) / j[5], -1, (1 + j[10]) / j[14]); C4.multiplyScalar(2 / C4.dot(Q)); j[2] = C4.x; j[6] = C4.y; j[10] = C4.z + 1; j[14] = C4.w; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
-    const hid = [], f = o => { if (o?.visible) { o.visible = false; hid.push(o); } }; for (const o of S.s?.meshes || []) f(o); f(S.gras?.o); f(S.rain); f(S.flakes); f(S.un?.m); f(S.bm); f(S.pl); if (S.E?.seat) { f(S.rig?.g); f(S.me?.g); }
+    const hid = [], f = o => { if (o?.visible) { o.visible = false; hid.push(o); } }; for (const o of S.s?.meshes || []) f(o); f(S.gras?.o); f(S.rain); f(S.flakes); f(S.un?.m); f(S.un2?.m); f(S.bm); f(S.pl); if (S.E?.seat) { f(S.rig?.g); f(S.me?.g); }
     const t0 = r.getRenderTarget(), nu = r.shadowMap.needsUpdate, ac = r.autoClear, gs = S.glowM?.size; r.shadowMap.needsUpdate = false; r.autoClear = true; if (gs) S.glowM.size = gs * h; r.setRenderTarget(this.t); r.clear(); r.render(S.scene, c); r.setRenderTarget(t0); if (gs) S.glowM.size = gs; r.shadowMap.needsUpdate = nu; r.autoClear = ac; for (const o of hid) o.visible = true;
     MR.uRef.value = this.t.texture; MR.uRefK.value = k; this.has = 1;
   }

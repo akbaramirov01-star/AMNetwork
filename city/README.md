@@ -125,6 +125,13 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 12: walking, more cars (28 Dec 2026)
+
+- `src/gait.js`: the foot that carries the body stands still (slip 0 in the middle, before 0.5 to 1 m/s), stride and pace grow with the speed, the pelvis
+  sways over the standing leg, the shoulders turn against it. People further than 20 m keep the plain recording (`easy`). A soft dark spot under everybody.
+- `lsuv`, `sedan80`, `duster`: real cars by razor24 and domhathair. The mix per city (`cars` in `styles.js`) follows listings and registrations: Dushanbe and
+  Khujand somon.tj (Dec 2026), Istanbul, Tashkent, London, Paris national registers, others new-car sales, which is weaker. No own data: Kazan, Samarkand, Xi'an, Sarajevo.
+
 ## Version 11: light of the evening (28 Dec 2026)
 
 - `src/mirror.js`: planar reflections. The street is drawn once more from below the road (half the points, on phones a third and every second
