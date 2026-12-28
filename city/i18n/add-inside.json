@@ -359,18 +359,6 @@
   "fr": "Billets et enregistrement à gauche, puis contrôle des passeports à droite.",
   "de": "Tickets und Check-in links, dann die Passkontrolle rechts."
  },
- "in_buy": {
-  "en": "Buy a ticket",
-  "ru": "Купить билет",
-  "tj": "Чипта харидан",
-  "ar": "شراء تذكرة",
-  "id": "Beli tiket",
-  "tr": "Bilet al",
-  "zh": "买票",
-  "ms": "Beli tiket",
-  "fr": "Acheter un billet",
-  "de": "Ticket kaufen"
- },
  "in_todesk": {
   "en": "To the ticket desk",
   "ru": "К билетной кассе",
@@ -491,18 +479,6 @@
   "fr": "Retour",
   "de": "Zurück"
  },
- "in_good": {
-  "en": "Here is your ticket. Gate {n}, the bus is waiting.",
-  "ru": "Вот ваш билет. Выход {n}, автобус уже ждёт.",
-  "tj": "Марҳамат, чиптаи шумо. Даромадгоҳи {n}, автобус мунтазир аст.",
-  "ar": "تفضّل تذكرتك. البوابة {n}، والحافلة بانتظارك.",
-  "id": "Ini tiket Anda. Gerbang {n}, bus sudah menunggu.",
-  "tr": "Buyurun biletiniz. Kapı {n}, otobüs bekliyor.",
-  "zh": "这是您的机票。{n}号登机口，摆渡车在等您。",
-  "ms": "Ini tiket anda. Pintu {n}, bas sedang menunggu.",
-  "fr": "Voici votre billet. Porte {n}, le bus vous attend.",
-  "de": "Hier ist Ihr Ticket. Gate {n}, der Bus wartet schon."
- },
  "in_noticket": {
   "en": "First buy a ticket at the desk, please.",
   "ru": "Сначала купите билет в кассе, пожалуйста.",
@@ -526,18 +502,6 @@
   "ms": "Tiket anda, silakan.",
   "fr": "Votre billet, s'il vous plaît.",
   "de": "Ihr Ticket, bitte."
- },
- "in_here": {
-  "en": "Here you are.",
-  "ru": "Вот, пожалуйста.",
-  "tj": "Марҳамат.",
-  "ar": "تفضّل.",
-  "id": "Ini, silakan.",
-  "tr": "Buyurun.",
-  "zh": "给您。",
-  "ms": "Ini dia.",
-  "fr": "Le voici.",
-  "de": "Bitte sehr."
  },
  "in_trip": {
   "en": "Thank you, have a good journey!",
