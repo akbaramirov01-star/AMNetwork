@@ -6,6 +6,7 @@ import { Kit, sheet, folds, quilt, cushion, dastarkhan, teaTable, TEA, books, do
 import { lay, vessel, tableOf, saucerH, TABLES } from './table.js';
 import { Sipper, VESSELS } from './hands.js';
 import { homePlan, family, seatFamily, turn } from './plan.js';
+import { readingCorner } from './in_read.js';
 import { A } from './asset.js';
 import { rng, step } from './land.js';
 const { sin, cos, PI, min, max, abs, hypot, floor } = Math, Q = PI / 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = (r, g, b) => new THREE.Color(r, g, b), TL = new Pics(), hex = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
@@ -67,6 +68,7 @@ export async function buildHome(R, K, tick) {
     if (i.k === 'stand') { await K.put('stand', i.x, 0, i.z, .3, 1); await K.put('jug', i.x, .765, i.z, 2.4, 1); solid(i.x, .7, i.z, .36, .06, .36); }
     if (i.k === 'lamp') await K.put('lamp', i.x, H, i.z, .4, H > 3 ? 1.15 : .95);
   }
+  const nook = await readingCorner(R, K, P, th, solid);
   clock(R, K, tj ? T.x + 1.75 : T.x + 1.35, 2.02, -Z + .02); K.box('flat', dr.x - .74, 1.02, Z - .008, .082, .082, .014, { c: 0xf4f2ec, r: .4, b: .004 }); { const w = .95, d = .55; K.add('flat', sheet('y', dr.x - w / 2, dr.x + w / 2, Z - .75, Z - .75 + d, .016, 1, .2), 0, 0, 0, { c: 0x6a5a48, r: 1 }); }
   // people sit on the floor too: they throw soft shadows
   for (const c of R.cast) { const q = P.seats[c.seat]; solid(q.x, q.k === 'cross' ? .06 : .3, q.z, .42 * c.k, (q.k === 'cross' ? .72 : .85) * c.k, .4 * c.k); }
@@ -74,7 +76,7 @@ export async function buildHome(R, K, tick) {
   R.high0 = tj ? (x, z) => P.mats.reduce((h, m) => { const e = max(abs(x - m.x) - m.w / 2, abs(z - m.z) - m.d / 2); return max(h, e < .06 ? .085 * (1 - step(-.02, .06, e)) : 0); }, .013) : () => .013;
   R.seatView = () => { const tall = innerHeight > innerWidth; return { f: [T.x + (tall ? .1 : .12), tall ? .66 : .7, T.z - .05], a: .22, p: tall ? .3 : .27, d: tall ? 3.5 : 2.95, a0: 1.25, v: tall ? 46 : 47, drift: t => cos(t * .23) * .055 }; };
   const h = sin((R.day - .25) * 2 * PI), el = max(20, min(44, h * 62)) * PI / 180, az = .16 + (rnd() - .5) * .1, sun = [-cos(el) * cos(az), sin(el), cos(el) * sin(az)];
-  return { room: { x0: -X, x1: X, z0: -Z, z1: Z, h: H, floorK: tj ? .28 : .36, wallK: .74, roofK: .86 }, wins, lamps: [{ p: [T.x + .35, H - .52, T.z + .35], k: 1, r: .32 }], occ, sun, sunAt: [0, .9, 0], shade: hypot(X, Z) + 1.4, sunK: 15, sunB: 5, sunTint: C(...th.bounce), lampK: 2.3, exp: .86, gain: 1.12, out: 1.9, eye: [0, 1.25, .2], cloth: C(...hex(th.cloth)), more: 0, tint: th.tint, air: .5, quiet: /^d_|linen|ware|hills|suzani/, people: q => people(R, q) };
+  return { room: { x0: -X, x1: X, z0: -Z, z1: Z, h: H, floorK: tj ? .28 : .36, wallK: .74, roofK: .86 }, wins, lamps: [{ p: [T.x + .35, H - .52, T.z + .35], k: 1, r: .32 }, ...(nook ? [nook.lamp] : [])], occ, sun, sunAt: [0, .9, 0], shade: hypot(X, Z) + 1.4, sunK: 15, sunB: 5, sunTint: C(...th.bounce), lampK: 2.3, exp: .86, gain: 1.12, out: 1.9, eye: [0, 1.25, .2], cloth: C(...hex(th.cloth)), more: 0, tint: th.tint, air: .5, quiet: /^d_|linen|ware|hills|suzani/, after: () => R.lib?.after(), people: q => people(R, q) };
 }
 // a clock with the hour of the day; q: how many times larger than at home
 export function clock(R, K, x, y, z, q = 1) { K.rod('flat', x, y, z + .015, .16 * q, .03, 'z', { c: 0x5b3a22, r: .4, n: 36 }).rod('flat', x, y, z + .032, .142 * q, .004, 'z', { c: 0xf9f6ee, r: .5, n: 36 }); for (let i = 0; i < 12; i++) { const a = i * PI / 6; K.box('flat', x + sin(a) * .122 * q, y + (cos(a) * .122 - .008) * q, z + .035, (i % 3 ? .005 : .01) * q, .016 * q, .003, { c: 0x2a2018, r: .6, rz: 0 }); } const t = R.day * 24; for (const [a, l, w] of [[(t % 12) / 12 * 2 * PI, .075, .009], [(t % 1) * 2 * PI, .11, .006]]) { const b = new THREE.BoxGeometry(w * q, l * q, .003); b.translate(0, (l / 2 - .01) * q, 0); b.rotateZ(-a); K.add('flat', b, x, y, z + .038, { c: 0x1c1712, r: .5 }); } }
@@ -88,6 +90,6 @@ async function people(R, tick) {
   { const c = R.cups.find(c => !c.c), [g, at] = await cup(c); g.rotation.y = c.a; R.mine = { v: t.v, g, at }; }
   // now and then they look at each other, at the table or at the one who has just come
   for (const b of R.men) { b.next = 1 + Math.random() * 3; b.drive = dt => { b.next -= dt; const me = R.me; if (R.eyes1 > 0) b.look = me ? V(R.p.x, me.top * .95, R.p.z) : null; else if (b.next < 0) { b.next = 2.5 + Math.random() * 4; const o = Math.random(), m = R.men[floor(Math.random() * R.men.length)]; b.at0 = o < .5 && me?.on ? 'me' : o < .85 && m !== b ? m : null; } if (b.eyes) { b.look = b.eyes; } else if (!(R.eyes1 > 0)) b.look = b.at0 === 'me' ? V(R.p.x, me.u > .5 ? me.head().y : me.top * .95, R.p.z) : b.at0 ? b.at0.head() : V(P.table.x, .5, P.table.z); b.step(dt, 0); }; }
-  R.tick.push(dt => { const me = R.me, m = R.mine; if (me?.hands && m && R.on?.ph === 'on' && !me.cupper) { me.cupper = new Sipper(me, m.v, m.g, m.at, { wait: -1.2 }); } if (me?.cupper && R.on?.ph !== 'on') { me.cupper = null; m.g.position.copy(m.at); m.g.rotation.set(0, me.a, 0); me.lean = 0; me.fwd = 0; me.face = 0; me.eyes = null; } R.eyes1 = max(0, (R.eyes1 || 0) - dt); if (R.me && R.on?.ph === 'on') R.me.look = R.me.eyes ? R.me.eyes : R.men[0] ? (floor(R.time / 5) % 2 ? R.men[1] || R.men[0] : R.men[0]).head() : null; else if (R.me) R.me.look = R.eyes1 > 0 && R.men[0] ? R.men[floor(R.time / 1.7) % min(2, R.men.length)].head() : null; });
+  R.tick.push(dt => { const me = R.me, m = R.mine; if (me?.hands && m && R.on?.ph === 'on' && R.on.i === P.me && !me.cupper) { me.cupper = new Sipper(me, m.v, m.g, m.at, { wait: -1.2 }); } if (me?.cupper && R.on?.ph !== 'on') { me.cupper = null; m.g.position.copy(m.at); m.g.rotation.set(0, me.a, 0); me.lean = 0; me.fwd = 0; me.face = 0; me.eyes = null; } R.eyes1 = max(0, (R.eyes1 || 0) - dt); if (R.me && R.on?.ph === 'on' && R.on.i === P.me) R.me.look = R.me.eyes ? R.me.eyes : R.men[0] ? (floor(R.time / 5) % 2 ? R.men[1] || R.men[0] : R.men[0]).head() : null; else if (R.me && (!R.film || R.eyes1 > 0)) R.me.look = R.eyes1 > 0 && R.men[0] ? R.men[floor(R.time / 1.7) % min(2, R.men.length)].head() : null; });
 }
 export { turn, hypot, model };

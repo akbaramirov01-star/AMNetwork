@@ -44,6 +44,8 @@ export function family(s, look = s.city) {
 }
 // ——— the living room. lvl: 0 the parents' home, 1 a rented flat, 2 an own flat, 3 a house; kind: round a low table on the floor, or a sofa
 const SIZE = [[6.4, 5.8, 2.8], [5.6, 5.2, 2.6], [6.8, 5.9, 2.75], [8, 6.7, 3.2]];
+// the bookcase of the home (in_read.js): width, height, depth
+export const CASE = { w: 1.36, h: 2.04, d: .32 };
 export function homePlan(look, lvl = 0) {
   const tj = EASTERN.test(look), [W, D, H] = SIZE[lvl] || SIZE[0], x = -W / 2, z = -D / 2, F = new Floor(x, z, W / 2, D / 2 + 1.5), door = { x: W / 2 - 1.05, z: D / 2, w: .96, h: 2.08 }, T = tj ? { x: x + 2.17, z: z + 1.66, w: 2.1, d: 1, h: .34 } : { x: x + 2.3, z: z + 1.83, w: 1.36, d: .72, h: .42 }, S = [], w = .24;
   F.solid(0, z - w / 2, W + w * 2, w, 0, 9, 'wall'); F.solid(x - w / 2, .75, w, D + 2, 0, 9, 'wall'); F.solid(-x + w / 2, .75, w, D + 2, 0, 9, 'wall'); const l = door.x - door.w / 2 - x, r = -x - door.x - door.w / 2; F.solid(x + l / 2, -z + w / 2, l, w, 0, 9, 'wall'); F.solid(-x - r / 2, -z + w / 2, r, w, 0, 9, 'wall'); F.solid(x + l / 2, -z + .9, l - .3, 1.2, 0, 9, 'wall');
@@ -61,9 +63,11 @@ export function homePlan(look, lvl = 0) {
   }
   // things along the walls: they never stand in front of the door
   const ex = -x; if (lvl !== 1) { put('cabinet', ex - .37, z + 1.75, -Q); F.solid(ex - .36, z + 1.75, .72, 2.06, 0, 2.25, 'cabinet'); } else { put('shelf', ex - .2, z + 1.5, -Q); F.solid(ex - .2, z + 1.5, .4, 1.1, 0, 1.6, 'shelf'); }
-  put('plant', ex - .42, z + .42, .4); F.round(ex - .42, z + .42, .27, 1.3, 'plant'); if (lvl > 1) { put('shelf', x + 1.4, -z - .2, PI); F.solid(x + 1.4, -z - .2, 1.1, .4, 0, 1.6, 'shelf'); } if (lvl !== 1) { put('stand', x + .4, -z - .42, 0); F.round(x + .4, -z - .42, .24, 1.2, 'stand'); }
+  put('plant', ex - .42, z + .42, .4); F.round(ex - .42, z + .42, .27, 1.3, 'plant'); if (lvl !== 1) { put('stand', x + .4, -z - .42, 0); F.round(x + .4, -z - .42, .24, 1.2, 'stand'); }
+  // the reading corner: a bookcase on the wall of the door, before it an armchair turned to the room and a lamp behind its shoulder
+  const ra = Q + .38, bx = x + (lvl === 3 ? 1.9 : 1.72), rx = x + .86, rz = -z - 1.5; put('case', bx, -z - .165, PI); F.solid(bx, -z - .165, CASE.w, .33, 0, CASE.h, 'case'); put('reader', rx, rz, ra); F.solid(rx, rz, .8, .84, ra, 1.05, 'chair'); put('flamp', x + .34, rz - .5); F.round(x + .34, rz - .5, .15, 1.6, 'flamp'); S.push({ x: rx - sin(ra) * .02, z: rz - cos(ra) * .02, a: ra, k: 'seat', y: .45, tag: 'read', at: [rx + sin(ra) * .74, rz + cos(ra) * .74] });
   put('lamp', T.x + .35, T.z + .35); const me = S.findIndex(q => q.tag === 'me');
-  return { kind: tj ? 'tj' : 'sofa', look, lvl, W, D, H, floor: F, door, win, table: T, seats: S, me, items, mats, start: { x: door.x, z: D / 2 + .95, a: PI }, inn: { x: door.x - .3, z: D / 2 - 1.7 }, out: { x: door.x - .1, z: D / 2 - 1.22 } };
+  return { kind: tj ? 'tj' : 'sofa', look, lvl, W, D, H, floor: F, door, win, table: T, seats: S, me, read: S.findIndex(q => q.tag === 'read'), case: { x: bx, z: -z - .165, at: { x: bx + .06, z: -z - .82, a: 0 } }, items, mats, start: { x: door.x, z: D / 2 + .95, a: PI }, inn: { x: door.x - .3, z: D / 2 - 1.7 }, out: { x: door.x - .1, z: D / 2 - 1.22 } };
 }
 // who sits where: parents side by side, husband or wife next to the free place of the hero, children round the table
 export function seatFamily(P, L) { const S = P.seats, used = new Set([P.me]), take = tags => { for (const t of tags) { const i = S.findIndex((q, j) => q.tag === t && !used.has(j)); if (i >= 0) { used.add(i); return i; } } return -1; }; return L.map(p => ({ ...p, seat: take(p.who === 'father' || p.who === 'mother' ? ['n', 'w', 'e', 's'] : p.who === 'wife' || p.who === 'husband' ? ['e', 's', 'w'] : ['w', 's', 'e']) })).filter(p => p.seat >= 0); }
