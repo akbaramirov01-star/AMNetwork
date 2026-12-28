@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 28 Dec 2026, Claude, version 20261228n (branch, not published): after photographs and films of the founder: a night from the sky (`wide.js sparks`, `uSky`), the arch anew (`arch.js`), flower beds (`flowers.js`), pyramid fountains, a heavy flag (`mast.js`); in the car: AM Network on the screen with map, Quran (recitations of the Quran Foundation, live), prayer times, travel dua (`carapp.js`), needles that sweep at the start (`gauges.js`), camera behind while reversing (`street.js rear`).
+- 28 Dec 2026, Claude, version 20261228m (branch, not published): the city is chosen first and all cities are alike, the nearest to the visitor is offered (`lifeui.js cityPick`, no special mark for Dushanbe: decision of the founder, the audience is international); six new cars for all cities (`bmw5 rx astra cclass byd aion`); real trunks near the hero (`neartrees.js`); fronts under the boards of real shops (`town.js fronts`, `tex/f/shops.webp`); clean window masks (`tools/clean-masks.mjs`); metal that folds and pieces that break off (`metal.js`); airports of Khujand, Samarkand, Tashkent, Almaty, Istanbul, Moscow (`front_six.js`).
 - 28 Dec 2026, Claude, version 20261228k (published with the founder's word): airports of Dushanbe and Dubai from the street (`fronts.js`, `front_dyu.js`, `front_dxb.js`, `ports.js`); walking to a place works again (two methods had one name); no seam in the sky.
 - 28 Dec 2026, Claude, version 20261228j (branch, not published): the whole airport and flight; the ministry on Somoni avenue (`ministry.js`); roofs and glass of the Camrys; live mirrors in the photographed cabin (`street.js back`); shop glass drawn by hand (`tools/shop-glass.mjs`); fountains by v² = 2gh (`fountain.js`); houses cut back from the streets (`tools/clear-streets.mjs`: 5,719 houses touched a roadway, now 215); language and exit in the menu.
 - 28 Dec 2026, Claude: number plates of 23 cities after the sources (`cars.js plate`), the four products on the homepage. In the branch.
@@ -122,6 +124,10 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 - 28 Dec 2026: talk with AI for adults: yes. Limit: 50 US dollars a month in all, a hard stop on the server; below it the game goes back to prepared phrases.
 - 28 Dec 2026: AM Network is the project, the products are clearly separate (section 0).
 - Open: publishing the present state of the branch; the name "AM Daily".
+
+## 10a. State for Codex, 28 December 2026 evening
+
+Update your base to the head of `claude/website-review-feedback-Od5gA` (version 20261228n) before you go on. `main.js`, `sim.js`, `build.js`, `world.js`, `map.js` are yours. New files that stay with Claude: `arch.js`, `flowers.js`, `gauges.js`, `carapp.js`, `metal.js`, `neartrees.js`, `fountain.js`, `ministry.js`, `front*.js`, `port*.js`. A helper is still drawing fifteen airports (`front*.js`, `ports.js`, `data/port/`).
 
 ## 11. Hand-over to Codex (28 December 2026)
 
