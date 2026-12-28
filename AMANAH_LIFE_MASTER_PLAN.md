@@ -111,6 +111,7 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 28 Dec 2026, Claude, version 20261228j (branch, not published): the whole airport and flight; the ministry on Somoni avenue (`ministry.js`); roofs and glass of the Camrys; live mirrors in the photographed cabin (`street.js back`); shop glass drawn by hand (`tools/shop-glass.mjs`); fountains by v² = 2gh (`fountain.js`); houses cut back from the streets (`tools/clear-streets.mjs`: 5,719 houses touched a roadway, now 215); language and exit in the menu.
 - 28 Dec 2026, Claude: number plates of 23 cities after the sources (`cars.js plate`), the four products on the homepage. In the branch.
 - 28 Dec 2026, Claude: light of the evening, small electric car, HD floor, audit and this plan. In the branch, not published.
 
@@ -120,3 +121,24 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 - 28 Dec 2026: talk with AI for adults: yes. Limit: 50 US dollars a month in all, a hard stop on the server; below it the game goes back to prepared phrases.
 - 28 Dec 2026: AM Network is the project, the products are clearly separate (section 0).
 - Open: publishing the present state of the branch; the name "AM Daily".
+
+## 11. Hand-over to Codex (28 December 2026)
+
+Order: Claude finishes a round and writes it into the journal; Codex starts from that commit, makes its improvements in its own branch and writes a line in the journal; Claude looks through them, builds, tests and merges; the founder decides about publishing.
+
+**Start:** `git fetch`, then `git switch -c codex/<task> origin/claude/website-review-feedback-Od5gA`. Read `AGENTS.md`, `CLAUDE.md` (rules, wording), this plan and `city/README.md`.
+
+**Do not touch now** (Claude or its helper has them open): `street.js`, `airport.js`, `journey.js`, `do.js`, `luggage.js`, `in_port.js`, `in_hall.js`, `in_cabin.js`, `boarding.js`, `cars.js`, `drive.js`, `tools/traffic*.mjs`, `data/air/`. Never commit `city/city.js`, `files.json`, `assets.gen.js` or the `?v=` in `index.html`: whoever merges builds them.
+
+**Wanted from Codex, most useful first**
+1. *Review* (no code; write it into the journal): play "Live a life" on a computer and a phone for half an hour; list what is confusing, dull, broken or slow, with the place and a proposal.
+2. *Amanah City version 3* (section 6) in `sim.js`, `build.js`, `world.js`, `main.js`, with tests in `tests/city-sim.test.cjs`. Own entry and own save; old saves must open.
+3. *Texts*: `i18n/*.json`: shorter, warmer, without mistakes; tj, ar, id, tr, zh, ms, fr, de were never read by native speakers. Keep the keys and the numbers in braces.
+4. *Tasks and economy of a life* (`life.js`, tests `tests/city-life.test.cjs`): what to do each day, reasons to come back, balance of wages and prices.
+5. *Speed*: measure with the points in the menu (last line), look for work done in every frame that can be done less often. Report before changing `street.js`.
+
+**Still open on Claude's side:** real fronts of 23 airports, trees seen close up, more shops of Dushanbe, BMW, RX, Astra, C-class and Chinese electric cars at the quality of the Camrys, own cabins for them, damage in accidents, memory and album joined to the screens.
+
+**Known weak places:** 166 larger houses still have a street under them on the map (gates or mistakes of the map); small ragged edges of the new cars seen from one metre; the old `tests/forms.test.cjs` has 8 old failures; nothing was tried on a real iPhone by us.
+
+**Rules that never change:** no gambling, chance prizes, purchases, ads, music, faces, prophets; no brand marks or airline names; no word for a head of state in the game; never tell the player what the date of birth changes; Quran and hadith only from checked sources with the reference; only CC0, CC BY, ODbL material or our own, with authors on `/city/credits.html`; no secrets and no private data in this public repository.

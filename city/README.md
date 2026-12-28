@@ -125,6 +125,15 @@ and suggests a break after 30 minutes; everything is saved only on the device (`
 
 Credits: three.js r187 (MIT). Textures from Poly Haven (CC0). Water normal map from the three.js examples (MIT).
 
+## Version 14: seen on a big screen (28 Dec 2026)
+
+- `ministry.js`: the ministry on Somoni avenue after photographs; the map's own block is hidden (`SET … hide`), its walls stay solid.
+- `fountain.js`: drops thrown up with v² = 2gh, wind, rings on the water; beyond 58 m the old picture.
+- `tools/shop-glass.mjs` draws the glass of the shop fronts (alpha of `tex/f/g_*`); `tools/clear-streets.mjs dushanbe write` cuts houses back from the roadway (run after `cut-town` and `home-widths`).
+- `street.js back()`: the look back laid into the mirrors of the photographed cabin; `controls.js lay()`: the map laid into the four corners of its screen.
+- `tools/traffic.mjs`: in dense generated meshes triangles between seen ones are kept (they were holes); a roof is always paint.
+- Menu: language, start screen, leave the game. `relang()` writes a running life anew.
+
 ## Version 13: wheels feel the ground (28 Dec 2026)
 
 - `src/aryk.js`: open water channels (aryks) with little bridges along the quieter streets of Dushanbe (`aryk: 1` in `styles.js`), a map of half metres (`Level`) says
