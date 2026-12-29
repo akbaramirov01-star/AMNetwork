@@ -15,7 +15,7 @@ const CAR = {
   van: { m: 2100, T: 330, P: 100e3, red: 4400, G: [5, 2.6, 1.52, 1, .79, .68], fd: 3.7, r: .35, d: 'r', mu: .85, cg: .78 }, gt: { m: 1540, T: 480, P: 290e3, red: 7200, G: [3.4, 2.2, 1.6, 1.24, 1, .8], fd: 3.3, r: .345, d: 'r', mu: 1.12, cg: .46 },
   ev: { m: 1760, T: 310, P: 150e3, e: 1, G: [9.3], r: .33, d: 'f', mu: .97, cg: .47 },
 };
-const OF = { lux: 'lux', grand: 'lux', camry1: 'sedan', camry2: 'sedan', camry3: 'sedan', camry4: 'sedan', monj: 'suv', bmw5: 'sedan', rx: 'suv', astra: 'hatch', cclass: 'sedan', byd: 'ev', aion: 'ev', mini: 'ev', duster: 'suv', saab: 'sedan', sedan80: 'hatch', gt: 'gt', super: 'gt', ssuv: 'suv', lsuv: 'suv', evsuv: 'ev', ev: 'ev', offroad: 'off', van: 'van', mpv: 'van', suv: 'suv', hatch: 'hatch', hatch90: 'hatch', tuktuk: 'hatch' }, LOCK = 400 * PI / 180, ST = .6;
+const OF = { lux: 'lux', grand: 'lux', camry1: 'sedan', camry2: 'sedan', camry3: 'sedan', camry4: 'sedan', monj: 'suv', bmw5: 'sedan', rx: 'suv', astra: 'hatch', cclass: 'sedan', byd: 'ev', aion: 'ev', noor: 'lux', mini: 'ev', duster: 'suv', saab: 'sedan', sedan80: 'hatch', gt: 'gt', super: 'gt', ssuv: 'suv', lsuv: 'suv', evsuv: 'ev', ev: 'ev', offroad: 'off', van: 'van', mpv: 'van', suv: 'suv', hatch: 'hatch', hatch90: 'hatch', tuktuk: 'hatch' }, LOCK = 400 * PI / 180, ST = .6;
 export const spec = k => CAR[OF[k] || 'sedan'];
 // what the engine gives at n revolutions
 const pull = (c, n) => { if (c.e) return min(c.T, c.P / max(1, n * PI / 30)); const x = n < 1300 ? .55 + .45 * max(0, n - 500) / 800 : 1; return min(c.T * x, c.P / max(1, n * PI / 30)) * (n > c.red ? max(0, 1 - (n - c.red) / 350) : 1); };

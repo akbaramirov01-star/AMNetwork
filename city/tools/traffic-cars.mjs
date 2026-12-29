@@ -7,8 +7,10 @@ const badge = (m, b) => /chrome|metal|black/.test(m) && abs(b.lo[0] + b.hi[0]) <
 // one dense mesh with a picture of a light car: [role, colour] by place and colour. L, W, H: its measures, r: tyre, xin: where the wheels begin
 export const gen = (o) => ({ plate: o.plate, near: 34000, far: 8000, src: o.src, rot: o.rot || 0, len: o.len, gen: { r: o.r, xin: o.xin }, role: (m, c, g, n, b, s) => {
   const [x, y, z, nx, ny, nz] = g, X = Math.abs(x), hx = s[0] / 2, yy = y / s[1], zz = z / s[2], mx = Math.max(...c), mn = Math.min(...c), sat = (mx - mn) / Math.max(mx, .01), cool = c[2] > c[0] + .012; void nx; void nz;
-  if (m === 'whl') { const h = o.hub || CARS[o.id].gen.hub, d = Math.hypot(y - o.r, z - (z > 0 ? h[0] : h[1])) / o.r; return d > (o.rim || .7) || X < o.xin + .05 ? [7, [.07, .07, .072]] : mx < .3 ? [8, [.12, .12, .125]] : [8, c.map(v => Math.min(.86, v * 1.02))]; }
+  if (m === 'whl') { const h = o.hub || CARS[o.id].gen.hub, d = Math.hypot(y - o.r, z - (z > 0 ? h[0] : h[1])) / o.r; return d > (o.rim || .7) || X < o.xin + .05 ? [7, [.07, .07, .072]] : mx < .3 ? [8, o.rimc || [.12, .12, .125]] : [8, c.map(v => Math.min(.86, v * 1.02))]; }
   if (o.cr) { const h = o.hub || CARS[o.id].gen.hub; if (h && y < o.r * 2.3 && X < hx * .925) for (const q of [h[0], h[1]]) if (Math.hypot(y - o.r, z - q) < o.r * 1.32) return [0, [.02, .02, .02]]; } // the hollow of a wheel is black
+  // a car with a roof of glass and dark windows: what is dark above the belt is glass, a black field between both screens, below it black plastic
+  if (o.glass) { const dark = mx < .55 && sat < .3; if (ny > .5 && yy > .66 && dark) return zz < o.glass[0] && zz > o.glass[1] ? [0, [.03, .03, .034]] : 2; if (yy > o.glass[2] && zz < .16 && zz > -.4 && dark && Math.abs(nx) > .25) return 2; if (nz < -.2 && yy > .7 && dark) return 2; if (yy < .36 && mx < .66 && Math.abs(z) > 0) return [0, [.035, .035, .038]]; }
   if (X > hx * .87 && yy > .55 && yy < .76 && z > 0) return mx < .2 && nz < -.3 ? [0, [.05, .05, .055]] : 1; // the mirrors
   if (z < 0 && c[0] > .24 && c[0] > 1.55 * Math.max(c[1], c[2])) return 5;
   if (zz > .33 && yy > .3 && yy < .62 && c[0] > .5 && c[0] > c[2] * 1.7 && X > hx * .5) return 6;
@@ -66,4 +68,4 @@ CARS.cclass = gen({ id: 'cclass', src: 'cclass', len: 4.591, r: .325, xin: .62, 
 CARS.byd = gen({ id: 'byd', src: 'byd', len: 4.765, r: .335, xin: .62, plate: [[.45, 2.35], [.55, -2.3]], cr: [0, 0, 0], lw: .7, lamp: [.38, .42, .56, .46], bon: .205 });
 CARS.aion = gen({ id: 'aion', src: 'aion', len: 4.768, r: .335, xin: .62, plate: [[.45, 2.35], [.55, -2.3]], cr: [0, 0, 0], lw: .7, lamp: [.38, .42, .58, .46], bon: .225 });
 // 29 Dec 2026: a sedan of our own design, no maker stands behind it
-CARS.noor = gen({ id: 'noor', src: 'noor', len: 4.98, r: .36, xin: .64, plate: [[.45, 2.45], [.5, -2.4]], cr: [0, 0, 0], lw: .74, lamp: [.36, .42, .56, .42], bon: .2 });
+CARS.noor = gen({ id: 'noor', src: 'noor', len: 4.98, r: .36, xin: .64, plate: [[.45, 2.45], [.5, -2.4]], cr: [0, 0, 0], lw: .74, lamp: [.36, .42, .56, .42], bon: .235, glass: [.085, -.235, .64], rimc: [.3, .3, .315] });
