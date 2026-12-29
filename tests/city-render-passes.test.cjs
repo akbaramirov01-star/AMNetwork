@@ -20,3 +20,15 @@ test('a shadow inside a mirror is counted once and the probe detaches even on fa
   assert.equal(shadowMap.amn, submit);
   assert.equal(Object.hasOwn(s, 'behind'), false);
 });
+
+test('eco paint yields once to mirrors without losing ticks or drifting off cadence', async () => {
+  const { paintDue } = await import('../city/src/paint-cadence.js');
+  const s = { eco: true }, ticks = [];
+  for (let fr = 1; fr <= 16; fr++) {
+    s.fr = fr;
+    if ([4, 12, 13].includes(fr)) s.mirrorFrame = fr;
+    if (paintDue(s)) ticks.push(fr);
+  }
+  assert.deepEqual(ticks, [5, 8, 13, 16]);
+  assert.equal(paintDue({ fr: 3, mirrorFrame: 3, eco: false }), true);
+});
