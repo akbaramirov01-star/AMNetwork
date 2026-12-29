@@ -756,6 +756,13 @@ def requests_submit():
     if err or not row.get("id"):
         app.logger.error("requests/submit: unexpected intake answer %r", err)
         return jsonify(error="intake_unavailable", why="unexpected_answer"), 503
+    # matching-11.sql: the separate, optional "a short text about me may be shown on the public page".
+    # The request itself is already saved; before part 13 is installed this simply does nothing.
+    if p.get("public_consent") is True:
+        try:
+            ai_review.svc_rpc("set_public_consent", {"p_id": row["id"], "p_on": True})
+        except Exception as e:  # noqa: BLE001 — never lose a request because of this
+            app.logger.warning("requests/submit: public consent not saved: %s", str(e)[:120])
     if _ai_review_on():
         _review_in_background(row["id"])
     # A short receipt with the reference number (only to an e-mail the person typed in; failures are
@@ -851,6 +858,61 @@ def requests_status():
     if res == "rate_limited":
         return answer({"error": "too_many"}, 429)
     return answer({"stage": res if res in STATUS_STAGES else "not_found"})
+
+
+# ── "Show me on the public page" from /status/ (matching-11.sql): ask, allow or take back ──
+@app.route("/requests/public", methods=["POST"])
+def requests_public():
+    started = _time.monotonic()
+
+    def answer(body, code=200):
+        wait = STATUS_MIN_S - (_time.monotonic() - started)
+        if wait > 0:
+            _time.sleep(wait)
+        return jsonify(body), code
+
+    ip = client_address()
+    if not cheap_limiter.allow(ip) or not antifraud.allow("status:" + ip, 10, 40):
+        return answer({"error": "too_many"}, 429)
+    p = request.get_json(force=True, silent=True) or {}
+    ref = _CTRL.sub("", str(p.get("ref") or "")).strip().upper()[:20]
+    contact = _CTRL.sub("", str(p.get("contact") or "")).strip()[:160]
+    on = p.get("on")
+    if not _REF_ANY.match(ref) or len(contact) < 5 or on not in (None, True, False):
+        return answer({"state": "not_found"})
+    try:
+        res = ai_review.svc_rpc("request_public", {"p_ref": ref, "p_contact": contact, "p_on": on})
+    except Exception as e:  # noqa: BLE001 — also the answer while part 13 is not installed
+        app.logger.error("requests/public: %s", str(e)[:160])
+        return answer({"error": "unavailable"}, 503)
+    if res == "rate_limited":
+        return answer({"error": "too_many"}, 429)
+    return answer({"state": res if res in ("on", "off", "closed") else "not_found"})
+
+
+@app.route("/requests/public-translate", methods=["POST"])
+def requests_public_translate():
+    """Admin only: put the short public text into the other languages, once."""
+    if not _ai_review_on():
+        return jsonify(error="AI review is disabled on this deployment."), 410
+    if not cheap_limiter.allow(client_address()):
+        return jsonify(error="Too many requests."), 429
+    auth = request.headers.get("Authorization", "")
+    jwt = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+    app_id = str((request.get_json(force=True, silent=True) or {}).get("id") or "")
+    if not jwt or not re.match(r"^[0-9a-f-]{36}$", app_id):
+        return jsonify(error="bad request"), 400
+    try:
+        if ai_review.rpc("is_admin", {}, user_jwt=jwt) is not True:
+            return jsonify(error="forbidden"), 403
+        langs = ai_review.run_public_translate(app_id)
+    except ai_review.ReviewError as e:
+        app.logger.error("requests/public-translate: %s", e)
+        return jsonify(error="daily_cap" if "daily cap" in str(e) else "translate_unavailable"), 502
+    except Exception:
+        app.logger.exception("requests/public-translate: unhandled")
+        return jsonify(error="translate_unavailable"), 502
+    return jsonify(langs=langs)
 
 
 # ── Reference reminders (matching-9.sql) ──

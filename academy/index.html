@@ -938,7 +938,7 @@ function lessonMedia(id){
 
 const courseById = id => COURSES.find(c => c.id === id);
 const courseOfMod = mid => COURSES.find(c => c.mods && c.mods.includes(mid));
-const LESSON_LANGS = ['en','ru','ar'];   // lesson prose exists only in these
+const LESSON_LANGS = ['en','ru','ar','tj'];   // lesson prose exists only in these
 
 const store = {
   get aud(){ const a = localStorage.getItem('amn_academy_aud'); return AUD_IDS.includes(a) ? a : 'working'; },
