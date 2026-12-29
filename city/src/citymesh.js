@@ -1,4 +1,5 @@
 // A real city as a few big meshes: every wall has its facade, storeys and windows fit exactly, all in one material.
+import { piers, boulevard } from './curtain-wall.js';
 import * as THREE from 'three';
 import { undm, area, within, SHAPE } from './osm.js';
 import { uni } from './mats.js';
@@ -20,10 +21,10 @@ export class Layers {
   }
   material() {
     const m = new THREE.MeshStandardMaterial({ roughness: .9, envMapIntensity: .8 }); m.defines = { USE_UV: '' };
-    m.onBeforeCompile = s => { s.defines ||= {}; Object.assign(s.uniforms, uni, { uDeep: { value: this.n.map(k => DEEP.test(k) ? 1 : 0) },  tA: { value: this.tex }, uPl: { value: this.at.plain } });
+    m.onBeforeCompile = s => { s.defines ||= {}; Object.assign(s.uniforms, uni, { uDeep: { value: this.n.map(k => DEEP.test(k) ? 1 : 0) },  tA: { value: this.tex }, uOpposite: { value: this.at.d_beige ?? this.at.plain }, uPl: { value: this.at.plain } });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; attribute vec3 aT; varying vec4 vS; varying vec3 vT; varying vec2 vQ; varying vec3 vP; varying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = aS; vT = aT; vQ = uv; vP = position; vUp = normal.y;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-precision highp sampler2DArray; uniform sampler2DArray tA; uniform float uDeep[${this.n.length}]; uniform float uNight, uSnow, uWet, uPl; uniform vec3 uSun; varying vec4 vS; varying vec3 vT; varying vec2 vQ; varying vec3 vP; varying float vUp; float gK, gL;
+precision highp sampler2DArray; uniform sampler2DArray tA; uniform float uDeep[${this.n.length}]; uniform float uNight, uSnow, uWet, uPl, uOpposite; uniform vec3 uSun; varying vec4 vS; varying vec3 vT; varying vec2 vQ; varying vec3 vP; varying float vUp; float gK, gL;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
 vec2 wrapQ(vec2 v, float k) { return k > .5 ? vec2(fract(fract(v.x) * 2.), v.y) : v; } float hole(vec2 v, float la, float k) { return (textureLod(tA, vec3(wrapQ(v, k), la), 2.7).a - .502) * 2.01; }`)
         .replace('#include <map_fragment>', `vec2 q = vQ, dx = dFdx(vQ), dy = dFdy(vQ); float la = vS.x; if (vS.w > .5 && vS.w < 1.5) { float u = fract(q.x) * 2.; la += floor(u); q.x = fract(u); dx.x *= 2.; dy.x *= 2.; }
@@ -35,8 +36,8 @@ gK = vS.w > 2.5 && vS.w < 3.5 ? 0. : clamp((tx.a - .502) * 2.01, 0., 1.); vec3 c
 c *= mix(vT, vec3(1.), gK * .8); { float pn = h1(floor(vec2(vQ.x * vS.y, vQ.y * vS.z)) + floor(vP.xz / 9.) * .37); c = mix(c, mix(vec3(.12, .17, .23), vec3(.34, .43, .52), pn * pn) * (1. - uNight * .93), gK * (.18 + .55 * smoothstep(20., 160., eye)) * step(vUp, .5) * step(vS.w, .5)); } float big = h1(floor(vP.xz / 37.)) * .1; c *= .95 + big; if (vUp < .5) c *= mix(.8, 1., smoothstep(0., 3.4, vP.y));
 float sn = uSnow * smoothstep(.35, .8, vUp); c = mix(c, vec3(.84, .88, .94), sn * .95); diffuseColor.rgb = c; vec2 ce = floor(vec2(vQ.x * vS.y, vQ.y * vS.z)); gL = h1(ce + floor(vT.r * 911. + .37) + floor(vP.xz / 60.));`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(.92, .09, gK * (1. - sn)); if (vUp > .6) roughnessFactor = mix(roughnessFactor, .3, uWet);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gK * .55;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif (vS.w > 3.5) { float gy = vQ.y; totalEmissiveRadiance += c * vec3(1.55, .92, .4) * uNight * (1. - gK) * (.16 + 1.5 * exp(-gy * 6.) + .5 * exp(-abs(gy - .62) * 16.) + .9 * exp(-(1. - gy) * 11.)); } if (vS.w > .5 && vS.w < 1.5) totalEmissiveRadiance += (tx.rgb * 1.25 + .035) * smoothstep(.35, .8, gK) * vec3(1.5, 1.2, .85) * uNight * 1.5; else if (gK > .5 && gL < .46) { vec2 w = fract(vec2(vQ.x * vS.y, vQ.y * vS.z)); float gd = .55 + .45 * smoothstep(.1, .9, w.y); totalEmissiveRadiance += mix(vec3(1., .62, .26), vec3(1., .86, .64), fract(gL * 17.)) * smoothstep(.5, .9, gK) * uNight * (.44 + tx.g * .4) * gd * (vS.y > 5.5 ? .5 : .95); }'); };
-    m.customProgramCacheKey = () => 'city-array' + this.n.length; return m;
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif (vS.w > 3.5) { float gy = vQ.y; totalEmissiveRadiance += c * vec3(1.55, .92, .4) * uNight * (1. - gK) * (.16 + 1.5 * exp(-gy * 6.) + .5 * exp(-abs(gy - .62) * 16.) + .9 * exp(-(1. - gy) * 11.)); } ' + (this.at.d_green === undefined ? '' : boulevard) + 'if (vS.w > .5 && vS.w < 1.5) totalEmissiveRadiance += (tx.rgb * 1.25 + .035) * smoothstep(.35, .8, gK) * vec3(1.5, 1.2, .85) * uNight * 1.5; else if (gK > .5 && gL < .46) { vec2 w = fract(vec2(vQ.x * vS.y, vQ.y * vS.z)); float gd = .55 + .45 * smoothstep(.1, .9, w.y); totalEmissiveRadiance += mix(vec3(1., .62, .26), vec3(1., .86, .64), fract(gL * 17.)) * smoothstep(.5, .9, gK) * uNight * (.44 + tx.g * .4) * gd * (vS.y > 5.5 ? .5 : .95); }'); };
+    m.customProgramCacheKey = () => 'city-array' + this.n.length + (this.at.d_green === undefined ? '' : '-green'); return m;
   }
 }
 // growing arrays instead of thousands of small geometries
@@ -77,7 +78,10 @@ export function house(M, L, st, b, id, main, over, trim = 1) {
       const nearMain = main ? main((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) : 9; let y0 = m, gf = ''; if (!m && !F.full && f !== 'plain' && ![0, 6, 7].includes(kind) && eave > 6.4 && l > 3.4 && !ri) gf = kind === 8 || f === 'glass' || (kind === 2 && r < .5) ? 'g_lobby' : kind === 3 || nearMain < 1 && kind < 4 && r < .86 ? 'g_' + (f === 'neo' && 'g_neo#0' in at ? 'neo' : [].concat(st.g)[0]) : nearMain < 2 || kind === 1 ? 'g_entry' : ''; if (gf && !(gf + '#0' in at)) gf = 'g_entry';
       if (gf) { const gh = gf === 'g_entry' ? 3.5 : 4.3, wide = gh * inf[gf].r, u0 = floor(hs * 4) / 4, k = gf === 'g_entry' ? t.map((v, z) => min(1.6, max(.35, v * ((ic?.[z] || 180) / inf[gf].c[z]) ** 1.6))) : [1, 1, 1]; if (M.shops && /shop|neo|bazaar/.test(gf)) M.shops.push([p, q, l, gf]); M.quad(p, q, 0, gh, u0 + (gf === 'g_entry' ? 0 : 0), u0 + max(.12, l / wide), 0, 1, [at[gf + '#0'], 4, 1, 1], k); y0 = gh; }
       if (eave <= y0 + .05) continue; if (l < 1.5 || f === 'plain') { M.quad(p, q, y0, eave, 0, l / 5, y0 / 5, eave / 5, [plain, 1, 1, 3], f === 'plain' ? t : t.map((v, z) => v * ((ic?.[z] || 180) / 210) ** 1.8)); continue; }
-      const nb = max(1, round(l / bw)), nf = F.full ? F.f : max(1, round((eave - y0) / fh)), u0 = F.full ? 0 : floor(hs * F.b) / F.b; M.quad(p, q, y0, eave, u0, u0 + nb / F.b, 0, nf / F.f, [la, F.b, F.f, F.full ? 4 : 0], t);
+      const nb = max(1, round(l / bw)), nf = F.full ? F.f : max(1, round((eave - y0) / fh)), u0 = F.full ? 0 : floor(hs * F.b) / F.b;
+      const curtain = st.stripe && f === 'd_green' && !F.full;
+      if (curtain && gf && trim === 1) piers(M,p,q,y0+.14,eave-.32,nb,plain);
+      M.quad(p, q, y0, eave, u0, u0 + nb / F.b, 0, nf / F.f, [la, F.b, F.f, F.full ? 4 : curtain ? 2 : 0], t);
     }
   }
   const flatTop = !(sh && rh > .4), deco = trim && kind !== 9 && kind !== 5 && !m && eave > 5.6 * trim && a > 42 && o.length < 40, ws = [plain, 1, 1, 3], wc = f === 'glass' ? [.34, .4, .46] : t.map((v, z) => min(1.4, v * ((ic?.[z] || 190) / 205) ** 1.7 * 1.06));
