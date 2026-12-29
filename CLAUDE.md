@@ -26,6 +26,10 @@ Founder: **a platform that connects people in need with givers (donors and chari
 
 Founder chose: **verification & transparency service, money never passes through AM Network.** Pilot = founder's own and relatives' Zakat only, no public fundraising. No outreach to funds/charities until the platform is 100% ready (then Saliheen first). No income in year one (later: optional tips, grants, service fees paid by funds — never from Zakat). Blockchain/token/NFT/DAO/ujrah-from-Zakat promises are being removed. Full record: `docs/strategy-2026-11.md`. Where the sections below (Tech Stack, Revenue, Seed Funding, Oracle Network) contradict this, this wins.
 
+## Games: founder's decision (29 December 2026)
+
+AM Network stays the main product (Quran, hadith, Sunnah, prayer, AM Zakat, AM Academy, tools). Amanah Life and the other games are separate products under the brand; in the App Store and Google Play they are **two separate apps**, the browser version stays on the site, AM Network links to the games, later possibly one account. Quality reference: Forza Horizon 6 (level only: own models, no foreign logos or story; no music, gambling or riba). Goal: steady 30 FPS on phones, 60 on suitable computers, played sideways. It stays a life simulator, not only racing. **Until 31 December 2026 Codex alone works on the games in `codex/life-independent-v1`; Claude works on everything else and does not touch the games.** Codex's version is not merged or published on the main site without the founder's approval. No new engine, native port or additional paid service without asking him. Full text: `AMANAH_LIFE_MASTER_PLAN.md`, section 10d.
+
 ## Core Products
 
 1. **AM Zakat** — verification & transparency service (see the model decision above). The old "Zakat.ai / Base blockchain / oracle network / ujrah" description is retired.

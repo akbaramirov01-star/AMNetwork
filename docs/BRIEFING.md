@@ -93,6 +93,9 @@ Full text: `docs/strategy-2026-11.md`, wording rules: `docs/messaging-2026-11.md
 - `docs/content/stories-of-the-prophets.md` (every episode, costs, lessons), `docs/content/AM_Academy_handoff_19oct-17nov.pdf`
 - `docs/content/growth-plan.md`, `docs/content/publish/*.md`
 
+## Games (founder's decision, 29 December 2026)
+AM Network is the main product. Amanah Life and the other games are separate products under its brand and will be a separate app in the stores; the browser version stays on the site. Never show scenes, logos or models of other games in our media, and no music. Details: `AMANAH_LIFE_MASTER_PLAN.md`, section 10d.
+
 ## 9. Privacy and safety
 - Never put the founder's personal email or other private details into external requests or public files.
 - Never commit secrets. The Supabase publishable key is public by design; the secret key never leaves the founder.

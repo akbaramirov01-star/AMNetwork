@@ -3,6 +3,8 @@
 Single source of requirements for everyone who works on the games (Claude Code, Codex, people). Status: agreed on 28 December 2026, decisions in the last section.
 This repository is public: no prices of negotiations, personal data, keys or internal papers here.
 
+**Decision in force: section 10d (29 December 2026).**
+
 ## 0. One project, four products
 
 AM Network is the project. The products bring people of different ages to it; every product names AM Network as its home, and none hides another.
@@ -158,6 +160,7 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 - 28 Dec 2026: Amanah Life first (memory, album, legacy, for Ramadan), everything in order; Amanah City version 3 goes to Codex (ChatGPT).
 - 28 Dec 2026: talk with AI for adults: yes. Limit: 50 US dollars a month in all, a hard stop on the server; below it the game goes back to prepared phrases.
 - 28 Dec 2026: AM Network is the project, the products are clearly separate (section 0).
+- 29 Dec 2026: structure, quality, performance, world and division of work: section 10d.
 - Open: publishing the present state of the branch; the name "AM Daily".
 
 ## 10a. State for Codex, 28 December 2026 evening
@@ -176,7 +179,7 @@ Claude does not touch these parts meanwhile. Claude keeps `auto.js`, `grand.js`,
 
 Must hold: a car can never run over a person or go through a wall; `o.wy` (four wheel heights), `o.ro`, `o.pi`, `o.hy`, `o.st`, `o.sp` keep meaning and sign (`auto.js`, `cars.js`, `controls.js` read them); the camera stays calm for people who get motion sick (no roll of the horizon in the chase view, small in the cockpit); same result at 30 and 60 steps a second; kerb, aryk, brake, turn and reverse each with a deterministic test; `tests/city-drive.test.cjs` stays green. Record the same route in chase and cockpit before and after, with p95 and draw calls.
 
-## 10c. Next round in parallel: the car as in a big racing game (proposal, 29 December 2026)
+## 10c. Next round in parallel: the car as in a big racing game (proposal, 29 December 2026; replaced by 10d)
 
 e08550b is merged (20261229b, 142 tests, not published). `drive.js` and the camera of `street.js` are back with Claude; the slice of 10b is closed. Rule of the round: one file, one owner.
 
@@ -191,6 +194,28 @@ e08550b is merged (20261229b, 142 tests, not published). `drive.js` and the came
 3. The remaining faults of the six new cars seen from one metre, and their own cabins.
 
 **Together:** `street.js` and `drive.js` stay with Claude; Codex may change `behind()` and `shade()` only. Codex names new needs in the journal, not in foreign files. Each part ends with a SHA, tests and two pictures. Nothing goes to `main` without the founder.
+
+## 10d. Founder's decision on the games, 29 December 2026 (in force; where older sections differ, this one wins)
+
+**1. Structure.** AM Network stays the main product: Quran, hadith, Sunnah, prayer, AM Zakat, AM Academy and the other tools. Amanah Life and the other games are separate game products under the brand AM Network.
+- App Store and Google Play: AM Network and Amanah Life are two separate apps.
+- The browser version of the game stays on the site. AM Network gets a way to the games; later possibly one account for both.
+
+**2. Quality.** Visual reference: Forza Horizon 6. Premium cars of our own design, detailed bodies and cabins, realistic wheels and suspension, smooth steering, light, reflections, water, weather, natural sounds of engine, city and surroundings.
+- Reference means the level of quality. No models, logos or story of other games.
+- No music, gambling, riba or anything else against our principles. The rules of `city/README.md` stay.
+
+**3. Performance.** Steady 30 pictures a second on telephones, 60 on suitable computers. Played sideways, comfortable buttons, optimised models, cities loaded as they are needed.
+- Later, for native apps: look at MetalFX (iPhone), Vulkan and Arm ASR (Android) and similar techniques.
+- A native port is a separate stage, after the present game is good. **No move to a new engine without talking to the founder.**
+
+**4. World.** Keep and improve the whole life: economy, education, work, transport, documents, dealing with people, growth of cities. Own models of different classes of cars, also those typical of Dushanbe. The game does not become a racing game: its purpose is an interesting and useful simulator of life.
+
+**5. Who does what.** Until 31 December 2026 Codex works on the games alone, in `codex/life-independent-v1`. Claude works on the other tools of AM Network and does not change the games. The split of files in 10c no longer applies.
+- The version of Codex is not merged and not put on the main site without the founder's approval. Afterwards the founder compares the results and decides what is joined.
+- No additional paid services without talking to the founder.
+
+State on that day: live game 20261229b; test page `/city/test.html` 20261229e; private test of Codex's version from commit 60be4e5 (163 tests). Measured on the founder's iPhone in 20261229c: city 12 pictures a second, simple track 58.
 
 ## 11. Hand-over to Codex (28 December 2026)
 

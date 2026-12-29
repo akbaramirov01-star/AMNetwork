@@ -1,5 +1,9 @@
 # Publishing AM Network to Google Play and the App Store
 
+> Founder, 29 December 2026: AM Network and Amanah Life will be **two separate apps**. This guide is for
+> AM Network only. The native version of the game is a later stage and starts only after his decision
+> (`AMANAH_LIFE_MASTER_PLAN.md`, section 10d).
+
 Everything in the repo is ready. What is left is the part only the account
 holder can do: paying the fees, generating keys, and pressing submit.
 
