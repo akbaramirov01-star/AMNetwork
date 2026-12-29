@@ -71,6 +71,8 @@ export class Auto {
   // the screen in the middle shows the way, the round one behind the wheel the speed, the gear and what is missing
   screens() {
     const S = this.S, mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { c, g: c.getContext('2d'), t }; }, face = (geo, s) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: s.t, toneMapped: true, transparent: geo.type === 'CircleGeometry' })); m.rotation.y = PI; this.b.add(m); this.free.push(m.material, m.geometry, s.t); return m; };
+    // the parts of the cabin meet with hair-thin gaps: on a telephone the bright street shone through them as white points. A black wall behind the dashboard and under the floor closes them
+    if (S.v === 2) { const m = new THREE.MeshBasicMaterial({ color: 0x050505, side: THREE.DoubleSide }), w = S.size[0] - .34, zw = S.zf - S.r - .16, top = S.eye[1] - .235, add = (a, b, x, y, z, rx, ry) => { const g = new THREE.PlaneGeometry(a, b), q = new THREE.Mesh(g, m); q.position.set(x, y, z); q.rotation.set(rx, ry, 0); q.castShadow = q.receiveShadow = false; this.b.add(q); this.free.push(g); }; this.free.push(m); add(w, top - S.floor, 0, (top + S.floor) / 2, zw, 0, 0); add(w, 2.4, 0, S.floor - .035, zw - 1.2, PI / 2, 0); }
     if (S.scr) { const [x0, y0, x1, y1, z] = S.scr, s = this.scr = mk(512, 316); s.m = face(new THREE.PlaneGeometry(x1 - x0, y1 - y0), s); s.m.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); }
     if (S.dial) { const [x, y, z, r] = S.dial, s = this.dial = mk(256, 256); s.m = face(new THREE.CircleGeometry(r, 40), s); s.m.position.set(x, y, z); }
   }
