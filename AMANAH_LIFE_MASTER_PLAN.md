@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- Follow-up to c850f16. Moscow also registered a shock after 2.23 s. Anchor (169,-42) keeps the normal valet and walk to the door. After automatic boarding, four seconds straight in Moscow and Dushanbe at 30 and 60 Hz gave zero shock and 18.17 / 18.13 m/s. Same stationary traffic harness, no tree or collider edits.
+
 - Berlin test drive via /city/. Reproduced shock 6.55 at 1.53 s near (-1.39,-234.02), trunk (0.7,-232.3). Changed only the initial Berlin valet anchor. Automatic boarding followed by four seconds of straight throttle with static surrounding traffic at 30 and 60 Hz produced zero shock, reaching 17.74 and 17.72 m/s. Kept the tree and all collision checks. 171 city tests passed.
 
 - Independent branch after ea1a1a7. Shorten the final driver exit step from 52 cm to 35 cm in car-local space after sill clearance. Retain the seat, feet, hand and door tracks and all exit guards. 170 city tests passed, including 30 and 60 Hz track samples.

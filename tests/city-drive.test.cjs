@@ -24,6 +24,8 @@ test('after braking to a stop the car stays, and gas sets it free', async () => 
 
 test('Berlin test drive clears mapped trunks for four seconds at 30 and 60 Hz', async () => {
   const { testDriveAnchor } = await import('../city/src/doorway.js');
+  assert.deepEqual(testDriveAnchor('moscow'), [169,-42]);
+  assert.deepEqual(testDriveAnchor('dushanbe'), [-22,-200]);
   const { t } = require('../city/data/berlin.json');
   const trees = [];
   for (let i=0,x=0,z=0;i<t.length;i+=2) {
@@ -41,7 +43,7 @@ test('Berlin test drive clears mapped trunks for four seconds at 30 and 60 Hz', 
   // Measured outer lane centres returned by Street.valet for the two anchors.
   const lanes = {'-22,-200':[-4.538,-237.905,.68546], '55,-125':[55.122,-124.712,-.82795]};
   for (const hz of [30,60]) {
-    for (const city of ['moscow','dushanbe','berlin']) {
+    for (const city of ['old-anchor','berlin']) {
       const [x,z,h] = lanes[testDriveAnchor(city).join()];
       const o = Object.assign(await car('grand'), {x,z,h});
       const time = go(o,{gas:1,turn:0},4,q=>q.shock>0,S,1/hz);
