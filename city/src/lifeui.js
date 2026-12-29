@@ -106,6 +106,7 @@ export class Life {
   open2(k) { const a = L.age(this.s); return k === 'kinder' ? a < 7 : k === 'school' ? a >= 7 && a < 18 || a >= 30 : k === 'uni' ? a >= 18 : k === 'work' ? a >= 16 : k === 'bank' ? a >= 14 : k === 'hall' || k === 'air' ? a >= 18 : k === 'gym' ? a >= 10 : k === 'pool' ? a >= 6 : true; }
   // ——— every frame
   frame(dt) {
+    this.snd?.pauseCar?.(!!(this.modal() || this.mk || !this.speed));
     if (this.intro && this.st) { this.intro.frame(dt); if (this.intro) { this.st.frame(min(dt, .05), 1); if (!this.pano && this.intro.u > .2) this.photo(); return; } }
     if (this.phone && !(dt = this.phone.pace(dt))) return; this.hands.frame(dt); if (this.ap) { this.ap.frame(dt); this.film?.(dt); return; } if (!this.st || !this.ready) return; const S = this.st, s = this.s, run = this.modal() || this.mk ? 0 : 1; S.frame(dt, run && this.speed ? 1 : 0);
     const exit = S.ride === 2 && parked(S);
