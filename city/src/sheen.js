@@ -2,6 +2,7 @@
 // and softly replaces the one before; things in it are thought to stand about sixteen metres away, so the reflections slide over a passing car.
 import * as THREE from 'three';
 import { MR } from './mirror.js';
+import { faceDue } from './paint-cadence.js';
 const { hypot, min, max, abs } = Math, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const SH = { uCubeA: { value: null }, uCubeB: { value: null }, uCubeM: { value: 0 }, uCubeOn: { value: 0 }, uProbeA: { value: V() }, uProbeB: { value: V() } };
 const A0 = 'vec4 envMapColor = textureLod( envMap, envMapRotation * reflectVec, roughnessToMip( roughness ) );', PARS = THREE.ShaderChunk.envmap_physical_pars_fragment.replace(A0, A0 + `
@@ -23,7 +24,7 @@ export class Sheen {
   frame(dt) {
     const S = this.S, o = S.wheels, P = S.p, x = o ? o.x : P.x, z = o ? o.z : P.z; this.age += dt; if (!S.dn) return; if (S.aloft || S.fly || S.c.d > 40) { SH.uCubeOn.value = max(0, SH.uCubeOn.value - dt * 3); return; } SH.uCubeM.value = min(1, SH.uCubeM.value + dt * 5); if (this.first) SH.uCubeOn.value = min(1, SH.uCubeOn.value + dt * 3);
     const L = Math.round((S.dir?.y || 0) * 30) + (S.night > .5 ? 100 : 0); if (this.face < 0) { if (hypot(x - this.at.x, z - this.at.z) < (o ? 2.2 : 3) && this.age < 9 && L === this.L || SH.uCubeM.value < 1) return; this.face = 0; this.L = L; SH.uCubeA.value = SH.uCubeB.value; this.next.set(x, S.floor(x, z) + 1.25, z); }
-    if (++this.n % (S.high ? 1 : 2)) return; const T = this.T[this.k], c = this.c, r = S.r, h = r.getRenderTarget(), cf = r.getActiveCubeFace(), ml = r.getActiveMipmapLevel(), U = this.ups[this.face]; c.position.copy(this.next); c.up.set(U[3], U[4], U[5]); c.lookAt(this.next.x + U[0], this.next.y + U[1], this.next.z + U[2]); c.updateMatrixWorld(); T.texture.mipmapsAutoUpdate = this.face === 5; MR.uRefK.value = 0; this.hide(true); const nu = r.shadowMap.needsUpdate; r.shadowMap.needsUpdate = false; r.setRenderTarget(T, this.face); r.clear(); r.render(S.scene, c); r.setRenderTarget(h, cf, ml); r.shadowMap.needsUpdate = nu; this.hide(false);
+    if (!faceDue(this, S)) return; const T = this.T[this.k], c = this.c, r = S.r, h = r.getRenderTarget(), cf = r.getActiveCubeFace(), ml = r.getActiveMipmapLevel(), U = this.ups[this.face]; c.position.copy(this.next); c.up.set(U[3], U[4], U[5]); c.lookAt(this.next.x + U[0], this.next.y + U[1], this.next.z + U[2]); c.updateMatrixWorld(); T.texture.mipmapsAutoUpdate = this.face === 5; MR.uRefK.value = 0; this.hide(true); const nu = r.shadowMap.needsUpdate; r.shadowMap.needsUpdate = false; r.setRenderTarget(T, this.face); r.clear(); r.render(S.scene, c); r.setRenderTarget(h, cf, ml); r.shadowMap.needsUpdate = nu; this.hide(false);
     if (++this.face > 5) { this.face = -1; this.at.copy(this.next); this.age = 0; SH.uCubeA.value = this.first ? SH.uCubeB.value : T.texture; SH.uProbeA.value.copy(this.first ? SH.uProbeB.value : this.next); SH.uCubeB.value = T.texture; SH.uProbeB.value.copy(this.next); SH.uCubeM.value = this.first ? 0 : 1; this.first = 1; this.k = 1 - this.k; }
   }
   move(dx, dz) { for (const v of [this.at, this.next, SH.uProbeA.value, SH.uProbeB.value]) { v.x -= dx; v.z -= dz; } }

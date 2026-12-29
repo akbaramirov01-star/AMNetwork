@@ -6,7 +6,7 @@ const { min, max, abs, hypot, random, sin, cos, exp, floor, atan2, PI } = Math, 
 // how a car is driven: electric, hybrid, diesel, petrol
 const EV = /^(ev|byd|aion|mini)/, HY = /^hyb/, DI = /^(offroad|van|bus|truck)/, GEAR = [118, 66, 45, 33, 26, 21];
 // starter, idling and horn were recorded at the real car or at one of the same maker (tools and credits: credits.html)
-const PACK = { lux: 'e', grand: 'e', camry1: 'camry', camry2: 'camry', camry3: 'camry', camry4: 'camry', monj: 'santafe', bmw5: 'bmw', rx: 'rx', astra: 'astra', cclass: 'c', byd: 'byd', aion: 'aion', mini: 'byd', duster: 'santafe', saab: 'vectra', sedan80: 'astra', lsuv: 'rx', suv: 'santafe', sedan: 'camry', hatch: 'astra', hatch90: 'vectra', sedan90: 'avante', gt: 'bmw', super: 'bmw', ssuv: 'bmw', offroad: 'corolla', mpv: 'sonata', ev: 'aion', evsuv: 'byd' }, own = (k, w) => { const n = 'car/' + (PACK[k] || '-') + '_' + w; return has('snd/' + n + '.mp3') ? n : null; };
+const PACK = { lux: 'e', grand: 'e', camry1: 'camry', camry2: 'camry', camry3: 'camry', camry4: 'camry', monj: 'santafe', bmw5: 'bmw', rx: 'rx', astra: 'astra', cclass: 'c', byd: 'byd', aion: 'aion', noor: 'e', mini: 'byd', duster: 'santafe', saab: 'vectra', sedan80: 'astra', lsuv: 'rx', suv: 'santafe', sedan: 'camry', hatch: 'astra', hatch90: 'vectra', sedan90: 'avante', gt: 'bmw', super: 'bmw', ssuv: 'bmw', offroad: 'corolla', mpv: 'sonata', ev: 'aion', evsuv: 'byd' }, own = (k, w) => { const n = 'car/' + (PACK[k] || '-') + '_' + w; return has('snd/' + n + '.mp3') ? n : null; };
 const BAZ2 = /istanbul|sarajevo|kazan|moscow|almaty|berlin|paris|london/;
 export class Sound {
   constructor(LS) {
@@ -19,8 +19,14 @@ export class Sound {
   start() {
     if (this.c) { if (this.c.state !== 'running') this.c.resume(); return; } const X = window.AudioContext || window.webkitAudioContext; if (!X) return; let c; this.session(); try { c = this.c = new X({ sampleRate: 32000 }); } catch (e) { try { c = this.c = new X(); } catch (x) { return; } }
     const G = (v, to) => { const g = c.createGain(); g.gain.value = v; g.connect(to); return g; }, lim = c.createDynamicsCompressor(); lim.threshold.value = -12; lim.ratio.value = 5; lim.connect(c.destination); this.out = lim; this.m = G(0, lim); this.m.gain.setTargetAtTime(.9, c.currentTime, 1); this.f = c.createBiquadFilter(); this.f.type = 'lowpass'; this.f.frequency.value = 16000; this.f.connect(this.m); this.world = G(1, this.f); this.car = G(1, this.m); this.voice = G(1, this.m);
+    // Only rolling noise and the motor pass through the cabin. Keep alerts clear.
+    this.motor = c.createBiquadFilter();
+    this.motor.type = 'lowpass';
+    this.motor.Q.value = -4;
+    this.motor.frequency.value = 6000;
+    this.motor.connect(this.car);
     // the whine of an electric motor: two pure tones, very soft
-    const o = c.createOscillator(), p = c.createOscillator(), g = this.wh = G(0, this.car); o.type = 'sine'; p.type = 'triangle'; o.connect(g); p.connect(g); o.start(); p.start(); this.w1 = o.frequency; this.w2 = p.frequency; for (const n of ['n_city', 's_stone', 'horn1']) this.get(n);
+    const o = c.createOscillator(), p = c.createOscillator(), g = this.wh = G(0, this.motor); o.type = 'sine'; p.type = 'triangle'; o.connect(g); p.connect(g); o.start(); p.start(); this.w1 = o.frequency; this.w2 = p.frequency; for (const n of ['n_city', 's_stone', 'horn1']) this.get(n);
   }
   get ok() { return this.c?.state === 'running'; }
   get(n) { let b = this.B.get(n); if (b !== undefined) return b; const u = 'snd/' + n + '.mp3'; if (!has(u)) { this.B.set(n, null); return null; } this.B.set(n, null); fetch(A(u)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(a => new Promise((ok, no) => { const p = this.c.decodeAudioData(a, ok, no); p?.then?.(ok, no); })).then(q => this.B.set(n, q)).catch(() => { setTimeout(() => this.B.delete(n), 9000); }); return null; }
@@ -56,18 +62,61 @@ export class Sound {
   say(lang, k, o = {}) { if (!this.ok || !this.on) return false; const n = 'v/' + lang + '/' + (o.f ? 'f_' : 'm_') + k, u = 'snd/' + n + '.mp3'; if (!has(u)) return false; const go = () => { const b = this.B.get(n); if (!b) return false; const S = this.S, d = o.x === undefined || !S ? 0 : hypot(o.x - S.p.x, o.z - S.p.z); let at = 0; if (this.vEnd && this.vEnd > this.c.currentTime && o.next) at = this.vEnd - this.c.currentTime + .08; else if (this.vs) try { this.vs.stop(); } catch (e) {} this.vs = this.play(n, (o.v || 1) * this.far(d, 7), { bus: this.voice, rate: o.r || 1, pan: o.x === undefined ? 0 : this.side(o.x, o.z) * .7, at }); this.vEnd = this.c.currentTime + at + b.duration / (o.r || 1); return true; }; if (this.B.get(n)) return go(); this.get(n); let i = 0; const w = () => { if (this.B.get(n)) go(); else if (++i < 25) setTimeout(w, 60); }; w(); return true; }
   // the engine under the bonnet: revolutions from the speed and the gear, four recordings that melt into each other
   engine(k, v, gas, dt, bus, vol, id, pan = 0, real = null) {
-    const ev = EV.test(k), hy = HY.test(k), kmh = v * 3.6; if (ev || hy && kmh < 46 && gas < .75) { this.fade(['e_idle', 'e_low', 'e_mid', 'e_high'], id, bus); this.loop('ev_run' + id, bus, vol * min(.75, v * .045), .62 + v * .022, pan); return; }
-    if (hy) this.loop('ev_run' + id, bus, vol * min(.3, v * .02), .62 + v * .022, pan); const di = DI.test(k), top = di ? 2300 : gas > .6 ? 3900 : 2650, low = di ? 1050 : 1350; let g = this.g; if (kmh * GEAR[g] * (di ? .8 : 1) > top && g < 5) g++; else if (g > 0 && kmh * GEAR[g] * (di ? .8 : 1) < low) g--; if (g !== this.g) { this.g = g; this.cut = .16; } this.cut = max(0, (this.cut || 0) - dt); const want = max(di ? 640 : 820, kmh * GEAR[this.g] * (di ? .8 : 1) + (kmh < 14 ? gas * 1500 * (1 - kmh / 14) : 0)); this.rpm += (want - this.rpm) * min(1, dt * (want > this.rpm ? 7 : 5)); if (real) this.rpm = real; const n = this.rpm, idle = own(k, 'idle'), load = this.cut ? .18 : .34 + .66 * max(0, gas), w = (a, b, c, d) => n < a || n > d ? 0 : n < b ? sin((n - a) / (b - a) * PI / 2) : n > c ? cos((n - c) / (d - c) * PI / 2) : 1;
+    const ev = EV.test(k), hy = HY.test(k), kmh = v * 3.6;
+    if (ev || hy && kmh < 46 && gas < .75) { this.fade(['e_idle', 'e_low', 'e_mid', 'e_high'], id, bus); this.loop('ev_run' + id, bus, vol * min(.75, v * .045), .62 + v * .022, pan); return; }
+    if (hy) this.loop('ev_run' + id, bus, vol * min(.3, v * .02), .62 + v * .022, pan);
+    if (real?.rpm) {
+      // drive.js owns the transmission, including the .28/.20 s torque cuts.
+      this.rpm = real.rpm;
+      this.g = max(0, (real.gear || 1) - 1);
+      this.cut = real.sh > 0 ? real.sh : 0;
+    } else {
+      // Passenger vehicles without drivetrain telemetry.
+      const di = DI.test(k), top = di ? 2300 : gas > .6 ? 3900 : 2650, low = di ? 1050 : 1350; let g = this.g; if (kmh * GEAR[g] * (di ? .8 : 1) > top && g < 5) g++; else if (g > 0 && kmh * GEAR[g] * (di ? .8 : 1) < low) g--; if (g !== this.g) { this.g = g; this.cut = .16; } this.cut = max(0, (this.cut || 0) - dt); const want = max(di ? 640 : 820, kmh * GEAR[this.g] * (di ? .8 : 1) + (kmh < 14 ? gas * 1500 * (1 - kmh / 14) : 0)); this.rpm += (want - this.rpm) * min(1, dt * (want > this.rpm ? 7 : 5));
+    }
+    const n = this.rpm, idle = own(k, 'idle'), load = this.cut ? .18 : .34 + .66 * max(0, gas), w = (a, b, c, d) => n < a || n > d ? 0 : n < b ? sin((n - a) / (b - a) * PI / 2) : n > c ? cos((n - c) / (d - c) * PI / 2) : 1;
     if (idle) this.loop(idle + id, bus, vol * .95 * w(0, 1, 950, 1700), n / 745, pan, .08); else this.loop('e_idle' + id, bus, vol * .9 * w(0, 1, 950, 1700), n / 860, pan, .08); this.loop('e_low' + id, bus, vol * .75 * load * w(850, 1500, 1800, 2500), n / 1440, pan, .08); this.loop('e_mid' + id, bus, vol * .75 * load * w(1700, 2500, 3300, 4300), n / 3000, pan, .08); this.loop('e_high' + id, bus, vol * .8 * load * w(3200, 4100, 9e3, 1e4), n / 3700, pan, .08);
   }
   // what the hands do in the car: door, belt, starter
   car1(e, k) { const b = this.car, P = (n, v, o) => this.play(n, v, { bus: b, ...o }), op = own(k, 'open'), sh = own(k, 'shut'), st = own(k, 'start'); for (const n of ['door_o', 'door_c', 'belt', op, sh, st, own(k, 'idle')]) if (n) this.get(n); if (e === 'open') P(op || 'door_o', .8); if (e === 'shut') P(sh || 'door_c', .85); if (e === 'belt') P('belt', .6); if (e === 'unbelt') P('belt', .5, { rate: .86 }); if (e === 'start') { this.lit = 0; if (st) { P(st, .9); this.lit = this.c ? this.c.currentTime + max(.5, (this.B.get(st)?.duration || 1.4) - .45) : 0; } } }
   fade(L, id, bus) { for (const n of L) if (this.lp.has(n + id)) this.loop(n + id, bus, 0); }
+  pauseCar(paused) {
+    if (!this.car || paused === this.pausedCar) return;
+    this.pausedCar = paused;
+    this.car.gain.setTargetAtTime(paused ? 0 : 1, this.c.currentTime, .045);
+  }
+  rolling(v, seat, code, snow) {
+    // Match drive.js surface codes. On loose ground soften the top end
+    // and slow the same road recordings rather than adding sharp impacts.
+    const soft = code === 4 || code === 0 || snow > .5;
+    const mix = cl((v - 13) / 9, 0, 1);
+    const level = min(.72, v * v * .0021 + v * .012) * (seat ? .5 : .78);
+    const rate = soft ? .72 : 1;
+    const hz = (seat ? 1800 : 6500) * (soft ? .65 : 1);
+    this.motor.frequency.setTargetAtTime(hz, this.c.currentTime, .12);
+    this.loop('c_r50#me', this.motor, level * cos(mix * PI / 2), rate * (.55 + v * .032));
+    this.loop('c_r90#me', this.motor, level * sin(mix * PI / 2), rate * (.62 + v * .0155));
+  }
   frame(dt, S, night) {
     const c = this.c; this.S = S; if (!this.ok || !S?.p) return; const P = S.p, live = !S.rig || S.rig.o !== S.own || S.rig.on, w = S.wheels || (S.en && S.rig?.on ? S.own : null), inCar = S.ride > 1 && (S.ride !== 2 || live) || !!(S.en && S.rig?.on), seat = inCar && S.view === 2, v = abs(inCar ? w?.v || 0 : P.v || 0), t = c.currentTime, sn = S.season || {}, gas = S.ride === 2 ? cl(S.path ? (w?.a || 0) * .45 + .15 : S.pedal ? S.pedal.gas : -(S.stick?.[1] || 0), -1, 1) : cl((w?.a || 0) * .45 + .15, -1, 1);
     this.f.frequency.setTargetAtTime(seat ? 1500 : inCar ? 6500 : 16000, t, .25); this.world.gain.setTargetAtTime(seat ? .5 : 1, t, .25);
     // the own car or the taxi
-    if (inCar && w) { const k = w.k || 'sedan', out = seat ? .55 : .8; if (!this.lit || t > this.lit) this.engine(k, v, w.thr ?? gas, dt, this.car, out, '#me', 0, S.ride === 2 && w.rpm ? w.rpm : null); this.loop(v > 17 ? 'c_r90#me' : 'c_r50#me', this.car, min(.85, v * v * .0021 + v * .012) * (seat ? 1 : .7), v > 17 ? .62 + v * .0155 : .55 + v * .032); this.loop(v > 17 ? 'c_r50#me' : 'c_r90#me', this.car, 0); const ev = EV.test(k) || HY.test(k) && v < 12; this.wh.gain.setTargetAtTime(ev ? min(.02, v * .0016) * (.4 + abs(gas)) : 0, t, .15); this.w1.setTargetAtTime(140 + v * 46, t, .06); this.w2.setTargetAtTime(280 + v * 92, t, .06); if ((w.slip || 0) > 2.4 && v > 4) { if (!this.sk || t > this.sk) { this.sk = t + 1.5; this.play('sq' + (1 + floor(random() * 3)), min(.6, w.slip * .1), { bus: this.car }); } } if (w.ind && w.ind !== 0 && seat) { this.tk1 = (this.tk1 || 0) - dt; if (this.tk1 <= 0) { this.tk1 = .8; this.play('ind', .4, { bus: this.car }); } } }
+    const vehicle = inCar && w ? w : null;
+    if (this.vehicle !== vehicle) {
+      this.vehicle = vehicle;
+      this.g = this.cut = 0;
+      this.rpm = 850;
+      for (const [n, l] of this.lp) if (n.endsWith('#me')) {
+        l.g.setTargetAtTime(0, t, .025);
+        l.s.stop(t + .15);
+        this.lp.delete(n);
+      }
+    }
+    if (vehicle) {
+      const k = w.k || 'sedan', out = seat ? .55 : .8;
+      if (!this.lit || t > this.lit) this.engine(k, v, w.thr ?? gas, dt, this.motor, out, '#me', 0, S.ride === 2 ? w : null);
+      this.rolling(v, seat, S.s?.get?.(w.x, w.z), sn.snow);
+      const ev = EV.test(k) || HY.test(k) && v < 12; this.wh.gain.setTargetAtTime(ev ? min(.02, v * .0016) * (.4 + abs(gas)) : 0, t, .15); this.w1.setTargetAtTime(140 + v * 46, t, .06); this.w2.setTargetAtTime(280 + v * 92, t, .06); if ((w.slip || 0) > 2.4 && v > 4) { if (!this.sk || t > this.sk) { this.sk = t + 1.5; this.play('sq' + (1 + floor(random() * 3)), min(.6, w.slip * .1), { bus: this.car }); } } if (w.ind && w.ind !== 0 && seat) { this.tk1 = (this.tk1 || 0) - dt; if (this.tk1 <= 0) { this.tk1 = .8; this.play('ind', .4, { bus: this.car }); } } }
     else { for (const n of this.lp.keys()) if (/_idle#me$/.test(n)) this.loop(n, this.car, 0); for (const n of ['e_idle', 'e_low', 'e_mid', 'e_high', 'ev_run', 'c_r50', 'c_r90']) if (this.lp.has(n + '#me')) this.loop(n + '#me', this.car, 0); this.wh.gain.setTargetAtTime(0, t, .2); if (S.own && !S.ride) this.g = 0; }
     this.tk = (this.tk || 0) - dt; if (this.tk <= 0) { this.tk = .1; this.around(S, P, t, night, sn, inCar, seat, v); } this.feet(dt, S, P, v, sn); this.now(dt, S, P, night, sn, inCar);
   }

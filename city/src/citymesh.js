@@ -81,6 +81,14 @@ export function house(M, L, st, b, id, main, over, trim = 1) {
     }
   }
   const flatTop = !(sh && rh > .4), deco = trim && kind !== 9 && kind !== 5 && !m && eave > 5.6 * trim && a > 42 && o.length < 40, ws = [plain, 1, 1, 3], wc = f === 'glass' ? [.34, .4, .46] : t.map((v, z) => min(1.4, v * ((ic?.[z] || 190) / 205) ** 1.7 * 1.06));
+  // Pale limestone cornices on the larger avenue buildings. Fold
+  // into the existing facade buffer; leave authored landmarks alone.
+  if (st.stripe && deco && !over && a > 220 && o.length <= 12 && eave > 10 &&
+      /^d_(beige|blue|yellow|cream|wtower)$/.test(f)) {
+    const stone = [1.25,1.15,.97];
+    band(M,o,4.48,4.78,.34,ws,stone);
+    band(M,o,eave-.95,eave-.74,.22,ws,stone);
+  }
   if (deco) { if (flatTop) band(M, o, eave - .32, eave + (kind === 0 ? .35 : .75), f === 'glass' || kind === 8 ? .12 : .34, ws, wc, eave); else if (f !== 'glass') band(M, o, eave - .34, eave, .3, ws, wc); if (eave > 7.4 && kind !== 0 && kind < 5 && main && main(o[0][0], o[0][1]) < 4) band(M, o, 4.18, 4.44, f === 'glass' ? .5 : .2, ws, wc); }
   if (deco && flatTop && a > 130 && eave > 7) { const bx = obb(o), n = min(4, 1 + floor(a / 420)); if (bx) for (let i = 0; i < n; i++) { const q = h01(id * 13 + i * 7), w = h01(id * 5 + i * 3), X = (q - .5) * (bx.w - 6), Z = (w - .5) * (bx.d - 5), x = bx.cx + bx.ux * X - bx.uz * Z, z = bx.cz + bx.uz * X + bx.ux * Z; if (!within(o, x, z) || !within(o, x + 2, z + 2) || !within(o, x - 2, z - 2)) continue; crate(M, x, z, eave - .05, i ? 1.7 + q : 3.4 + q * 2, i ? 1.3 : 2.7, i ? 1.3 : 3 + w * 2, atan2(bx.uz, bx.ux), ws, i ? [.66, .68, .7] : wc); } }
   // roof

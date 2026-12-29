@@ -1,4 +1,7 @@
+import { offerWide, leaveWide } from './turn.js';
+import { benchmarkButton } from './speed-test.js';
 import { World } from './world.js';
+import { OpeningWind } from './opening.js';
 import { Country, Globe } from './map.js';
 import * as S from './sim.js';
 import { tree } from './build.js';
@@ -41,13 +44,14 @@ const opts = () => Object.keys(LANGS).map(l => '<option value="' + l + '"' + (l 
 // Defer localStorage access until inside the slot's try/catch (private browsing).
 const windowStorage = { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
 function title() {
+  leaveWide();
   mode = 'title'; $('hud').hidden = $('bar').hidden = $('sheet').hidden = true; $('cover').hidden = true; slot = S.citySlot(windowStorage); const old = slot.state, me = life?.saved();
   $('title').hidden = false; $('title').innerHTML = '<a class="tl-site" href="/games/"><img src="/icons/icon-192.png" width="34" height="34" alt="">AM Network</a><select id="tLang" aria-label="Language">' + opts() + '</select><div class="tl-box"><h1>' + esc(t('title')) + '</h1><div class="modes"><section style="--im:url(' + A('img/capital.webp') + ')"><h2>' + esc(t('m_life')) + '</h2><p>' + esc(t('m_life_d')) + '</p>' + (me ? '<button class="b gold" id="tLc">' + esc(t('lf_cont')) + '</button><button class="b" id="tLn">' + esc(t('lf_new')) + '</button>' : '<button class="b gold" id="tLn">' + esc(t('lf_start')) + '</button>') + '<button class="b car" id="tDr">' + life.svg('car', 24) + esc(t('td_b')) + '</button></section><section style="--im:url(' + A('img/rule.webp') + ')"><h2>' + esc(t('m_rule')) + '</h2><p>' + esc(t('m_rule_d')) + '</p>' + (old ? '<button class="b gold" id="tCont">' + esc(t('cont')) + '</button><button class="b" id="tNew">' + esc(t('newg')) + '</button>' : '<button class="b gold" id="tNew">' + esc(t('play')) + '</button>') + '</section></div><button class="tl-kid" id="tKid">' + (kid ? kid.label() : '') + '</button><small>' + esc(t('about')) + ' <a href="/city/credits.html">' + esc(t('cred')) + '</a></small></div>';
-  const G = f => () => kid.gate(f); $('tKid').onclick = () => kid.set(); if (old) $('tCont').onclick = G(() => start(old)); $('tNew').onclick = G(() => slot.occupied ? ask() : start(S.create())); $('tLang').onchange = e => setLang(e.target.value); $('tLn').onclick = G(() => me ? open('<p>' + esc(t('lf_wipe')) + '</p>', [[t('lf_new'), () => { close0(); life.setup(); }, 'gold'], [t('no'), close]]) : life.setup()); if (me) $('tLc').onclick = G(() => life.begin(me)); $('tDr').onclick = G(() => life.drive());
+  const G = f => () => kid.gate(f), play = f => G(() => offerWide(lang, f)); $('tKid').onclick = () => kid.set(); if (old) $('tCont').onclick = G(() => start(old)); $('tNew').onclick = G(() => slot.occupied ? ask() : start(S.create())); $('tLang').onchange = e => setLang(e.target.value); $('tLn').onclick = play(() => me ? open('<p>' + esc(t('lf_wipe')) + '</p>', [[t('lf_new'), () => { close0(); life.setup(); }, 'gold'], [t('no'), close]]) : life.setup()); if (me) $('tLc').onclick = play(() => life.begin(me)); $('tDr').onclick = play(() => life.drive());
 }
 const ask = () => open('<p>' + esc(t('new_q')) + '</p>', [[t('yes'), () => { close0(); start(S.create(), true); }, 'gold'], [t('no'), close]]);
 // The direct entry and the switch from Life use the same gate and confirmation.
-function enterCity() { close0(); ($('tCont') || $('tNew')).click(); }
+function enterCity() { leaveWide(); close0(); ($('tCont') || $('tNew')).click(); }
 function start(st, replace = false) {
   queue = []; saveWarning = false;
   const fresh = !st.tick && !Object.keys(st.tiles).length; s = st; mode = 'play'; view = 'city'; $('hud').classList.remove('map'); W.active = null; checked = {}; acc = 0; tool = null; speed = 1; busy = 0; fling = null; maps.country && (maps.country.sig = ''); maps.world && (maps.world.sig = ''); W.clear(); W.permits(s); for (const k in s.tiles) W.put(k, s.tiles[k], false);
@@ -78,12 +82,19 @@ async function share(u, name) {
 }
 // ——— the round pad and the view of the life mode
 function lifeInput(c) {
-  const P = new Map(), ok = () => mode === 'life' && life.ready && !modal, pad = $('stick'), nub = pad.firstElementChild, keys = new Set(); let two = null, mv = 0, st = null, lt = 0, pid = null; const set = (x, y) => { life.st.stick = [x, y]; nub.style.transform = 'translate(' + x * 38 + 'px,' + y * 38 + 'px)'; }, padAt = e => { const r = pad.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width * .38), y = (e.clientY - r.top - r.height / 2) / (r.height * .38), l = Math.max(1, Math.hypot(x, y)); set(x / l, y / l); };
+  const P = new Map(), ok = () => mode === 'life' && life.ready && !modal && !life.st?.en && !life.st?.halt, pad = $('stick'), nub = pad.firstElementChild, keys = new Set(); let two = null, mv = 0, st = null, lt = 0, pid = null; const set = (x, y) => { life.st.stick = [x, y]; nub.style.transform = 'translate(' + x * 38 + 'px,' + y * 38 + 'px)'; }, padAt = e => { const r = pad.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width * .38), y = (e.clientY - r.top - r.height / 2) / (r.height * .38), l = Math.max(1, Math.hypot(x, y)); set(x / l, y / l); };
   pad.addEventListener('pointerdown', e => { if (!ok()) return; pid = e.pointerId; pad.setPointerCapture(pid); padAt(e); e.preventDefault(); }); pad.addEventListener('pointermove', e => { if (e.pointerId === pid) padAt(e); }); const off = e => { if (e.pointerId !== pid) return; pid = null; if (life.st) set(0, 0); }; pad.addEventListener('pointerup', off); pad.addEventListener('pointercancel', off);
   c.addEventListener('pointerdown', e => { if (!ok()) return; c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 1) { mv = 0; st = [e.clientX, e.clientY]; } else { two = null; mv = 99; } });
   c.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p || mode !== 'life' || !life.st) return; still = 0; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; mv = Math.max(mv, Math.hypot(e.clientX - st[0], e.clientY - st[1])); if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), g = Math.atan2(b[1] - a[1], b[0] - a[0]); if (two) { life.st.zoom(two[0] / Math.max(20, d)); let q = g - two[1]; while (q > Math.PI) q -= 2 * Math.PI; while (q < -Math.PI) q += 2 * Math.PI; if (life.mk) { life.st.c.ta += q; life.st.c.a += q; } } two = [d, g]; return; } if (mv > 7) life.mk ? (e.buttons === 2 || e.shiftKey ? life.st.look(dx, dy) : life.st.pan(dx, dy)) : life.st.look(dx, dy); });
   const up = e => { if (!P.delete(e.pointerId)) return; two = null; if (P.size || !ok() || mv > 7 || e.type !== 'pointerup' || e.button) return; life.tap(e.clientX, e.clientY); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('wheel', e => { if (mode !== 'life' || !life.st) return; e.preventDefault(); life.st.zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004)); }, { passive: false });
-  const K = { ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }, go = () => { if (life.st) set((keys.has('r') ? 1 : 0) - (keys.has('l') ? 1 : 0), (keys.has('d') ? 1 : 0) - (keys.has('u') ? 1 : 0)); }; addEventListener('keydown', e => { if (mode !== 'life') return; if (e.key === 'Escape' && modal && !['ev', 'day'].includes(modal)) { close(); return; } if (!ok() || e.target.closest?.('input,textarea,select')) return; if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && life.hands.key(e.code, true) || e.repeat && life.hands.mode === 'car' && K[e.code]) { e.preventDefault(); return; } if (K[e.code]) { keys.add(K[e.code]); go(); e.preventDefault(); } }); addEventListener('keyup', e => { life.hands?.key(e.code, false); if (K[e.code] && keys.delete(K[e.code])) go(); }); addEventListener('blur', () => { keys.clear(); life.hands?.keys.clear(); life.hands?.release(); go(); });
+  const K = { ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }, go = () => { if (life.st) set((keys.has('r') ? 1 : 0) - (keys.has('l') ? 1 : 0), (keys.has('d') ? 1 : 0) - (keys.has('u') ? 1 : 0)); }; addEventListener('keydown', e => { if (mode !== 'life') return; if (e.key === 'Escape' && modal && !['ev', 'day'].includes(modal)) { close(); return; } if (!ok() || e.target.closest?.('input,textarea,select')) return; if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && life.hands.key(e.code, true) || e.repeat && life.hands.mode === 'car' && K[e.code]) { e.preventDefault(); return; } if (K[e.code]) { keys.add(K[e.code]); go(); e.preventDefault(); } }); addEventListener('keyup', e => { life.hands?.key(e.code, false); if (K[e.code] && keys.delete(K[e.code])) go(); }); const release = () => {
+    keys.clear(); P.clear(); pid = two = null; mv = 99;
+    life.hands?.release(); go();
+  };
+  addEventListener('blur', release);
+  addEventListener('pagehide', release);
+  matchMedia('(orientation:portrait)').addEventListener('change', release);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 }
 // ——— Zakat requests: check first, then decide
 function zakat() {
@@ -414,7 +425,30 @@ function pauseChecks() {
   try { const c = JSON.parse(LS.get('amn_today_tim') || 'null'); if (c && c.day === day) for (const p of ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) { const m = /(\d{1,2}):(\d{2})/.exec(c.t[p] || ''); if (!m) continue; const d = n.getHours() * 60 + n.getMinutes() - (+m[1] * 60 + +m[2]); if (d >= 0 && d < 10 && prayed !== day + p) { prayed = day + p; save(); open('<h2>' + esc(t('pray', { p: t('p_' + p) })) + '</h2><p>' + esc(t('pray_t')) + '</p>', [[t('back'), close, 'gold']]); return; } } } catch (e) {}
   if (played > 1800) { played = 0; save(); open('<h2>' + esc(t('rest')) + '</h2><p>' + esc(t('rest_t')) + '</p>', [[t('back'), close, 'gold']]); }
 }
+const wind = new OpeningWind(() => A('snd/n_leaves.mp3'));
+function enterLife(m) {
+  // Only an explicit start from the title, never a flight or an arrival.
+  if (mode === 'title' && !document.hidden && navigator.userActivation?.isActive !== false)
+    wind.start(window.AudioContext || window.webkitAudioContext, LS.get('amn_city_snd') !== '0');
+  mode = m;
+  document.body.classList.add('life');
+  $('hud').hidden = $('bar').hidden = $('sheet').hidden = true;
+  if (!history.state?.g) history.pushState({ g: 1 }, '');
+}
 let odd = 0;
+function paceOpening(street, dt) {
+  // The initial street frame has populated the local shadow map. While the
+  // far map covers the aerial view, reuse the local one on standard quality.
+  if (!W.high && street.sky3 && street.cam.position.y > 200)
+    street.sh = Math.max(street.sh, .1);
+  // Life.photo synchronously reads back WebGL for a decorative card. Use
+  // the existing city cover on sustained slow frames, never for a lone hitch.
+  if (!life.pano && dt > 1 / 30 && life.intro.t >= .15 && life.intro.u < .2) {
+    const a = W.frames.times, n = a.length, next = W.frames.pos || n;
+    if (n >= 2 && a[next - 1] > 1000 / 30 && a[(next + n - 2) % n] > 1000 / 30)
+      life.pano = life.view('capital');
+  }
+}
 function loop(now) {
   requestAnimationFrame(loop); if (document.hidden) { W.frames.pause(); last = now; return; }
   // a quiet screen needs fewer pictures: the phone stays cool
@@ -424,9 +458,9 @@ function loop(now) {
   // The player can be stationary while the camera or a travel sequence moves.
   const travelling = mode === 'life' && (life.intro || life.ap || (life.inside && !life.ready));
   if (!modal && (travelling || (street && (street.ride || street.path || street.en || Math.abs(street.p.v) > .05)))) still = 0;
-  if (still === 0) { loop.t = now; still = 1; } const quiet = !W.high && (modal || now - (loop.t || 0) > 4000) && !W.anim.length && W.rk === undefined; if (quiet && (odd ^= 1)) return;
+  if (still === 0) { loop.t = now; still = 1; } const quiet = !W.high && (modal || now - (loop.t || 0) > 4000) && !W.anim.length && W.rk === undefined; if (!W.bench && quiet && (odd ^= 1)) return;
   const raw = (now - last) / 1000 || .016, d1 = Math.min(.1, raw), /* uneven pictures would shake the car: the step of time is smoothed, the sum stays true */ dt = d1 > .06 ? d1 : Math.max(.004, Math.min(.06, (loop.d = (loop.d || d1) + (d1 - (loop.d || d1)) * .25) + (loop.e = Math.max(-.02, Math.min(.02, loop.e || 0))) * .2)); loop.e += d1 - dt; last = now;
-  if (mode !== 'title' && kid.tick(raw)) { shutKid(); return; } if (kid.open && mode !== 'title') return;
+  if (mode !== 'title' && kid.tick(raw)) { shutKid(); return; } if (W.bench) { W.bench.step(now); return; } if (kid.open && mode !== 'title') return;
   if (mode === 'title') { W.view.ta += dt * .035; W.frame(dt, 1, 30); W.pace(dt); return; }
   if (mode === 'life') {
     played += modal ? 0 : dt;
@@ -439,8 +473,10 @@ function loop(now) {
       if (life.inside && Object.prototype.hasOwnProperty.call(life, 'frame')) life.frame(dt);
       return;
     }
+    if (life.intro && street && life.ready) paceOpening(street, dt);
     if (modal || !life.ready) life.frame(dt);
     else W.frames.measure(life, W.r.info, dt);
+    if (life.ready && !life.intro && life.opening?.ctx) life.opening.stop();
     W.pace(dt, life.ap?.post || life.inn?.post || life.st?.post);
     if (W.pc?.slow && life.st?.post) { W.pc = null; life.st.lower(); }
     return;
@@ -457,15 +493,25 @@ function loop(now) {
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (mode === 'title' && !life?.on) return; const n = Date.now(); if (n - (+LS.get('amn_city_lost') || 0) < 60000) { toast(t('gl_lost'), 'bad'); return; } LS.set('amn_city_lost', String(n)); LS.set('amn_city_lite', String(Math.min(2, dev.lite + 1))); try { save(); life.save(); } catch (x) {} toast(t('gl_lost'), 'bad'); setTimeout(() => location.reload(), 1600); });
   const q = LS.get('amn_city_hq'), high = dev.lite ? false : q ? q === '1' : matchMedia('(pointer:fine)').matches && (navigator.hardwareConcurrency || 4) >= 8;
   try { W = new World(cv, high); } catch (e) { console.error(e); $('load').textContent = t('nogl'); return; }
-  Object.assign(W.view, { x: -30, z: 0, tx: -30, tz: 0, d: 250, td: 230, a: .5, ta: .5 }); W.day = .32; show(); input(cv); life = new Life({ W, t, esc, num, sgn, LS, open, close, close0, toast, buzz, modal: () => modal, small: () => !!kid?.small(), lang: () => lang, langs: () => opts(), setLang: l => setLang(l), setMode: m => { mode = m; document.body.classList.add('life'); $('hud').hidden = $('bar').hidden = $('sheet').hidden = true; if (!history.state?.g) history.pushState({ g: 1 }, ''); }, toTitle: () => { W.wake(); mode = 'title'; document.body.classList.remove('life'); title(); }, toRule: enterCity, keep: l => keepMore(l), shareShot: (u, n) => share(u, n) }); fetch(A('data/airports.json')).then(r => r.json()).then(a => { life.airs = a; }).catch(() => {}); kid = new Kid({ lang: () => lang, busy: () => !!modal || !!life?.busy?.() || !!life?.inn || !!life?.ap || !!life?.phone?.on,  LS, t, esc, buzz, after: () => { if (mode === 'title') title(); } }); lifeInput(cv); title(); addEventListener('resize', () => { W.resize(); W.active?.size(); life.st?.size(); life.ap?.size(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { W.frames.pause(); save(); life.save(); } }); setInterval(pauseChecks, 15000);
+  Object.assign(W.view, { x: -30, z: 0, tx: -30, tz: 0, d: 250, td: 230, a: .5, ta: .5 }); W.day = .32; show(); input(cv); life = new Life({ W, t, esc, num, sgn, LS, open, close, close0, toast, buzz, modal: () => modal, small: () => !!kid?.small(), lang: () => lang, langs: () => opts(), setLang: l => setLang(l), benchmarkButton, opening: wind, setMode: enterLife, toTitle: () => { wind.stop(); W.wake(); mode = 'title'; document.body.classList.remove('life'); title(); }, toRule: enterCity, keep: l => keepMore(l), shareShot: (u, n) => share(u, n) }); fetch(A('data/airports.json')).then(r => r.json()).then(a => { life.airs = a; }).catch(() => {}); kid = new Kid({ lang: () => lang, busy: () => !!modal || !!life?.busy?.() || !!life?.inn || !!life?.ap || !!life?.phone?.on,  LS, t, esc, buzz, after: () => { if (mode === 'title') title(); } }); lifeInput(cv); title(); addEventListener('resize', () => { W.resize(); W.active?.size(); life.st?.size(); life.ap?.size(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { W.frames.pause(); if (!W.bench) { save(); life.save(); } } }); setInterval(pauseChecks, 15000);
+  document.addEventListener('click', e => {
+    // Intro.skip normally just speeds up the clock. Finish even on a slow GPU.
+    if (life.intro?.el.contains(e.target)) {
+      wind.stop();
+      life.intro.stop();
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) wind.stop(); });
+  addEventListener('pagehide', () => wind.stop());
+  addEventListener('storage', e => { if (e.key === 'amn_city_snd' && e.newValue === '0') wind.stop(); });
   last = performance.now(); requestAnimationFrame(loop); setTimeout(() => { $('load').classList.add('out'); setTimeout(() => $('load').remove(), 700); }, 900); const small = () => { if (W.nap) return setTimeout(small, 3000); /* the hills sleep while a life is lived */ try { thumbs = W.thumbs(Object.keys(TALL).map(k => [k, k, 1, 0, TALL[k]])); if (mode === 'play') bar(); } catch (e) { console.warn(e); } }; setTimeout(small, 1500);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {}); setTimeout(keep, 6000);
-  history.replaceState({ g: 0 }, ''); addEventListener('popstate', () => { if (mode === 'life') { history.pushState({ g: 1 }, ''); if (!life.ready && !life.inside) return; if (modal === 'ev' || modal === 'day') return; if (modal) close(); else if (life.mk) life.make(); else { life.quit(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } return; } if (mode !== 'play') { if (modal) { history.pushState({ g: 1 }, ''); close(); return; } if (!stay) history.back(); return; } history.pushState({ g: 1 }, ''); if (busy) return; if (modal && modal !== 'ev') close(); else if (modal) return; else if (tool) pickTool(null); else if (view !== 'city') go('city'); else { save(); W.clear(); s = null; show(); title(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } });
+  history.replaceState({ g: 0 }, ''); addEventListener('popstate', () => { if (mode === 'life') { history.pushState({ g: 1 }, ''); if (W.bench) return W.bench.close(); if (!life.ready && !life.inside) return; if (modal === 'ev' || modal === 'day') return; if (modal) close(); else if (life.mk) life.make(); else { life.quit(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } return; } if (mode !== 'play') { if (modal) { history.pushState({ g: 1 }, ''); close(); return; } if (!stay) history.back(); return; } history.pushState({ g: 1 }, ''); if (busy) return; if (modal && modal !== 'ev') close(); else if (modal) return; else if (tool) pickTool(null); else if (view !== 'city') go('city'); else { save(); W.clear(); s = null; show(); title(); stay = 1; history.back(); setTimeout(() => { stay = 0; }, 400); } });
   if (new URLSearchParams(location.search).get('mode') === 'build') enterCity();
   window.CITY = { get s() { return s; }, get kidd() { return kid; }, get life() { return life; }, get mode() { return mode; }, W, S, tree, start, tick: month1, put, go, hud, next, get view() { return view; } };
 })();
 // the time of the child is over: save, close, show when to come back
-function shutKid() { if (modal) close0(); if (mode === 'life') life.quit(); else { save(); W.clear(); s = null; show(); title(); } kid.lock(); }
+function shutKid() { W.bench?.close(); if (modal) close0(); if (mode === 'life') life.quit(); else { save(); W.clear(); s = null; show(); title(); } kid.lock(); }
 // everything the game needs is kept on the device: it opens without a network, in the browser and in the app
 async function keep() {
   if (!('caches' in window) || !navigator.onLine || navigator.connection?.saveData) return;

@@ -1,3 +1,4 @@
+import { boundFleet } from './visibility.js';
 // Vehicles, people and trees of the real cities. Models: /city/m (made with Higgsfield for AM Network: no brands, no faces).
 import { weave } from './weave.js';
 import { water, NEAR } from './fountain.js';
@@ -42,7 +43,7 @@ export class Fleet {
   mk(scene, geo, cap, mat) { const g = geo.clone(); for (const [k, n] of [['aB', 3], ['aR', 4], ['aL', 4], ['aC', 4], ['aN', 1]]) { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * n), n); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); } const m = new THREE.InstancedMesh(g, mat, cap); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; scene.add(m); return m; }
   begin() { this.n[0] = this.n[1] = 0; }
   add(x, y, z, yaw, near, l, c, pitch = 0, roll = 0) { const q = near && this.n[0] < this.cap[0] ? 0 : 1, m = this.a[q], i = this.n[q]; if (i >= this.cap[q]) return; this.n[q]++; const s = sin(yaw), k = cos(yaw), e = m.instanceMatrix.array, o = i * 16; e[o] = k; e[o + 1] = roll; e[o + 2] = -s; e[o + 3] = 0; e[o + 4] = -s * pitch - k * roll; e[o + 5] = 1; e[o + 6] = -k * pitch + s * roll; e[o + 7] = 0; e[o + 8] = s; e[o + 9] = pitch; e[o + 10] = k; e[o + 11] = 0; e[o + 12] = x; e[o + 13] = y; e[o + 14] = z; e[o + 15] = 1; const g = m.geometry.attributes; g.aB.array.set(l.b, i * 3); g.aR.array.set(l.r ? [l.r[0], l.r[1], l.r[2], l.r[3] || 1] : [0, 0, 0, 0], i * 4); g.aL.array.set(l.l ? [l.l[0], l.l[1], l.l[2], l.l[3] || 1] : [0, 0, 0, 0], i * 4); g.aC.array.set(c, i * 4); l.n ??= floor(Math.random() * 32); g.aN.array[i] = /^(ev|evsuv|mini)$/.test(this.v.name) ? 24 + l.n % 8 : l.one ? 23 : l.n % 23; /* green plates are for electric cars */ }
-  end() { this.a.forEach((m, q) => { m.count = this.n[q]; m.visible = m.count > 0; if (m.count) { m.instanceMatrix.needsUpdate = true; for (const k of ['aB', 'aR', 'aL', 'aC', 'aN']) m.geometry.attributes[k].needsUpdate = true; } }); for (const m of this.also) { m.count = this.n[0]; m.visible = m.count > 0; } }
+  end() { this.a.forEach((m, q) => { m.count = this.n[q]; m.visible = m.count > 0; if (m.count) { m.instanceMatrix.needsUpdate = true; for (const k of ['aB', 'aR', 'aL', 'aC', 'aN']) m.geometry.attributes[k].needsUpdate = true; } }); for (const m of this.also) { m.count = this.n[0]; m.visible = m.count > 0; } this.each(boundFleet); }
   each(f) { this.a.forEach(f); this.also.forEach(f); }
 }
 export const PAINT = [[.92, .92, .91], [.9, .9, .9], [.72, .73, .75], [.42, .43, .45], [.075, .08, .09], [.05, .05, .055], [.42, .05, .045], [.05, .13, .3], [.78, .74, .66], [.14, .2, .16], [.3, .42, .55]];

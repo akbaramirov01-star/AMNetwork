@@ -193,7 +193,7 @@ body.drive #stick,body.seated #stick,body.cab .spd{display:none}body.drive #lact
 .bigmap.town{max-height:min(62vh,640px);overflow:auto;border-radius:20px;border:1px solid var(--line);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.bigmap.town canvas{border:0;border-radius:0;cursor:pointer}@media(max-width:700px){.bigmap.town canvas{width:150%}}.dlg-in>.seg{margin:0 0 12px}.lside #lStr{white-space:pre-line}
 .kd-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;margin:4px 0 12px}.kd-s{display:grid;gap:5px;text-align:start;font-size:13px;color:var(--mut,#b9c9bd)}.kd-s select,.kd-c{width:100%;min-height:50px;padding:8px 10px;border-radius:13px;border:1px solid rgba(243,220,151,.35);background:#10241a;color:#f6f2e6;font:600 17px/1.2 "DM Sans",sans-serif}.kd-c{text-align:center;letter-spacing:.5em;font-size:24px;margin:2px 0 12px}.kd-s select.no,.kd-c.no{border-color:#ff8a6a;box-shadow:0 0 0 2px rgba(255,138,106,.35)}
 /* the real car: the wheel under the fingers is the wheel of the cabin itself */
-.hd-w{width:172px;height:172px;cursor:grab}.hd-w:active{cursor:grabbing}.hd-w.desk{display:none}body.real .hd-w,body.real .hd-w.desk{display:block;opacity:0}.hb.ind{color:#9fe0b2}.hb.ind.on{background:rgba(52,170,92,.72);color:#fff;animation:blk .69s steps(2,jump-none) infinite}@keyframes blk{0%{filter:brightness(1.35)}100%{filter:brightness(.6)}}@media (prefers-reduced-motion:reduce){.hb.ind.on{animation:none}}.hd-i{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px + 172px + 10px);width:172px;display:flex;align-items:center;justify-content:space-between;pointer-events:auto}.hd-i .hb{width:46px;height:46px}.hd-i .spd{position:static;translate:none;min-width:64px;padding:5px 6px 6px}.hd-i .spd b{font-size:24px}body.real .hd-i .spd{visibility:hidden}@media (pointer:fine){.hd-i{left:50%;translate:-50% 0;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 76px);width:auto;gap:12px}body.drive #lact{left:50%;right:auto;translate:-50% 0;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 142px)}}@media (max-height:480px) and (pointer:coarse){.hd-i{bottom:164px;width:138px}.hd-i .hb{width:40px;height:40px}.hd-i .spd{min-width:50px}}
+.hd-w{width:172px;height:172px;cursor:grab}.hd-w:active{cursor:grabbing}.hd-w.desk{display:none}body.real .hd-w.desk{display:block;opacity:0}.hb.ind{color:#9fe0b2}.hb.ind.on{background:rgba(52,170,92,.72);color:#fff;animation:blk .69s steps(2,jump-none) infinite}@keyframes blk{0%{filter:brightness(1.35)}100%{filter:brightness(.6)}}@media (prefers-reduced-motion:reduce){.hb.ind.on{animation:none}}.hd-i{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px + 172px + 10px);width:172px;display:flex;align-items:center;justify-content:space-between;pointer-events:auto}.hd-i .hb{width:46px;height:46px}.hd-i .spd{position:static;translate:none;min-width:64px;padding:5px 6px 6px}.hd-i .spd b{font-size:24px}body.real .hd-i .spd{visibility:hidden}@media (pointer:fine){.hd-i{left:50%;translate:-50% 0;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 76px);width:auto;gap:12px}body.drive #lact{left:50%;right:auto;translate:-50% 0;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 142px)}}@media (max-height:480px) and (pointer:coarse){.hd-i{bottom:164px;width:138px}.hd-i .hb{width:40px;height:40px}.hd-i .spd{min-width:50px}}
 @media (max-height:480px){.hd-w{width:138px;height:138px}}
 /* at the wheel the road has the whole screen: the map in the corner opens the places */
 body.drive #lnav{display:none}body.drive #lact{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 226px)}body.drive .hd-p{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 14px)}body.drive .hd-w{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 12px)}body.drive .hd-i{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 12px + 172px + 8px)}@media (pointer:coarse){body.drive #hands .hd-r{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 152px)}}@media (pointer:fine){body.drive .hd-i{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 16px)}body.drive #lact{left:auto;right:max(12px,env(safe-area-inset-right));translate:none;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 86px)}body.drive #hands .hd-r{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 16px)}}@media (max-height:480px) and (pointer:coarse){body.drive .hd-w{bottom:8px}body.drive .hd-i{bottom:152px}body.drive .hd-p{bottom:10px}body.drive #hands .hd-r{bottom:98px}body.drive #lact{bottom:158px}}
@@ -220,3 +220,72 @@ body.trying .mt,body.trying .cash,body.trying .me i,body.trying #lnav,body.tryin
 #fly.win::after{content:"";position:absolute;inset:0;margin:auto;background:none;animation:none;opacity:1;width:min(72vh,86vw);height:min(84vh,112vw);transform:none;border-radius:42%/34%;box-shadow:0 0 0 200vmax #d9d5cb,inset 0 0 0 14px #c9c4b8,inset 0 0 38px 22px rgba(30,28,22,.55);pointer-events:none}
 #fly.win::before{display:none}#fly.win .ib{color:#fff}
 #talk .tk-b[data-n]::before{content:attr(data-n);display:block;font-weight:700;font-size:13px;color:#8a6412;margin-bottom:2px}
+/* a telephone held upright: every button of the driver has its own place, nothing lies on another */
+.pd{width:78px}.pd.br{height:112px}.pd.ga{height:134px}
+@media(max-width:560px) and (orientation:portrait){body.drive .hd-r .hb,body.drive #hands .hd-r .hb{width:46px;height:46px}body.drive #hands .hd-r{gap:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 160px)}body.drive #hands .hd-i{width:156px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 214px)}body.drive #hands .hd-i .spd{min-width:52px;padding:4px 5px 5px}body.drive #lact{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 218px)}}
+/* Optional phone orientation, before entering Life. */
+#turn{margin:auto;padding:22px;background:#112a20;color:var(--ink);border:1px solid var(--line);border-radius:24px;width:min(360px,90vw);max-height:86dvh;text-align:center}
+#turn::backdrop{background:#030b08dc}
+#turn p{color:#d5e2da;line-height:1.45;margin:12px 0 18px}
+#turn .b{width:100%;margin-top:8px}
+@media (pointer:coarse), (any-pointer:coarse), (max-width:950px){
+  :root{--drive-l:max(12px,env(safe-area-inset-left));--drive-r:max(12px,env(safe-area-inset-right));--drive-b:calc(8px + env(safe-area-inset-bottom));--drive-t:max(8px,env(safe-area-inset-top))}
+  body.drive #hdW{left:var(--drive-l);bottom:var(--drive-b);width:clamp(106px,36vw,158px);height:clamp(106px,36vw,158px)}
+  body.drive.real #hdW{opacity:.76}
+  body.drive.real #hdW:active{opacity:1}
+  body.drive #hands .hd-p{right:var(--drive-r);bottom:var(--drive-b)}
+  body.drive .pd{position:relative;max-width:20vw}
+  body.drive .pd span{max-width:100%;overflow-wrap:anywhere}
+  body.drive #hands .hd-r{right:var(--drive-r)}
+  body.drive #hands .hd-i{left:var(--drive-l)}
+  body.drive #lact{right:var(--drive-r)}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px), (any-pointer:coarse) and (orientation:landscape) and (max-height:600px), (max-width:950px) and (orientation:landscape) and (max-height:600px){
+  body.life{--rim:clamp(100px,34vh,156px);--pedal:clamp(74px,25vh,124px)}
+  body.life #lhud{padding:var(--drive-t) var(--drive-r) 0 var(--drive-l);direction:ltr}
+  body.life #lhud .lside{inset:auto;top:var(--drive-t);right:var(--drive-r);display:flex;align-items:flex-start;gap:6px;width:auto}
+  body.life .lside .ib{width:44px;height:44px}
+  body.life .lside .mini{width:clamp(52px,17vh,78px);height:auto;aspect-ratio:1}
+  body.life .lside #lStr{position:absolute;top:100%;left:0;margin:3px 0 0;width:100px;max-height:2.5em;overflow:hidden}
+  body.life #lMe{width:min(31vw,218px);padding:4px 8px;gap:6px;min-height:44px}
+  body.life #lMe .ring{width:32px;height:32px;flex:none}
+  body.life #lMe small,body.life #lMe i{display:none}
+  body.life #lClk,body.life #lCash,body.life #lZk,body.life .mt{margin-top:4px;max-width:32vw;font-size:12px;min-height:28px;padding:2px 5px;overflow:hidden}
+  body.life .mt span{padding:3px;gap:2px}
+  body.life .mt i{width:17px}
+  body.life .mt{gap:3px;padding:0}
+  body.life #lCash small{display:none}
+  body.drive #hdW{width:var(--rim);height:var(--rim)}
+  body.drive #hands .hd-i{left:calc(var(--drive-l) + var(--rim) + 8px);width:146px;bottom:var(--drive-b);align-items:end}
+  body.drive #hands .hd-i .hb,body.drive #hands .hd-r .hb{width:44px;height:44px}
+  body.drive .hd-i .spd{min-width:50px;padding:3px}
+  body.drive .hd-i .spd b{font-size:19px}
+  body.drive #hands .hd-r{bottom:calc(var(--drive-b) + var(--pedal) + 10px);gap:6px}
+  body.drive .hd-p{gap:12px}
+  body.drive .pd{width:clamp(60px,9vw,86px)}
+  body.drive .pd.ga{height:var(--pedal)}
+  body.drive .pd.br{height:calc(var(--pedal) - 12px)}
+  body.drive #lact{right:calc(var(--drive-r) + clamp(132px,18vw + 12px,184px) + 10px);bottom:var(--drive-b);max-width:calc(100vw - var(--drive-l) - var(--drive-r) - var(--rim) - 164px - clamp(132px,18vw + 12px,184px) - 8px);max-height:calc(var(--pedal) + 2px);overflow:auto;touch-action:pan-y}
+  body.life #lact .b{min-height:44px;padding:6px 10px;font-size:13px;overflow-wrap:anywhere}
+  body.life #stick{left:var(--drive-l);bottom:var(--drive-b)}
+  body.life #lnav{bottom:var(--drive-b);right:var(--drive-r);padding:3px;width:min(420px,65vw)}
+  body.life:not(.drive) #hands .hd-r{bottom:calc(var(--drive-b) + 66px);right:var(--drive-r)}
+  body.life:not(.drive) #lact{right:var(--drive-r);bottom:calc(var(--drive-b) + 128px);max-height:calc(100vh - var(--drive-t) - var(--drive-b) - 224px);overflow:auto;touch-action:pan-y}
+  body.life .dlg-in{max-width:calc(100vw - var(--drive-l) - var(--drive-r))}
+  body.life #carapp{left:auto;right:var(--drive-r);top:var(--drive-t);max-width:calc(100vw - var(--drive-l) - var(--drive-r))}
+  [dir=rtl] body.life #lhud>*:not(.lside){direction:rtl}
+}
+
+@media (pointer:coarse) and (orientation:landscape) and (max-width:650px), (any-pointer:coarse) and (orientation:landscape) and (max-width:650px), (max-width:950px) and (orientation:landscape) and (max-width:650px){
+  body.drive #lact{left:calc(var(--drive-l) + var(--rim) + 8px);right:auto;bottom:calc(var(--drive-b) + 60px);max-width:134px;max-height:54px}
+  body.drive #hands .hd-r{gap:4px}
+  body.life .lside #lStr{max-width:72px}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-height:660px), (any-pointer:coarse) and (orientation:portrait) and (max-height:660px), (max-width:950px) and (orientation:portrait) and (max-height:660px){
+  body.drive .lside{gap:4px}
+  body.drive .mini{width:64px;height:64px}
+  body.drive .lside .ib{width:44px;height:44px}
+  body.drive #hands .hd-i{width:142px}
+  body.drive #hands .hd-i .hb{width:44px;height:44px}
+  body.drive #lact{max-width:calc(100vw - 180px)}
+}
