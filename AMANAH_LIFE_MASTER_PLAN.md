@@ -111,6 +111,7 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 29 Dec, §10d adopted from 3c3da54. Cockpit opacity already had a primary-coarse override. Fine-pointer previews and hybrids missed the controls. Detect secondary touch, touch points and narrow windows. Rebuild on capability changes. Moscow /city/ Chromium touch 844×390 and 390×844, simulated wheel and accelerator registered in cockpit and chase, blur cleared input. Existing auto-entry stalled beside a second vehicle until retry. 163 tests passed.
 - 29 Dec 2026, independent Life. Berlin /city/ test drive, frozen chase 844×390 at 62.8 km/h. Rear glass and roof exist but share 0.30 exterior opacity with the windscreen. Mask tint in car coordinates before existing Fresnel, with no extra meshes or textures. Matched SwiftShader shader swap showed darker glazing with headrests still visible. Cockpit material measured 0.10 (zero added tint), no GL errors. Local build and 163/163 city tests passed. No cockpit image, night, rain, moving doors or device performance check.
 - 29 Dec 2026, independent Life. Berlin /city/ Test Drive, chase at 62.8 km/h, frozen camera and car, Chromium SwiftShader 844×390. Swapping only the asphalt repair shader reproduced the black rectangular outlines on adjacent lanes. Rounded and feathered the repair seam, retained the asphalt grain and reduced fill contrast using existing texture samples. The car shadow, lane paint, car geometry, lights and physics are unchanged. Both renders had zero GL errors. Local bundle and node --test tests/city-*.test.cjs passed (163/163). No phone performance, rain or night check. Rear optics, trunk and glass remain separate work.
 - 29 Dec 2026, independent Life on 6c4dcf7. Driver exit is hidden and rejected during motion, sideways sliding, yaw, route following and transitions. Automatic trips brake before alighting. A blocked driver side gives a localized request for space. Check the opening arc, foot placement, parked vehicles and walkers. An unreachable approach now cancels after seven seconds. Ease the final turn, hip and camera, reverse the sill track onto outside foot targets, brace the arms and wait for door closure. No save format changes.
@@ -200,7 +201,7 @@ Claude does not touch these parts meanwhile. Claude keeps `auto.js`, `grand.js`,
 
 Must hold: a car can never run over a person or go through a wall; `o.wy` (four wheel heights), `o.ro`, `o.pi`, `o.hy`, `o.st`, `o.sp` keep meaning and sign (`auto.js`, `cars.js`, `controls.js` read them); the camera stays calm for people who get motion sick (no roll of the horizon in the chase view, small in the cockpit); same result at 30 and 60 steps a second; kerb, aryk, brake, turn and reverse each with a deterministic test; `tests/city-drive.test.cjs` stays green. Record the same route in chase and cockpit before and after, with p95 and draw calls.
 
-## 10c. Next round in parallel: the car as in a big racing game (proposal, 29 December 2026)
+## 10c. Next round in parallel: the car as in a big racing game (proposal, 29 December 2026; replaced by 10d)
 
 e08550b is merged (20261229b, 142 tests, not published). `drive.js` and the camera of `street.js` are back with Claude; the slice of 10b is closed. Rule of the round: one file, one owner.
 
@@ -215,6 +216,26 @@ e08550b is merged (20261229b, 142 tests, not published). `drive.js` and the came
 3. The remaining faults of the six new cars seen from one metre, and their own cabins.
 
 **Together:** `street.js` and `drive.js` stay with Claude; Codex may change `behind()` and `shade()` only. Codex names new needs in the journal, not in foreign files. Each part ends with a SHA, tests and two pictures. Nothing goes to `main` without the founder.
+
+## 10d. Founder's decision on the games, 29 December 2026 (in force; where older sections differ, this one wins)
+
+**1. Structure.** AM Network stays the main product: Quran, hadith, Sunnah, prayer, AM Zakat, AM Academy and the other tools. Amanah Life and the other games are separate game products under the brand AM Network.
+- App Store and Google Play: AM Network and Amanah Life are two separate apps.
+- The browser version of the game stays on the site. AM Network gets a way to the games; later possibly one account for both.
+
+**2. Quality.** Visual reference: Forza Horizon 6. Premium cars of our own design, detailed bodies and cabins, realistic wheels and suspension, smooth steering, light, reflections, water, weather, natural sounds of engine, city and surroundings.
+- Reference means the level of quality. No models, logos or story of other games.
+- No music, gambling, riba or anything else against our principles. The rules of `city/README.md` stay.
+
+**3. Performance.** Steady 30 pictures a second on telephones, 60 on suitable computers. Played sideways, comfortable buttons, optimised models, cities loaded as they are needed.
+- Later, for native apps: look at MetalFX (iPhone), Vulkan and Arm ASR (Android) and similar techniques.
+- A native port is a separate stage, after the present game is good. **No move to a new engine without talking to the founder.**
+
+**4. World.** Keep and improve the whole life: economy, education, work, transport, documents, dealing with people, growth of cities. Own models of different classes of cars, also those typical of Dushanbe. The game does not become a racing game: its purpose is an interesting and useful simulator of life.
+
+**5. Who does what.** Until 31 December 2026 Codex works on the games alone, in `codex/life-independent-v1`. Claude works on the other tools of AM Network and does not change the games. The split of files in 10c no longer applies.
+- The version of Codex is not merged and not put on the main site without the founder's approval. Afterwards the founder compares the results and decides what is joined.
+- No additional paid services without talking to the founder.
 
 ## 11. Hand-over to Codex (28 December 2026)
 
