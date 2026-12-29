@@ -1,6 +1,7 @@
 // The car one can touch: doors on their hinges, seats, a steering wheel, pedals, instruments with needles, wipers, lamps.
 // The bodies are real models of 3D artists (CC BY, see README), without the marks of the makers. One car at a time is drawn like this;
 // all others on the street are lighter (actors.js). Measures in metres: forward is +z, left is +x, the ground is 0.
+import { rollHubs } from './vehicle-contact.js';
 import { plate } from './cars.js';
 import * as THREE from 'three';
 import { crumple, far } from './metal.js';
@@ -88,7 +89,9 @@ export class Auto {
   // o: the car of the street (place, lean, wheels), y: height of the ground
   place(o, y, dt, E = {}) {
     const S = this.S, g = this.g; g.visible = true; g.position.set(o.x, y + (o.gy || 0), o.z); g.rotation.set(-(o.gp || 0), o.h, o.gr || 0, 'YXZ'); const b = this.b; b.position.y = o.hy || 0; b.rotation.set(-(o.pi || 0), 0, o.ro || 0);
-    const st = max(-S.st, min(S.st, o.st || 0)), sp = (o.sp || 0) / S.r, L = S.zf - S.zr, W = S.x * 2, R = abs(st) > .002 ? L / Math.tan(st) : 0; this.hub.forEach((h, i) => { const s = i % 2 ? -1 : 1; h.h.rotation.y = i < 2 ? (R ? Math.atan(L / (R - s * W / 2)) : 0) : 0; h.q.rotation.x = sp; h.h.position.y = S.r + (o.sus?.[i] || 0); });
+    const st = max(-S.st, min(S.st, o.st || 0)), distance = o.sp || 0;
+    rollHubs(this.hub, S, st, distance - (this.lastDistance ?? distance), o.sus);
+    this.lastDistance = distance;
     this.sw = o.sw ?? st / S.st * S.lock; if (this.p.steer) this.p.steer.quaternion.setFromAxisAngle(this.axis, this.sw); if (this.p.gas) this.p.gas.rotation.x = (E.gas || 0) * .2; if (this.p.brk) this.p.brk.rotation.x = -(E.brk || 0) * .2;
     for (const d of this.door) { const h = min(dt, .05); d.v += ((d.to - d.a) * (d.k || 60) - d.v * (d.c || 13)) * h; d.a = max(0, d.a + d.v * h); if (d.a === 0 && d.v < 0) d.v = 0; if (d.o) d.o.rotation.y = d.s * d.a; } for (const k in this.lid) { const l = this.lid[k]; l.a += (l.to - l.a) * min(1, dt * 4); if (this.p[k]) this.p[k].rotation.x = k === 'hood' ? -l.a : l.a; }
     const N = this.nd, on = this.on, e = 1 - exp(-dt * 9), kmh = abs(o.v || 0) * 3.6; N.spd += ((on ? E.sweep ? 260 * E.sweep : kmh : 0) - N.spd) * (E.sweep ? 1 - exp(-dt * 14) : e); N.rpm += ((on ? E.sweep ? 7600 * E.sweep : E.rpm || 0 : 0) - N.rpm) * (E.sweep ? 1 - exp(-dt * 14) : 1 - exp(-dt * 12)); N.fuel += ((on ? E.fuel ?? .8 : 0) - N.fuel) * e * .4; N.tmp += ((on ? .62 : 0) - N.tmp) * e * .3; const P = this.p; if (P.nSpd) P.nSpd.rotation.z = N.spd * S.kmh; if (P.nRpm) P.nRpm.rotation.z = N.rpm * S.rpm; if (P.nFuel) P.nFuel.rotation.z = N.fuel * 63.5 * D2; if (P.nTmp) P.nTmp.rotation.z = -N.tmp * 68 * D2;
