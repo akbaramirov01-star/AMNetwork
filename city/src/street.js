@@ -389,7 +389,31 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
     const o = this.own, r = this.r, W = 256, H = 158; if (!o) return null; const C = this.rcC ||= Object.assign(document.createElement('canvas'), { width: W, height: H }); if (this.time - (this.rcAt ?? -9) < .12) return C; this.rcAt = this.time; const t = this.rcT ||= new THREE.WebGLRenderTarget(W, H, { generateMipmaps: false }), c = this.rcV ||= new THREE.PerspectiveCamera(78, W / H, .15, 300), s = sin(o.h), k = cos(o.h), L = (this.fl[o.k]?.v.size[2] || 4.6) / 2, h = r.getRenderTarget(), ac = r.autoClear, g = this.me?.g.visible; c.position.set(o.x - s * (L + .1), .95 + (o.gy || 0), o.z - k * (L + .1)); c.lookAt(o.x - s * (L + 4), .1, o.z - k * (L + 4)); if (this.me) this.me.g.visible = false; r.setRenderTarget(t); r.autoClear = true; r.render(this.scene, c); const B = this.rcB ||= new Uint8Array(W * H * 4); r.readRenderTargetPixels(t, 0, 0, W, H, B); r.setRenderTarget(h); r.autoClear = ac; if (this.me) this.me.g.visible = g;
     const e = this.expo * 1.25, q = C.getContext('2d'), I = this.rcI ||= q.createImageData(W, H), D = I.data, G = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) { const v = i / 255 * e; G[i] = 255 * Math.pow(v / (1 + v * .32), .4545); } for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = ((H - 1 - y) * W + W - 1 - x) * 4, b = (y * W + x) * 4; D[b] = G[B[a]]; D[b + 1] = G[B[a + 1]]; D[b + 2] = G[B[a + 2]]; D[b + 3] = 255; } q.putImageData(I, 0, 0); return C;
   }
-  behind() { const a = this.rig, o = this.own; if (!a || !this.E?.seat || dev.lite) return; this.mrN = (this.mrN || 0) + 1; if (this.mrN % (this.high ? 3 : 5) !== 1) return; const t = this.mrT ||= new THREE.WebGLRenderTarget(448, 128, { type: THREE.HalfFloatType, generateMipmaps: false }), c = this.mrC ||= new THREE.PerspectiveCamera(20, 3.5, .4, 420), h = this.r.getRenderTarget(), g = this.me?.g.visible, m = this.rider?.hm?.mesh; a.glassOf(t.texture); const p = a.at(.1, 1.22, -1.9), q = a.at(.1, 1.12, -12); c.position.copy(p); c.lookAt(q); a.g.visible = false; if (this.me) this.me.g.visible = false; const hv = m?.visible; if (m) m.visible = false; const fx = this.skyM.visible; this.r.setRenderTarget(t); this.r.clear(); this.r.render(this.scene, c); this.r.setRenderTarget(h); a.g.visible = true; if (this.me) this.me.g.visible = g; if (m) m.visible = hv; void fx; void o; }
+  behind() {
+    const a = this.rig, o = this.own;
+    if (!a || !this.E?.seat || dev.lite) { this.mrRig = null; return; }
+    // lower() sets eco after sustained pressure at minimum scale. Only ease off
+    // while stopped. Keep live traffic in the mirrors and refresh on pull-away.
+    const idle = !!(this.eco && o && Math.abs(o.v) < .1 && this.E.gear !== 'R' && !this.E.gas);
+    const period = this.high ? 3 : 5;
+    if (this.mrRig === a && idle === this.mrIdle) {
+      this.mrAge++;
+      if (this.mrAge < period) return;
+      if (idle && this.mrAge < period * 2 && this.time - this.mrAt < .27) return;
+    }
+    this.mrRig = a; this.mrIdle = idle; this.mrAge = 0; this.mrAt = this.time;
+    const t = this.mrT ||= new THREE.WebGLRenderTarget(448, 128, { type: THREE.HalfFloatType, generateMipmaps: false }),
+      c = this.mrC ||= new THREE.PerspectiveCamera(20, 3.5, .4, 420), r = this.r, h = r.getRenderTarget(),
+      g = this.me?.g, m = this.rider?.hm?.mesh, av = a.g.visible, gv = g?.visible, mv = m?.visible;
+    a.glassOf(t.texture);
+    c.position.copy(a.at(.1, 1.22, -1.9)); c.lookAt(a.at(.1, 1.12, -12));
+    try {
+      a.g.visible = false; if (g) g.visible = false; if (m) m.visible = false;
+      r.setRenderTarget(t); r.clear(); r.render(this.scene, c);
+    } finally {
+      r.setRenderTarget(h); a.g.visible = av; if (g) g.visible = gv; if (m) m.visible = mv;
+    }
+  }
   trim() {}
   // a column of light at the goal
   beam(x, z, c = 0xf3d27a) { if (!this.bm) { const g = new THREE.CylinderGeometry(1, 1, 60, 24, 1, true); g.translate(0, 30, 0); this.bm = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(c) }, t: { value: 0 } }, vertexShader: 'varying float y; void main() { y = position.y / 60.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform vec3 c; uniform float t; varying float y; void main() { gl_FragColor = vec4(c * pow(1. - y, 2.2) * (.5 + .12 * sin(y * 40. - t * 5.)), 1.); }' })); this.bm.renderOrder = 6; this.scene.add(this.bm); } this.bm.visible = x !== null; if (x !== null) { this.bm.position.set(x, 0, z); this.bm.material.uniforms.c.value.set(c); } }
