@@ -10,7 +10,15 @@ export const NOISE = 'float hq(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.
 // asphalt of a real street: lanes polished by wheels, oil in the middle, repaired squares, cracks filled with tar, manholes
 const ROAD = `float ac = vR.x, al = vR.y, hw = vR.z, big = nq(q0 * .035) * .6 + nq(q0 * .13) * .4; c *= .86 + big * .3; float pr = 0.;
 if (hw > 1.5) { float ln = max(1., floor(2. * hw / 3.4 + .5)), lw = 2. * hw / ln, li = floor((ac + hw) / lw), lx = fract((ac + hw) / lw), lp = abs(lx - .5) * lw, nn = nq(vec2(al * .05, li * 7.3)); float tr = exp(-pow((lp - .82) / .3, 2.)); c *= 1. + tr * .1 * nn; pr = tr * .1; c *= 1. - exp(-lp * lp * 9.) * .13 * nn; float ed = smoothstep(hw - 1.1, hw - .1, abs(ac)); c = mix(c, c * vec3(.74, .69, .6), ed * (.35 + .5 * nq(q0 * .7)));
-vec2 pc = vec2(li, floor(al / 12.)); float hk = floor(hw * 4. + .27), ph = hq(pc + hk); if (ph < .2 * uRoad.x) { float a0 = .06 + hq(pc + 3.) * .22, a1 = .62 + hq(pc + 5.) * .34, b0 = .1 + hq(pc + 7.) * .3, b1 = .5 + hq(pc + 9.) * .45, by = fract(al / 12.); vec2 dd = vec2(min(lx - a0, a1 - lx) * lw, min(by - b0, b1 - by) * 12.); float di = min(dd.x, dd.y), w = fwidth(di) + .004, ins = smoothstep(0., w, di); c = mix(c, c * mix(.62, .8, hq(pc + 11.)), ins); c = mix(c, vec3(.03), smoothstep(-.05 - w, -.04, di) * (1. - smoothstep(.0, .02 + w, di)) * .8); }
+vec2 pc = vec2(li, floor(al / 12.)); float hk = floor(hw * 4. + .27), ph = hq(pc + hk); if (ph < .2 * uRoad.x) { float a0 = .06 + hq(pc + 3.) * .22, a1 = .62 + hq(pc + 5.) * .34, b0 = .1 + hq(pc + 7.) * .3, b1 = .5 + hq(pc + 9.) * .45, by = fract(al / 12.); vec2 dd = vec2(min(lx - a0, a1 - lx) * lw, min(by - b0, b1 - by) * 12.); // Worn asphalt repair. Keep the aggregate visible through the tar seam.
+  float corner = max(.16 - abs(dd.x - dd.y), 0.);
+  float edge = min(dd.x, dd.y) - corner * corner / .64;
+  float aa = .055 + fwidth(edge);
+  edge += dot(gM.xy - .5, vec2(.09, .07)) + (n - .5) * .12;
+  float fill = smoothstep(-aa, aa, edge);
+  float seam = 1. - smoothstep(0., aa + .035, abs(edge));
+  c *= 1. - mix(.07, .16, hq(pc + 11.)) * fill - .09 * seam;
+}
 float mc = floor(al / 34.), mx = (hq(vec2(mc, hk)) - .5) * (hw * 2. - 2.4), my = (mc + .3 + .4 * hq(vec2(mc, 3.))) * 34.; vec2 mv = vec2(ac - mx, al - my); float mr = length(mv), mw = fwidth(mr) + .004; if (mr < .5 + mw) { float rim = smoothstep(.36, .36 + mw, mr), gd = step(.5, fract((mv.x + mv.y) * 9.)) * step(.5, fract((mv.x - mv.y) * 9.)); vec3 ir = mix(vec3(.1, .095, .09) * (.8 + .5 * gd), vec3(.2, .195, .185), rim * step(mr, .44)); c = mix(ir, c, smoothstep(.46, .46 + mw, mr)); } }
 float cm = smoothstep(.6, .72, nq(q0 * .023 + 9.)), cv = abs(nq(q0 * .33 + nq(q0 * 1.1) * .5 + nq(q0 * 4.) * .06) - .5), cw = max(fwidth(cv), .004); c = mix(c, vec3(.03), (1. - smoothstep(cw * .4, cw * 1.6, cv)) * cm * .7 * uRoad.x * (1. - smoothstep(35., 80., dist))); c *= uRoad.y;`;
 // n: scan, size: metres of one picture; o.c colour, o.k strength of the relief, o.s snow, o.road

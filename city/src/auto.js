@@ -1,6 +1,8 @@
+import { arcTrim } from './arc-trim.js';
 // The car one can touch: doors on their hinges, seats, a steering wheel, pedals, instruments with needles, wipers, lamps.
 // The bodies are real models of 3D artists (CC BY, see README), without the marks of the makers. One car at a time is drawn like this;
 // all others on the street are lighter (actors.js). Measures in metres: forward is +z, left is +x, the ground is 0.
+import { rollHubs } from './vehicle-contact.js';
 import { plate } from './cars.js';
 import * as THREE from 'three';
 import { crumple, far } from './metal.js';
@@ -44,6 +46,7 @@ export class Auto {
     // four wheels from one; the right ones are its mirror
     this.hub = [[1, S.zf], [-1, S.zf], [1, S.zr], [-1, S.zr]].map(([s, z], i) => { const h = new THREE.Group(), t = new THREE.Group(), q = new THREE.Group(); h.position.set(s * S.x, S.r, z); h.add(t); t.scale.x = s; for (const k of ['wheel', 'disk']) if (this.p[k]) { const c = this.p[k].clone(); c.position.set(0, 0, 0); q.add(c); } t.add(q); if (this.p.brake) { const c = this.p.brake.clone(); c.position.set(0, 0, 0); if (i > 1 && !S.cal) c.rotation.y = PI, c.position.x = 0, c.scale.x = -1; t.add(c); } g.add(h); return { h, t, q }; });
     for (const k of ['wheel', 'disk', 'brake']) delete this.p[k];
+    if (id === 's90') this.trimLights = arcTrim(this);
     this.axis = this.tilt(); this.lampsAt(); this.door = ['dFL', 'dFR', 'dRL', 'dRR'].map((k, i) => ({ o: this.p[k], s: i % 2 ? 1 : -1, a: 0, v: 0, to: 0 })); this.lid = { hood: { a: 0, to: 0 }, trunk: { a: 0, to: 0 } }; this.sw = 0; this.wip = 0; this.wipT = 0; this.nd = { spd: 0, rpm: 0, fuel: 0, tmp: 0 }; this.on = 0; this.screens(r); this.beltMesh(); this.marks(); scene.add(g); g.visible = false;
   }
   mat(m, M) {
@@ -55,7 +58,13 @@ export class Auto {
   }
   // the lamps know by their colour what they are: red burns at night and when braking, orange blinks, pale glass in front is the headlight
   lamp(q) { q.emissive = new THREE.Color(0, 0, 0); q.emissiveMap = null; const u = this.u; q.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCar; uniform mat4 uCar;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCar = (uCar * modelMatrix * vec4(position, 1.)).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uBrk, uNt, uRev, uHl; uniform vec2 uInd; varying vec3 vCar;').replace('#include <emissivemap_fragment>', `vec3 lc = diffuseColor.rgb; float lr = smoothstep(.03, .09, lc.r - lc.g * 2.4) * step(lc.g, .06), lo = smoothstep(.2, .4, lc.r) * step(.02, lc.g) * step(lc.b, .03), lw = smoothstep(.1, .3, lc.b); totalEmissiveRadiance += vec3(2.6, .05, .03) * lr * (uBrk * 1.6 + uNt * .5) + vec3(3.6, 1.2, .05) * lo * (vCar.x > 0. ? uInd.x : uInd.y) + vec3(1.5, 1.45, 1.35) * lw * uHl * step(0., vCar.z) + vec3(1.2) * lw * uRev * step(vCar.z, 0.);`); }; q.customProgramCacheKey = () => 'autolamp'; }
-  paint(c) { if (this.paintM) { this.paintM.color.setRGB(c[0], c[1], c[2]); const l = max(...c), sat = l - min(...c); this.paintM.metalness = l > .85 ? .12 : l < .09 ? .3 : sat > .3 ? .35 : .6; this.paintM.roughness = l > .85 ? .3 : .38; } }
+  paint(c) { if (this.paintM) { this.paintM.color.setRGB(c[0], c[1], c[2]); const l = max(...c), sat = l - min(...c); this.paintM.metalness = l > .85 ? .12 : l < .09 ? .3 : sat > .3 ? .35 : .6; this.paintM.roughness = l > .85 ? .3 : .38;
+    if (this.trimLights) {
+      this.paintM.metalness = l > .85 ? .24 : .53;
+      this.paintM.roughness = .235;
+      this.paintM.clearcoatRoughness = .075;
+      this.paintM.envMapIntensity = 1.45;
+    } } }
   // the axis of the steering column: across the flat of the rim, towards the driver
   tilt() { const L = []; this.p.steer?.updateMatrixWorld(true); this.p.steer?.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes.position, v = V(); m.updateMatrix(); for (let i = 0; i < a.count; i += 3) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrix); if (v.length() > .15) L.push(v.clone()); } }); let b = V(0, .4, -.9), w = 9; for (let t = 0; t < 60; t += .5) { const n = V(0, sin(t * D2), -cos(t * D2)); let lo = 9, hi = -9; for (const v of L) { const d = v.dot(n); lo = min(lo, d); hi = max(hi, d); } if (hi - lo < w) { w = hi - lo; b = n; this.rimAt = (hi + lo) / 2; } } if (!L.length) this.rimAt = 0; return b; }
   // places of the lamps for the glow at night
@@ -88,14 +97,16 @@ export class Auto {
   // o: the car of the street (place, lean, wheels), y: height of the ground
   place(o, y, dt, E = {}) {
     const S = this.S, g = this.g; g.visible = true; g.position.set(o.x, y + (o.gy || 0), o.z); g.rotation.set(-(o.gp || 0), o.h, o.gr || 0, 'YXZ'); const b = this.b; b.position.y = o.hy || 0; b.rotation.set(-(o.pi || 0), 0, o.ro || 0);
-    const st = max(-S.st, min(S.st, o.st || 0)), sp = (o.sp || 0) / S.r, L = S.zf - S.zr, W = S.x * 2, R = abs(st) > .002 ? L / Math.tan(st) : 0; this.hub.forEach((h, i) => { const s = i % 2 ? -1 : 1; h.h.rotation.y = i < 2 ? (R ? Math.atan(L / (R - s * W / 2)) : 0) : 0; h.q.rotation.x = sp; h.h.position.y = S.r + (o.sus?.[i] || 0); });
+    const st = max(-S.st, min(S.st, o.st || 0)), distance = o.sp || 0;
+    rollHubs(this.hub, S, st, distance - (this.lastDistance ?? distance), o.sus);
+    this.lastDistance = distance;
     this.sw = o.sw ?? st / S.st * S.lock; if (this.p.steer) this.p.steer.quaternion.setFromAxisAngle(this.axis, this.sw); if (this.p.gas) this.p.gas.rotation.x = (E.gas || 0) * .2; if (this.p.brk) this.p.brk.rotation.x = -(E.brk || 0) * .2;
     for (const d of this.door) { const h = min(dt, .05); d.v += ((d.to - d.a) * (d.k || 60) - d.v * (d.c || 13)) * h; d.a = max(0, d.a + d.v * h); if (d.a === 0 && d.v < 0) d.v = 0; if (d.o) d.o.rotation.y = d.s * d.a; } for (const k in this.lid) { const l = this.lid[k]; l.a += (l.to - l.a) * min(1, dt * 4); if (this.p[k]) this.p[k].rotation.x = k === 'hood' ? -l.a : l.a; }
     const N = this.nd, on = this.on, e = 1 - exp(-dt * 9), kmh = abs(o.v || 0) * 3.6; N.spd += ((on ? E.sweep ? 260 * E.sweep : kmh : 0) - N.spd) * (E.sweep ? 1 - exp(-dt * 14) : e); N.rpm += ((on ? E.sweep ? 7600 * E.sweep : E.rpm || 0 : 0) - N.rpm) * (E.sweep ? 1 - exp(-dt * 14) : 1 - exp(-dt * 12)); N.fuel += ((on ? E.fuel ?? .8 : 0) - N.fuel) * e * .4; N.tmp += ((on ? .62 : 0) - N.tmp) * e * .3; const P = this.p; if (P.nSpd) P.nSpd.rotation.z = N.spd * S.kmh; if (P.nRpm) P.nRpm.rotation.z = N.rpm * S.rpm; if (P.nFuel) P.nFuel.rotation.z = N.fuel * 63.5 * D2; if (P.nTmp) P.nTmp.rotation.z = -N.tmp * 68 * D2;
     this.within(!!E.seat && !this.door.some(d => d.a > .02));
     // wipers in the rain
     this.wipT += dt * (E.rain > .1 ? 1 : 0); const w = E.rain > .1 || this.wip > .02 ? (1 - cos(this.wipT * 4.6)) / 2 : 0; this.wip = w; if (P.wipL) P.wipL.quaternion.setFromAxisAngle(WN, w * 1.42); if (P.wipR) P.wipR.quaternion.setFromAxisAngle(WN, w * 1.36);
-    const u = this.u, nt = uni.uNight.value; u.uBrk.value = E.on ? E.brk > .03 || o.br ? 1 : 0 : 0; u.uNt.value = E.on ? .25 + nt * .75 : 0; u.uHl.value = E.on ? .25 + nt * 2.2 : 0; u.uRev.value = E.gear === 'R' ? 1 : 0; const bl = (E.t * 1.45) % 1 < .55 ? 1 : 0; u.uInd.value.set(E.ind === 1 || E.ind === 2 ? bl : 0, E.ind === -1 || E.ind === 2 ? bl : 0); const fill = (1 - nt) * (E.seat ? 1.05 : .5) * (1 - (E.gloom || 0) * .4) + nt * (E.dome ? .5 : on ? .1 : .012); for (const m of this.cabM || []) m === this.hub1 ? m.emissive.copy(m.color).multiplyScalar(fill) : m.emissive.setScalar(fill * (m.name === 'inside_gauges' ? 1 + nt * 3 * on : 1)); if (this.glassM) this.glassM.opacity = E.seat ? .1 : .3; if (this.mats.chrome) { const h = this.mats.chrome; this.chr ||= h.color.clone(); h.envMapIntensity = E.seat ? .5 : 1.3; h.roughness = E.seat ? .34 : .12; h.color.copy(this.chr).multiplyScalar(E.seat ? .4 : 1); } b.updateWorldMatrix(true, false); u.uCar.value.copy(b.matrixWorld).invert(); for (const q of this.mr || []) { q.visible = !!E.seat; if (q.userData.old) q.userData.old.visible = !E.seat; }
+    const u = this.u, nt = uni.uNight.value; this.trimLights?.(nt, E.on && (E.brk > .03 || o.br) ? 1 : 0); u.uBrk.value = E.on ? E.brk > .03 || o.br ? 1 : 0 : 0; u.uNt.value = E.on ? .25 + nt * .75 : 0; u.uHl.value = E.on ? .25 + nt * 2.2 : 0; u.uRev.value = E.gear === 'R' ? 1 : 0; const bl = (E.t * 1.45) % 1 < .55 ? 1 : 0; u.uInd.value.set(E.ind === 1 || E.ind === 2 ? bl : 0, E.ind === -1 || E.ind === 2 ? bl : 0); const fill = (1 - nt) * (E.seat ? 1.05 : .5) * (1 - (E.gloom || 0) * .4) + nt * (E.dome ? .5 : on ? .1 : .012); for (const m of this.cabM || []) m === this.hub1 ? m.emissive.copy(m.color).multiplyScalar(fill) : m.emissive.setScalar(fill * (m.name === 'inside_gauges' ? 1 + nt * 3 * on : 1)); if (this.glassM) this.glassM.opacity = E.seat ? .1 : .3; if (this.mats.chrome) { const h = this.mats.chrome; this.chr ||= h.color.clone(); h.envMapIntensity = E.seat ? .5 : 1.3; h.roughness = E.seat ? .34 : .12; h.color.copy(this.chr).multiplyScalar(E.seat ? .4 : 1); } b.updateWorldMatrix(true, false); u.uCar.value.copy(b.matrixWorld).invert(); for (const q of this.mr || []) { q.visible = !!E.seat; if (q.userData.old) q.userData.old.visible = !E.seat; }
   }
   // a point of the car in the world; with the lean of the body
   at(x, y, z, out = V()) { this.b.updateWorldMatrix(true, false); return out.set(x, y, z).applyMatrix4(this.b.matrixWorld); }

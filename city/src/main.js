@@ -1,8 +1,7 @@
+import { offerWide, leaveWide } from './turn.js';
 import { benchmarkButton } from './speed-test.js';
 import { World } from './world.js';
 import { OpeningWind } from './opening.js';
-import { Turn } from './turn.js';
-let turn = null;
 import { Country, Globe } from './map.js';
 import * as S from './sim.js';
 import { tree } from './build.js';
@@ -45,13 +44,14 @@ const opts = () => Object.keys(LANGS).map(l => '<option value="' + l + '"' + (l 
 // Defer localStorage access until inside the slot's try/catch (private browsing).
 const windowStorage = { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
 function title() {
+  leaveWide();
   mode = 'title'; $('hud').hidden = $('bar').hidden = $('sheet').hidden = true; $('cover').hidden = true; slot = S.citySlot(windowStorage); const old = slot.state, me = life?.saved();
   $('title').hidden = false; $('title').innerHTML = '<a class="tl-site" href="/games/"><img src="/icons/icon-192.png" width="34" height="34" alt="">AM Network</a><select id="tLang" aria-label="Language">' + opts() + '</select><div class="tl-box"><h1>' + esc(t('title')) + '</h1><div class="modes"><section style="--im:url(' + A('img/capital.webp') + ')"><h2>' + esc(t('m_life')) + '</h2><p>' + esc(t('m_life_d')) + '</p>' + (me ? '<button class="b gold" id="tLc">' + esc(t('lf_cont')) + '</button><button class="b" id="tLn">' + esc(t('lf_new')) + '</button>' : '<button class="b gold" id="tLn">' + esc(t('lf_start')) + '</button>') + '<button class="b car" id="tDr">' + life.svg('car', 24) + esc(t('td_b')) + '</button></section><section style="--im:url(' + A('img/rule.webp') + ')"><h2>' + esc(t('m_rule')) + '</h2><p>' + esc(t('m_rule_d')) + '</p>' + (old ? '<button class="b gold" id="tCont">' + esc(t('cont')) + '</button><button class="b" id="tNew">' + esc(t('newg')) + '</button>' : '<button class="b gold" id="tNew">' + esc(t('play')) + '</button>') + '</section></div><button class="tl-kid" id="tKid">' + (kid ? kid.label() : '') + '</button><small>' + esc(t('about')) + ' <a href="/city/credits.html">' + esc(t('cred')) + '</a></small></div>';
-  const G = f => () => kid.gate(f); $('tKid').onclick = () => kid.set(); if (old) $('tCont').onclick = G(() => start(old)); $('tNew').onclick = G(() => slot.occupied ? ask() : start(S.create())); $('tLang').onchange = e => setLang(e.target.value); $('tLn').onclick = G(() => me ? open('<p>' + esc(t('lf_wipe')) + '</p>', [[t('lf_new'), () => { close0(); life.setup(); }, 'gold'], [t('no'), close]]) : life.setup()); if (me) $('tLc').onclick = G(() => life.begin(me)); $('tDr').onclick = G(() => life.drive());
+  const G = f => () => kid.gate(f), play = f => G(() => offerWide(lang, f)); $('tKid').onclick = () => kid.set(); if (old) $('tCont').onclick = G(() => start(old)); $('tNew').onclick = G(() => slot.occupied ? ask() : start(S.create())); $('tLang').onchange = e => setLang(e.target.value); $('tLn').onclick = play(() => me ? open('<p>' + esc(t('lf_wipe')) + '</p>', [[t('lf_new'), () => { close0(); life.setup(); }, 'gold'], [t('no'), close]]) : life.setup()); if (me) $('tLc').onclick = play(() => life.begin(me)); $('tDr').onclick = play(() => life.drive());
 }
 const ask = () => open('<p>' + esc(t('new_q')) + '</p>', [[t('yes'), () => { close0(); start(S.create(), true); }, 'gold'], [t('no'), close]]);
 // The direct entry and the switch from Life use the same gate and confirmation.
-function enterCity() { close0(); ($('tCont') || $('tNew')).click(); }
+function enterCity() { leaveWide(); close0(); ($('tCont') || $('tNew')).click(); }
 function start(st, replace = false) {
   queue = []; saveWarning = false;
   const fresh = !st.tick && !Object.keys(st.tiles).length; s = st; mode = 'play'; view = 'city'; $('hud').classList.remove('map'); W.active = null; checked = {}; acc = 0; tool = null; speed = 1; busy = 0; fling = null; maps.country && (maps.country.sig = ''); maps.world && (maps.world.sig = ''); W.clear(); W.permits(s); for (const k in s.tiles) W.put(k, s.tiles[k], false);
@@ -82,12 +82,19 @@ async function share(u, name) {
 }
 // ——— the round pad and the view of the life mode
 function lifeInput(c) {
-  const P = new Map(), ok = () => mode === 'life' && life.ready && !modal, pad = $('stick'), nub = pad.firstElementChild, keys = new Set(); let two = null, mv = 0, st = null, lt = 0, pid = null; const set = (x, y) => { life.st.stick = [x, y]; nub.style.transform = 'translate(' + x * 38 + 'px,' + y * 38 + 'px)'; }, padAt = e => { const r = pad.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width * .38), y = (e.clientY - r.top - r.height / 2) / (r.height * .38), l = Math.max(1, Math.hypot(x, y)); set(x / l, y / l); };
+  const P = new Map(), ok = () => mode === 'life' && life.ready && !modal && !life.st?.en && !life.st?.halt, pad = $('stick'), nub = pad.firstElementChild, keys = new Set(); let two = null, mv = 0, st = null, lt = 0, pid = null; const set = (x, y) => { life.st.stick = [x, y]; nub.style.transform = 'translate(' + x * 38 + 'px,' + y * 38 + 'px)'; }, padAt = e => { const r = pad.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width * .38), y = (e.clientY - r.top - r.height / 2) / (r.height * .38), l = Math.max(1, Math.hypot(x, y)); set(x / l, y / l); };
   pad.addEventListener('pointerdown', e => { if (!ok()) return; pid = e.pointerId; pad.setPointerCapture(pid); padAt(e); e.preventDefault(); }); pad.addEventListener('pointermove', e => { if (e.pointerId === pid) padAt(e); }); const off = e => { if (e.pointerId !== pid) return; pid = null; if (life.st) set(0, 0); }; pad.addEventListener('pointerup', off); pad.addEventListener('pointercancel', off);
   c.addEventListener('pointerdown', e => { if (!ok()) return; c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 1) { mv = 0; st = [e.clientX, e.clientY]; } else { two = null; mv = 99; } });
   c.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p || mode !== 'life' || !life.st) return; still = 0; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; mv = Math.max(mv, Math.hypot(e.clientX - st[0], e.clientY - st[1])); if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), g = Math.atan2(b[1] - a[1], b[0] - a[0]); if (two) { life.st.zoom(two[0] / Math.max(20, d)); let q = g - two[1]; while (q > Math.PI) q -= 2 * Math.PI; while (q < -Math.PI) q += 2 * Math.PI; if (life.mk) { life.st.c.ta += q; life.st.c.a += q; } } two = [d, g]; return; } if (mv > 7) life.mk ? (e.buttons === 2 || e.shiftKey ? life.st.look(dx, dy) : life.st.pan(dx, dy)) : life.st.look(dx, dy); });
   const up = e => { if (!P.delete(e.pointerId)) return; two = null; if (P.size || !ok() || mv > 7 || e.type !== 'pointerup' || e.button) return; life.tap(e.clientX, e.clientY); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('wheel', e => { if (mode !== 'life' || !life.st) return; e.preventDefault(); life.st.zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004)); }, { passive: false });
-  const K = { ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }, go = () => { if (life.st) set((keys.has('r') ? 1 : 0) - (keys.has('l') ? 1 : 0), (keys.has('d') ? 1 : 0) - (keys.has('u') ? 1 : 0)); }; addEventListener('keydown', e => { if (mode !== 'life') return; if (e.key === 'Escape' && modal && !['ev', 'day'].includes(modal)) { close(); return; } if (!ok() || e.target.closest?.('input,textarea,select')) return; if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && life.hands.key(e.code, true) || e.repeat && life.hands.mode === 'car' && K[e.code]) { e.preventDefault(); return; } if (K[e.code]) { keys.add(K[e.code]); go(); e.preventDefault(); } }); addEventListener('keyup', e => { life.hands?.key(e.code, false); if (K[e.code] && keys.delete(K[e.code])) go(); }); addEventListener('blur', () => { keys.clear(); life.hands?.keys.clear(); life.hands?.release(); go(); });
+  const K = { ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' }, go = () => { if (life.st) set((keys.has('r') ? 1 : 0) - (keys.has('l') ? 1 : 0), (keys.has('d') ? 1 : 0) - (keys.has('u') ? 1 : 0)); }; addEventListener('keydown', e => { if (mode !== 'life') return; if (e.key === 'Escape' && modal && !['ev', 'day'].includes(modal)) { close(); return; } if (!ok() || e.target.closest?.('input,textarea,select')) return; if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && life.hands.key(e.code, true) || e.repeat && life.hands.mode === 'car' && K[e.code]) { e.preventDefault(); return; } if (K[e.code]) { keys.add(K[e.code]); go(); e.preventDefault(); } }); addEventListener('keyup', e => { life.hands?.key(e.code, false); if (K[e.code] && keys.delete(K[e.code])) go(); }); const release = () => {
+    keys.clear(); P.clear(); pid = two = null; mv = 99;
+    life.hands?.release(); go();
+  };
+  addEventListener('blur', release);
+  addEventListener('pagehide', release);
+  matchMedia('(orientation:portrait)').addEventListener('change', release);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 }
 // ——— Zakat requests: check first, then decide
 function zakat() {
@@ -420,7 +427,6 @@ function pauseChecks() {
 }
 const wind = new OpeningWind(() => A('snd/n_leaves.mp3'));
 function enterLife(m) {
-  if (turn) turn.text(); else turn = new Turn(() => lang);
   // Only an explicit start from the title, never a flight or an arrival.
   if (mode === 'title' && !document.hidden && navigator.userActivation?.isActive !== false)
     wind.start(window.AudioContext || window.webkitAudioContext, LS.get('amn_city_snd') !== '0');

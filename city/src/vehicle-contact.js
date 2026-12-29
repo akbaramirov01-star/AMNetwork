@@ -36,3 +36,17 @@ export function releaseContact(o, dt) {
     o.gy = o.gp = o.gr = 0;
   }
 }
+
+// Ackermann steering, +x left, +z forward. Integrate each hub's own
+// signed arc, not the entire odometer times the current steering ratio.
+export function rollHubs(hubs, spec, steer, distance, suspension) {
+  const lateral = Math.tan(steer);
+  const offset = spec.x * lateral / (spec.zf - spec.zr);
+  for (let i = 0; i < 4; i++) {
+    const {h,q} = hubs[i], forward = 1 + (i % 2 ? offset : -offset);
+    const side = i < 2 ? lateral : 0;
+    h.rotation.y = Math.atan2(side, forward);
+    q.rotation.x += distance * Math.sqrt(forward * forward + side * side) / spec.r;
+    h.position.y = spec.r + (suspension?.[i] || 0);
+  }
+}

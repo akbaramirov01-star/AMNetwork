@@ -1,5 +1,3 @@
-// The game is made for a telephone held sideways. While one plays upright, a card asks to turn it.
-// Android can turn the picture itself (full screen), an iPhone cannot be turned by a page: there the hand does it.
 const W = {
   en: ['Turn your phone sideways', 'You see more of the road and your thumbs reach every button. If the picture does not turn, switch off the rotation lock.', 'Turn the picture', 'Play upright'],
   ru: ['Поверните телефон набок', 'Так видно больше дороги и удобнее нажимать кнопки. Если картинка не повернулась, выключите блокировку поворота экрана.', 'Повернуть экран', 'Играть так'],
@@ -12,18 +10,64 @@ const W = {
   fr: ['Tournez votre téléphone', 'Vous voyez mieux la route et les boutons tombent sous les pouces. Si l’image ne tourne pas, désactivez le verrouillage de la rotation.', 'Tourner l’écran', 'Jouer ainsi'],
   de: ['Dreh dein Handy quer', 'So siehst du mehr von der Straße und erreichst alle Tasten. Dreht sich das Bild nicht, schalte die Ausrichtungssperre aus.', 'Bild drehen', 'So weiterspielen']
 };
-export class Turn {
-  constructor(lang) {
-    const e = this.el = document.createElement('div'); this.lang = lang; e.id = 'turn'; e.setAttribute('role', 'dialog');
-    matchMedia('(orientation:portrait)').addEventListener?.('change', () => this.text());
-    try { e.hidden = sessionStorage.getItem('amn_city_tall') === '1'; } catch { /* private window */ }
-    document.getElementById('lhud').after(e); this.text();
+
+let owned = false, locked = false, upright = false;
+export async function leaveWide(doc = document, orientation = globalThis.screen?.orientation) {
+  if (locked) { locked = false; try { orientation.unlock(); } catch {} }
+  if (!owned) return;
+  owned = false;
+  if (doc.fullscreenElement === doc.documentElement) {
+    try { await doc.exitFullscreen(); } catch {}
   }
-  text() {
-    const w = W[this.lang()] || W.en, can = !!(document.fullscreenEnabled && screen.orientation?.lock);
-    this.el.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4.5"/><path d="M21 38.5h6"/></svg><b>' + w[0] + '</b><p>' + w[1] + '</p>' + (can ? '<button class="b gold" data-a="1">' + w[2] + '</button>' : '') + '<button class="b" data-a="0">' + w[3] + '</button>';
-    this.el.querySelectorAll('button').forEach(b => { b.onclick = () => b.dataset.a === '1' ? this.lock() : this.skip(); });
+}
+
+// Only an explicit tap may request fullscreen. Never close a fullscreen
+// session opened by the host, or opt into portrait after a failed lock.
+export async function requestWide(doc, orientation) {
+  try {
+    if (!doc.fullscreenElement) {
+      await doc.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      owned = true;
+    }
+    await orientation.lock('landscape');
+    locked = true;
+    return true;
+  } catch {
+    await leaveWide(doc, orientation);
+    return false;
   }
-  skip() { this.el.hidden = true; try { sessionStorage.setItem('amn_city_tall', '1'); } catch { /* private window */ } }
-  async lock() { try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch { this.skip(); } }
+}
+
+export function offerWide(lang, start) {
+  const portrait = matchMedia('(orientation:portrait)');
+  if (upright || !portrait.matches || !matchMedia('(pointer:coarse) and (max-width:600px)').matches) return start();
+  const el = document.createElement('dialog'), w = W[lang] || W.en;
+  el.id = 'turn';
+  el.setAttribute('aria-labelledby', 'turnHeading');
+  el.innerHTML = '<h2 id="turnHeading"></h2><p></p><button class="b gold"></button><button class="b"></button>';
+  const [auto, stay] = el.querySelectorAll('button');
+  el.querySelector('h2').textContent = w[0];
+  el.querySelector('p').textContent = w[1];
+  auto.textContent = w[2]; stay.textContent = w[3];
+  auto.hidden = !(document.fullscreenEnabled && screen.orientation?.lock);
+  let busy = false;
+  function close() {
+    portrait.removeEventListener('change', rotated);
+    el.close(); el.remove();
+  }
+  function rotated() {
+    if (!busy && el.open && !portrait.matches) { close(); start(); }
+  }
+  auto.onclick = async () => {
+    busy = true; auto.disabled = stay.disabled = true;
+    const ok = await requestWide(document, screen.orientation);
+    if (!el.open) { await leaveWide(); return; }
+    busy = false; auto.disabled = stay.disabled = false;
+    if (!ok) auto.hidden = true;
+    rotated();
+  };
+  stay.onclick = () => { upright = true; close(); start(); };
+  el.oncancel = () => { close(); leaveWide(); };
+  portrait.addEventListener('change', rotated);
+  document.body.append(el); el.showModal();
 }

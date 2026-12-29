@@ -150,7 +150,7 @@ export function benchmarkButton(life) {
     document.body.append(panel);
     panel.showModal();
     dlg.hidden = true;
-    const hud = ['lhud','lnav','stick','lact','marks'].map(k => document.getElementById(k)).filter(e => e && !e.hidden);
+    const hud = ['lhud','lnav','stick','lact','marks','hands','cabin'].map(k => document.getElementById(k)).filter(e => e && !e.hidden);
     hud.forEach(e => e.hidden = true);
     const events = new AbortController(), opts = { signal: events.signal, capture: true };
     let result, size, released = false;
