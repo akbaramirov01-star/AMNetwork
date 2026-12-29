@@ -37,3 +37,25 @@ export function passes(s, draw) {
     info.autoReset = auto;
   }
 }
+
+// In a local test drive: console.table(meshes(s, () => s.draw()).slice(0, 20))
+// Only the street camera. Aggregate multi-material groups by object id.
+export function meshes(s, draw) {
+  const r = s.r, direct = r.renderBufferDirect, byId = new Map();
+  r.renderBufferDirect = function (camera, scene, geo, material, obj, group) {
+    const before = r.info.render.triangles;
+    const result = direct.apply(this, arguments);
+    const triangles = r.info.render.triangles - before;
+    if (camera === s.cam && triangles > 0) {
+      if (!byId.has(obj.id)) byId.set(obj.id, {
+        id: obj.id, name: obj.name || material.name || material.map?.image?.src?.split('/').pop() || geo.type,
+        instances: obj.count ?? 1, calls: 0, triangles: 0
+      });
+      const row = byId.get(obj.id);
+      row.calls++; row.triangles += triangles;
+    }
+    return result;
+  };
+  try { draw(); return [...byId.values()].sort((a, b) => b.triangles - a.triangles); }
+  finally { r.renderBufferDirect = direct; }
+}
