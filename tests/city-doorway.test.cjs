@@ -69,3 +69,25 @@ test('Moscow approach reaches door on foot without a retry at 30 and 60 Hz', asy
     assert.ok(distance()<.3);
   }
 });
+
+test('exit keeps the sill pose then steps back 35 cm at 30 and 60 Hz', () => {
+  const src = require('node:fs').readFileSync(require.resolve('../city/src/rider.js'), 'utf8');
+  const pose = Function('const {min,max}=Math, ' + src.slice(src.indexOf('soft = u'), src.indexOf('// fingers')) +
+    src.slice(src.indexOf('const track ='), src.indexOf('const END =')) +
+    'return (b,out)=>track(out ? EXIT_ROOT : IN.root,b)')();
+  for (const hz of [30,60]) {
+    let prev = pose(3.15,true), distance = 0;
+    for (let i=1; i<=hz*3; i++) {
+      const b = 3.15 - Math.min(2, Math.max(0,i*1.12/hz-.95));
+      const p = pose(b,true);
+      if (b>=1.6) assert.deepEqual(p,pose(b,false));
+      else {
+        const d = Math.hypot(p[0]-prev[0],p[1]-prev[1]);
+        assert.ok(d < 1.4/hz);
+        distance += d;
+      }
+      prev = p;
+    }
+    assert.ok(distance > .34 && distance < .36);
+  }
+});
