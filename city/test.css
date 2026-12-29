@@ -220,3 +220,6 @@ body.trying .mt,body.trying .cash,body.trying .me i,body.trying #lnav,body.tryin
 #fly.win::after{content:"";position:absolute;inset:0;margin:auto;background:none;animation:none;opacity:1;width:min(72vh,86vw);height:min(84vh,112vw);transform:none;border-radius:42%/34%;box-shadow:0 0 0 200vmax #d9d5cb,inset 0 0 0 14px #c9c4b8,inset 0 0 38px 22px rgba(30,28,22,.55);pointer-events:none}
 #fly.win::before{display:none}#fly.win .ib{color:#fff}
 #talk .tk-b[data-n]::before{content:attr(data-n);display:block;font-weight:700;font-size:13px;color:#8a6412;margin-bottom:2px}
+/* a telephone held upright: every button of the driver has its own place, nothing lies on another */
+.pd{width:78px}.pd.br{height:112px}.pd.ga{height:134px}
+@media(max-width:560px) and (orientation:portrait){body.drive .hd-r .hb,body.drive #hands .hd-r .hb{width:46px;height:46px}body.drive #hands .hd-r{gap:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 160px)}body.drive #hands .hd-i{width:156px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 214px)}body.drive #hands .hd-i .spd{min-width:52px;padding:4px 5px 5px}body.drive #lact{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 218px)}}
