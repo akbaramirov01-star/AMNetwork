@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-25T10:30:34Z",
+ "updated": "2026-12-29T10:57:20Z",
  "playlists": [
   {
    "id": "latest",
    "title": "Latest",
    "count": 15,
    "videos": [
+    {
+     "id": "D-KEwsVkkHY",
+     "title": "His Garden Is Fire | The Dajjal #Shorts",
+     "published": "2026-12-28T20:50:40+00:00"
+    },
     {
      "id": "mqhB5dCDSuQ",
      "title": "Every Prophet Warned About Him. Would You Recognise Him? | The Dajjal",
@@ -75,11 +80,6 @@
      "id": "DXr2G8dasAk",
      "title": "A Few Against a Giant Army… Who Won? | Prophet Dawud (peace be upon him)",
      "published": "2026-11-23T13:04:58+00:00"
-    },
-    {
-     "id": "IjAqkRSd3nI",
-     "title": "The Sea in Front, an Army Behind… What Did He Say? | Prophet Musa (peace be upon him) Final Part",
-     "published": "2026-11-22T12:55:32+00:00"
     }
    ]
   },
@@ -185,8 +185,13 @@
   {
    "id": "PLBIeW6NzbGzM",
    "title": "Signs of the Last Day",
-   "count": 2,
+   "count": 3,
    "videos": [
+    {
+     "id": "D-KEwsVkkHY",
+     "title": "His Garden Is Fire | The Dajjal #Shorts",
+     "published": "2026-12-28T20:50:40+00:00"
+    },
     {
      "id": "mqhB5dCDSuQ",
      "title": "Every Prophet Warned About Him. Would You Recognise Him? | The Dajjal",
