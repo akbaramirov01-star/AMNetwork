@@ -44,3 +44,21 @@ export function doorMessage(lang) {
     fr:'Laissez plus de place côté conducteur.', de:'Lass mehr Platz an der Fahrertür.'
   })[lang] || 'Leave more space beside the driver’s door.';
 }
+
+// Only for the initial test-drive spawn. Walk backwards along the driver
+// side until the first obstacle, leaving the actual walk to normal physics.
+export function approachStart(s, o) {
+  const cars = s.near8(o.x, o.z), c = Math.cos(o.h), a = Math.sin(o.h);
+  let start = null;
+  for (let i = 0; i <= 20; i++) {
+    const v = -.5 - i * .25;
+    const x = o.x + c * 1.52 + a * v, z = o.z - a * 1.52 + c * v;
+    if (s.push(x,z,.45)[2] || s.so.out(x,z,.45)[2] || s.wet(x,z) ||
+        cars.some(q => {
+          const dx = x-q.x, dz = z-q.z, ca = Math.cos(q.h), sa = Math.sin(q.h);
+          return Math.abs(dx*ca-dz*sa) < q.W/2+.42 && Math.abs(dx*sa+dz*ca) < q.L/2+.42;
+        }) || s.ppl?.some(p => !p.dead && p.x != null && Math.hypot(x-p.x,z-p.z) < .65)) break;
+    start = [x,z];
+  }
+  return start;
+}

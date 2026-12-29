@@ -43,3 +43,29 @@ test('automatic trips brake to rest before exit in either gear at 30/60 Hz', asy
     assert.ok(Math.abs(distances[0]-distances[1]) < .1);
   }
 });
+test('test drive starts on a clear driver-side approach, stopping short of obstacles', async () => {
+  const { approachStart } = await load();
+  const pass = (x,z) => [x,z,false];
+  const s = { near8:()=>[], push:pass, so:{out:pass}, wet:()=>false };
+  const o = { x:0,z:0,h:0 };
+  assert.deepEqual(approachStart(s,o),[1.52,-5.5]);
+  assert.deepEqual(approachStart({...s,wet:(x,z)=>z<=-3},o),[1.52,-2.75]);
+  const car = {x:1.52,z:-5,h:0,W:2,L:4};
+  assert.deepEqual(approachStart({...s,near8:()=>[car]},o),[1.52,-2.5]);
+  assert.equal(approachStart({...s,wet:()=>true},o),null);
+});
+test('Moscow approach reaches door on foot without a retry at 30 and 60 Hz', async () => {
+  const { approachStart } = await load();
+  const { walk } = await import('../city/src/drive.js');
+  const o = {x:66.24,z:-280.325,h:.85138,W:1.891,L:4.996};
+  const pass = (x,z) => [x,z,false];
+  const s = {near8:()=>[o,{x:60.68,z:-282.93,h:0,W:1.827,L:4.77}],push:pass,so:{out:pass},wet:()=>false,floor:()=>0};
+  for (const hz of [30,60]) {
+    const [x,z] = approachStart(s,o);
+    const p = s.p = {x,z,a:o.h,v:0,y:0};
+    const distance = () => Math.hypot(p.x-66.865,p.z+281.798);
+    for (let i=0;i<3*hz && distance()>=.3;i++)
+      walk(s,Math.min(2.8,.8+distance()),o.h,1/hz);
+    assert.ok(distance()<.3);
+  }
+});
