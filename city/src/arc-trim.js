@@ -1,3 +1,4 @@
+import { rise } from './fastback.js';
 // Touring trim for the detailed sedan. Cross sections in metres in body
 // space. Each strip follows the panel it is fixed to, including the lid.
 import * as T from 'three';
@@ -15,7 +16,7 @@ export function arcTrim(car) {
         const base=xyz.length/3;
         for(const [x,y,z,k=1] of path) {
           for(const [u,v] of [[-1,1],[.6,1],[1,.45],[1,-1],[-1,-1]])
-            xyz.push(sign*x,y+u*height*k/2,z+v*depth/2);
+            xyz.push(sign*x,y+rise(x,y,z)+u*height*k/2,z+v*depth/2);
         }
         for (const end of [0,path.length-1]) {
           if (!path[end][0]) continue;
@@ -37,12 +38,9 @@ export function arcTrim(car) {
     parent.add(m); car.free.push(g);
   }
   const ribbon=[[0,.846,-2.418],[.18,.846,-2.411],[.32,.855,-2.39],[.46,.875,-2.357],[.536,.881,-2.336,.68]];
-  const wing=[[0,1.083,-2.387],[.19,1.087,-2.38],[.35,1.09,-2.356],[.48,1.087,-2.329],[.568,1.058,-2.295,.28]];
   const shift=(p,dy,dz)=>p.map(([x,y,z,k])=>[x,y+dy,z+dz,k]);
   batch(car.p.trunk,dark,strip=>{
-    strip(wing,.057,.126);
-    // Two pylons extend down into the moving deck skin.
-    strip([[.29,1.022,-2.343],[.365,1.012,-2.324]],.153,.083);
+    strip([[0,1.036,-2.379],[.21,1.03,-2.37],[.38,1.019,-2.337],[.524,.998,-2.292,.28]],.032,.097);
     strip(ribbon,.092,.045);
   });
   batch(car.p.trunk,ruby,strip=>{
@@ -63,4 +61,35 @@ export function arcTrim(car) {
     ruby.emissiveIntensity=(night > .4 ? .68 : .46)+brake*2.1;
     ice.emissiveIntensity=night>.4?1.65:.78;
   };
+}
+
+// One machined cap shared by the four spinning wheel nodes. The recessed
+// barrel, rubber, brake discs and stationary calipers remain underneath.
+export function turbine(car) {
+  const xyz=[], idx=[];
+  function section(rows) {
+    const base=xyz.length/3;
+    for (const [r,a,b,x] of rows) {
+      for (const [u,d] of [[a,-.009],[a,0],[(a+b)/2,.003],[b,0],[b,-.009]])
+        xyz.push(x+d,r*Math.cos(u),r*Math.sin(u));
+    }
+    for(let i=1;i<rows.length;i++) for(let j=0;j<4;j++){
+      const k=base+(i-1)*5+j;
+      idx.push(k,k+5,k+1,k+1,k+5,k+6);
+    }
+  }
+  for(let i=0;i<5;i++){
+    const a=i*Math.PI*2/5;
+    section([[.027,a-.64,a+.64,.095],[.061,a-.52,a+.52,.105],[.137,a-.09,a+.31,.12]]);
+    for(const edge of [-1,1]){
+      const b=a+.11+edge*.098,c=a+.23+edge*.225;
+      section([[.136,b-.105,b+.105,.12],[.19,b-.06,b+.115,.124],[.264,c-.062,c+.052,.116]]);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  g.setIndex(idx);g.computeVertexNormals();
+  const m=new T.MeshStandardMaterial({color:0xe2ded6,metalness:.72,roughness:.23,side:T.DoubleSide});
+  car.free.push(g,m);
+  for(const {q} of car.hub) q.add(new T.Mesh(g,m));
 }

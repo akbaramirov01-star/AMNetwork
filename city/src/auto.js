@@ -1,4 +1,5 @@
-import { arcTrim } from './arc-trim.js';
+import { rise } from './fastback.js';
+import { arcTrim, turbine } from './arc-trim.js';
 // The car one can touch: doors on their hinges, seats, a steering wheel, pedals, instruments with needles, wipers, lamps.
 // The bodies are real models of 3D artists (CC BY, see README), without the marks of the makers. One car at a time is drawn like this;
 // all others on the street are lighter (actors.js). Measures in metres: forward is +z, left is +x, the ground is 0.
@@ -30,7 +31,42 @@ export const SPEC = {
 // which body belongs to which kind of car of the street
 export const BODY = { lux: 'e', grand: 's90', mini: 'he' };
 export const bodyOf = k => { const b = BODY[k]; return b && has('m/r_' + b + '.glb') ? b : null; };
-const file = (id, lite) => jobs[id] ||= GL.loadAsync(A('m/r_' + id + (lite && has('m/r_' + id + 'm.glb') ? 'm' : '') + '.glb')).then(g => { pack(g.scene); return g.scene; }).catch(e => { delete jobs[id]; throw e; });
+// Process the cached driver asset once, before creating any articulated
+// instances. Keep authored split normals, transformed by inverse transpose.
+function fastback(root) {
+  root.updateMatrixWorld(true);
+  const v = new THREE.Vector3(), n = new THREE.Vector3(), step = .001;
+  for (const part of root.children) {
+    if (!/^(body|hood|trunk|dFL|dFR|dRL|dRR)$/.test(part.name)) continue;
+    part.traverse(m => {
+      if (!m.isMesh) return;
+      const g = m.geometry, pos = g.attributes.position, norm = g.attributes.normal;
+      const mat = m.matrixWorld, inv = mat.clone().invert();
+      const normal = new THREE.Matrix3().getNormalMatrix(mat);
+      const back = new THREE.Matrix3().getNormalMatrix(inv);
+      const xyz = new THREE.BufferAttribute(new Float32Array(pos.count*3),3);
+      const ns = new THREE.BufferAttribute(new Int16Array(pos.count*3),3,true);
+      for (let i=0; i<pos.count; i++) {
+        v.fromBufferAttribute(pos,i).applyMatrix4(mat);
+        n.fromBufferAttribute(norm,i);
+        const {x,y,z} = v, dy = rise(x,y,z);
+        if (dy || y > .5 && (z > 1.2 || z < -.15)) {
+          n.applyNormalMatrix(normal);
+          const h = n.y/(step+rise(x,y+step,z)-dy);
+          n.set(n.x-h*(rise(x+step,y,z)-dy),h*step,n.z-h*(rise(x,y,z+step)-dy)).applyNormalMatrix(back);
+          v.y += dy;
+        }
+        v.applyMatrix4(inv);
+        xyz.setXYZ(i,v.x,v.y,v.z);
+        ns.setXYZ(i,n.x,n.y,n.z);
+      }
+      g.setAttribute('position',xyz);
+      g.setAttribute('normal',ns);
+      g.boundingBox = g.boundingSphere = null;
+    });
+  }
+}
+const file = (id, lite) => jobs[id] ||= GL.loadAsync(A('m/r_' + id + (lite && has('m/r_' + id + 'm.glb') ? 'm' : '') + '.glb')).then(g => { if (id === 's90') fastback(g.scene); pack(g.scene); return g.scene; }).catch(e => { delete jobs[id]; throw e; });
 // glass: the reflection stays strong although one looks through it
 const GLASS = 'vec3 gs = totalSpecular; float gm = max(gs.r, max(gs.g, gs.b)); gs /= 1. + max(0., gm - 1.6) * .42; float gf = pow(1. - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.); float ga = mix(diffuseColor.a, 1., gf * .75); gl_FragColor = vec4(totalDiffuse * ga + gs + totalEmissiveRadiance, ga);';
 export class Auto {
@@ -46,7 +82,7 @@ export class Auto {
     // four wheels from one; the right ones are its mirror
     this.hub = [[1, S.zf], [-1, S.zf], [1, S.zr], [-1, S.zr]].map(([s, z], i) => { const h = new THREE.Group(), t = new THREE.Group(), q = new THREE.Group(); h.position.set(s * S.x, S.r, z); h.add(t); t.scale.x = s; for (const k of ['wheel', 'disk']) if (this.p[k]) { const c = this.p[k].clone(); c.position.set(0, 0, 0); q.add(c); } t.add(q); if (this.p.brake) { const c = this.p.brake.clone(); c.position.set(0, 0, 0); if (i > 1 && !S.cal) c.rotation.y = PI, c.position.x = 0, c.scale.x = -1; t.add(c); } g.add(h); return { h, t, q }; });
     for (const k of ['wheel', 'disk', 'brake']) delete this.p[k];
-    if (id === 's90') this.trimLights = arcTrim(this);
+    if (id === "s90") { this.trimLights = arcTrim(this); turbine(this); }
     this.axis = this.tilt(); this.lampsAt(); this.door = ['dFL', 'dFR', 'dRL', 'dRR'].map((k, i) => ({ o: this.p[k], s: i % 2 ? 1 : -1, a: 0, v: 0, to: 0 })); this.lid = { hood: { a: 0, to: 0 }, trunk: { a: 0, to: 0 } }; this.sw = 0; this.wip = 0; this.wipT = 0; this.nd = { spd: 0, rpm: 0, fuel: 0, tmp: 0 }; this.on = 0; this.screens(r); this.beltMesh(); this.marks(); scene.add(g); g.visible = false;
   }
   mat(m, M) {
