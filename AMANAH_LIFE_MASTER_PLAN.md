@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 0ea020f. The driver's engine now tracks drive.js RPM and shift cuts instead of a second gearbox. Road loops crossfade at 13–22 m/s, with softer loose ground and snow, plus a cabin low-pass. Only existing local recordings. 169 city tests passed. Chromium /city/ New Life Dushanbe, Grand selected in the harness. Menu gesture started audio, menu faded the car bus, mute suspended and unmute resumed. Simulated visibility change and EV taxi → walking cleared vehicle loops. Recorded 11 s from the Web Audio compressor with scripted controls and drawing suppressed. First upshift at 57.9 km/h, cut .269 s, RPM 5567 → 4200. Chase → cabin, braking to creep. Decoded peak −4.9 dBFS. No phone, listening or real OS interruption test.
+
 - 69b9c6f vs 39e5084. Standard driving only, shift paint cube faces by at most two ticks away from near shadows and rear views. No change to mirror cadence, physics, resolution or assets. 167 city tests passed. Same /city/ New Life Dushanbe setup below, day, 12 settling steps, gas to 100 km/h in 220 steps per view. Chromium SwiftShader with GL draw calls suppressed. Times include JS and driver waits, without rasterization. Prep excludes render passes. Values are p50/p95/max. Traffic, asynchronous asset readiness and driver stalls varied between runs. The repeatable result is less overlap, not proven device FPS.
 
 | View | Paint overlaps | Triangles p95 (M) | Mean k triangles main / shadows / mirrors / paint | Mean calls | Prep ms | Frame call ms above 60 km/h |
