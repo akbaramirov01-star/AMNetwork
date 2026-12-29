@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- Berlin test drive via /city/. Reproduced shock 6.55 at 1.53 s near (-1.39,-234.02), trunk (0.7,-232.3). Changed only the initial Berlin valet anchor. Automatic boarding followed by four seconds of straight throttle with static surrounding traffic at 30 and 60 Hz produced zero shock, reaching 17.74 and 17.72 m/s. Kept the tree and all collision checks. 171 city tests passed.
+
 - Independent branch after ea1a1a7. Shorten the final driver exit step from 52 cm to 35 cm in car-local space after sill clearance. Retain the seat, feet, hand and door tracks and all exit guards. 170 city tests passed, including 30 and 60 Hz track samples.
 
 - 0ea020f. The driver's engine now tracks drive.js RPM and shift cuts instead of a second gearbox. Road loops crossfade at 13–22 m/s, with softer loose ground and snow, plus a cabin low-pass. Only existing local recordings. 169 city tests passed. Chromium /city/ New Life Dushanbe, Grand selected in the harness. Menu gesture started audio, menu faded the car bus, mute suspended and unmute resumed. Simulated visibility change and EV taxi → walking cleared vehicle loops. Recorded 11 s from the Web Audio compressor with scripted controls and drawing suppressed. First upshift at 57.9 km/h, cut .269 s, RPM 5567 → 4200. Chase → cabin, braking to creep. Decoded peak −4.9 dBFS. No phone, listening or real OS interruption test.

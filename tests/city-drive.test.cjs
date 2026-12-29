@@ -21,3 +21,32 @@ test('backwards, on ice and with very few pictures a second it still behaves', a
 test('the car stops by itself in front of a person, whatever the foot does', async () => { const go = await drive(); for (const [k, z, wet] of [['lux', 60, 0], ['lux', 900, 0], ['gt', 1200, 0], ['van', 700, 1], ['lux', 900, 1]]) { const S = road({ ppl: [{ x: 0, z, dead: 0 }], season: { wet, snow: 0 } }), o = await car(k); go(o, { gas: 1, turn: 0 }, 60, null, S); assert.ok(o.z + 2.4 < z, k + ' stands at ' + (z - o.z - 2.4).toFixed(1) + ' m'); assert.ok(z - o.z < 9, 'and not far away'); assert.ok(Math.abs(o.v) < .4); } });
 test('a finger anywhere on the brake stops the car, the gas starts gently', () => { const src = require('fs').readFileSync(require('path').join(__dirname, '../city/src/controls.js'), 'utf8'), f = new Function('max', 'min', 'return ' + src.match(/export const pedal = (.*);/)[1])(Math.max, Math.min); assert.ok(f(0, true) >= .7); assert.equal(f(.5, true), 1); assert.equal(f(1, true), 1); assert.ok(f(0, false) < .45); assert.equal(f(1, false), 1); });
 test('after braking to a stop the car stays, and gas sets it free', async () => { const go = await drive(), o = await car('lux'); go(o, { gas: 1, turn: 0 }, 3); go(o, { gas: -1, turn: 0 }, 10, q => q.v < .05); const z = o.z; go(o, { gas: 0, turn: 0 }, 5); assert.ok(Math.abs(o.z - z) < .3, 'moved ' + (o.z - z).toFixed(2)); go(o, { gas: .5, turn: 0 }, 2); assert.ok(o.v > 1); });
+
+test('Berlin test drive clears mapped trunks for four seconds at 30 and 60 Hz', async () => {
+  const { testDriveAnchor } = await import('../city/src/doorway.js');
+  const { t } = require('../city/data/berlin.json');
+  const trees = [];
+  for (let i=0,x=0,z=0;i<t.length;i+=2) {
+    x += t[i]; z += t[i+1];
+    if (Math.hypot(x/10,z/10+180)<110) trees.push([x/10,z/10]);
+  }
+  const S = road({so:{out(x,z,r) {
+    for (const [a,b] of trees) {
+      const d = Math.hypot(x-a,z-b);
+      if (d < r+.18) return [a+(x-a)*(r+.18)/d,b+(z-b)*(r+.18)/d,true];
+    }
+    return [x,z,false];
+  }}});
+  const go = await drive();
+  // Measured outer lane centres returned by Street.valet for the two anchors.
+  const lanes = {'-22,-200':[-4.538,-237.905,.68546], '55,-125':[55.122,-124.712,-.82795]};
+  for (const hz of [30,60]) {
+    for (const city of ['moscow','dushanbe','berlin']) {
+      const [x,z,h] = lanes[testDriveAnchor(city).join()];
+      const o = Object.assign(await car('grand'), {x,z,h});
+      const time = go(o,{gas:1,turn:0},4,q=>q.shock>0,S,1/hz);
+      if (city === 'berlin') assert.equal(time,4);
+      else assert.ok(time < 2); // old anchor on Berlin map reproduces impact
+    }
+  }
+});

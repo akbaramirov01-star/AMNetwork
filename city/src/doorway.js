@@ -62,3 +62,9 @@ export function approachStart(s, o) {
   }
   return start;
 }
+
+// Berlin's default nearest street ends at a tree after five metres.
+// Let valet choose the outer lane of the long boulevard instead.
+export function testDriveAnchor(city) {
+  return city === 'berlin' ? [55, -125] : [-22, -200];
+}
