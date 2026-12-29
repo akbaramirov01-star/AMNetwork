@@ -1,6 +1,8 @@
 import { benchmarkButton } from './speed-test.js';
 import { World } from './world.js';
 import { OpeningWind } from './opening.js';
+import { Turn } from './turn.js';
+let turn = null;
 import { Country, Globe } from './map.js';
 import * as S from './sim.js';
 import { tree } from './build.js';
@@ -418,6 +420,7 @@ function pauseChecks() {
 }
 const wind = new OpeningWind(() => A('snd/n_leaves.mp3'));
 function enterLife(m) {
+  if (turn) turn.text(); else turn = new Turn(() => lang);
   // Only an explicit start from the title, never a flight or an arrival.
   if (mode === 'title' && !document.hidden && navigator.userActivation?.isActive !== false)
     wind.start(window.AudioContext || window.webkitAudioContext, LS.get('amn_city_snd') !== '0');
