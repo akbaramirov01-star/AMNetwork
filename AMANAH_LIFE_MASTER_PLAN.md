@@ -111,6 +111,19 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 29 Dec 2026, Codex independent branch from cfacf8d, 20261229d. Developer-only probe in city/tools/render-passes.mjs. No game or save changes. Field reference: Berlin cockpit 816×1472, step 2/0, 12 FPS, p50/p95 76/106 ms, 258 calls, 2.751M triangles. R1 at 1080×1946 reached 58.2 FPS, 17/19 ms, 75 calls on its separate track. Different workloads.
+- Local Chromium /city/ → Test drive → Berlin cockpit. Stationary dry daytime, 816×1472, forced step 2, fixed camera, 30 synchronous draw samples at simulated 1/30 s. Requested near shadows every sixth sample and paint work every fourth. GL draws suppressed for geometry accounting. No timing inference. Nested totals matched renderer counters on every sample. Main includes post. Zero means inactive here.
+
+| Pass | Active samples | Mean calls per sample | Mean triangles per sample | Triangles in busiest combined sample |
+|---|---:|---:|---:|---:|
+| Main | 30 | 156 | 1,268,132 | 1,268,132 |
+| Near shadow | 5 | 9.9 | 85,923 | 504,148 |
+| Far shadow | 0 | 0 | 0 | 0 |
+| Mirrors | 4 | 13.3 | 145,124 | 1,088,427 |
+| Paint reflection | 4 | 9.1 | 88,752 | 657,085 |
+| Puddles | 0 | 0 | 0 | 0 |
+
+- Peak 380 calls and 3,517,792 triangles. First test separating paint updates from mirror frames, then inspect main geometry by mesh since main alone exceeds 1M. Validate above 60 km/h with streaming on device before attributing stalls. Keep short side ≥720. 153/153 city tests passed, including nested counters and restoration after exceptions. Drain removal (geometry and wheel/foot heights, preserve other water) and R1 controls remain separate tasks.
 - 29 Dec 2026, the city on the same telephone (founder, test page 20261229c, Berlin, cockpit, standing at a red light, "better graphics" on): 12.0 fps · p50/p95 76/106 ms · n=120 · 258 calls · 2751k triangles · 816×1472 · step 2/0 · Apple GPU. The simple track gives 58 fps at a higher size, so the load of the scene is the limit, not the points of the screen. Goal for the city: 30 fps, about 1000k triangles over all passes. Claude in 20261229d: brake, hold after stopping, buttons, white points in the cabin.
 
 - 29 Dec 2026, first number from a real phone (founder, test page 20261229c): Life R1 · iOS · 1080×1946 · 58.2 FPS · p50/p95 17/19 ms · 75 calls. The simple track runs at the limit of the screen; the city itself (about 300 to 400 calls, two million triangles) is not measured yet. Next: the fps line of the menu after a minute of driving in the city.
