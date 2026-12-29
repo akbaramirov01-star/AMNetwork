@@ -15,7 +15,14 @@ clearcoatSpecularIndirect *= mix(1., ao1, .85);
 ${inside ? 'float sun1 = smoothstep(.05, .3, vAo); reflectedLight.directDiffuse *= sun1; reflectedLight.directSpecular *= sun1;' : ''}`).replace('#include <opaque_fragment>', more + '\n#include <opaque_fragment>'); sheen(s); }; q.customProgramCacheKey = () => 'grand' + key + (inside ? 'i' : ''); return q; };
 const LIM = 'outgoingLight = min(outgoingLight, vec3(3.2));', RED = 'vec3(2.6, .035, .02) * (uNt * .5 + uBrk * 1.7)', TURN = 'vec3(3.8, 1.25, .05) * (vCar.x > 0. ? uInd.x : uInd.y)';
 const GLASS = 'vec3 gs = totalSpecular; float gm = max(gs.r, max(gs.g, gs.b)); gs /= 1. + max(0., gm - 1.6) * .42; float gf = pow(1. - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.), ga = mix(diffuseColor.a, 1., gf * .8); gl_FragColor = vec4(totalDiffuse * ga + gs + totalEmissiveRadiance, ga);';
-const pane = (c, o, key, r = .012) => { const q = new Ph({ color: c, metalness: 0, roughness: r, transparent: true, opacity: o, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); q.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', GLASS); }; return light(q, 'pane' + key, '', key === 'red' ? 'totalEmissiveRadiance += ' + RED + ' * .3;' : ''); };
+// The grand sedan shares one glass material. Mask in car metres so
+// the windscreen stays clear. Auto.place sets opacity to .1 in cockpit.
+const PRIVACY = `
+  float rear = (1. - smoothstep(-1.04, -.94, vCar.z)) * smoothstep(.93, 1.01, vCar.y);
+  float roof = smoothstep(1.355, 1.385, vCar.y) * (1. - smoothstep(.21, .27, vCar.z));
+  diffuseColor.a += .52 * smoothstep(.1, .3, opacity) * max(rear, roof);
+`;
+const pane = (c, o, key, r = .012) => { const q = new Ph({ color: c, metalness: 0, roughness: r, transparent: true, opacity: o, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); q.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', key === 'win' ? PRIVACY + GLASS : GLASS); }; return light(q, 'pane' + key, '', key === 'red' ? 'totalEmissiveRadiance += ' + RED + ' * .3;' : ''); };
 export function cloth(A, m) {
   const n = m.name, T = o => ({ map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap, ...o }), std = (o, key = 'std', emi) => light(new St(o), key, LIM, emi); let q;
   if (CABIN.test(n)) { q = new St(T({ color: { trim: 0x1b1c1f, trimS: 0x0b0c0e, trimW: 0xc9c5bd, clothW: 0xa9a7a1, clothG: 0x5f6165, roofc: 0xc4c1ba, belt: 0xffffff }[n] ?? 0xffffff, metalness: m.metalnessMap ? 1 : 0, roughness: m.roughnessMap ? 1 : { trimS: .22, trim: .8, wood: .55 }[n] ?? .9 })); if (n === 'buttons') { q.alphaTest = .5; q.polygonOffset = true; q.polygonOffsetFactor = q.polygonOffsetUnits = -2; } q.emissive = new THREE.Color(0, 0, 0); if (q.normalScale) q.normalScale.set(1, -1).multiplyScalar(.9); light(q, 'cab' + [m.map, m.normalMap, m.roughnessMap].map(v => v ? 1 : 0).join(''), LIM, '', true); (A.cabM ||= []).push(q); return q; }
