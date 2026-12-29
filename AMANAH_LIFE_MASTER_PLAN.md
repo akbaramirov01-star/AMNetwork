@@ -111,6 +111,17 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 69b9c6f vs 39e5084. Standard driving only, shift paint cube faces by at most two ticks away from near shadows and rear views. No change to mirror cadence, physics, resolution or assets. 167 city tests passed. Same /city/ New Life Dushanbe setup below, day, 12 settling steps, gas to 100 km/h in 220 steps per view. Chromium SwiftShader with GL draw calls suppressed. Times include JS and driver waits, without rasterization. Prep excludes render passes. Values are p50/p95/max. Traffic, asynchronous asset readiness and driver stalls varied between runs. The repeatable result is less overlap, not proven device FPS.
+
+| View | Paint overlaps | Triangles p95 (M) | Mean k triangles main / shadows / mirrors / paint | Mean calls | Prep ms | Frame call ms above 60 km/h |
+| --- | ---: | ---: | --- | ---: | --- | --- |
+| Chase before | 32 | 2.390 | 1216 / 125 / 0 / 197 | 366 | 4.4/18.6/43.6 | 21.3/54.2/74.9 |
+| Chase after | 1 | 2.012 | 1245 / 131 / 0 / 195 | 370 | 4.2/20.7/64.7 | 17.8/45.6/61.2 |
+| Cockpit before | 42 | 2.838 | 1123 / 127 / 215 / 214 | 383 | 4.6/14.0/178.2 | 24.7/94.7/5493.2 |
+| Cockpit after | 0 | 2.087 | 1147 / 133 / 177 / 183 | 298 | 4.6/16.4/46.3 | 18.3/51.4/2206.1 |
+
+- Both cockpit runs refreshed mirrors 44 times. Both views refreshed shadows 56 times. Dry road, no puddle draws. Mean scene cost still 1.57M chase and 1.64M cockpit. Prep p95 did not improve. Investigate remaining long stalls on hardware before attributing them to streaming or GC.
+
 - 8870788 vs 8e4be55. /city/ New Life Dushanbe, Chromium SwiftShader 844×390. Fixed car at (-18.35,-82), heading π−.009, daylight elevation 49°, evening 8°. Matched camera calls/triangles for a draw with shadow refresh: day 360/1641269 → 376/1737905, evening 344/1629115 → 362/1819898, cockpit 340/1555921 → 351/1695071. Traffic and streaming differed, so these are scene budgets, not isolated trim costs. The new lower chase used 360/1769635 at evening. No GL errors. Only selected frames rasterized; mirrors and cached reflections need device review.
 - Fixed step 1/30 s acceleration, gas key on, 220 simulation steps to 100 km/h. With GL draws suppressed, JS frame call elapsed p50/p95 for 109 steps up to 60 km/h 24.8/50.2 ms, 111 steps above 60 km/h 36.9/86.9 ms. Median submitted triangles 1.250M vs 1.247M. Route and speed covary; profile streaming, scene traversal and traffic on the same segment before attributing stalls. No hardware FPS or audio test.
 - Independent Life, Grand touring trim. Reused the existing licensed sedan and its door, axle, brake and trunk pivots. Original bevelled deck wing, continuous rear light, outer blades, front running lights and lower lips. Rear strip responds to braking. Revised clear coat, rim response, cluster contrast and lower chase view. No extra game assets. Trim geometry check: 698 triangles, five batches, finite bounds and brighter braking. Dushanbe uses a patterned banner sharing the lamp transforms, cornice bands on eligible large facades, stronger distant relief and evening sky bounce. Existing white and green taxi fleet retained. Local bundle and 166 city tests passed. Browser QA starts with New Life and selects Dushanbe, then sets a local test profile to car 6, paint 3, with fixed boulevard coordinates and solar angles. No changes to starting income or ownership.
