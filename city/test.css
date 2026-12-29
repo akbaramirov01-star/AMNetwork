@@ -223,3 +223,27 @@ body.trying .mt,body.trying .cash,body.trying .me i,body.trying #lnav,body.tryin
 /* a telephone held upright: every button of the driver has its own place, nothing lies on another */
 .pd{width:78px}.pd.br{height:112px}.pd.ga{height:134px}
 @media(max-width:560px) and (orientation:portrait){body.drive .hd-r .hb,body.drive #hands .hd-r .hb{width:46px;height:46px}body.drive #hands .hd-r{gap:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 160px)}body.drive #hands .hd-i{width:156px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 214px)}body.drive #hands .hd-i .spd{min-width:52px;padding:4px 5px 5px}body.drive #lact{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 218px)}}
+/* a telephone held sideways: the road in the middle is free, the hands lie at both edges */
+@media (max-height:480px) and (orientation:landscape) and (pointer:coarse){
+#title{justify-content:center;padding:62px max(18px,env(safe-area-inset-right)) 8px max(18px,env(safe-area-inset-left));overflow:auto}
+#title .tl-box{width:min(700px,100%);margin:0 auto}#title .tl-box h1{position:absolute;top:14px;left:0;right:0;margin:0;font-size:29px;text-align:center;pointer-events:none}#title .tl-box>p:not([class]){margin:0}
+#title .modes section{min-height:0}#title .modes .b{min-height:44px;padding-block:8px}
+#lhud{padding-top:max(8px,env(safe-area-inset-top))}#lhud .me{max-width:min(300px,38vw)}
+.lside{display:flex;flex-direction:row-reverse;align-items:center;top:max(8px,env(safe-area-inset-top));width:auto;gap:7px}.mini{width:66px;height:66px;flex:none}.lside .ib{width:44px;height:44px;flex:none}
+.lside #lStr{position:absolute;top:calc(100% + 3px);inset-inline-end:0;margin:0;width:200px;max-width:none;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lact,body.drive #lact{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px)}body.trying #lact{bottom:max(12px,env(safe-area-inset-bottom))}
+body.drive #lact{right:calc(max(12px,env(safe-area-inset-right)) + 190px);bottom:max(12px,env(safe-area-inset-bottom));max-width:34vw}#lact .b{min-height:46px;padding:6px 14px;font-size:14.5px}
+body.drive .hd-p{right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));gap:10px}.pd{width:84px}.pd.ga{height:122px}.pd.br{height:104px}
+body.drive #hands .hd-r{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 132px);gap:8px}body.drive .hd-r .hb{width:46px;height:46px}
+body.drive .hd-w{left:max(12px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}body.drive .hd-i{left:max(12px,env(safe-area-inset-left));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 144px)}
+}
+/* held upright while playing: a word that sideways is better, one may go on as it is */
+#turn{display:none;position:fixed;inset:0;z-index:70;place-content:center;justify-items:center;gap:16px;padding:28px;text-align:center;color:#fff;background:rgba(6,18,12,.95)}
+#turn svg{width:92px;height:92px;color:var(--gold2);animation:trn 2.6s ease-in-out infinite}#turn b{font:700 30px/1.15 "Cormorant Garamond",serif;max-width:320px}#turn p{margin:0;max-width:300px;font-size:15px;line-height:1.45;color:#c9d8ce}#turn .b{min-width:230px}
+@keyframes trn{0%,25%{transform:rotate(0)}60%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}@media (prefers-reduced-motion:reduce){#turn svg{animation:none;transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:560px){#lhud:not([hidden])~#turn:not([hidden]){display:grid}}
+@media (max-height:480px) and (orientation:landscape) and (pointer:coarse){
+body:not(.drive) #hands .hd-r{right:auto;left:calc(max(16px,env(safe-area-inset-left)) + 106px);bottom:max(16px,env(safe-area-inset-bottom));gap:7px}body:not(.drive) #hands .hd-r .hb{width:48px;height:48px}
+#lnav{width:auto;padding:6px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) 26px;background:linear-gradient(90deg,rgba(6,16,11,0),rgba(6,16,11,.72) 34px);border-radius:22px 0 0 0}#lnav button{flex:none;width:74px;min-height:48px}
+.dlg-in{width:min(720px,calc(100vw - 2*max(16px,env(safe-area-inset-left))));max-height:calc(100dvh - 16px)}
+}
