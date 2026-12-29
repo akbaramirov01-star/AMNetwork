@@ -36,3 +36,33 @@ export class FrameStats {
       ' · ' + this.calls + ' calls · ' + Math.round(this.triangles / 1000) + 'k △';
   }
 }
+
+// Independent of the rolling HUD sample. Measure visible wall time across
+// camera switches, with no interval spanning a pause or counting a blank draw.
+export class RouteStats {
+  elapsed = 0;
+  samples = [];
+  calls = 0;
+  frames = 0;
+  pause() { this.last = this.drawn = null; }
+  tick(now) {
+    if (this.last != null) this.elapsed += Math.max(0, now - this.last);
+    this.last = now;
+    return Math.min(60000, this.elapsed);
+  }
+  draw(calls) {
+    if (!(calls > 0)) return;
+    if (this.drawn != null && this.last > this.drawn) this.samples.push(this.last - this.drawn);
+    this.drawn = this.last;
+    this.calls += calls;
+    this.frames++;
+  }
+  report(device, size) {
+    const a = this.samples.sort((x, y) => x - y), n = a.length;
+    if (!n) return null;
+    const ms = p => Math.round(a[Math.ceil(n * p) - 1]);
+    return 'Life R1 · ' + device + ' · ' + size + ' · ' +
+      (1000 * n / a.reduce((x, y) => x + y, 0)).toFixed(1) + ' FPS · p50/p95 ' +
+      ms(.5) + '/' + ms(.95) + ' ms · ' + Math.round(this.calls / this.frames) + ' calls';
+  }
+}
