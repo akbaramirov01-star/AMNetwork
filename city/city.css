@@ -223,3 +223,69 @@ body.trying .mt,body.trying .cash,body.trying .me i,body.trying #lnav,body.tryin
 /* a telephone held upright: every button of the driver has its own place, nothing lies on another */
 .pd{width:78px}.pd.br{height:112px}.pd.ga{height:134px}
 @media(max-width:560px) and (orientation:portrait){body.drive .hd-r .hb,body.drive #hands .hd-r .hb{width:46px;height:46px}body.drive #hands .hd-r{gap:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 160px)}body.drive #hands .hd-i{width:156px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 214px)}body.drive #hands .hd-i .spd{min-width:52px;padding:4px 5px 5px}body.drive #lact{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 218px)}}
+/* Optional phone orientation, before entering Life. */
+#turn{margin:auto;padding:22px;background:#112a20;color:var(--ink);border:1px solid var(--line);border-radius:24px;width:min(360px,90vw);max-height:86dvh;text-align:center}
+#turn::backdrop{background:#030b08dc}
+#turn p{color:#d5e2da;line-height:1.45;margin:12px 0 18px}
+#turn .b{width:100%;margin-top:8px}
+@media (pointer:coarse){
+  :root{--drive-l:max(12px,env(safe-area-inset-left));--drive-r:max(12px,env(safe-area-inset-right));--drive-b:calc(8px + env(safe-area-inset-bottom));--drive-t:max(8px,env(safe-area-inset-top))}
+  body.drive #hdW{left:var(--drive-l);bottom:var(--drive-b);width:clamp(106px,36vw,158px);height:clamp(106px,36vw,158px)}
+  body.drive.real #hdW{opacity:.76}
+  body.drive.real #hdW:active{opacity:1}
+  body.drive #hands .hd-p{right:var(--drive-r);bottom:var(--drive-b)}
+  body.drive .pd{position:relative;max-width:20vw}
+  body.drive .pd span{max-width:100%;overflow-wrap:anywhere}
+  body.drive #hands .hd-r{right:var(--drive-r)}
+  body.drive #hands .hd-i{left:var(--drive-l)}
+  body.drive #lact{right:var(--drive-r)}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  body.life{--rim:clamp(100px,34vh,156px);--pedal:clamp(74px,25vh,124px)}
+  body.life #lhud{padding:var(--drive-t) var(--drive-r) 0 var(--drive-l);direction:ltr}
+  body.life #lhud .lside{inset:auto;top:var(--drive-t);right:var(--drive-r);display:flex;align-items:flex-start;gap:6px;width:auto}
+  body.life .lside .ib{width:44px;height:44px}
+  body.life .lside .mini{width:clamp(52px,17vh,78px);height:auto;aspect-ratio:1}
+  body.life .lside #lStr{position:absolute;top:100%;left:0;margin:3px 0 0;width:100px;max-height:2.5em;overflow:hidden}
+  body.life #lMe{width:min(31vw,218px);padding:4px 8px;gap:6px;min-height:44px}
+  body.life #lMe .ring{width:32px;height:32px;flex:none}
+  body.life #lMe small,body.life #lMe i{display:none}
+  body.life #lClk,body.life #lCash,body.life #lZk,body.life .mt{margin-top:4px;max-width:32vw;font-size:12px;min-height:28px;padding:2px 5px;overflow:hidden}
+  body.life .mt span{padding:3px;gap:2px}
+  body.life .mt i{width:17px}
+  body.life .mt{gap:3px;padding:0}
+  body.life #lCash small{display:none}
+  body.drive #hdW{width:var(--rim);height:var(--rim)}
+  body.drive #hands .hd-i{left:calc(var(--drive-l) + var(--rim) + 8px);width:146px;bottom:var(--drive-b);align-items:end}
+  body.drive #hands .hd-i .hb,body.drive #hands .hd-r .hb{width:44px;height:44px}
+  body.drive .hd-i .spd{min-width:50px;padding:3px}
+  body.drive .hd-i .spd b{font-size:19px}
+  body.drive #hands .hd-r{bottom:calc(var(--drive-b) + var(--pedal) + 10px);gap:6px}
+  body.drive .hd-p{gap:12px}
+  body.drive .pd{width:clamp(60px,9vw,86px)}
+  body.drive .pd.ga{height:var(--pedal)}
+  body.drive .pd.br{height:calc(var(--pedal) - 12px)}
+  body.drive #lact{right:calc(var(--drive-r) + clamp(132px,18vw + 12px,184px) + 10px);bottom:var(--drive-b);max-width:calc(100vw - var(--drive-l) - var(--drive-r) - var(--rim) - 164px - clamp(132px,18vw + 12px,184px) - 8px);max-height:calc(var(--pedal) + 2px);overflow:auto;touch-action:pan-y}
+  body.life #lact .b{min-height:44px;padding:6px 10px;font-size:13px;overflow-wrap:anywhere}
+  body.life #stick{left:var(--drive-l);bottom:var(--drive-b)}
+  body.life #lnav{bottom:var(--drive-b);right:var(--drive-r);padding:3px;width:min(420px,65vw)}
+  body.life:not(.drive) #hands .hd-r{bottom:calc(var(--drive-b) + 66px);right:var(--drive-r)}
+  body.life:not(.drive) #lact{right:var(--drive-r);bottom:calc(var(--drive-b) + 128px);max-height:calc(100vh - var(--drive-t) - var(--drive-b) - 224px);overflow:auto;touch-action:pan-y}
+  body.life .dlg-in{max-width:calc(100vw - var(--drive-l) - var(--drive-r))}
+  body.life #carapp{left:auto;right:var(--drive-r);top:var(--drive-t);max-width:calc(100vw - var(--drive-l) - var(--drive-r))}
+  [dir=rtl] body.life #lhud>*:not(.lside){direction:rtl}
+}
+
+@media (pointer:coarse) and (orientation:landscape) and (max-width:650px){
+  body.drive #lact{left:calc(var(--drive-l) + var(--rim) + 8px);right:auto;bottom:calc(var(--drive-b) + 60px);max-width:134px;max-height:54px}
+  body.drive #hands .hd-r{gap:4px}
+  body.life .lside #lStr{max-width:72px}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-height:660px){
+  body.drive .lside{gap:4px}
+  body.drive .mini{width:64px;height:64px}
+  body.drive .lside .ib{width:44px;height:44px}
+  body.drive #hands .hd-i{width:142px}
+  body.drive #hands .hd-i .hb{width:44px;height:44px}
+  body.drive #lact{max-width:calc(100vw - 180px)}
+}
