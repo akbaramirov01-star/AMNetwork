@@ -183,8 +183,7 @@ foundation was laid in October 2026 is not drawn.
 
 ## Version 13: wheels feel the ground (28 Dec 2026)
 
-- `src/aryk.js`: open water channels (aryks) with little bridges along the quieter streets of Dushanbe (`aryk: 1` in `styles.js`), a map of half metres (`Level`) says
-  what is under a wheel or a foot; the pavement is raised behind the kerb. `drive.js` gives every wheel its own height: kerb, channel, lean of the whole car.
+- Independent Life update, 29 Dec 2026. `src/street-level.js` keeps a half-metre grid for the pavement and road. Open roadside channels and their slabs have been removed. Wheels and feet use the same raised pavement behind the kerb. The separate map of rivers and lakes is unchanged.
 - `blow()` in `drive.js`: impulse with masses, point of contact and rubbing; the other car slides and turns (`Street.slide`). The car never leaves the ground.
 - Buttons answer to `pointerdown`, so several fingers work at once; the horn sounds while it is held; pedals: high = light foot, low = whole foot. Reverse only after the pedal was let go.
 - Far models with 7,000 triangles, the nearest cars of all get the detailed shape (`tools/traffic.mjs`).

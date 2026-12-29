@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-// Match aryk.js Level.h (metres). Exercise the live solver, without a renderer.
+// Match street-level.js Level.h (metres). Exercise the live solver, without a renderer.
 const curb = .075;
 const street = lift => ({
   lift, fl: {}, season: { wet: 0, snow: 0 }, s: { get: () => 2 }, ppl: [],
@@ -85,7 +85,7 @@ test('each detailed hub compensates just the plane residual on a kerb', async ()
   }
 });
 
-test('aryk contact is bounded and scripted travel releases the old plane smoothly', async () => {
+test('synthetic depression contact is bounded and scripted travel releases the old plane smoothly', async () => {
   for (const hz of [30, 60]) {
     const { o, run, lean } = await make((x, z) => x > 0 && z > 0 ? -.34 : 0);
     run(hz, .5);
@@ -123,5 +123,24 @@ test('a solid wall still stops the vehicle on mixed kerb heights', async () => {
     S.push = (x, z, radius) => [x, Math.min(z, wall - radius), z + radius > wall];
     run(hz, 2, .25);
     assert.ok(o.z > 1 && o.z + 4.6 / 2 <= wall + .01);
+  }
+});
+
+test('a street crossing keeps the former channel strip on the pavement at 30 and 60 Hz', async () => {
+  const { Level, UP } = await import('../city/src/street-level.js');
+  const { drive, car0 } = await import('../city/src/drive.js');
+  const level = new Level(20);
+  level.band([[-10, 0], [10, 0]], 1, .1, 3.4, 1);
+  for (let z = .24; z <= .94; z += .05) assert.equal(level.h(0, z), UP);
+  for (const hz of [30, 60]) {
+    const o = car0({ k: 'sedan', x: 0, z: -4, h: 0, v: 3 });
+    const S = street((x, z) => level.h(x, z));
+    let up = false;
+    for (let i = 0; i < 5 * hz && o.z < 6; i++) {
+      drive(S, o, { gas: .25, turn: 0 }, 1 / hz);
+      assert.ok(!o.ditch && o.wy.every(y => y >= 0 && y <= UP));
+      up ||= o.wy[0] === UP;
+    }
+    assert.ok(up && o.z >= 6);
   }
 });
