@@ -487,6 +487,45 @@ assert "on_behalf" not in p and "helper_name" not in p, p
 review.svc_rpc = fake_svc; review.rpc = fake_rpc
 print("OK — letters to applicants, reference reminders, requests on behalf")
 
+# public page (matching-11.sql)
+os.environ["AI_REVIEW_ENABLED"] = "1"
+fresh(); antifraud.reset_limits(); api.cheap_limiter._buckets.clear()
+calls13 = []
+def svc13(fn, args):
+    calls13.append((fn, args))
+    if fn == "intake_request": return [{"id": app_id, "ref": "AMN-2027-0001"}]
+    if fn == "set_public_consent": raise review.ReviewError("no such function")   # part 13 not installed yet
+    if fn == "request_public": return {None: "on", False: "off", True: "on"}[args["p_on"]] if args["p_contact"] == "me@x.test" else "not_found"
+    if fn == "public_text_source": return {"en": "A family of five.", "ru": "Семья из пяти человек."}
+    if fn == "claim_review": return None
+review.svc_rpc = svc13
+r = c.post("/requests/submit", json={**base, "public_consent": True})
+assert r.status_code == 200 and ("set_public_consent", {"p_id": app_id, "p_on": True}) in calls13, r.json
+calls13.clear(); api.cheap_limiter._buckets.clear(); fresh()
+r = c.post("/requests/submit", json={**base, "public_consent": "yes", "story": "other " + "s" * 80})
+assert r.status_code == 200 and not [1 for f, a in calls13 if f == "set_public_consent"], calls13
+q = lambda **k: c.post("/requests/public", json={"ref": "amn-2027-0001", "contact": "me@x.test", **k})
+assert q().json == {"state": "on"} and q(on=False).json == {"state": "off"} and q(on="1").json == {"state": "not_found"}
+assert q(contact="other@x.test").json == {"state": "not_found"}
+class _Msg:
+    stop_reason = "end_turn"
+    def __init__(s, t): s.content = [type("B", (), {"type": "text", "text": t})()]
+asked = {}
+class _Cl:
+    class messages:
+        @staticmethod
+        def create(**k): asked.update(k); return _Msg(json.dumps({x: "t " + x for x in k["output_config"]["format"]["schema"]["required"]}))
+_oldc, review._client = review._client, lambda: _Cl
+review.rpc = lambda fn, args, user_jwt=None: user_jwt == "admin" if fn == "is_admin" else None
+api.cheap_limiter._buckets.clear()
+tr = lambda j: c.post("/requests/public-translate", json={"id": app_id}, headers={"Authorization": "Bearer " + j})
+_g = tr("giver"); assert _g.status_code == 403, (_g.status_code, _g.json)
+r = tr("admin"); assert r.status_code == 200 and r.json["langs"] == ["ar", "de", "fr", "id", "ms", "tj", "tr", "zh"], r.json
+saved = [a for f, a in calls13 if f == "save_public_text"][0]
+assert saved["p_en"] == "A family of five." and "ru" not in saved["p_text"] and asked["messages"][0]["content"] == "A family of five."
+review._client = _oldc; review.svc_rpc = fake_svc; review.rpc = fake_rpc
+print("OK — public page: consent, taking it back, translations")
+
 os.environ["AI_REVIEW_ENABLED"] = ""
 assert c.post("/requests/review", json={"id": app_id}, headers={"Authorization": "Bearer good"}).status_code == 410
 print("OK — request intake and AI review routes")

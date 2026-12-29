@@ -600,6 +600,7 @@ function hadithUrls(books, l){
     urls.add(HADITH_BASE + 'ara-' + b + '.json');           // Arabic text
     if (pref[l]) urls.add(HADITH_BASE + pref[l] + '-' + b + '.json');
     if (l === 'tj' && b === 'bukhari') { urls.add('/hadith/data/tj-source/bukhari.json'); urls.add('/hadith/data/tj-certified/bukhari.json'); }
+    if (l === 'tj' && b === 'muslim') urls.add('/hadith/data/ai/tj/muslim.json');
     if ((l === 'ru' || l === 'tj') && b === 'tirmidhi') urls.add('/hadith/data/ai/' + l + '/tirmidhi.json');
   });
   if (l !== 'en' && books.length) urls.add('/hadith/data/titles/' + l + '.json');

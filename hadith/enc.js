@@ -146,7 +146,8 @@
     document.querySelectorAll('.book-tab[data-book]').forEach(b => {
       let p = b.querySelector('.bk-en'); const on = ['bukhari', 'muslim', 'tirmidhi'].includes(b.dataset.book) && missing(b.dataset.book);
       if (!p) { p = document.createElement('span'); p.className = 'bk-en'; b.appendChild(p); }
-      p.textContent = on ? t('enc_in_en') : ''; p.hidden = !on;
+      // partly translated: the books of Zakat and Fasting of Sahih Muslim are in Tajik (data/ai/tj/muslim.json)
+      p.textContent = !on ? '' : lang === 'tj' && b.dataset.book === 'muslim' ? 'закот ва рӯза — тоҷикӣ' : t('enc_in_en'); p.hidden = !on;
     });
     if (!currentBook) hod();
   }
