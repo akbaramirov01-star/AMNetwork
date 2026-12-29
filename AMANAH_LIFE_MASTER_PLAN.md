@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- Opening descent, Dushanbe. Batch name widths before DOM writes and retire the list once all opacities round to zero after the last visibility window. Chromium /city/ New Life, touch 844×390, 20 labels. Replayed Intro.frame alone with the same camera and 180 time samples per run, raster draws suppressed. Old/new/new/old totals 76.5/22.3/15.9/21.9 ms. First run cold. Small CPU saving only, no evidence this resolves GPU stalls. Flight duration and render scale unchanged. 173 city tests passed.
+
 - 2fbad92 · Dushanbe, New Life. On d_green glazing, project the existing pale facade atlas and sky onto a virtual opposite frontage (approximation, no extra scene capture). Paired stone piers above shop signs share block buffers at full detail. 35 piers / 210 triangles in the loaded core. No changes to footprints, streets, pennants, controls or saves.
 - Local /city/ via New Life, Chromium SwiftShader, 844×390 touch viewport, fixed pedestrian camera (-27,1.68,-458), 1560×720 canvas, forced daylight and dusk. Compared with 8440001, full frame calls/triangles 220/1328775 → 233/1368825 day, 220/1327851 → 234/1367902 dusk. Traffic differed across runs, so these totals cannot isolate the shader cost. Static JS submission with raster draws suppressed (50 samples after 5 warmup) p50/p95 6.0/12.7 → 6.0/13.2 ms. No GL errors in final captures. No device GPU timing or proven performance parity. 173 city tests passed.
 

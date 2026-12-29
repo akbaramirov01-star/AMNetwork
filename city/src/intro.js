@@ -27,7 +27,12 @@ export class Intro {
   fov0() { return innerWidth < innerHeight ? 58 : FOV; }
   frame(dt) {
     this.t += min(dt, .05) * (this.jump ? 3.4 : 1); const S = this.S, t = this.t, u = this.u = ease(max(0, min(1, (t - this.hold) / (this.T - this.hold)))); S.blurK = u > .02 && u < .985 ? .85 : 0; S.keep = u > .8 ? this.end.r + 1 : .5; this.el.classList.toggle('low', u > .42);
-    if (this.L) { const C = S.cam, v = this.v ||= new THREE.Vector3(), W = innerWidth, H = innerHeight, used = []; C.updateMatrixWorld(); for (const q of this.L) { v.set(q.x, q.y, q.z); const d = C.position.distanceTo(v); v.project(C); const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, w = (q.e.offsetWidth || 90) / 2 + 7; let on = v.z < 1 && x > w && x < W - w && y > 70 && y < H - 96 && t > .4 && d < 9500 && u < .56; if (on && used.some(p => abs(p[0] - x) < p[2] + w && abs(p[1] - y) < 31)) on = false; if (on) used.push([x, y, w]); q.w += ((on ? 1 : 0) - q.w) * min(1, dt * 6); q.e.style.opacity = q.w.toFixed(2); if (q.w > .01) q.e.style.transform = 'translate(-50%,-100%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; } }
+    // Batch layout reads before style writes. After the names fade, the
+    // final street approach needs no projection or layout work at all.
+    if (this.L && u >= .56 && this.L.every(q => q.w < .005)) this.L = null;
+    if (this.L) {
+      for (const q of this.L) q.half = (q.e.offsetWidth || 90) / 2 + 7;
+      const C = S.cam, v = this.v ||= new THREE.Vector3(), W = innerWidth, H = innerHeight, used = []; C.updateMatrixWorld(); for (const q of this.L) { v.set(q.x, q.y, q.z); const d = C.position.distanceTo(v); v.project(C); const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, w = q.half; let on = v.z < 1 && x > w && x < W - w && y > 70 && y < H - 96 && t > .4 && d < 9500 && u < .56; if (on && used.some(p => abs(p[0] - x) < p[2] + w && abs(p[1] - y) < 31)) on = false; if (on) used.push([x, y, w]); q.w += ((on ? 1 : 0) - q.w) * min(1, dt * 6); q.e.style.opacity = q.w.toFixed(2); if (q.w > .01) q.e.style.transform = 'translate(-50%,-100%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; } }
     if (t >= this.T) this.stop();
   }
   stop() { if (this.dead) return; this.dead = 1; const S = this.S; S.camera = this.cam0; S.sky3 = null; S.aloft = false; S.blurK = 0; S.keep = undefined; S.cam.near = .35; S.cam.fov = this.fov; S.cam.updateProjectionMatrix(); S.c.x = S.c.z = undefined; this.el.classList.add('off'); setTimeout(() => this.el.remove(), 500); this.o.done(); }
