@@ -412,7 +412,43 @@ NOTICE = {
         "checked": "Jede Anfrage wird vor jeder Hilfe von der Organisation geprüft: Unterlagen, ein Anruf oder ein Besuch. Anfragen mit falschen Angaben oder vielfach von verschiedenen Adressen gesendete Anfragen werden erkannt und entfernt.",
     },
 }
-NOTICE_KINDS = ("rejected", "listed", "connected")
+NOTICE_KINDS = ("rejected", "listed", "connected", "public_ask")
+
+# May a short text be shown on /family/? (matching-12.sql, part 14): subject, what the page is, how to allow it.
+PUBLIC_ASK = {
+    "en": ("May we show a short text about your request {ref}?",
+           "We have opened a page, “Help one family”, so that more people can see requests: https://amnetwork.io/family/ It shows only a short text: no name, photo, town or contact details.",
+           "If you agree, open https://amnetwork.io/status/ , enter your number {ref} and this e-mail address, and allow it. This is optional, and you can take it back at any time. Your request stays valid either way. We cannot promise help."),
+    "ru": ("Можно показать короткий текст о вашей заявке {ref}?",
+           "Мы открыли страницу «Помоги одной семье», чтобы заявки увидело больше людей: https://amnetwork.io/family/ Там только короткий текст: без имени, фото, города и контактов.",
+           "Если вы согласны, откройте https://amnetwork.io/status/ , введите номер {ref} и эту почту и разрешите показ. Это необязательно, и согласие можно отозвать в любой момент. Ваша заявка остаётся в силе в любом случае. Обещать помощь мы не можем."),
+    "tj": ("Матни кӯтоҳро дар бораи дархости шумо {ref} нишон додан мумкин аст?",
+           "Мо саҳифаи «Ба як оила кумак кун»-ро кушодем, то дархостҳоро одамони бештар бинанд: https://amnetwork.io/family/ Дар он танҳо матни кӯтоҳ ҳаст: бе ном, акс, шаҳр ва тамос.",
+           "Агар розӣ бошед, https://amnetwork.io/status/ -ро кушоед, рақами {ref} ва ҳамин почтаро нависед ва иҷозат диҳед. Ин ҳатмӣ нест ва розигиро ҳар вақт бозпас гирифтан мумкин аст. Дархости шумо дар ҳар сурат эътибор дорад. Мо кумакро ваъда дода наметавонем."),
+    "ar": ("هل يمكننا عرض نص قصير عن طلبك {ref}؟",
+           "فتحنا صفحة «ساعد أسرة واحدة» ليطّلع عدد أكبر من الناس على الطلبات: https://amnetwork.io/family/ وهي تعرض نصًا قصيرًا فقط، دون اسم أو صورة أو مدينة أو وسائل اتصال.",
+           "إذا كنت موافقًا فافتح https://amnetwork.io/status/ وأدخل رقمك {ref} وهذا البريد الإلكتروني ثم اسمح بالعرض. هذا اختياري، ويمكنك سحب الموافقة في أي وقت. ويبقى طلبك ساريًا في كل الأحوال. ولا يمكننا أن نعد بالمساعدة."),
+    "id": ("Bolehkah kami menampilkan teks singkat tentang permohonan Anda {ref}?",
+           "Kami membuka halaman “Bantu satu keluarga” agar lebih banyak orang melihat permohonan: https://amnetwork.io/family/ Halaman itu hanya menampilkan teks singkat: tanpa nama, foto, kota, atau kontak.",
+           "Jika Anda setuju, buka https://amnetwork.io/status/ , masukkan nomor {ref} dan alamat email ini, lalu izinkan. Ini tidak wajib dan dapat ditarik kapan saja. Permohonan Anda tetap berlaku. Kami tidak dapat menjanjikan bantuan."),
+    "tr": ("{ref} numaralı başvurunuz hakkında kısa bir metin gösterebilir miyiz?",
+           "Başvuruları daha çok kişi görsün diye “Bir aileye yardım et” sayfasını açtık: https://amnetwork.io/family/ Orada yalnızca kısa bir metin yer alır: isim, fotoğraf, şehir ve iletişim bilgisi yoktur.",
+           "Kabul ediyorsanız https://amnetwork.io/status/ sayfasını açın, {ref} numarasını ve bu e-posta adresini girip izin verin. Bu isteğe bağlıdır ve istediğiniz zaman geri alabilirsiniz. Başvurunuz her durumda geçerli kalır. Yardım sözü veremeyiz."),
+    "zh": ("可以展示关于您申请 {ref} 的简短文字吗？",
+           "我们开设了“帮助一个家庭”页面，让更多人看到申请：https://amnetwork.io/family/ 页面只显示简短文字，不含姓名、照片、城市或联系方式。",
+           "如果您同意，请打开 https://amnetwork.io/status/ ，输入编号 {ref} 和此邮箱地址并允许展示。这不是必需的，您可以随时撤回。无论如何，您的申请都继续有效。我们无法承诺一定会有帮助。"),
+    "ms": ("Bolehkah kami memaparkan teks ringkas tentang permohonan anda {ref}?",
+           "Kami telah membuka halaman “Bantu satu keluarga” supaya lebih ramai orang melihat permohonan: https://amnetwork.io/family/ Halaman itu hanya memaparkan teks ringkas: tanpa nama, foto, bandar atau maklumat hubungan.",
+           "Jika anda bersetuju, buka https://amnetwork.io/status/ , masukkan nombor {ref} dan alamat e-mel ini, kemudian benarkan. Ini tidak wajib dan boleh ditarik balik pada bila-bila masa. Permohonan anda tetap sah. Kami tidak dapat menjanjikan bantuan."),
+    "fr": ("Pouvons-nous montrer un court texte sur votre demande {ref} ?",
+           "Nous avons ouvert la page « Aider une famille » pour que plus de personnes voient les demandes : https://amnetwork.io/family/ Elle ne montre qu’un court texte : ni nom, ni photo, ni ville, ni coordonnées.",
+           "Si vous êtes d’accord, ouvrez https://amnetwork.io/status/ , saisissez votre numéro {ref} et cette adresse e-mail, puis donnez votre accord. C’est facultatif et vous pouvez le retirer à tout moment. Votre demande reste valable dans tous les cas. Nous ne pouvons pas promettre une aide."),
+    "de": ("Dürfen wir einen kurzen Text über Ihre Anfrage {ref} zeigen?",
+           "Wir haben die Seite „Hilf einer Familie“ geöffnet, damit mehr Menschen die Anfragen sehen: https://amnetwork.io/family/ Dort steht nur ein kurzer Text: ohne Namen, Foto, Ort und Kontaktdaten.",
+           "Wenn Sie einverstanden sind, öffnen Sie https://amnetwork.io/status/ , geben Sie Ihre Nummer {ref} und diese E-Mail-Adresse ein und erlauben Sie es. Das ist freiwillig und jederzeit widerrufbar. Ihre Anfrage bleibt in jedem Fall gültig. Hilfe können wir nicht versprechen."),
+}
+# Replies to this letter should reach people, so it comes from the real mailbox.
+ASK_FROM = "AM Network <contact@amnetwork.io>"
 
 
 def _wrap(lang: str, paras: list[str], big: str | None = None, after_big: int = 1) -> str:
@@ -430,9 +466,16 @@ def _wrap(lang: str, paras: list[str], big: str | None = None, after_big: int = 
 
 
 def notice_email(kind: str, ref: str, lang: str, reason: str | None = None) -> dict:
-    """Subject, text and HTML of a letter to the applicant: rejected · listed · connected."""
+    """Subject, text and HTML of a letter to the applicant: rejected · listed · connected · public_ask."""
     import html as _h
     T = NOTICE.get(lang) or NOTICE["en"]
+    if kind == "public_ask":
+        subject, what, how = PUBLIC_ASK.get(lang) or PUBLIC_ASK["en"]
+        paras = [T["hello"], what, how.format(ref=ref), T["money"], T["team"]]
+        esc = [_h.escape(p) for p in paras]
+        esc[-2] = f"<b>{esc[-2]}</b>"
+        return {"subject": subject.format(ref=ref), "text": "\n\n".join(paras) + "\n\nAM Network · amnetwork.io",
+                "html": _wrap(lang, esc), "from": ASK_FROM}
     k = {"rejected": "rej", "listed": "lst", "connected": "con"}[kind]
     paras = [T["hello"], T[k + "_b"].format(ref=ref)]
     reason = " ".join(str(reason or "").split())[:300]
@@ -464,7 +507,7 @@ def _send(to: str, msg: dict) -> None:
     key = os.environ.get("RESEND_API_KEY", "").strip()
     if not key:
         raise MailError("RESEND_API_KEY not configured")
-    body = {"from": os.environ.get("MAIL_FROM", "").strip() or DEFAULT_FROM, "to": [to],
+    body = {"from": msg.get("from") or os.environ.get("MAIL_FROM", "").strip() or DEFAULT_FROM, "to": [to],
             "subject": msg["subject"], "text": msg["text"], "html": msg["html"]}
     try:
         r = requests.post(RESEND_URL, json=body, timeout=15,
