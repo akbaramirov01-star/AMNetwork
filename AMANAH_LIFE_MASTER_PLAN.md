@@ -167,6 +167,22 @@ Claude does not touch these parts meanwhile. Claude keeps `auto.js`, `grand.js`,
 
 Must hold: a car can never run over a person or go through a wall; `o.wy` (four wheel heights), `o.ro`, `o.pi`, `o.hy`, `o.st`, `o.sp` keep meaning and sign (`auto.js`, `cars.js`, `controls.js` read them); the camera stays calm for people who get motion sick (no roll of the horizon in the chase view, small in the cockpit); same result at 30 and 60 steps a second; kerb, aryk, brake, turn and reverse each with a deterministic test; `tests/city-drive.test.cjs` stays green. Record the same route in chase and cockpit before and after, with p95 and draw calls.
 
+## 10c. Next round in parallel: the car as in a big racing game (proposal, 29 December 2026)
+
+e08550b is merged (20261229b, 142 tests, not published). `drive.js` and the camera of `street.js` are back with Claude; the slice of 10b is closed. Rule of the round: one file, one owner.
+
+**Codex: smoothness first, then sound.**
+1. Speed test for a real phone: a button in the menu drives the same 60 seconds (chase, cockpit, night, rain) and shows one short line to copy: device, size, fps, p50/p95, draw calls. Nothing is sent anywhere. Files: new `speed-test.js`, `frame-stats.js`, `main.js`; the line for the menu in `lifeui.js` is handed over for this.
+2. Cost of a frame: `Street.behind` (mirrors), `far.js` (shadow maps), `post.js` (sharpness and scale). Goal: 30 frames a second on a middle phone, never under 720 points. No visible loss without a picture before and after.
+3. Engine by revolutions and load: `sound.js` and new `engine-sound.js`. Layers that fade into each other, gear change, tyres by surface, wind, the sound of the cabin from inside, electric cars. Only recordings that are already in `city/snd`, own synthesis, or CC0 with the author on `credits.html`. No music.
+
+**Claude: how it looks.**
+1. A car body of our own design, without marks: paint with depth, even highlights, gaps, lamps with real glass, wheels, cabin. Files: `auto.js`, `grand.js`, `cars.js`, `styles.js`, `city/m`, `city/tools`.
+2. Reflections and light on the paint and the glass: `sheen.js`, `mirror.js`, `metal.js`, `wreck.js`; contact shadow under every tyre.
+3. The remaining faults of the six new cars seen from one metre, and their own cabins.
+
+**Together:** `street.js` and `drive.js` stay with Claude; Codex may change `behind()` and `shade()` only. Codex names new needs in the journal, not in foreign files. Each part ends with a SHA, tests and two pictures. Nothing goes to `main` without the founder.
+
 ## 11. Hand-over to Codex (28 December 2026)
 
 Order: Claude finishes a round and writes it into the journal; Codex starts from that commit, makes its improvements in its own branch and writes a line in the journal; Claude looks through them, builds, tests and merges; the founder decides about publishing.
