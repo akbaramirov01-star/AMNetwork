@@ -12,7 +12,7 @@ const light = (q, key, more = '', emi = '', inside = false) => { const old = q.o
 #ifdef USE_CLEARCOAT
 clearcoatSpecularIndirect *= mix(1., ao1, .85);
 #endif
-${inside ? 'float sun1 = smoothstep(.05, .3, vAo); reflectedLight.directDiffuse *= sun1; reflectedLight.directSpecular *= sun1;' : ''}`).replace('#include <opaque_fragment>', more + '\n#include <opaque_fragment>'); sheen(s); }; q.customProgramCacheKey = () => 'grand' + key + (inside ? 'i' : ''); return q; };
+${inside ? 'float sun1 = smoothstep(.05, .3, vAo); reflectedLight.directDiffuse *= sun1; reflectedLight.directSpecular *= sun1;' : ''}`).replace('#include <opaque_fragment>', more + '\n#include <opaque_fragment>'); sheen(s, key === 'paint'); }; q.customProgramCacheKey = () => 'grand' + key + (inside ? 'i' : ''); return q; };
 const LIM = 'outgoingLight = min(outgoingLight, vec3(3.2));', RED = 'vec3(2.6, .035, .02) * (uNt * .5 + uBrk * 1.7)', TURN = 'vec3(3.8, 1.25, .05) * (vCar.x > 0. ? uInd.x : uInd.y)';
 const GLASS = 'vec3 gs = totalSpecular; float gm = max(gs.r, max(gs.g, gs.b)); gs /= 1. + max(0., gm - 1.6) * .42; float gf = pow(1. - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.), ga = mix(diffuseColor.a, 1., gf * .8); gl_FragColor = vec4(totalDiffuse * ga + gs + totalEmissiveRadiance, ga);';
 // The grand sedan shares one glass material. Mask in car metres so
@@ -20,7 +20,13 @@ const GLASS = 'vec3 gs = totalSpecular; float gm = max(gs.r, max(gs.g, gs.b)); g
 const PRIVACY = `
   float rear = (1. - smoothstep(-1.04, -.94, vCar.z)) * smoothstep(.93, 1.01, vCar.y);
   float roof = smoothstep(1.355, 1.385, vCar.y) * (1. - smoothstep(.21, .27, vCar.z));
-  diffuseColor.a += .52 * smoothstep(.1, .3, opacity) * max(rear, roof);
+  // Tinted laminate, including the rear quarter windows. Keep the driver's
+  // view and forward windscreen unfiltered. Specular light stays outside.
+  float quarter = smoothstep(.54, .73, abs(vCar.x)) * (1. - smoothstep(-.22, -.1, vCar.z));
+  float tint = smoothstep(.1, .3, opacity) * max(max(rear, roof), quarter);
+  diffuseColor.a = mix(diffuseColor.a, .955, tint);
+  totalDiffuse *= mix(vec3(1.), vec3(.28,.45,.56), tint);
+  totalSpecular *= 1. + tint * .55;
 `;
 const pane = (c, o, key, r = .012) => { const q = new Ph({ color: c, metalness: 0, roughness: r, transparent: true, opacity: o, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); q.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', key === 'win' ? PRIVACY + GLASS : GLASS); }; return light(q, 'pane' + key, '', key === 'red' ? 'totalEmissiveRadiance += ' + RED + ' * .3;' : ''); };
 export function cloth(A, m) {

@@ -111,6 +111,9 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- Grand after 239fae4. Previous capture harness skipped intermediate GL draws, leaving stale mirror and probe textures. With populated targets, left and centre already showed the street. Auto.glassOf skipped mir2. Reuse the same rear target for the passenger mirror. Paint now retains sky radiance and its IBL gain instead of cancelling that gain in the probe mix. Reduce exterior cabin fill and tint rear quarter panes without filtering the driver view. No extra scene pass.
+- 171 tests passed. /city/ New Life Dushanbe Grand, same fixed camera and sun at 49°, 8°, −17° and daylight cockpit, SwiftShader 844×390 QA viewport. Forced probe refresh for comparisons, traffic varies. Separate normal frame sequence refreshed the mirrors on frame 127, all three live materials active, GL error 0. Four frames ranged from 277 to 604 calls and 1.11 to 2.70M triangles. No device FPS claim. Right mirror outside default camera crop.
+
 - Follow-up to c850f16. Moscow also registered a shock after 2.23 s. Anchor (169,-42) keeps the normal valet and walk to the door. After automatic boarding, four seconds straight in Moscow and Dushanbe at 30 and 60 Hz gave zero shock and 18.17 / 18.13 m/s. Same stationary traffic harness, no tree or collider edits.
 
 - Berlin test drive via /city/. Reproduced shock 6.55 at 1.53 s near (-1.39,-234.02), trunk (0.7,-232.3). Changed only the initial Berlin valet anchor. Automatic boarding followed by four seconds of straight throttle with static surrounding traffic at 30 and 60 Hz produced zero shock, reaching 17.74 and 17.72 m/s. Kept the tree and all collision checks. 171 city tests passed.

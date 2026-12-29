@@ -13,7 +13,12 @@ uniform samplerCube uCubeA, uCubeB; uniform float uCubeM, uCubeOn; uniform vec3 
 vec3 streetIn(vec3 d, float r) { vec3 P = cameraPosition - transpose(mat3(viewMatrix)) * vViewPosition, o = P - uProbeA, p = P - uProbeB; float l = r * 7.; float b = dot(o, d), c = dot(o, o) - 256., e = dot(p, d), f = dot(p, p) - 256.; vec3 x = o + d * (sqrt(max(0., b * b - c)) - b), y = p + d * (sqrt(max(0., e * e - f)) - e); return min(mix(textureLod(uCubeA, x, l).rgb, textureLod(uCubeB, y, l).rgb, uCubeM), vec3(9.)); }
 `;
 // a material of three.js whose reflections come from the street; call it inside onBeforeCompile
-export const sheen = s => { if (!s.fragmentShader.includes('#include <envmap_physical_pars_fragment>')) return; Object.assign(s.uniforms, SH); s.fragmentShader = s.fragmentShader.replace('#include <envmap_physical_pars_fragment>', HEAD + PARS); };
+// The local probe is scene-linear. For paint retain a little of the sky
+// radiance already sampled by Three and respect the lacquer's IBL gain.
+// No additional samples or passes. Other surfaces keep the original mix.
+const PAINT = PARS.replace('streetIn(reflectVec, roughness) / max(.05, envMapIntensity)',
+  'mix(streetIn(reflectVec, roughness), envMapColor.rgb, .18)');
+export const sheen = (s, paint = false) => { if (!s.fragmentShader.includes('#include <envmap_physical_pars_fragment>')) return; Object.assign(s.uniforms, SH); s.fragmentShader = s.fragmentShader.replace('#include <envmap_physical_pars_fragment>', HEAD + (paint ? PAINT : PARS)); };
 // the shadow of the sun is coarse (nine centimetres a point): on a car it would draw grids and steps. Only what stands well above it shades a car;
 // what one part of the car takes from another is baked into its points. d: how far above, in shares of the depth of the shadow
 export function shaded(s, d) { s.vertexShader = s.vertexShader.replace('#include <shadowmap_vertex>', '#include <shadowmap_vertex>\n#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0\nvDirectionalShadowCoord[ 0 ].z -= ' + d.toFixed(5) + ';\n#endif'); }
