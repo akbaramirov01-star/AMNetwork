@@ -8,9 +8,9 @@ export function rise(x,y,z) {
   const u = Math.abs(x);
   // Lower nose between the arches, two raised creases flowing into the wings.
   if (z > 1.21) {
-    const ridge = Math.max(0,1-Math.abs(u-(.65-.2*(z-1.21)))/.145);
+    const ridge = Math.max(0,1-Math.abs(u-(.61-.125*(z-1.21)))/.235);
     return ramp(.52,.86,y)*ramp(1.21,2.47,z)*
-      (-.127 + .097*ramp(.38,.85,u) + .048*ridge*ridge*(3-2*ridge));
+      (-.127 + .093*ramp(.25,.89,u) + .021*ridge*ridge*(3-2*ridge));
   }
   const rear = ramp(.16,1.36,-z);
   const roof = -.128*rear*ramp(1.01,1.42,y);
