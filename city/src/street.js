@@ -1,3 +1,4 @@
+import { parked, stationary, stoppingInput, room } from './doorway.js';
 // The "live a life" world: a real city at eye level. The player walks, rides and drives; streets, houses, trees are from the map.
 import * as THREE from 'three';
 import { Auto, bodyOf } from './auto.js';
@@ -250,12 +251,42 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   async fit() { const o = this.own, id = o && bodyOf(o.k); if (this.rig && this.rig.id === id && this.rig.o === o) return; this.unfit(); if (!id) return; const a = await Auto.load(this.scene, id, this.r, !this.high).catch(e => { console.warn(e); return null; }); if (!a) return; if (this.own !== o || this.gone || this.rig) return a.drop(); a.o = o; this.rig = a; if (a.S.v === 2 && this.fl[o.k]?.v.v === 3) a.shade(this.fl[o.k].v.lod); a.paint(o.l?.b || [.9, .9, .9]); a.plates(this.id, o.no = Number.isInteger(o.no) ? o.no : 1000 + Math.floor(Math.random() * 2e6)); for (const q of o.shell?.list || []) a.dent(...q); this.seatIn(); }
   unfit() { this.rider?.drop(); this.rider = null; this.rig?.drop(); this.rig = null; this.en = 0; }
   // the driver of the real body: the hero himself, with real hands
-  seatIn() { const f = this.me; if (!this.rig || !f || this.rider?.f === f) return; this.rider?.drop(); const R = this.rider = new Rider(this.rig, f, { woman: /woman|atlas|girl|[a-z]f$/.test(this.body || ''), coat: /doc|gulf|kameez|atlas|coat|woman|girl|suitf|engf|batik/.test(this.body || ''), ground: () => .06 + this.floor(this.p.x, this.p.z) }); R.hands(this.scene).catch(e => console.warn(e)); }
+  seatIn() { const f = this.me; if (!this.rig || !f || this.rider?.f === f) return; this.rider?.drop(); const R = this.rider = new Rider(this.rig, f, { woman: /woman|atlas|girl|[a-z]f$/.test(this.body || ''), coat: /doc|gulf|kameez|atlas|coat|woman|girl|suitf|engf|batik/.test(this.body || ''), ground: (x, z) => .06 + this.floor(x, z) + this.sole(x, z) }); R.hands(this.scene).catch(e => console.warn(e)); }
   // the hero opens the door and sits down; without a real body he is simply inside
-  board(f) { const R = this.rider, P = this.p; if (!R || !this.rig || this.kid) { this.mount(2); f?.(); return; } this.path = this.to = null; P.v = P.y = 0; P.air = 0; this.en = 1; this.shotT = 0; R.enter(() => { this.en = 0; this.glide = 1; this.mount(2, 1); f?.(); }); }
+  board(f) {
+    if (this.en || this.ride === 2 || !this.own) return;
+    const R = this.rider, P = this.p;
+    if (!room(this, this.own)) { this.onBlockedDoor?.(); return; }
+    if (!R || !this.rig || this.kid) { this.mount(2); f?.(); return; } this.path = this.to = null; P.v = P.y = 0; P.air = 0; this.en = 1; this.shotT = 0; this.shotK = undefined;
+    this.align = { x: P.x, z: P.z, a: P.a, t: 0 }; R.enter(() => { this.en = 0; this.glide = this.view === 2 ? 1 : 0; this.doorBlend = .38; this.mount(2, 1); f?.(); }); }
   // and out again: first the car stops
-  alight(f) { const R = this.rider; if (this.ride !== 2 || !R || !this.rig || this.kid) { this.mount(0); f?.(); return; } if (abs(this.p.v) > .4) { this.path = null; this.tour = this.want = null; this.halt = { f, t: 0 }; return; } const o = this.own; this.halt = null; this.ride = 0; this.path = null; this.pedal = null; this.hand = 0; o.v = o.vx = o.vz = o.w = o.br = 0; this.en = 2; this.shotT = 0; R.head(1); R.leave(() => { this.en = 0; this.rig.on = 0; const q = R.a.at(1.66, 0, -.34); this.p.x = q.x; this.p.z = q.z; this.p.a = o.h - 1.1; this.p.v = this.p.y = 0; this.me.act(''); this.c.td = 5.4; f?.(); }); }
-  filmStep(dt) { const P = this.p, R = this.rider; this.shotT += dt; const g = this.me.g; g.visible = true; R.film(dt, k => { if (k === 'start') { this.rig.on = 1; this.sweep = 1; } if (k === 'stop') this.rig.on = 0; this.onCar?.(k); }, this.hurry); P.x = g.position.x; P.z = g.position.z; P.v = 0; P.y = 0; }
+  stopAndAlight(f) {
+    if (this.en || this.halt) return;
+    this.path = this.tour = this.want = null;
+    if (this.ride !== 2 || stationary(this)) return this.alight(f);
+    this.halt = { f, t: 0 };
+  }
+  alight(f) {
+    if (this.en || !this.ride || this.halt) return;
+    if (this.ride === 2) {
+      if (!parked(this)) return;
+      if (!room(this, this.own)) { this.onBlockedDoor?.(); return; }
+    }
+    const R = this.rider; if (this.ride !== 2 || !R || !this.rig || this.kid) { this.mount(0); f?.(); return; } const o = this.own; this.halt = null; this.ride = 0; this.path = null; this.pedal = null; this.hand = 0; o.v = o.vx = o.vz = o.w = o.br = 0; this.en = 2; this.align = null; this.shotK = undefined; this.shotT = 0; R.head(1); R.leave(() => { this.en = 0; this.rig.on = 0; this.p.x = this.me.g.position.x; this.p.z = this.me.g.position.z; this.p.a = this.p.a0 = this.me.g.rotation.y; this.p.fy = this.sole(this.p.x, this.p.z); this.p.v = this.p.y = 0; this.me.act(''); this.c.td = 5.4; this.doorBlend = .38; f?.(); }); }
+  filmStep(dt) { const P = this.p, R = this.rider; this.shotT += dt; const g = this.me.g; g.visible = true;
+    if (this.align) {
+      const a = this.align, q = this.rig.at(1.52, 0, -.5);
+      a.t = min(1, a.t + dt / .42);
+      const k = a.t * a.t * (3 - 2 * a.t);
+      P.x = a.x + (q.x - a.x) * k; P.z = a.z + (q.z - a.z) * k;
+      P.a = a.a + wrap(this.own.h - 1.35 - a.a) * k;
+      g.position.set(P.x, .06 + this.floor(P.x, P.z) + this.sole(P.x, P.z), P.z);
+      g.rotation.y = P.a;
+      this.me.step(dt, hypot(q.x - a.x, q.z - a.z) * 6 * a.t * (1 - a.t) / .42);
+      if (a.t === 1) this.align = null;
+      return;
+    }
+    R.film(dt, k => { if (k === 'start') { this.rig.on = 1; this.sweep = 1; } if (k === 'stop') this.rig.on = 0; this.onCar?.(k); }, this.hurry); if (!this.en) return; P.x = g.position.x; P.z = g.position.z; P.v = 0; P.y = 0; }
   // the own car waits at the kerb of the next street, on the outer lane, where nobody else stands
   valet() {
     const o = this.own, P = this.p; if (!o) return; o.v = 0; const K = [...(this.pk?.values() || [])].flat().filter(q => hypot(q[0] - P.x, q[1] - P.z) < 130); let b = null, bd = 120 * 120; for (const L of this.flow?.lanes || []) { if (L.t || L.i !== L.n - 1 || L.len < 24) continue; for (let i = 1; i < L.X.length - 1; i++) { const s = i * L.d; if (s < 10 || L.len - s < 12) continue; const d = (L.X[i] - P.x) ** 2 + (L.Z[i] - P.z) ** 2; if (d < bd && !K.some(q => hypot(q[0] - L.X[i], q[1] - L.Z[i]) < 6.2)) { bd = d; b = [L, i]; } } }
@@ -300,9 +331,17 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
       if (car) { o.x = P.x; o.z = P.z; o.h = P.a; o.v = P.v; if (T.pilot) { if (dt > 0) o.T0 = !this.flow.follow(o, T, dt); else o.T0 = true; } else this.roll(o, T, dt); P.x = o.x; P.z = o.z; P.a = o.h; P.v = o.v; P.y = 0; if (!o.T0) { const f = T.done; this.path = null; f?.(); } } else { want = rest < 6 ? 1.5 : this.ride ? 8.5 : this.kid ? 3.4 : 4.4; { const w = T.w?.[0]; this.zb = null; if (w) { if (T.s > w.e) T.w.shift(); else if (!w.ok) { const g = w.s - T.s; if (g < 14) { want = min(want, max(0, g - .2) * 1.1 + (g > .5 ? .5 : 0)); if (g < 1.2) { this.zb = w.l; w.t = (w.t || 0) + dt; if (g < .6) { want = 0; P.v *= .6; } if (w.t > .7 && this.walks.open(w.l, { v: 1.7 }) || w.t > 30) w.ok = 1; } } } else this.zb = w.l; } } P.v += (want - P.v) * min(1, dt * 7);
       T.s += P.v * dt; const [x, z] = this.at(T.s); if (rest > .4) P.a += wrap(hd(a) - P.a) * min(1, dt * 9); P.x = x; P.z = z; P.y += (this.floor(x, z) - P.y) * min(1, dt * 12); if (T.s >= T.len - .25) { P.v = 0; const f = T.done; this.path = null; f?.(); } }
     } else if (P.down > 0) this.fallen(dt);
-    else if (this.to) { const t = this.to, [tx, tz] = t.L[0], d = hypot(tx - P.x, tz - P.z), last = t.L.length < 2; t.t = (t.t || 0) + dt; if (on || t.t > 7) { this.to = null; if (!on) t.f(); } else if (d < (last ? t.r : .7)) { t.L.shift(); if (last) { this.to = null; P.v = 0; t.f(); } } else if (dt > 0) walk(this, min(this.kid ? 2 : 2.8, last ? .8 + d : 2.8), atan2(tx - P.x, tz - P.z), dt); }
+    else if (this.to) { const t = this.to, [tx, tz] = t.L[0], d = hypot(tx - P.x, tz - P.z), last = t.L.length < 2; t.t = (t.t || 0) + dt; if (on || t.t > 7) { this.to = null; if (!on && !t.door) t.f(); } else if (d < (last ? t.r : .7)) { t.L.shift(); if (last) { this.to = null; P.v = 0; t.f(); } } else if (dt > 0) walk(this, min(this.kid ? 2 : 2.8, last ? .8 + d : 2.8), atan2(tx - P.x, tz - P.z), dt); }
     else if (this.ride === 3) { P.v *= exp(-dt * 3); if (o) { o.v = P.v; lean(o, dt, 0, 0); } }
-    else if (car) { let d = this.pedal; if (this.halt) { this.halt.t += dt; d = { gas: abs(P.v) > .4 ? -1 : 0, turn: 0 }; if (abs(P.v) <= .4 || this.halt.t > 7) { const f = this.halt.f; P.v = 0; this.alight(f); return; } } drive(this, o, { gas: d ? d.gas : on ? -S[1] : 0, turn: d ? d.turn : on ? -S[0] : 0, sw: d ? d.sw : null, hand: this.hand || 0 }, dt); P.x = o.x; P.z = o.z; P.a = o.h; P.v = o.v; P.y = 0; if (o.shock > 2.2) this.onHit?.(o.shock, o.bump); if (o.thump) { this.onThump?.(o.thump, o.ditch); o.hit = max(o.hit || 0, o.thump * .45); o.thump = 0; } }
+    else if (car) {
+      let d = this.pedal;
+      if (this.halt) {
+        const h = this.halt;
+        if (stationary(this)) { this.halt = null; this.alight(h.f); return; }
+        if ((h.t += dt) > 7) { this.halt = null; return; }
+        d = stoppingInput(o);
+      }
+      drive(this, o, { gas: d ? d.gas : on ? -S[1] : 0, turn: d ? d.turn : on ? -S[0] : 0, sw: d ? d.sw : null, hand: this.halt ? d.hand : this.hand || 0 }, dt); P.x = o.x; P.z = o.z; P.a = o.h; P.v = o.v; P.y = 0; if (o.shock > 2.2) this.onHit?.(o.shock, o.bump); if (o.thump) { this.onThump?.(o.thump, o.ditch); o.hit = max(o.hit || 0, o.thump * .45); o.thump = 0; } }
     else if (!P.sat && !this.fly) { const top = this.ride ? 8.5 : this.kid ? 3.4 : 4.4; let want = 0, h = P.a; if (on) { const m = min(1, hypot(S[0], S[1])); want = m < .5 ? 1.5 : top * m; h = atan2(-(sin(this.c.a) * -S[1] + cos(this.c.a) * -S[0]), -(cos(this.c.a) * -S[1] - sin(this.c.a) * -S[0])); } if (dt > 0) walk(this, want, h, dt); }
     const f = this.me; if (f) { f.g.visible = (this.ride < 2 || this.ride === 2 && !!this.rig) && !this.fly; if (this.ride < 2) { { const e = P.in || P.y > .05 ? 0 : this.sole(P.x, P.z); P.fy = (P.fy || 0) + (e - (P.fy || 0)) * min(1, dt * 14); } f.g.position.set(P.x, .06 + P.y - (P.in ? .36 : 0) + P.fy, P.z); f.g.rotation.order = 'YXZ'; f.g.rotation.y = P.a; f.g.rotation.z = 0; { const w = dt > 0 ? wrap(P.a - (P.a0 ?? P.a)) / dt : 0; P.a0 = P.a; P.roll = (P.roll || 0) + ((this.ride === 1 ? max(-.44, min(.44, -w * P.v * .06)) : 0) - (P.roll || 0)) * min(1, dt * 5); } if (!P.down && P.lie > 0) P.lie = max(0, P.lie - dt * 1.7); f.g.rotation.x = -(P.lie || 0) * 1.5; if (P.lie > 0) f.g.position.y += P.lie * .13; f.kid = this.kid; f.step(dt, this.ride || P.sat ? 0 : abs(P.v)); } if (this.ride === 1) { if (!this.bk) { this.bk = bicycle(); this.scene.add(this.bk); } this.ped = (this.ped || 0) + P.v * dt / 1.9; f.cycle(this.ped, this.kid); f.g.rotation.z = P.roll; } if (this.bk) { this.bk.visible = this.ride === 1; const k = f.g.scale.x * (this.kid ? .78 : 1); this.bk.position.set(P.x, .06 + P.y, P.z); this.bk.rotation.order = 'YXZ'; this.bk.rotation.y = P.a; this.bk.rotation.z = P.roll; this.bk.scale.setScalar(k); for (const w of this.bk.userData.w) w.rotation.x += P.v * dt / (.34 * k); this.bk.userData.c.rotation.x = this.ped || 0; } }
   }
@@ -327,7 +366,9 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   // to the door of a car, then into it; far cars are not walked to
   door(o, back, side) { const g = back && side ? (side < 0 ? -1 : 1) : (this.st.left ? -1 : 1) * (back ? -1 : 1), z = this.fl[o.k]?.v.size || [1.9, 1.5, 4.6], q = z[0] / 2 + .3, m = back ? -z[2] * .16 : z[2] * .04, at = g => [o.x + cos(o.h) * g * q + sin(o.h) * m, o.z - sin(o.h) * g * q + cos(o.h) * m], A = at(g), B = at(-g), ok = p => !this.push(p[0], p[1], .38)[2]; return ok(A) || !ok(B) ? A : B; }
   // the way to the door leads round the car, not through it
-  into(o, k, f) { const P = this.p, z = this.fl[o.k]?.v.size || [1.9, 1.5, 4.6], s = sin(o.h), c = cos(o.h), loc = (x, y) => [(x - o.x) * c - (y - o.z) * s, (x - o.x) * s + (y - o.z) * c], glo = (q, m) => [o.x + c * q + s * m, o.z - s * q + c * m], me = loc(P.x, P.z), d = this.door(o, k === 3, me[0]), dl = loc(...d), w = z[0] / 2 + .55, L = []; if (me[0] * dl[0] < 0 && abs(me[1]) < z[2] / 2 + 1.5 || me[0] * dl[0] < 0 && abs(me[0]) < w + 3) { const e = (me[1] > 0 ? 1 : -1) * (z[2] / 2 + .6); if (abs(me[1]) < z[2] / 2 + .4) L.push(glo((me[0] < 0 ? -1 : 1) * w, e)); L.push(glo((dl[0] < 0 ? -1 : 1) * w, e)); } if (k === 2 && this.rig?.o === o && !this.kid) { const e = [1.52, -.5]; L.length = 0; if (me[0] < .95) { const u = (me[1] > 0 ? 1 : -1) * (z[2] / 2 + .6); if (abs(me[1]) < z[2] / 2 + .4) L.push(glo(-w, u)); L.push(glo(w + .1, u)); } L.push(glo(...e)); this.stop(); if (P.sat) this.rise(); this.to = { L, r: .3, f: () => this.board(f) }; return; } L.push(d); this.stop(); if (P.sat) this.rise(); this.to = { L, r: .45, f: () => { this.mount(k); o.dr = .5; f?.(); } }; }
+  into(o, k, f) { if (this.en || this.to?.door || this.ride === k) return;
+    if (k === 2 && !room(this, o)) { this.onBlockedDoor?.(); return; }
+    const P = this.p, z = this.fl[o.k]?.v.size || [1.9, 1.5, 4.6], s = sin(o.h), c = cos(o.h), loc = (x, y) => [(x - o.x) * c - (y - o.z) * s, (x - o.x) * s + (y - o.z) * c], glo = (q, m) => [o.x + c * q + s * m, o.z - s * q + c * m], me = loc(P.x, P.z), d = this.door(o, k === 3, me[0]), dl = loc(...d), w = z[0] / 2 + .55, L = []; if (me[0] * dl[0] < 0 && abs(me[1]) < z[2] / 2 + 1.5 || me[0] * dl[0] < 0 && abs(me[0]) < w + 3) { const e = (me[1] > 0 ? 1 : -1) * (z[2] / 2 + .6); if (abs(me[1]) < z[2] / 2 + .4) L.push(glo((me[0] < 0 ? -1 : 1) * w, e)); L.push(glo((dl[0] < 0 ? -1 : 1) * w, e)); } if (k === 2 && this.rig?.o === o && !this.kid) { const e = [1.52, -.5]; L.length = 0; if (me[0] < .95) { const u = (me[1] > 0 ? 1 : -1) * (z[2] / 2 + .6); if (abs(me[1]) < z[2] / 2 + .4) L.push(glo(-w, u)); L.push(glo(w + .1, u)); } L.push(glo(...e)); this.stop(); if (P.sat) this.rise(); this.to = { L, door: true, r: .3, f: () => this.board(f) }; return; } L.push(d); this.stop(); if (P.sat) this.rise(); this.to = { L, door: true, r: .45, f: () => { if (k === 2 && !room(this, o)) { this.onBlockedDoor?.(); return; } this.mount(k); o.dr = .5; f?.(); } }; }
   // any parked car can be rented honestly; afterwards it stays where it was left
   hire(p) { for (const g of this.pk.values()) { const i = g.indexOf(p); if (i >= 0) { g.splice(i, 1); break; } } this.pn = this.pn.filter(q => q !== p); this.mine1 = this.own; this.own = car0({ k: p[3], l: p[4], x: p[0], z: p[1], h: p[2], v: 0, rent: 1 }); this.fit(); return this.own; }
   giveBack() { const o = this.own; if (!o?.rent) return; const p = [o.x, o.z, o.h, o.k, o.l], k = floor(o.x / 50) + '_' + floor(o.z / 50); (this.pk.get(k) || this.pk.set(k, []).get(k)).push(p); this.pn.push(p); this.own = this.mine1 || null; this.mine1 = null; this.fit(); }
@@ -337,14 +378,27 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   zoom(f) { this.c.td = max(2.6, min(260, this.c.td * f)); if (this.c.td > 24) this.c.tp = max(this.c.tp, min(1, .28 + (this.c.td - 24) / 200)); else if (f < 1 && this.c.tp > .5) this.c.tp = .3; }
   size() { const w = innerWidth, h = innerHeight; this.cam.aspect = w / h; this.cam.fov = w < h ? 62 : 48; this.cam.updateProjectionMatrix(); this.onSize?.(); }
   camera(dt) {
+    if (!this.doorBlend || this.ride && this.view === 2 || this.en) {
+      this.doorBlend = 0;
+      return this.frameCamera(dt);
+    }
+    const C = this.cam, pos = C.position.clone(), q = C.quaternion.clone(), fov = C.fov;
+    this.frameCamera(dt);
+    const keep = max(0, 1 - dt / this.doorBlend);
+    this.doorBlend = max(0, this.doorBlend - dt);
+    C.position.lerp(pos, keep); C.quaternion.slerp(q, keep);
+    C.fov += (fov - C.fov) * keep; C.updateProjectionMatrix();
+    this.stars.position.copy(C.position);
+  }
+  frameCamera(dt) {
     const c = this.c, P = this.p, o = this.wheels, car = !!o, C = this.cam; c.look += dt; c.y = c.y === undefined ? P.y : c.y + ((P.in ? -.45 : P.sat ? P.y - .55 : P.y) - c.y) * min(1, dt * (P.air ? 5 : 8)); if (car) { c.jolt = max((c.jolt || 0) * exp(-dt * 6), o.hit > .3 ? o.hit * .22 : 0); c.kick = (c.kick || 0) + ((min(1, abs(P.v) / 26) * 7) - (c.kick || 0)) * min(1, dt * 2); } else { c.jolt = 0; c.kick = (c.kick || 0) + ((this.ride === 1 ? min(1, P.v / 8) * 6 : 0) - (c.kick || 0)) * min(1, dt * 2); } if (!this.aloft) this.blurK = this.ride ? min(.62, max(0, abs(P.v) - (this.ride === 1 ? 3 : 6)) / (this.ride === 1 ? 10 : 30)) : 0;
     if (this.en && this.rig && this.shot(dt)) return; this.shotIn = 0; if (car && this.view === 2 && this.rig && this.ride === 2) return this.cockpit(o, dt); if (car && this.view === 2 && this.seat) return this.inside(o, dt); if (C.view?.enabled) { C.clearViewOffset(); this.size(); }
     const mv = abs(P.v) > .6; if (mv && c.look > (this.path ? 2 : 1.1)) c.ta += wrap(P.a + (car && P.v < -1 ? 0 : PI) - c.ta) * min(1, dt * (car ? 2.4 : 1.5) * (this.path || car ? 1 : max(0, cos(P.a + PI - c.ta)) * .7)); const k = 1 - exp(-dt * 9); c.a += wrap(c.ta - c.a) * k; c.p += (c.tp - c.p) * k; c.d += (c.td - c.d) * (1 - exp(-dt * 5)); const hy = (car ? 1.35 : this.kid ? 1.05 : 1.5) + c.y, px = P.x, pz = P.z; c.x = c.x === undefined ? px : c.x + (px - c.x) * min(1, dt * 14); c.z = c.z === undefined ? pz : c.z + (pz - c.z) * min(1, dt * 14); let d = c.d + (car ? c.kick * .12 : 0); const ph = c.p, X = c.x + sin(c.a) * cos(ph) * d, Z = c.z + cos(c.a) * cos(ph) * d; if (d < 30) { const t = this.clear(c.x, c.z, X, Z); d = max(1.1, d * max(.12, t - .06)); } const sx = d < 9 && !car ? .38 : 0, cx = c.x + sin(c.a) * cos(ph) * d + cos(c.a) * sx, cz = c.z + cos(c.a) * cos(ph) * d - sin(c.a) * sx, y = max(this.floor(cx, cz) + .42, hy + sin(ph) * d), j = c.jolt || 0; C.position.set(cx + (Math.random() - .5) * j, y + (Math.random() - .5) * j, cz + (Math.random() - .5) * j); C.lookAt(c.x + cos(c.a) * sx, hy + (d < 12 ? .12 : 0), c.z - sin(c.a) * sx); const n = d > 40 ? 2 : .35, fv = (innerWidth < innerHeight ? 62 : 48) + (c.kick || 0); if (C.near !== n || abs(C.fov - fv) > .15) { C.near = n; C.fov = fv; C.updateProjectionMatrix(); } this.stars.position.copy(C.position); if (this.mt) { this.mt.position.x = C.position.x; this.mt.position.z = C.position.z; }
   }
   // the camera of the film: from outside while the door opens, from the seat beside while the belt closes and the engine starts
   shot(dt) {
-    const C = this.cam, a = this.rig, t = this.rider.t, out = this.en === 2, inn = out ? t < .8 : t > 3.45, c = this.c, tall = innerWidth < innerHeight; if (inn && (this.view === 2 || !out)) { this.shotIn = 1; const k = out ? 0 : max(0, (t - 3.45) / 2), dz = a.S.eye[2] + .07, p = a.at(-.36 + k * .1, 1.13, -.42 + dz + k * .1), q = a.at(.26, .87, .42); if (C.near !== .05) C.near = .05; C.fov = tall ? 78 : 58; C.updateProjectionMatrix(); C.position.copy(p); C.lookAt(q); this.stars.position.copy(p); c.a = c.ta = this.own.h + PI; c.x = c.z = undefined; return true; }
-    this.shotIn = 0; if (this.shotK === undefined || this.shotT < .05) { const ok = (x, z) => { const p = a.at(x, 0, z), q = a.at(.8, 0, 0); return this.clear(q.x, q.z, p.x, p.z) > .96 && !this.so.out(p.x, p.z, .4)[2]; }; this.shotK = [[3.5, 1.55, -2.7], [3.7, 1.6, 2.6], [2.9, 2, -3.3], [4.6, 1.7, -.2], [2.4, 2.3, -4.4]].find(q => ok(q[0], q[2])) || null; } if (!this.shotK) return false; const [x, y, z] = this.shotK, e = min(1, this.shotT / 4), p = a.at(x * (tall ? 1.25 : 1) - e * .35, y, z * (tall ? 1.25 : 1) + e * .3), q = a.at(.78, .82, .08); C.near = .1; C.fov = tall ? 58 : 40; C.updateProjectionMatrix(); const k = this.shotT < .7 ? min(1, dt * 7) : 1; C.position.lerp(p, k); if (k < 1) { this.sv ||= V(0, 0, 0); this.sv.lerp(q, this.shotT < .05 ? 1 : k); C.lookAt(this.sv); } else C.lookAt(q); this.stars.position.copy(C.position); c.a = c.ta = Math.atan2(C.position.x - this.p.x, C.position.z - this.p.z); c.x = c.z = undefined; return true;
+    const C = this.cam, a = this.rig, t = this.rider.t, out = this.en === 2, inn = out ? t < .8 : t > 3.45, c = this.c, tall = innerWidth < innerHeight; if (inn && this.view === 2) { this.shotIn = 1; const k = out ? 0 : max(0, (t - 3.45) / 2), dz = a.S.eye[2] + .07, p = a.at(-.36 + k * .1, 1.13, -.42 + dz + k * .1), q = a.at(.26, .87, .42); if (C.near !== .05) C.near = .05; C.fov = tall ? 78 : 58; C.updateProjectionMatrix(); C.position.copy(p); C.lookAt(q); this.stars.position.copy(p); c.a = c.ta = this.own.h + PI; c.x = c.z = undefined; return true; }
+    const fromInside = this.shotIn; this.shotIn = 0; if (this.shotK === undefined || this.shotT < .05) { const ok = (x, z) => { const p = a.at(x, 0, z), q = a.at(.8, 0, 0); return this.clear(q.x, q.z, p.x, p.z) > .96 && !this.so.out(p.x, p.z, .4)[2]; }; this.shotK = [[3.5, 1.55, -2.7], [3.7, 1.6, 2.6], [2.9, 2, -3.3], [4.6, 1.7, -.2], [2.4, 2.3, -4.4]].find(q => ok(q[0], q[2])) || null; } if (!this.shotK) return false; const [x, y, z] = this.shotK, e = min(1, this.shotT / 4), p = a.at(x * (tall ? 1.25 : 1) - e * .35, y, z * (tall ? 1.25 : 1) + e * .3), q = a.at(.78, .82, .08); C.near = .1; C.fov += ((tall ? 58 : 40) - C.fov) * (1 - exp(-dt * 8)); C.updateProjectionMatrix(); const k = 1 - exp(-dt * 8); C.position.lerp(p, k); if (k < 1) { this.sv ||= V(0, 0, 0); this.sv.lerp(q, fromInside || this.shotT <= dt ? 1 : k); C.lookAt(this.sv); } else C.lookAt(q); this.stars.position.copy(C.position); c.a = c.ta = Math.atan2(C.position.x - this.p.x, C.position.z - this.p.z); c.x = c.z = undefined; return true;
   }
   // the eyes of the driver in the real body: one looks round with a finger, the head leans with the bend
   cockpit(o, dt) {
