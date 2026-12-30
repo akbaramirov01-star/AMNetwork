@@ -433,6 +433,11 @@ assert c.post("/admin/notify", json={"id": A2, "kind": "listed"}, headers=H).jso
 assert (A2, "listed") not in notices
 antifraud.requests.post = fake_post11
 # listed letters carry no reason; bulk goes to the background
+assert c.post("/admin/notify", json={"id": A1, "kind": "public_ask"}, headers=H).json == {"result": "sent"}
+assert sent_mail[-1]["from"] == "AM Network <contact@amnetwork.io>" and "amnetwork.io/family/" in sent_mail[-1]["text"]
+for _l in antifraud.NOTICE:
+    _m = antifraud.notice_email("public_ask", "AMN-2026-0012", _l)
+    assert "AMN-2026-0012" in _m["subject"] and "AMN-2026-0012" in _m["text"] and "/status/" in _m["text"] and "{" not in _m["text"], _l
 n0 = len(sent_mail)
 r = c.post("/admin/notify", json={"ids": [A1, A2, A2.upper(), A3], "kind": "listed", "reason": "ignored"}, headers=H)
 assert r.status_code == 200 and r.json == {"queued": 3}, r.json
