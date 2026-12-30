@@ -45,7 +45,28 @@ export class Wide {
     // the biggest houses come first in the list; the ones round the square are taken first, but never more than half of all
     for (let pass = this.h ? 0 : 1; pass < 2; pass++) for (let i = 0; i < n && got < (pass ? lim : lim0); i++) { const o = i * 8, x = D.getInt16(o, true) / 4 + ox, z = D.getInt16(o + 2, true) / 4 + oz, q0 = max(abs(x), abs(z)); if (q0 < this.hole + 4 || this.h && (q0 > 6500 || q0 < this.hole + 900 !== (pass === 0))) continue; got++; const w = (D.getUint8(o + 4) / 16) ** 2, d = (D.getUint8(o + 5) / 16) ** 2, a = D.getUint8(o + 6), h = (D.getUint8(o + 7) / 14) ** 2, k = a >> 6, c = min(C - 1, floor((x + 3600) / 7200 * C)) + C * min(C - 1, floor((z + 3600) / 7200 * C)); if (!cell[max(0, c)]) continue; cell[max(0, c)].push([x, this.y(x, z), z, (a & 63) / 64 * PI, max(w, d), min(w, d), h, k + ((i * 7919) % 997) / 1000, w < d ? 1 : 0]); }
     this.sparks(scene, D, n, ox, oz);
-    const p = [], nn = [], id = [], q = (a, b, c, d, nx, ny, nz) => { const i = p.length / 3; p.push(...a, ...b, ...c, ...d); for (let k = 0; k < 4; k++) nn.push(nx, ny, nz); id.push(i, i + 1, i + 2, i, i + 2, i + 3); }; q([.5, 0, .5], [.5, 0, -.5], [.5, 1, -.5], [.5, 1, .5], 1, 0, 0); q([-.5, 0, -.5], [-.5, 0, .5], [-.5, 1, .5], [-.5, 1, -.5], -1, 0, 0); q([-.5, 0, .5], [.5, 0, .5], [.5, 1, .5], [-.5, 1, .5], 0, 0, 1); q([.5, 0, -.5], [-.5, 0, -.5], [-.5, 1, -.5], [.5, 1, -.5], 0, 0, -1); q([-.5, 1, .5], [.5, 1, .5], [.5, 2, 0], [-.5, 2, 0], 0, 1, 1); q([.5, 1, -.5], [-.5, 1, -.5], [-.5, 2, 0], [.5, 2, 0], 0, 1, -1); q([.5, 1, .5], [.5, 1, -.5], [.5, 2, 0], [.5, 2, 0], 1, 1, 0); q([-.5, 1, -.5], [-.5, 1, .5], [-.5, 2, 0], [-.5, 2, 0], -1, 1, 0);
+    // The two gable ends have one ridge vertex each. Both duplicated
+    // ridge vertices previously followed identical shader transforms.
+    const p = [], nn = [], id = [];
+    const q = (a, b, c, d, nx, ny, nz) => {
+      const i = p.length / 3;
+      p.push(...a, ...b, ...c);
+      for (let k = 0; k < 3; k++) nn.push(nx, ny, nz);
+      id.push(i, i + 1, i + 2);
+      if (d) {
+        p.push(...d);
+        nn.push(nx, ny, nz);
+        id.push(i, i + 2, i + 3);
+      }
+    };
+    q([.5, 0, .5], [.5, 0, -.5], [.5, 1, -.5], [.5, 1, .5], 1, 0, 0);
+    q([-.5, 0, -.5], [-.5, 0, .5], [-.5, 1, .5], [-.5, 1, -.5], -1, 0, 0);
+    q([-.5, 0, .5], [.5, 0, .5], [.5, 1, .5], [-.5, 1, .5], 0, 0, 1);
+    q([.5, 0, -.5], [-.5, 0, -.5], [-.5, 1, -.5], [.5, 1, -.5], 0, 0, -1);
+    q([-.5, 1, .5], [.5, 1, .5], [.5, 2, 0], [-.5, 2, 0], 0, 1, 1);
+    q([.5, 1, -.5], [-.5, 1, -.5], [-.5, 2, 0], [.5, 2, 0], 0, 1, -1);
+    q([.5, 1, .5], [.5, 1, -.5], [.5, 2, 0], null, 1, 1, 0);
+    q([-.5, 1, -.5], [-.5, 1, .5], [-.5, 2, 0], null, -1, 1, 0);
     const m = this.hm = new THREE.MeshStandardMaterial({ roughness: .9, envMapIntensity: .7 }), pal = l => ({ value: l.map(h => new THREE.Vector3(...lin(h))) }); m.onBeforeCompile = s => { Object.assign(s.uniforms, { uW: pal(this.L.w), uR: pal(this.L.r), uNight: uni.uNight, uSky: uni.uSky, uSnow: uni.uSnow });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 iA, iB; varying vec2 vU; varying float vS, vRf, vHh, vKd;').replace('#include <beginnormal_vertex>', 'float kd = floor(iB.w), rh = iB.z > 12. || kd > .5 ? 0. : min(iB.y * .3, 2.8); vec3 objectNormal = normal.y > .5 ? normalize(vec3(normal.x * rh / (iB.y * .5), 1., normal.z * rh / (iB.y * .5))) : normal; float ca = cos(iA.w), sa = sin(iA.w); mat3 rm = mat3(ca, 0., sa, 0., 1., 0., -sa, 0., ca); objectNormal = rm * objectNormal;')
         .replace('#include <begin_vertex>', 'vec3 transformed = position; if (position.y > 1.5) { transformed.x *= rh > 0. ? max(0., iB.x - iB.y * .92) : iB.x; transformed.y = iB.z + rh; } else { transformed.x *= iB.x; transformed.z *= iB.y; transformed.y = position.y > .5 ? iB.z : -9.; } vU = vec2(abs(normal.x) > .5 ? transformed.z + iB.y * .5 : transformed.x + iB.x * .5, transformed.y); vRf = normal.y > .5 ? 1. : 0.; vS = fract(iB.w); vHh = iB.z; vKd = kd; transformed = rm * transformed + iA.xyz;');
