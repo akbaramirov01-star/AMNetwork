@@ -85,7 +85,12 @@ export class Rider {
     // Reversing the track must land on pavement, not the seated foot pose.
     if (out && !this.keep && b >= 1.62) this.keep = { LeftFoot: V(1.41, .08, .14), RightFoot: V(1.17, .08, -.1) };
     // feet: walking by itself until they are lifted over the sill
-    let lf = null, rf = null; if (b >= 1.62) { if (!this.keep) { this.keep = {}; for (const n of ['LeftFoot', 'RightFoot']) { const p = f.b[n].getWorldPosition(V()); A.b.updateWorldMatrix(true, false); this.keep[n] = p.applyMatrix4(A.b.matrixWorld.clone().invert()); } this.keep.LeftFoot.x = max(1.16, this.keep.LeftFoot.x); } const kp = (n, L) => { const k = this.keep[n].toArray(); return V(...track(L.map(q => [q[0], q[1] || k]), b)); }; rf = kp('RightFoot', IN.rf); lf = kp('LeftFoot', IN.lf); } else if (out) this.keep = null;
+    let lf = null, rf = null; if (b >= 1.62) { if (!this.keep) { this.keep = {}; for (const n of ['LeftFoot', 'RightFoot']) { const p = f.b[n].getWorldPosition(V()); A.b.updateWorldMatrix(true, false); this.keep[n] = p.applyMatrix4(A.b.matrixWorld.clone().invert()); } this.keep.LeftFoot.x = max(1.16, this.keep.LeftFoot.x); } const kp = (n, L) => { const k = this.keep[n].toArray(); return V(...track(L.map(q => [q[0], q[1] || k]), b)); }; rf = kp('RightFoot', IN.rf); lf = kp('LeftFoot', IN.lf);
+      if (S.lift) {
+        rf.y += S.lift * part(b, 1.62, 1.82);
+        lf.y += S.lift * part(b, 2.35, 2.62);
+        hip.y += S.lift * part(b, 1.62, 2.1) * (1 - part(b, 2.55, 3.12));
+      } } else if (out) this.keep = null;
     const W = this.grip(0, A.sw), wr = W[0], wl = W[1], hand = n => { const p = f.b[n + 'Hand'].getWorldPosition(V()).applyMatrix4(A.b.matrixWorld.clone().invert()); return { p, q: Q(), a: POSES.rest }; };
     // left hand: the outer handle, later the inner one, then the wheel
     const oh = () => { const h = V(...A.handle(0, S.out)), a = d.a, nx = V(cos(a), 0, -sin(a) * d.s * -1); return this.at(h, V(-nx.x * .5, .35, .8), nx, HOLD); }, ih = () => { const h = V(...A.handle(0, [inn.x, inn.y, .56])); return this.at(h, V(.35, -.1, .95), V(-.25, .95, .1), HOLD); };
