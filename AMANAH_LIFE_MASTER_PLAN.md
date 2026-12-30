@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 4bc28c1 · K5. Offline typed NPC messages, 180 Unicode code points and 32 recent exchanges in the local Life save. Existing quick actions remain separate. 196/196 city tests. Chromium New Life → Dushanbe → phone, 844×390 and 390×844. Verified Enter, touch and click, escaped markup, unread then read persisted, four messages restored via Life.saved(), movement released during typing and resumed after closing. Physical iPhone keyboard and IME unverified.
+
 - 2f3afc7 · Dushanbe New Life, QA-funded Grand. Lane index overlaps at sign centres 8/260 → 0/260, all 260 retained signs returned a solid, tree overlaps 0/6356 both. Reverse braking and eight shoreline probes, deterministic 30/60 Hz synthetic tests including lateral slide, dry crossing and pole at 23 m/s. 194/194. Chromium SwiftShader 1560×720, matched pose with different traffic, chase calls/triangles 364/1560765 → 371/1609226, cockpit 340/1480621, accelerated to 6.89 m/s from cockpit. Captures preceded extraction of identical sign filter into phys.js. No device FPS, Dubai reproduction or exhaustive NPC route validation.
 
 - c9fc10e · Grand panel finish. Scan the actual moving meshes at load, store four edge distances per vertex (8 bytes), roll paint and clearcoat normals into the join and attenuate light at the lip. Separate arch-to-lamp bumper returns. Both Grand assets have the seven expected paint meshes. No extra pass, triangles, hinge edits, collision changes or asset files. GT / SUV and interior unchanged.
