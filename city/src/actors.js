@@ -1,4 +1,4 @@
-import { reshape } from './dushanbe-cars.js';
+import { reshape, visor } from './dushanbe-cars.js';
 import { boundFleet, visiblePrefix } from './visibility.js';
 // Vehicles, people and trees of the real cities. Models: /city/m (made with Higgsfield for AM Network: no brands, no faces).
 import { weave } from './weave.js';
@@ -21,15 +21,38 @@ const FILM = { ev: [.265, .092, -.268, .69], evsuv: [.262, .07, -.37, .69], seda
 // a real car (cars.js): the body, its windows, and the cabin with a driver that all of them share
 const coded = g => { const c = g.attributes.color, n = c.count, a = new Uint8Array(n * 4), w = new Float32Array(n); for (let i = 0; i < n; i++) { for (let k = 0; k < 4; k++) a[i * 4 + k] = Math.round(c.array[i * 4 + k] * 255); w[i] = a[i * 4 + 3] >> 4; } g.setAttribute('aCo', new THREE.BufferAttribute(a, 4, true)); g.setAttribute('aWh', new THREE.BufferAttribute(w, 1)); g.setAttribute('aDm', new THREE.BufferAttribute(new Float32Array(n), 1)); g.setAttribute('aAo', g.attributes._ao || new THREE.BufferAttribute(new Float32Array(n).fill(1), 1)); for (const k of ['color', '_ao', 'uv']) g.deleteAttribute(k); if (!g.index) g.setIndex(Array.from({ length: n }, (_, i) => i)); return g; };
 const part = (g, name) => { let r = null; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh && o.material.name === name) r = o; }); return r && real(r.geometry, r.matrixWorld); };
-let inside = null; async function real3(name, a, b, x) { let geo = coded(part(a, 'car')); const lod = coded(part(b, 'car')), glass = part(a, 'glass'); if (glass && x.cab) { inside ||= get(A('m/cabin.glb')).then(g => { let o; g.scene.updateMatrixWorld(true); g.scene.traverse(q => { if (q.isMesh) o = q; }); return coded(real(o.geometry, o.matrixWorld)); }); /* the cabin never reaches out of the body */ x.cab[4] = Math.min(x.cab[4], x.size[0] * .455); const [c, t] = fit(await inside, x.cab); t.setIndex(Array.from({ length: t.attributes.position.count }, (_, i) => i)); geo = mergeGeometries([geo, c, t]); } if (glass) for (const k of ['color', '_ao', 'uv']) glass.deleteAttribute(k); const fm = x.pm ? await new THREE.TextureLoader().loadAsync(A('m/' + (FILE[name] || name) + '.webp')) : null; if (fm) { fm.colorSpace = THREE.NoColorSpace; fm.premultiplyAlpha = false; fm.anisotropy = 8; } return { name, geo, lod, glass, mat: carMat(name, x.w, x.size, true, x.cab?.[0] || 0, fm, x.pm), matF: carMat(name, x.w, x.size, false, x.cab?.[0] || 0, fm, x.pm), w: x.w, size: x.size, v: 3 }; }
+function nose(g, coupe, distant) {
+  const { positions, colors, indices } = visor(coupe, distant);
+  const part = new THREE.BufferGeometry();
+  part.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  part.setAttribute('aCo', new THREE.Uint8BufferAttribute(colors, 4, true));
+  for (const key of ['aDm','aWh','aAo']) {
+    part.setAttribute(key, new THREE.BufferAttribute(new Float32Array(positions.length / 3).fill(key === 'aAo' ? 1 : 0), 1));
+  }
+  part.setIndex(indices);
+  part.computeVertexNormals();
+  return mergeGeometries([g, part]);
+}
+let inside = null; async function real3(name, a, b, x, local) {
+  let geo = coded(part(a, 'car')), lod = coded(part(b, 'car'));
+  const glass = part(a, 'glass');
+  if (local) {
+    const coupe = name === 'gt';
+    for (const g of [geo, lod, glass]) if (g) reshape(g, coupe);
+    geo = nose(geo, coupe, false);
+    lod = nose(lod, coupe, true);
+    // Keep occupants rigid. Move the low coupe's seat back and down.
+    x = { ...x, size: coupe ? [1.81,1.26,4.49] : [1.99,1.89,5.05], cab: x.cab?.slice() };
+    if (coupe && x.cab) {
+      x.cab[1] -= .105;
+      x.cab[3] -= .105;
+    }
+  }
+  if (glass && x.cab) { inside ||= get(A('m/cabin.glb')).then(g => { let o; g.scene.updateMatrixWorld(true); g.scene.traverse(q => { if (q.isMesh) o = q; }); return coded(real(o.geometry, o.matrixWorld)); }); /* the cabin never reaches out of the body */ x.cab[4] = Math.min(x.cab[4], x.size[0] * .455); const [c, t] = fit(await inside, x.cab); t.setIndex(Array.from({ length: t.attributes.position.count }, (_, i) => i)); geo = mergeGeometries([geo, c, t]); } if (glass) for (const k of ['color', '_ao', 'uv']) glass.deleteAttribute(k); const fm = x.pm ? await new THREE.TextureLoader().loadAsync(A('m/' + (FILE[name] || name) + '.webp')) : null; if (fm) { fm.colorSpace = THREE.NoColorSpace; fm.premultiplyAlpha = false; fm.anisotropy = 8; } return { name, geo, lod, glass, mat: carMat(name, x.w, x.size, true, x.cab?.[0] || 0, fm, x.pm), matF: carMat(name, x.w, x.size, false, x.cab?.[0] || 0, fm, x.pm), w: x.w, size: x.size, v: 3 }; }
 const FILE = { grand: 'sedan' }; /* the car of the hero, as the others see it from far */
 export async function vehicle(name, city) {
   const [a, b] = await Promise.all([get(A('m/' + (FILE[name] || name) + '.glb')), get(A('m/' + (FILE[name] || name) + '.lod.glb'))]), mx = a.parser.json.meshes[0].extras || {}; if (mx.v === 3) {
-    const model = await real3(name, a, b, mx);
-    if (city === 'dushanbe' && (name === 'gt' || name === 'lsuv')) {
-      for (const g of [model.geo, model.lod, model.glass]) if (g) reshape(g, name === 'gt');
-    }
-    return model;
+    return real3(name, a, b, mx, city === 'dushanbe' && (name === 'gt' || name === 'lsuv'));
   }
   const pick = g => { let r; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) r = o; }); return r; }, h = pick(a), l = pick(b), x = h.userData.w ? h.userData : a.parser.json.meshes[0].extras || {}, W = x.w || [], size = x.size || [1.9, 1.5, 4.5], geo = real(h.geometry, h.matrixWorld), lod = real(l.geometry, l.matrixWorld), m = h.material;
   for (const g of [geo, lod]) g.setAttribute('aDm', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1)); for (const g of [geo, lod]) if (!g.attributes.aWh) g.setAttribute('aWh', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1)); m.envMapIntensity = 1.15; m.side = THREE.FrontSide; const w = [0, 1, 2, 3].map(i => new THREE.Vector4(...(W[i] || [0, 0, 0, 0]))), dim = new THREE.Vector3(...size);

@@ -1,5 +1,5 @@
 // Local coachwork for catalogue slots 7 and 8. Use metres in car space,
-// +Z forward. All layers, including windows and seats, follow one surface.
+// +Z forward. All layers, including windows, follow one surface.
 const ramp = (a, b, n) => {
   const t = Math.min(1, Math.max(0, (n-a)/(b-a)));
   return t*t*(3-2*t);
@@ -58,4 +58,52 @@ const utility = [[.93,.92,.88],[.023,.026,.032],[.84,.88,.92],[.045,.046,.05]];
 export function localPaint(k,u) {
   const colors = k === 'gt' ? sport : k === 'lsuv' ? utility : null;
   return colors && colors[Math.floor(u * colors.length)];
+}
+
+// Recessed visor with two separate lamp signatures. Build into the car
+// mesh once. Roles 4 and 8 reuse Fleet's existing lamps and brightwork.
+export function visor(coupe, distant) {
+  const positions=[], colors=[], indices=[];
+  const stations = coupe ? [0,.17,.32,.46,.59,.7,.775] : [0,.23,.44,.54,.67,.78,.89];
+  const point = (x,t,depth) => {
+    const y = coupe ? .534 + .155*t + x*x*(.048-.035*t) : .832 + .196*t + .012*x;
+    const z = coupe ? 2.191 - .377*x*x - .036*t : 2.548 - 1.12*Math.max(0,x-.34)**2 - (.051+.065*x)*t;
+    return [x,y,z+depth];
+  };
+  const dark=[22,30,38,0], metal=[109,127,137,8], led=[223,249,255,4];
+  function strip(from,to,lo,hi,shade,offset=0,inset=offset) {
+    const xs=[from,...stations.filter(x=>x>from && x<to),to];
+    for (const side of [-1,1]) {
+      let prev;
+      for (const x of xs) {
+        const j=positions.length/3;
+        for (const [t,d] of [[lo,offset],[hi,inset]]) {
+          const [u,v,w]=point(x,t,d);
+          positions.push(side*u,v,w);
+          colors.push(...shade);
+        }
+        if (prev !== undefined) {
+          if (side>0) indices.push(prev,j,j+1, prev,j+1,prev+1);
+          else indices.push(prev,j+1,j, prev,prev+1,j+1);
+        }
+        prev=j;
+      }
+    }
+  }
+  const edge=stations.at(-1);
+  strip(0,edge,0,1,dark);
+  strip(0,edge,1,1.015,metal,0,-.09);
+  strip(0,edge,-.015,0,dark,-.08,0);
+  strip(coupe ? .29 : .48,edge-.025,.69,.85,led,.008);
+  if (!distant) {
+    strip(0,edge,.92,.98,metal,.004);
+    if (coupe) {
+      strip(.43,.68,.32,.42,led,.007);
+      strip(.015,.29,.46,.5,metal,.006);
+    } else {
+      for (const x of [.51,.61,.71]) strip(x,x+.063,.25,.5,led,.008);
+      strip(.828,.865,.06,.85,led,.01);
+    }
+  }
+  return {positions,colors,indices};
 }
