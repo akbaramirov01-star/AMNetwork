@@ -111,6 +111,8 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 2f3afc7 · Dushanbe New Life, QA-funded Grand. Lane index overlaps at sign centres 8/260 → 0/260, all 260 retained signs returned a solid, tree overlaps 0/6356 both. Reverse braking and eight shoreline probes, deterministic 30/60 Hz synthetic tests including lateral slide, dry crossing and pole at 23 m/s. 194/194. Chromium SwiftShader 1560×720, matched pose with different traffic, chase calls/triangles 364/1560765 → 371/1609226, cockpit 340/1480621, accelerated to 6.89 m/s from cockpit. Captures preceded extraction of identical sign filter into phys.js. No device FPS, Dubai reproduction or exhaustive NPC route validation.
+
 - c9fc10e · Grand panel finish. Scan the actual moving meshes at load, store four edge distances per vertex (8 bytes), roll paint and clearcoat normals into the join and attenuate light at the lip. Separate arch-to-lamp bumper returns. Both Grand assets have the seven expected paint meshes. No extra pass, triangles, hinge edits, collision changes or asset files. GT / SUV and interior unchanged.
 - Local Russian /city/ → New Life → Dushanbe, funded profile and shop purchase. Scripted camera, light and controls. Selected 1560×720 SwiftShader captures. First comparison whole-scene calls front 342→339, rear 321→325 with independent traffic. Front bumper endpoint refined after inspection. Drove 1.81 m in one second. Exit blocked at 4.29 m/s, stationary door opened to 1.064 rad at 30 Hz, reboarded at 60 Hz with door shut and avatar retained. 189 city tests passed. No phone GPU measurement.
 
