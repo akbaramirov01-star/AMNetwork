@@ -1,4 +1,4 @@
-import { testDriveAnchor, parked, approachStart, doorMessage } from './doorway.js';
+import { testDriveAnchor, parked, approachStart, rentalRoom, doorMessage } from './doorway.js';
 // Screens of the "live a life" mode. Rules are in life.js, the walkable city in street.js.
 import { folkUI, FOLK } from './folk.js';
 import { Album, withMemory, memory } from './album.js';
@@ -171,7 +171,7 @@ export class Life {
     const S = this.st, x = this.tx, c = S.cab; if (!x || !c || S.ride !== 3) return; if (this.outP(x.k)) { this.drop(true); return this.fromPort(x.k); } const e = Array.isArray(x.k) ? { x: x.k[0], z: x.k[1] } : this.pl[x.k]; c.state = 'ride'; this.asig = ''; this.goal = Array.isArray(x.k) ? null : x.k; S.beam(e.x, e.z); S.onStop = () => { }; S.go(e.x, e.z, () => { this.drop(true); if (Array.isArray(x.k)) S.beam(null); else this.arrive(x.k); }); this.hud();
   }
   drop(there) { const S = this.st, x = this.tx, s = this.s; this.tx = null; S.stop(); S.mount(0); S.send(); if (!there) { this.goal = null; S.beam(null); } if (x?.n) { const n = there ? x.n : Math.ceil(x.n / 2); s.money = max(0, s.money - n); this.toast(this.t('tx_paid', { n: this.num(n) })); this.save(); } this.asig = ''; this.hud(); }
-  rent(p) { const s = this.s, S = this.st; if (s.money < 20) { this.toast(this.t('t_money'), 'bad'); return; } s.money -= 20; const o = S.hire(p); this.toast(this.t('rn_ok'), 'good'); this.save(); this.hud(); S.into(o, 2, () => { this.asig = ''; }); this.asig = ''; }
+  rent(p) { const s = this.s, S = this.st; if (s.money < 20) { this.toast(this.t('t_money'), 'bad'); return; } if (S.en || S.ride > 1 || !S.pn.includes(p)) return; if (!rentalRoom(S, p)) return S.onBlockedDoor?.(); if (S.own?.rent) S.giveBack(); s.money -= 20; const o = S.hire(p); this.toast(this.t('rn_ok'), 'good'); this.save(); this.hud(); S.into(o, 2, () => { this.asig = ''; }); this.asig = ''; }
   // an honest driver pays for a scratch
   hit(v, car) { const n = performance.now(), s = this.s; if (n - (this.hitAt || 0) < 5000) return; if (car > 3.2) { this.hitAt = n; const c = min(s.money, round(5 + car * 2.5)); if (c > 0) { s.money -= c; this.toast(this.t('cr_bump', { n: this.num(c) })); this.save(); this.hud(); } this.buzz([30, 20, 30]); } else if (v > 4) { this.hitAt = n; this.buzz(30); } }
   // words over the head of a passer-by

@@ -53,7 +53,9 @@ export class Rider {
     g.quaternion.copy(car).multiply(qa.setFromAxisAngle(UP, K.yaw)); g.position.copy(M(V(K.hip.x, K.hip.y - this.hipH, K.hip.z))); g.updateMatrixWorld(true); const hw = M(K.hip); B.Hips.parent.worldToLocal(hw); B.Hips.position.lerp(hw, w); g.updateMatrixWorld(true);
     const fy = V(sin(K.yaw), 0, cos(K.yaw)), sd = V(cos(K.yaw), 0, -sin(K.yaw)), br = sin(this.brt * 1.35) * .004, nk = K.hip.clone().addScaledVector(UP, this.back * cos(K.lean) * cos(K.side || 0) + br).addScaledVector(fy, this.back * sin(K.lean)).addScaledVector(sd, this.back * sin(K.side || 0)); f.aim('Spine02', 'neck', wp('neck').lerp(M(nk), w));
     // the head stays upright while the back leans
-    const right = dir(sd); this.spin('neck', right, K.lean * .35 * w); this.spin('Head', right, (K.lean * .5 + (K.nod || 0)) * -1 * -w); if (K.look) { this.spin('neck', dir(UP), K.look * .4 * w); this.spin('Head', dir(UP), K.look * .6 * w); }
+    const right = dir(sd), counter = A.transfer ? -.48 : 1;
+    this.spin('neck', right, K.lean * .35 * w * counter);
+    this.spin('Head', right, (K.lean * .5 + (K.nod || 0)) * w * counter); if (K.look) { this.spin('neck', dir(UP), K.look * .4 * w); this.spin('Head', dir(UP), K.look * .6 * w); }
     for (const [n, p, k] of [['Left', K.lf, K.kl], ['Right', K.rf, K.kr]]) if (p) { f.reach(n + 'UpLeg', n + 'Leg', n + 'Foot', wp(n + 'Foot').lerp(M(p), w), dir(k || V(n === 'Left' ? .1 : -.1, 1, .5))); if (B[n + 'ToeBase']) { const a = wp(n + 'Foot'); f.aim(n + 'Foot', n + 'ToeBase', a.addScaledVector(dir(K.toe || V(0, .3, 1)), .15)); } }
     [K.rh, K.lh].forEach((h, i) => { const n = i ? 'Left' : 'Right'; if (h) f.reach(n + 'Arm', n + 'ForeArm', n + 'Hand', M(h.p), dir(h.e || V(i ? .55 : -.55, -1, -.25))); if (!this.hm || !this.shown) return; const p = wp(n + 'Hand'), e = wp(n + 'ForeArm'), q = h ? car.clone().multiply(h.q) : this.rest(p, e, i); this.hm.set(i, p, q, h ? h.a : POSES.rest, this.hs, e); });
   }
@@ -82,6 +84,13 @@ export class Rider {
     const [x, z] = track(out ? EXIT_ROOT : IN.root, b), yaw = track(IN.yaw, b), sit = part(b, 1.62, 1.95), f = this.f; if (b < 1.62) { const p = this.last || [x, z], sp = Math.hypot(x - p[0], z - p[1]) / max(dt, .001); this.sp = (this.sp || 0) + (min(1.5, sp) - (this.sp || 0)) * min(1, dt * 8); } else this.sp = 0; this.last = [x, z]; A.b.updateWorldMatrix(true, false); f.g.position.copy(A.at(x, 0, z)); f.g.position.y = this.o.ground?.(f.g.position.x, f.g.position.z) ?? f.g.position.y; f.g.quaternion.copy(A.g.quaternion).multiply(qa.setFromAxisAngle(UP, yaw)); f.g.rotation.order = 'YXZ'; f.step(dt, this.sp); f.g.updateMatrixWorld(true); this.show(1);
     const hip = V(x, track(IN.hip, b) * (b < 1.62 ? this.q : 1) + (b >= 1.62 ? (this.q - 1) * .5 * (1 - part(b, 1.62, 2.7)) : 0), z), lean = track(IN.lean, b), side = track(IN.side, b); if (b >= 1.62) hip.y += .055 * (this.q - 1) * part(b, 2, 2.7);
     if (b > 2.55) hip.lerp(V(S.seat[0] + .025, S.seat[1] + .055 * this.q, S.seat[2] + .25), part(b, 2.55, 3.12));
+    // Fold below the low GT roof before the head crosses the rail.
+    // Both directions use the same path in local film time.
+    if (S.lowRoof) {
+      const tuck = part(b, 1.84, 2.28) * (1 - part(b, 2.39, 2.94));
+      hip.y -= .19 * tuck;
+      hip.z -= .14 * tuck;
+    }
     // Reversing the track must land on pavement, not the seated foot pose.
     if (out && !this.keep && b >= 1.62) this.keep = { LeftFoot: V(1.41, .08, .14), RightFoot: V(1.17, .08, -.1) };
     // feet: walking by itself until they are lifted over the sill

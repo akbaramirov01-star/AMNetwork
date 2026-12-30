@@ -51,7 +51,7 @@ export function boardingCar(scene, o, v) {
   trim(b,liner,x-cut.inner,.055,length,(x+cut.inner)/2,h-.025,mid);
   const out=[x+.026,y-.092,cut.back+.2];
   trim(leaf,metal,.043,.032,.155,...out);
-  const S={...SPEC.e,size:v.size,seat:gt?[.36,.377,-.28]:[.41,.68,-.19],
+  const S={...SPEC.e,lowRoof:gt,size:v.size,seat:gt?[.36,.377,-.28]:[.41,.68,-.19],
     out,inn:[x-.17,y-.105,.52],lift:gt?-.03:.145};
   scene.add(g);
   return {transfer:true,S,g,b,o,door,sw:0,axis:new T.Vector3(0,.4,-.92).normalize(),rimAt:0,

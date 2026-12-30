@@ -18,7 +18,11 @@ export function stoppingInput(o) {
 
 // Check the driver's side in the same coordinates as Rider, including
 // the open door, the sill and the space needed to stand behind it.
-export function room(s, o) {
+export function rentalRoom(s, p) {
+  return room(s, { x:p[0], z:p[1], h:p[2] }, p);
+}
+
+export function room(s, o, self = o) {
   const cars = s.near8(o.x, o.z);
   for (const [u, v, radius] of [[1.52,-.5,.36],[1.66,-.34,.36],[1.25,.02,.3],[1.55,.27,.28],[1.94,.27,.24],[1.25,.55,.22]]) {
     const x = o.x + Math.cos(o.h)*u + Math.sin(o.h)*v;
@@ -26,7 +30,7 @@ export function room(s, o) {
     if (s.push(x,z,radius)[2] || s.so.out(x,z,radius)[2] || s.wet(x,z) ||
         s.clear(o.x,o.z,x,z,true) < .999) return false;
     for (const q of cars) {
-      if (q.r === o) continue;
+      if (q.r === self) continue;
       const dx = x-q.x, dz = z-q.z, c = Math.cos(q.h), a = Math.sin(q.h);
       if (Math.abs(dx*c-dz*a) < q.W/2+radius && Math.abs(dx*a+dz*c) < q.L/2+radius) return false;
     }

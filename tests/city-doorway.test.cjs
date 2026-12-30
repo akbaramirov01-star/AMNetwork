@@ -91,3 +91,13 @@ test('exit keeps the sill pose then steps back 35 cm at 30 and 60 Hz', () => {
     assert.ok(distance > .34 && distance < .36);
   }
 });
+
+test('rental clearance excludes only the selected parking record before charging', async () => {
+  const { rentalRoom } = await load();
+  const p=[0,0,0,'gt'], pass=(x,z)=>[x,z,false];
+  const cars=[{x:0,z:0,h:0,W:2,L:5,r:p}];
+  const s={push:pass,so:{out:pass},clear:()=>1,wet:()=>false,near8:()=>cars};
+  assert.ok(rentalRoom(s,p));
+  cars.push({x:2,z:0,h:0,W:2,L:5,r:p.slice()});
+  assert.equal(rentalRoom(s,p),false);
+});
