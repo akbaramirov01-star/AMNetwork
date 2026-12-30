@@ -111,6 +111,18 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- a0b9829 · Dushanbe driver exit. Reproduced a stationary LSUV refusal in New Life at 60 Hz. A car passing the door at 7.49 m/s blocked clearance. Removing only traffic from the diagnostic query cleared it. The driver remained in control and a normal retry after 5 s succeeded. GT exited at 30 Hz. All ten messages now explain waiting or moving the car and trying again. Safety unchanged. Added 30/60 Hz regression for traffic clearing and a solid obstruction. 183 city tests passed.
+- 8588cb4 · New Life aerial crowd. At long range defer posing and drawing pedestrians under roughly two pixels. Keep movement, avoidance, animation clocks and hero. Restore at closer range or on leaving the fly-in. No camera, sound, simulation duration, resolution or skip changes. 184 city tests passed.
+- Local Chromium /city/ → New Life → Dushanbe. Mobile viewport 844×390, 1688×780 buffer. Selected SwiftShader canvas captures at 0.6 / 6.07 / 10.4 s, camera Y 1741 / 89 / 3. Intro ended and ready was true. Rasterization suppressed between captures. CPU comparison below uses a fixed scale and scripted 1/30 s ticks with raster draws suppressed throughout. Cold starts at first Life intro frame, warm replays the same scene. Excludes load, browser compositing and device GPU time.
+- Controlled A/B, same home seed 221145, 313 frames each, identical camera heights. Excluded exploratory runs with different homes. Life.frame CPU elapsed p50/p95/max in ms, mean triangles and calls per frame.
+
+| Dushanbe | Before ms | After ms | Mean triangles before → after | Calls before → after |
+|---|---|---|---|---|
+| Cold | 24.5/74.6/208.5 | 19.9/89.6/190.7 | 1,104,396 → 1,048,309 | 306 → 300 |
+| Replay | 19.2/40.4/78.1 | 17.6/45.7/223.5 | 1,429,366 → 1,364,537 | 316 → 310 |
+
+- First 100 cold frames, median people work 1.5 → 0.7 ms. Frame 20 skinned geometry 135,426 → 8,260 triangles. Both p95 values worsened in this single pair. Stutter remains unresolved. At 5.30 s on replay draw consumed 208 of 223.5 ms. Cold program count also increased around 5.33–5.77 s, but spikes precede these changes. Profile individual Street.draw passes and driver stalls on hardware before attributing this to compilation. No physical phone or real-time FPS claim.
+
 - 87bcc5b, 250c852 · Dushanbe GT and LSUV. Split the shaped near body, cabin wall and glass in local coordinates at boarding time. The fixed and moving pieces share cut edges. Cached per vehicle geometry, transient driver rig only. Existing CC BY 4.0 credits in credits.html lines 20/22, source mappings in tools/traffic-cars.mjs. No new third-party files, no changes to physics, catalogue IDs or save format.
 - Local Chromium /city/ → New Life → Dushanbe, funded QA profile. Shop buttons 24,000 / 14,800. Scripted vehicle placement, Street and Life actions, 30/60 Hz ticks. Simulated blocked clearance before rent charged zero, repeated rent on the same record charged 20 once per model. GT at 30 and LSUV at 60 reached ride=2, peak door 1.062 / 1.067 rad. On one rental run SUV remained in ride=2 after requesting exit, reason not instrumented. Exit worked in separate tests. Moving exit blocked at 18 m/s. GT head joint at lateral x=.75 m measured y=.92 through the low opening after tuck. 182 city tests passed. Static area checks include the far wall and inner lining.
 - Raster draws suppressed between selected real 1560×720 SwiftShader frames. No device FPS, exhaustive clothing/kerb clipping or physical phone check. No visible belt strap on the temporary rig. Fleet and normal interior resume after the transfer. Test roadside availability and soft-body intersections again on hardware.
