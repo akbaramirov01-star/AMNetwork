@@ -73,6 +73,13 @@ export function port(N, id, c) {
 }
 // ——— the square before the terminal of a city whose streets end long before the airport: data/port/<id>.json, a window of its own
 const KEPT = new Map(); export const hasPort = id => has('data/port/' + id + '.json');
-export async function portData(id) { if (!KEPT.has(id)) { const r = await fetch(A('data/port/' + id + '.json')); if (!r.ok) throw new Error('port'); KEPT.set(id, await r.json()); } return KEPT.get(id); }
+export async function portData(id) { if (!KEPT.has(id)) { const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
+    try {
+      const r=await fetch(A('data/port/'+id+'.json'),{signal:controller.signal});
+      if (!r.ok) throw new Error('port');
+      const data=await r.json();
+      if (!data?.port) throw new Error('terminal');
+      KEPT.set(id,data);
+    } finally { clearTimeout(timer); } } return KEPT.get(id); }
 // far mountains, where the real land of the city is too far away to be drawn
 export function horizon(N) { const st = N.st; if (!N.d.port || !st.mount) return; const t = new THREE.TextureLoader().load(A('tex/f/mount.webp')); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.set(3, 1); const h = 520 * st.mount, m = new THREE.Mesh(new THREE.CylinderGeometry(3000, 3000, h, 72, 1, true), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.BackSide, fog: false, depthWrite: false })); m.position.y = h / 2 - 34; m.renderOrder = -7; m.frustumCulled = false; m.onBeforeRender = () => m.material.color.setScalar(1 - .9 * (N.night || 0)); N.scene.add(m); }

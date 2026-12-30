@@ -1,3 +1,4 @@
+import { restoreDay } from './flight-state.js';
 // "Live a life": one person from the kindergarten to old age. Pure rules, tested by tests/city-life.test.cjs.
 // No interest, no games of chance, no buying of votes; faith is never measured, only deeds towards people are counted.
 import { cleanMarks } from './books.js';
@@ -166,6 +167,7 @@ export function load(txt) {
   try {
     const a = JSON.parse(txt); if (!a || a.v !== 1 || typeof a !== 'object') return null; const s = create({ sex: a.sex === 'f' ? 'f' : 'm', at: 4, city: /^[a-z0-9_]{2,24}$/.test(a.city) ? a.city : 'dushanbe', dream: DREAMS.includes(a.dream) ? a.dream : a.dream && a.dream.startsWith('pres') ? 'leader' : 'doctor', seed: +a.seed || 1 }), N = (k, lo, hi) => { const v = +a[k]; if (isFinite(v)) s[k] = cl(v, lo, hi); };
     if (!(a.m >= 48 && a.m <= END * 12 + 12)) return null; for (const [k, lo, hi] of [['tick', 0, 1e4], ['m', 48, 1000], ['from', 4, 62], ['know', 0, 100], ['health', 5, 100], ['fam', 0, 100], ['trust', 5, 100], ['deeds', 0, 1e5], ['money', 0, 1e7], ['bank', 0, 1e7], ['share', 0, 1e7], ['put', 0, 1e7], ['act', 0, ACTS], ['lvl', 0, 5], ['exp', 0, 1e4], ['last', 0, 1e4], ['home', 0, 3], ['wed', 0, 1000], ['jar', 0, 999], ['taught', 0, 9999], ['haul', 0, 1e5], ['zak', 0, 1e6], ['paid', 0, 1e7], ['earned', 0, 1e8], ['office', 0, 3], ['term', 0, 1000], ['runAt', 0, 1100], ['evAt', 0, 1100], ['dreamOk', 0, 1000], ['end', 0, 1], ['hawl', 0, 12], ['zLate', 0, 999], ['look', 0, 99]]) N(k, lo, hi);
+    restoreDay(s,a);
     // v1 profiles can contain every catalogue model, including the newer V6–V9.
     const car = +a.car;
     if (Number.isInteger(car) && car >= 0 && car < CAR.length) s.car = car;

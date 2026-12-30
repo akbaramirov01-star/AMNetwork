@@ -8,4 +8,4 @@ test('texts of the airport: ten languages, the same places for names, nothing mi
   for (const m of code.matchAll(/'(av_[a-z0-9]+)'/g)) assert.ok(T.en[m[1]], 'missing: ' + m[1]);
 });
 test('the dua of the journey stays until the traveller goes on, and comes from Quran.com', () => { const s = src('lifeui.js'); assert.match(s, /duaRead\(alive\)/); assert.match(s, /api\.quran\.com/); assert.ok(!/لِتَسْتَوُ|سُبْحَانَ الَّذِي سَخَّرَ|سُبْحَـٰنَ ٱلَّذِى/.test(code), 'no verse is written into the code'); });
-test('one flight, one plane: the livery of the origin is taken to the landing', () => { const s = src('lifeui.js'); assert.match(s, /this\.field\(to, from\)/); assert.match(s, /own: from, back: true/); });
+test('one flight, one plane: the livery of the origin is taken to the landing', () => { const s = src('lifeui.js'); assert.match(s, /this\.field\(to, from, signal\)/); assert.match(s, /own: from, back: true/); });

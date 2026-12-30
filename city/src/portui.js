@@ -11,11 +11,13 @@ export const portUI = {
   // to the square; out: the traveller has just come out of the terminal, else he comes from the city and stands a few steps away
   async toPort(out) {
     const S = this.st, s = this.s; if (!S || this.porting) return false; this.porting = 1; let ok = false; try { await this.veil(this.airName(s.city).replace(/ \(\w+\)$/, ''), this.t('tw_way'), async () => {
-      if (S.town0) { const a = this.pl.air; if (!a) return; await S.jumpTo(a.x + S.c0[0], a.z + S.c0[1], v => this.bar(v)); } else { const d = await portData(s.city), E = this.pl.air; if (!S.d.port) this.edge = { x: E.x, z: E.z, a: E.a, d: E.d }; if (!d.port || !await this.window1(d, null, d.c)) return; } ok = this.atDoor(out) && this.st === S; }); } catch (e) { console.warn(e); } this.porting = 0; this.hud(); return ok;
+      if (S.town0) { const a = this.pl.air; if (!a) return; await S.jumpTo(a.x + S.c0[0], a.z + S.c0[1], v => this.bar(v)); } else { const d = await portData(s.city), E = this.pl.air; if (!S.d.port) this.edge = { x: E.x, z: E.z, a: E.a, d: E.d }; if (!d.port || !await this.window1(d, null, d.c)) return; } ok = this.atDoor(out) && this.st === S; }); } catch (e) { console.warn(e); } this.porting = 0;
+    if (this.st===S && this.on) { if (ok) this.save(); else this.toast(this.t('lf_nomap'),'bad'); this.hud(); }
+    return ok;
   },
   // from the square back into the city, straight to the goal
   async fromPort(k) {
-    const S = this.st; if (!S || this.porting) return; this.porting = 1; const g = Array.isArray(k) ? [k[0] + S.c0[0], k[1] + S.c0[1]] : null; try { await this.veil(this.cityName(this.s.city), this.t('tw_way'), async () => { if (!await this.window1(S.d0, S.real0, [0, 0])) return; if (this.lazy) { this.lazy = 0; this.places(); } else if (this.edge) Object.assign(this.pl.air, this.edge, { b: null, d: null }); const e = g ? { x: g[0], z: g[1], a: 0 } : this.pl[k], n = S.net.near(e.x, e.z), x = g ? S.net.x[n] : e.x, z = g ? S.net.z[n] : e.z; this.spot(x, z, e.a || 0); }); } catch (e) { console.warn(e); } this.porting = 0; this.goal = null; S.beam(null); this.hud(); this.next?.();
+    const S = this.st; if (!S || this.porting) return; this.porting = 1; const g = Array.isArray(k) ? [k[0] + S.c0[0], k[1] + S.c0[1]] : null; try { await this.veil(this.cityName(this.s.city), this.t('tw_way'), async () => { if (!await this.window1(S.d0, S.real0, [0, 0])) return; if (this.lazy) { this.lazy = 0; this.places(); } else if (this.edge) Object.assign(this.pl.air, this.edge, { b: null, d: null }); const e = g ? { x: g[0], z: g[1], a: 0 } : this.pl[k], n = S.net.near(e.x, e.z), x = g ? S.net.x[n] : e.x, z = g ? S.net.z[n] : e.z; this.spot(x, z, e.a || 0); }); } catch (e) { console.warn(e); } this.porting = 0; if (this.st!==S || !this.on) return; this.save(); this.goal = null; S.beam(null); this.hud(); this.next?.();
   },
   // the city has a square of its own before a far terminal; towns made of many squares (Dushanbe) do not need one
   farCity(id) { return hasPort(id) && id !== 'dushanbe'; },
