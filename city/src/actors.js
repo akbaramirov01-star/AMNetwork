@@ -1,3 +1,4 @@
+import { reshape } from './dushanbe-cars.js';
 import { boundFleet, visiblePrefix } from './visibility.js';
 // Vehicles, people and trees of the real cities. Models: /city/m (made with Higgsfield for AM Network: no brands, no faces).
 import { weave } from './weave.js';
@@ -22,8 +23,15 @@ const coded = g => { const c = g.attributes.color, n = c.count, a = new Uint8Arr
 const part = (g, name) => { let r = null; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh && o.material.name === name) r = o; }); return r && real(r.geometry, r.matrixWorld); };
 let inside = null; async function real3(name, a, b, x) { let geo = coded(part(a, 'car')); const lod = coded(part(b, 'car')), glass = part(a, 'glass'); if (glass && x.cab) { inside ||= get(A('m/cabin.glb')).then(g => { let o; g.scene.updateMatrixWorld(true); g.scene.traverse(q => { if (q.isMesh) o = q; }); return coded(real(o.geometry, o.matrixWorld)); }); /* the cabin never reaches out of the body */ x.cab[4] = Math.min(x.cab[4], x.size[0] * .455); const [c, t] = fit(await inside, x.cab); t.setIndex(Array.from({ length: t.attributes.position.count }, (_, i) => i)); geo = mergeGeometries([geo, c, t]); } if (glass) for (const k of ['color', '_ao', 'uv']) glass.deleteAttribute(k); const fm = x.pm ? await new THREE.TextureLoader().loadAsync(A('m/' + (FILE[name] || name) + '.webp')) : null; if (fm) { fm.colorSpace = THREE.NoColorSpace; fm.premultiplyAlpha = false; fm.anisotropy = 8; } return { name, geo, lod, glass, mat: carMat(name, x.w, x.size, true, x.cab?.[0] || 0, fm, x.pm), matF: carMat(name, x.w, x.size, false, x.cab?.[0] || 0, fm, x.pm), w: x.w, size: x.size, v: 3 }; }
 const FILE = { grand: 'sedan' }; /* the car of the hero, as the others see it from far */
-export async function vehicle(name) {
-  const [a, b] = await Promise.all([get(A('m/' + (FILE[name] || name) + '.glb')), get(A('m/' + (FILE[name] || name) + '.lod.glb'))]), mx = a.parser.json.meshes[0].extras || {}; if (mx.v === 3) return real3(name, a, b, mx); const pick = g => { let r; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) r = o; }); return r; }, h = pick(a), l = pick(b), x = h.userData.w ? h.userData : a.parser.json.meshes[0].extras || {}, W = x.w || [], size = x.size || [1.9, 1.5, 4.5], geo = real(h.geometry, h.matrixWorld), lod = real(l.geometry, l.matrixWorld), m = h.material; 
+export async function vehicle(name, city) {
+  const [a, b] = await Promise.all([get(A('m/' + (FILE[name] || name) + '.glb')), get(A('m/' + (FILE[name] || name) + '.lod.glb'))]), mx = a.parser.json.meshes[0].extras || {}; if (mx.v === 3) {
+    const model = await real3(name, a, b, mx);
+    if (city === 'dushanbe' && (name === 'gt' || name === 'lsuv')) {
+      for (const g of [model.geo, model.lod, model.glass]) if (g) reshape(g, name === 'gt');
+    }
+    return model;
+  }
+  const pick = g => { let r; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) r = o; }); return r; }, h = pick(a), l = pick(b), x = h.userData.w ? h.userData : a.parser.json.meshes[0].extras || {}, W = x.w || [], size = x.size || [1.9, 1.5, 4.5], geo = real(h.geometry, h.matrixWorld), lod = real(l.geometry, l.matrixWorld), m = h.material;
   for (const g of [geo, lod]) g.setAttribute('aDm', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1)); for (const g of [geo, lod]) if (!g.attributes.aWh) g.setAttribute('aWh', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1)); m.envMapIntensity = 1.15; m.side = THREE.FrontSide; const w = [0, 1, 2, 3].map(i => new THREE.Vector4(...(W[i] || [0, 0, 0, 0]))), dim = new THREE.Vector3(...size);
   m.onBeforeCompile = s => { Object.assign(s.uniforms, { uW: { value: w }, uD: { value: dim }, uK: { value: new THREE.Vector4(...(FILM[name] || [.26, .5, -.5, .69])) }, uNight: uni.uNight, uSnow: uni.uSnow, uTime: uni.uTime });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aWh, aDm; varying float vDm; attribute vec3 aB; attribute vec4 aR, aL, aC; uniform vec4 uW[4]; varying vec3 vB, vO; varying vec4 vR, vL, vC; varying float vWh, vNy;').replace('#include <begin_vertex>', `#include <begin_vertex>

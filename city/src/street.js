@@ -1,3 +1,4 @@
+import { localPaint } from './dushanbe-cars.js';
 import { pennants } from './boulevard.js';
 import { parked, stationary, stoppingInput, room } from './doorway.js';
 // The "live a life" world: a real city at eye level. The player walks, rides and drives; streets, houses, trees are from the map.
@@ -69,7 +70,7 @@ export class Street {
     const st = this.st, d = this.d, id0 = this.id; uni.uRoad.value.set(...(ROADS[id0] || ROADS[st.fl] || [.5, .86, .5])); st.stripe = id0 === 'dushanbe'; this.info = await (await fetch(A('tex/f/info.json'))).json(); this.town0 = Tiles.has(id0) ? await new Tiles(id0).load().catch(() => null) : null; if (has('data/wide/c_' + id0 + '.json') || this.town0) { this.cam.far = 90000; this.cam.updateProjectionMatrix(); if (this.mt) { this.scene.remove(this.mt); this.mt = this.mtM = null; } }
     this.real = has('data/poi/' + id0 + '.json') ? await fetch(A('data/poi/' + id0 + '.json')).then(r => r.json()).catch(() => null) : null; this.lay = new Layers(st, this.info); tick(.06); await this.lay.load(dev.lite > 1 ? 256 : dev.lite || !squeezed() && (navigator.deviceMemory || (this.high ? 8 : 4)) < 6 ? 512 : 1024, q => tick(.06 + q * .3)); this.world = null; this.d0 = d; this.real0 = this.real; const pace = pacer(40, soon); const F1 = this.first; this.take(await this.stand(F1 || d, F1 ? null : this.real, F1 ? F1.c : [0, 0], q => { tick(.36 + q * .26); return pace(); })); this.fall();
     const T = st.taxi, B = st.bus, kinds = [...new Set([...st.cars, ...T.m, ...(T.alt?.m || []), B.m, ...(st.van ? ['van'] : [])])], ppl = [...new Set(st.ppl)].slice(0, this.high ? 6 : 5); this.fl = {}; numbers(this.id); let n = 0; const all = kinds.length + ppl.length + 1, up = () => tick(.62 + ++n / all * .36);
-    await Promise.all([...kinds.map(async k => { this.fl[k] = new Fleet(this.scene, await vehicle(k), 8, 70); up(); }), ...ppl.map(async k => { { const p = await person(k); p.userData.who = k; (this.pp ||= []).push(p); } up(); })]); this.fx = new Fx(this.scene); this.bits = new Bits(this.scene); this.shells = new Set(); this.crowd(); this.wear(this.body || 'man40', 1); await this.ready; up(); { const L = []; for (const k in this.fl) this.fl[k].each(m => L.push(m)); for (const q of this.ppl) q.f.g.traverse(o => o.isMesh && L.push(o)); await this.prime(L, pacer(24, soon)); } tick(1); this.more();
+    await Promise.all([...kinds.map(async k => { this.fl[k] = new Fleet(this.scene, await vehicle(k, this.id), 8, 70); up(); }), ...ppl.map(async k => { { const p = await person(k); p.userData.who = k; (this.pp ||= []).push(p); } up(); })]); this.fx = new Fx(this.scene); this.bits = new Bits(this.scene); this.shells = new Set(); this.crowd(); this.wear(this.body || 'man40', 1); await this.ready; up(); { const L = []; for (const k in this.fl) this.fl[k].each(m => L.push(m)); for (const q of this.ppl) q.f.g.traverse(o => o.isMesh && L.push(o)); await this.prime(L, pacer(24, soon)); } tick(1); this.more();
   }
   // ——— one window of the town: ground, houses, streets, trees, signs, lanes, pavements. It is built on a shadow of this object into
   // a group of its own, so that the next window can grow while the hero still walks through the old one. c: its middle in the town
@@ -197,9 +198,30 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   oneCar(R) { const k = this.kind(R); return [k, this.paint(R, k)]; }
   kind(R) { const c = this.st.cars, x = this.xk; return x?.length && R() < min(.09, x.length * .03) ? x[floor(R() * x.length)] : c[floor(R() * c.length)]; }
   // big cars are mostly black, white and grey, sports cars bright
-  paint(R, k) { const u = R(); if (/gt|super|ssuv/.test(k)) return { b: BRIGHT[floor(u * BRIGHT.length)] }; if (/^(camry|rx|byd)/.test(k)) return { b: PAINT[[0, 1, 5, 0, 4, 1, 5, 0, 2, 3][floor(u * 10)]] }; const l = this.st.van && this.id !== 'jakarta' ? [0, 0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 2, 2, 3, 3, 4, 5, 6, 7, 9, 10], d = this.st.dark || /lux|lsuv|bmw5|cclass/.test(k) ? [4, 5, 4, 5, 5, 0, 1, 0, 3, 7] : l; return { b: PAINT[d[floor(u * d.length)]] }; }
+  paint(R, k) { const u = R();
+    const paint = this.id === 'dushanbe' && localPaint(k, u);
+    if (paint) return { b: paint };
+    if (/gt|super|ssuv/.test(k)) return { b: BRIGHT[floor(u * BRIGHT.length)] }; if (/^(camry|rx|byd)/.test(k)) return { b: PAINT[[0, 1, 5, 0, 4, 1, 5, 0, 2, 3][floor(u * 10)]] }; const l = this.st.van && this.id !== 'jakarta' ? [0, 0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 2, 2, 3, 3, 4, 5, 6, 7, 9, 10], d = this.st.dark || /lux|lsuv|bmw5|cclass/.test(k) ? [4, 5, 4, 5, 5, 0, 1, 0, 3, 7] : l; return { b: PAINT[d[floor(u * d.length)]] }; }
   // rare cars come when the city already stands
-  async more() { this.xk = []; for (const k of this.st.xcars || []) { const v = await vehicle(k).catch(() => null); if (!v || this.gone) return; this.fl[k] ||= new Fleet(this.scene, v, 3, 14); this.xk.push(k); if (this.xk.length === (this.st.xcars || []).length) { const R = rng(7); for (const g of this.pk.values()) for (const p of g) if (R() < .035) { const [a, b] = [this.xk[floor(R() * this.xk.length)], 0]; p[3] = a; p[4] = this.paint(R, a); } } } }
+  async more() {
+    const local = this.id === 'dushanbe', list = this.st.xcars || [];
+    this.xk = [];
+    for (const k of local ? [...list, 'lsuv'] : list) {
+      const v = this.fl[k]?.v || await vehicle(k, this.id).catch(() => null);
+      if (this.gone) return;
+      if (!v) continue;
+      this.fl[k] ||= new Fleet(this.scene, v, 3, 14);
+      this.xk.push(k);
+    }
+    if (!this.xk.length) return;
+    // Reuse existing parking spaces. Keep taxi and bus choices in livery().
+    const R = rng(7);
+    for (const g of this.pk.values()) for (const p of g) {
+      if (R() >= (local ? .06 : .035)) continue;
+      p[3] = this.xk[floor(R() * this.xk.length)];
+      p[4] = this.paint(R, p[3]);
+    }
+  }
   // ——— passers-by and traffic
   // Street walkers have a stationary mesh root and animated bones.
   // Convert a generous walking/sitting envelope into mesh space once,
@@ -264,7 +286,7 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   traces(dt) { const F = this.fx, P = this.p; if (!F) return; F.step(dt, this.night, innerHeight / (2 * Math.tan(this.cam.fov * D2 / 2)) * (this.r.getPixelRatio() || 1)); if (dt <= 0) return; const wet = this.season.wet > .4, one = (o, id, own) => { const v = abs(o.v || 0), V = this.fl[o.k]?.v.size; if (!V || v < 1.5) { F.cut(id + 'a'); F.cut(id + 'b'); return; } const s = sin(o.h), c = cos(o.h), code = this.s.get(o.x, o.z), soft = code === 4 || code === 0, sn = this.season.snow > .5; for (const g of [-1, 1]) { const x = o.x - s * V[2] * .29 + c * g * V[0] * .4, z = o.z - c * V[2] * .29 - s * g * V[0] * .4, q = id + (g < 0 ? 'a' : 'b'); if (soft || sn) { F.mark(q, x, soft ? .1 : .125, z, s, c, .22, sn ? [.5, .53, .58] : [.17, .13, .07], sn ? .4 : .5); if (Math.random() < v * dt * .9) F.emit(sn ? 'snow' : 'grass', x, .15, z, 1, -s * v * .3, -c * v * .3, .12); if (!sn && Math.random() < v * dt * .5) F.emit('dust', x, .15, z, 1, -s, -c, .2); } else if (own && (o.slip > 1.5 || this.hand && v > 3 || o.br && v > 9)) { F.mark(q, x, .122, z, s, c, .2, [.02, .02, .022], .42); if (Math.random() < dt * 12) F.emit('smoke', x, .1, z, 1, 0, 0, .15); } else F.cut(q); if (wet && !sn && !soft && v > 4 && Math.random() < v * dt * 1.6) F.emit('spray', x, .12, z, 1, -s * v * .25, -c * v * .25, .2); } }; if (this.own) one(this.own, 'o', 1); if (this.cab) one(this.cab, 'c'); if (wet || this.season.snow > .5) for (let i = 0; i < 6; i++) { const c = this.cars[i]; if (c && !c.dead && hypot(c.x - P.x, c.z - P.z) < 60) one(c, 'v' + i); } if (this.own?.weak < 1 && Math.random() < dt * 9) F.emit('smoke', this.own.x + sin(this.own.h) * 1.7, .9, this.own.z + cos(this.own.h) * 1.7, 1, 0, 0, .25); if (P.in) { if (!this.wasIn) F.emit('splash', P.x, .1, P.z, 26, 0, 0, .5); if (Math.random() < dt * (4 + abs(P.v) * 7)) F.emit('splash', P.x + sin(P.a) * .5, .1, P.z + cos(P.a) * .5, 2, 0, 0, .35); } this.wasIn = P.in; }
   // ——— the player
   async wear(name, k = 1) { this.body = name; this.ready = (async () => { const s = await person(name); if (this.body !== name) return; const f = new Figure(s, k); if (this.me) this.scene.remove(this.me.g); this.me = f; this.scene.add(f.g); this.seatIn(); })(); return this.ready; }
-  async car(k, l) { if (!k) { this.own = null; this.unfit(); return; } if (!this.fl[k]) this.fl[k] = new Fleet(this.scene, await vehicle(k), 3, 40); const o = this.own; this.own = car0({ k, l, x: o?.x ?? this.p.x + 3, z: o?.z ?? this.p.z, h: o?.h ?? this.p.a, v: 0 }); if (!o) this.valet(); await this.fit(); }
+  async car(k, l) { if (!k) { this.own = null; this.unfit(); return; } if (!this.fl[k]) this.fl[k] = new Fleet(this.scene, await vehicle(k, this.id), 3, 40); const o = this.own; this.own = car0({ k, l, x: o?.x ?? this.p.x + 3, z: o?.z ?? this.p.z, h: o?.h ?? this.p.a, v: 0 }); if (!o) this.valet(); await this.fit(); }
   // the own car gets the body one can open, as soon as its file is there
   async fit() { const o = this.own, id = o && bodyOf(o.k); if (this.rig && this.rig.id === id && this.rig.o === o) return; this.unfit(); if (!id) return; const a = await Auto.load(this.scene, id, this.r, !this.high).catch(e => { console.warn(e); return null; }); if (!a) return; if (this.own !== o || this.gone || this.rig) return a.drop(); a.o = o; this.rig = a; if (a.S.v === 2 && this.fl[o.k]?.v.v === 3) a.shade(this.fl[o.k].v.lod); a.paint(o.l?.b || [.9, .9, .9]); a.plates(this.id, o.no = Number.isInteger(o.no) ? o.no : 1000 + Math.floor(Math.random() * 2e6)); for (const q of o.shell?.list || []) a.dent(...q); this.seatIn(); }
   unfit() { this.rider?.drop(); this.rider = null; this.rig?.drop(); this.rig = null; this.en = 0; }
@@ -374,7 +396,7 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   curb(x, z) { const N = this.net, q = N.street(x, z, 4); if (q) return q; const i = N.near(x, z, true); if (i < 0) return null; const e = N.to[i].find(e => N.car(e)); return e ? { x: N.x[i], z: N.z[i], dx: (N.x[e.b] - N.x[i]) / e.l, dz: (N.z[e.b] - N.z[i]) / e.l, way: N.ways[e.w], d: hypot(N.x[i] - x, N.z[i] - z) } : null; }
   hail(k, l, f) {
     const P = this.p, a = this.curb(P.x, P.z) && this.flow.from(P.x, P.z, 150, P.x, P.z, 48); if (!a) return false; const c = this.cab = car0({ k, l, x: a[0], z: a[1], h: a[2], v: 6, state: 'come', f, age: 0, at0: [P.x, P.z] });
-    return (this.fl[k] ? Promise.resolve() : vehicle(k).then(v => { this.fl[k] ||= new Fleet(this.scene, v, 3, 40); })).then(() => { if (this.cab !== c) return; c.T = this.flow.lead(c, c.at0[0], c.at0[1]); if (!c.T) { this.cab = null; f?.('lost'); } });
+    return (this.fl[k] ? Promise.resolve() : vehicle(k, this.id).then(v => { this.fl[k] ||= new Fleet(this.scene, v, 3, 40); })).then(() => { if (this.cab !== c) return; c.T = this.flow.lead(c, c.at0[0], c.at0[1]); if (!c.T) { this.cab = null; f?.('lost'); } });
   }
   cabs(dt) {
     const c = this.cab, P = this.p; if (!c || this.ride === 3) return; const far = hypot(c.x - P.x, c.z - P.z); if (c.T) { c.age += dt; if (c.age > 24 && c.T.len - c.T.s > 70 && far > 75) { const a = this.flow.from(c.T.end[0], c.T.end[1], 55, P.x, P.z, 40); c.age = 8; if (a) { [c.x, c.z, c.h] = a; c.v = 7; c.T = this.flow.lead(c, ...c.T.end) || c.T; } } if (this.flow.follow(c, c.T, dt)) { c.T = null; c.state = 'wait'; c.f?.('here'); } } else if (c.state === 'wait' && far > 260) { this.cab = null; c.f?.('lost'); } else lean(c, dt, 0, 0);
