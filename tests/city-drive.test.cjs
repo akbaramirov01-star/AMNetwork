@@ -52,3 +52,41 @@ test('Berlin test drive clears mapped trunks for four seconds at 30 and 60 Hz', 
     }
   }
 });
+
+for (const hz of [30, 60]) {
+  test('reverse yields to a pedestrian and can drive away at '+hz, async () => {
+    const go = await drive(), o = await car('lux'), S = road({ppl:[{x:0,z:-12}]});
+    go(o,{gas:-1,turn:0},5,null,S,1/hz);
+    assert.ok(o.z < -3 && o.z > -9.4 && Math.abs(o.v)<.1, JSON.stringify([o.z,o.v]));
+    const z=o.z;
+    go(o,{gas:1,turn:0},1,null,S,1/hz);
+    assert.ok(o.z>z+.2);
+  });
+  test('side impact above 60 km/h cannot slide into water at '+hz, async () => {
+    const go=await drive(), o=await car('gt');
+    o.vx=8; o.vz=21;
+    go(o,{gas:0,turn:0},.6,null,road({wet:(x,z)=>x>2}),1/hz);
+    assert.ok(o.x<=1.06, String(o.x));
+    const p=await car('gt'); p.vx=8; p.vz=21;
+    go(p,{gas:0,turn:0},.6,null,road({wet:(x,z)=>x>2 && Math.abs(z)>25}),1/hz);
+    assert.ok(p.x>2);
+  });
+}
+
+test('signs clear both streets at a junction and retain a usable pavement',async()=>{
+  const {roadsideSigns,Solids}=await import('../city/src/phys.js');
+  const S={indoors:x=>x>9,wet:(x,z)=>z>9,
+    s:{over:(x,z,ignore,pad)=>Math.min(Math.abs(x),Math.abs(z)) < 4+pad}};
+  const signs=roadsideSigns(S,[[5,0],[4.03,6],[5,5],[5,10],[11,5]]);
+  assert.deepEqual(signs,[[5,5]]);
+  const so=new Solids();
+  so.add(...signs[0],.06,2.8);
+  assert.ok(so.out(5.1,5,.3)[2]);
+  assert.ok(!so.out(5.6,5,.3)[2]);
+  for(const hz of [30,60]){
+    const go=await drive(), o=await car('lux');
+    Object.assign(o,{x:5,z:-4,vz:23,v:23});
+    go(o,{gas:0,turn:0},.6,null,road({so}),1/hz);
+    assert.ok(o.z<3 && o.z>0);
+  }
+});

@@ -17,3 +17,11 @@ export function meet(a, b, gap = 2.7) { const vx = sin(a.h) * max(a.v, 1.5) - si
 // people keep apart: everybody steps half of the way, always a little to the right
 export function apart(P, r = .7) { for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j]; let dx = a.x - b.x, dz = a.z - b.z, d = hypot(dx, dz); const m = r * ((a.r || 1) + (b.r || 1)) / 2; if (d >= m) continue; if (d < 1e-3) { dx = 1; dz = 0; d = 1e-3; } const k = (m - d) / d, wa = b.fix ? 1 : a.fix ? 0 : .5, sx = -dz / d * .18, sz = dx / d * .18; a.x += (dx + sx) * k * wa; a.z += (dz + sz) * k * wa; b.x -= (dx + sx) * k * (1 - wa); b.z -= (dz + sz) * k * (1 - wa); a.bump = b.bump = 1; } }
 export const G = 12.5;
+
+// Use the same segment index as the pedestrian graph, including adjoining
+// lanes at a junction. The coarse map cell alone can cover a whole kerb.
+export function roadsideSigns(S, candidates) {
+  return candidates.filter(([x,z]) =>
+    !S.indoors?.(x,z) && !S.wet(x,z) && !S.s.over(x,z,[],.12)
+  ).slice(0,260);
+}

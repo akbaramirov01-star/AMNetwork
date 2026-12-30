@@ -5,7 +5,7 @@ import { outOfCar, carsApart, G } from './phys.js';
 const { sin, cos, min, max, abs, hypot, sqrt, sign, exp, tan, PI, ceil } = Math, wrap = a => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; };
 export const car0 = o => { for (const k of ['vx', 'vz', 'w', 'ro', 'pi', 'dr', 'dp', 'hy', 'vy', 'sp', 'st', 'br', 'hit']) o[k] ||= 0; return o; };
 // how much room there is in front before the next person
-function people(S, o, L, W) { const fx = sin(o.h), fz = cos(o.h); let g = 1e9; for (const q of S.ppl) { if (q.dead || q.x === null) continue; const dx = q.x - o.x, dz = q.z - o.z, f = dx * fx + dz * fz, s = abs(dx * fz - dz * fx); if (f > 0 && f < 260 && s < W / 2 + .75) g = min(g, f - L / 2); } return g; }
+function people(S, o, L, W, dir) { const fx = sin(o.h), fz = cos(o.h); let g = 1e9; for (const q of S.ppl) { if (q.dead || q.x === null) continue; const dx = q.x - o.x, dz = q.z - o.z, f = dir * (dx * fx + dz * fz), s = abs(dx * fz - dz * fx); if (f > 0 && f < 260 && s < W / 2 + .75) g = min(g, f - L / 2); } return g; }
 // ——— the kinds of cars. m: kilograms, T: torque (Nm), P: power (W), red: most revolutions, G: gears, fd: final drive, r: wheel, d: driven
 // axle, mu: grip of the tyres, cg: height of the centre of mass, a: share of the wheelbase in front of it, L: wheelbase, lock: steering wheel to one side
 const CAR = {
@@ -26,6 +26,17 @@ export function blow(A, B, m, I, x, z, nx, nz, e, mu) {
   A.vx += X / m; A.vz += Z / m; A.w = max(-3.4, min(3.4, A.w + arm(x, z, X, Z) / I)); if (B) { B.vx -= X / B.m; B.vz -= Z / B.m; B.w -= arm(B.x, B.z, X, Z) / B.I; } return hypot(X, Z) / m;
 }
 // In: gas -1…1 (below zero the brake), turn -1 right … 1 left or sw: the steering wheel itself in radians, hand 0…1
+// One physics step spans at most ~25 cm at top speed. Reject newly
+// submerged contacts only, so old saves straddling a bank can back out.
+function entersWater(S,o,x,z,fx,fz,length,width) {
+  const s=sin(o.h), c=cos(o.h);
+  for (let i=-1;i<=1;i++) for (let j=-1;j<=1;j++) {
+    if (!i && !j) continue;
+    const a=i*length, b=j*width;
+    if (S.wet(o.x+s*a+c*b,o.z+c*a-s*b) && !S.wet(x+fx*a+fz*b,z+fz*a-fx*b)) return true;
+  }
+  return false;
+}
 export function drive(S, o, In, dt) {
   // Only the contact patch follows the mesh dimensions. Keep the vehicle
   // dynamics, collision envelope and pedestrian stopping distances intact.
@@ -35,9 +46,10 @@ export function drive(S, o, In, dt) {
   for (let i = 0; i < n; i++) {
     let fx = sin(o.h), fz = cos(o.h), u = o.vx * fx + o.vz * fz, v = o.vx * fz - o.vz * fx; const au = abs(u), code = S.s.get(o.x, o.z), soft = code === 4 || code === 0, mu = c.mu * (soft ? .56 - wet * .18 : 1 - wet * .26) * (1 - snow * .55);
     // the foot: people in front and the last metre before standing still
-    let gas = In.gas; if (o.daze > 0) { o.daze -= h; gas = u > .3 ? -.75 : 0; } const room = u > .3 || u > -.1 && In.gas > 0 && o.gear > 0 ? people(S, o, L, W) : 1e9, stop = room < u * u / (13 * mu) + 1.5; if (stop) { gas = -1; o.safe = .6; } o.safe = max(0, (o.safe || 0) - h);
+    let gas = In.gas; if (o.daze > 0) { o.daze -= h; gas = u > .3 ? -.75 : 0; } const dir = au > .1 ? sign(u) : sign(In.gas);
+    const room = dir ? people(S, o, L, W, dir) : 1e9, stop = room < u * u / (13 * mu) + 1.5; if (stop) { gas = o.gear < 0 ? 1 : -1; o.safe = .6; } o.safe = max(0, (o.safe || 0) - h);
     // forwards, backwards: the brake pedal held a little longer while the car stands puts it into reverse
-    if (In.gas > -.05) o.again = au < .5 ? 1 : 0; if (o.gear > 0 && gas < -.05 && au < .35 && !stop && o.again !== 0) { o.rt = (o.rt || 0) + h; if (o.rt > .32) { o.gear = -1; o.rt = 0; } } else if (o.gear < 0 && gas > .05 && u > -.4) o.gear = 1; else if (gas > -.05) o.rt = 0; const back = o.gear < 0, thr = back ? max(0, -gas) : max(0, gas), brk = back ? max(0, gas) : max(0, -gas);
+    if (In.gas > -.05) o.again = au < .5 ? 1 : 0; if (o.gear > 0 && gas < -.05 && au < .35 && !stop && o.again !== 0) { o.rt = (o.rt || 0) + h; if (o.rt > .32) { o.gear = -1; o.rt = 0; } } else if (!stop && o.gear < 0 && gas > .05 && u > -.4) o.gear = 1; else if (gas > -.05) o.rt = 0; const back = o.gear < 0, thr = back ? max(0, -gas) : max(0, gas), brk = back ? max(0, gas) : max(0, -gas);
     // stopped with the brake the car stays where it is until one gives gas; without that it would creep away like every automatic
     if (thr) o.held = 0; else if (brk && au < .2) o.held = 1;
     // the hands on the wheel: they turn fast at walking pace and calmly at speed; let go, the wheel comes back by itself while the car rolls
@@ -52,10 +64,14 @@ export function drive(S, o, In, dt) {
     const roll = c.m * g * (soft ? .055 : .012), drag = .42 * u * au, k = max(0, min(1, (au - 1) / 2.6)), X = Ff * cos(d) + Fr, res = (abs(Yf * sin(d)) * k + abs(drag) + (au > .15 ? roll : roll * .3)) / c.m, Y = Yf * cos(d) + Ff * sin(d) + Yr; axA += (X / c.m - su * res - axA) * min(1, h * 14);
     // very slow the car simply follows its wheels
     const wk = u * tan(d) / B; let ax = X / c.m, ay = Y / c.m; let nw = o.w + (a * Yf * cos(d) - b * Yr) / Iz * h; const ref = max(-mu * g / max(2, au), min(mu * g / max(2, au), wk)); if (!In.hand) nw += (ref - nw) * min(1, h * (1.5 + au * .1)); o.w = wk + (nw - wk) * k;
-    let nu = u + ax * h, nv = v + ay * h; if ((brk || In.hand) && u * nu < 0) nu = 0; nu = abs(nu) > res * h ? nu - sign(nu) * res * h : 0; const vk = wk * b; nv = vk + (nv - vk) * k; if (au < .06 && !thr && nu * nu < .01) { nu = 0; nv = 0; o.w = 0; } { const q = o.h + o.w * h * (1 - k), sx = sin(q), sz = cos(q); o.vx = sx * nu + sz * nv; o.vz = sz * nu - sx * nv; } o.h = wrap(o.h + o.w * h); fx = sin(o.h); fz = cos(o.h); const f = nu; o.x += o.vx * h; o.z += o.vz * h; o.sp += f * h;
+    let nu = u + ax * h, nv = v + ay * h; if ((brk || In.hand) && u * nu < 0) nu = 0; nu = abs(nu) > res * h ? nu - sign(nu) * res * h : 0; const vk = wk * b; nv = vk + (nv - vk) * k; if (au < .06 && !thr && nu * nu < .01) { nu = 0; nv = 0; o.w = 0; } { const q = o.h + o.w * h * (1 - k), sx = sin(q), sz = cos(q); o.vx = sx * nu + sz * nv; o.vz = sz * nu - sx * nv; } const oldX=o.x, oldZ=o.z, oldH=o.h, oldFx=fx, oldFz=fz; o.h = wrap(o.h + o.w * h); fx = sin(o.h); fz = cos(o.h); const f = nu; o.x += o.vx * h; o.z += o.vz * h;
+    if (entersWater(S,o,oldX,oldZ,oldFx,oldFz,L/2,W/2)) {
+      o.x=oldX; o.z=oldZ; o.h=oldH; o.vx=o.vz=o.w=0; o.br=1; break;
+    }
+    o.sp += f * h;
     // walls, trunks and lamps, water
     const r = W / 2 + .04, q0 = L / 2 - r, hitAt = (X, Z, rx, rz, e) => { const d = hypot(X, Z); if (d < 1e-5) return; const nx = X / d, nz = Z / d; o.x += X; o.z += Z; const vn = o.vx * nx + o.vz * nz; if (vn < -1.8) S.crash?.(o, o.x + rx - nx * r, o.z + rz - nz * r, nx, nz, -vn); if (vn < 0) { blow(o, null, c.m, Iz, rx - nx * r, rz - nz * r, nx, nz, e, .32); shock = max(shock, -vn); } };
-    if (i % 2 === 0 || n < 2) { for (const m of [q0, 0, -q0]) { const rx = sin(o.h) * m, rz = cos(o.h) * m; let p = S.push(o.x + rx, o.z + rz, r); if (p[2]) hitAt(p[0] - o.x - rx, p[1] - o.z - rz, rx, rz, .22); p = S.so.out(o.x + rx, o.z + rz, r); if (p[2]) hitAt(p[0] - o.x - rx, p[1] - o.z - rz, rx, rz, .18); if (m && S.wet(o.x + rx * 1.25, o.z + rz * 1.25)) { hitAt(-rx / q0 * .12, -rz / q0 * .12, rx, rz, .1); } }
+    if (i % 2 === 0 || n < 2) { for (const m of [q0, 0, -q0]) { const rx = sin(o.h) * m, rz = cos(o.h) * m; let p = S.push(o.x + rx, o.z + rz, r); if (p[2]) hitAt(p[0] - o.x - rx, p[1] - o.z - rz, rx, rz, .22); p = S.so.out(o.x + rx, o.z + rz, r); if (p[2]) hitAt(p[0] - o.x - rx, p[1] - o.z - rz, rx, rz, .18); }
       for (const q of S.near8(o.x, o.z)) { if (q.r === o) continue; const p = carsApart(o, L, W, q, q.L, q.W); if (!p) continue; const d = hypot(p[0], p[1]) || 1, nx = p[0] / d, nz = p[1] / d, cv = q.r.v || 0, still = Array.isArray(q.r), part = .55, qb = q.r.kick || (q.r.kick = { x: 0, z: 0, w: 0 }); const qx = sin(q.h) * cv + qb.x, qz = cos(q.h) * cv + qb.z, vx = o.vx - qx, vz = o.vz - qz, vn = vx * nx + vz * nz; o.x += p[0] * part; o.z += p[1] * part; if (still) { q.r[0] -= p[0] * .45; q.r[1] -= p[1] * .45; } else if (q.r.dx !== undefined) { q.r.dx -= p[0] * .45; q.r.dz -= p[1] * .45; q.r.x -= p[0] * .45; q.r.z -= p[1] * .45; } else { q.r.x -= p[0] * .45; q.r.z -= p[1] * .45; } if (vn < -1.8) { const mx = (o.x + q.x) / 2 + nx * .1, mz = (o.z + q.z) / 2 + nz * .1; S.crash?.(o, mx, mz, nx, nz, -vn); S.crash?.(q.r, mx, mz, -nx, -nz, -vn * .9, q); } if (vn < 0) { const cm = spec(still ? q.r[3] : q.r.k).m, B1 = { vx: qx, vz: qz, w: qb.w, m: cm, I: cm * q.L * q.L * .1, x: o.x + (q.x - o.x) / 2 - q.x, z: o.z + (q.z - o.z) / 2 - q.z }; const mx = (o.x + q.x) / 2, mz = (o.z + q.z) / 2, dv = blow(o, B1, c.m, Iz, mx - o.x, mz - o.z, nx, nz, .1, .3); qb.x = B1.vx; qb.z = B1.vz; qb.w = max(-2.6, min(2.6, B1.w)); if (!still) q.r.v = 0; if (-vn > shock) { shock = -vn; o.bump = dv; } } } }
     // kerbs and grass come through the springs; the body dips, lifts its nose and leans
     { const X = rig ? rig.x : W * .42, wy = o.wy || (o.wy = [0, 0, 0, 0]); let ditch = 0; for (let q = 0; q < 4; q++) { const lx = q % 2 ? -X : X, lz = q < 2 ? front : rear, H = S.lift ? S.lift(o.x + lx * fz + lz * fx, o.z - lx * fx + lz * fz) : 0, e = H - wy[q], r = (e > 0 ? max(.5, abs(f) * .45) : 2.6) * h; if (H < -.2) ditch++; if (e < -.2 && abs(e) > .2 && !o.fell) { o.fell = 1; o.thump = max(o.thump || 0, .5 + min(1, abs(f) * .08)); } else if (e > .05 && abs(f) > 1.5 && !(o.kt > 0)) { o.kt = .16; o.thump = max(o.thump || 0, min(1, .15 + abs(f) * .045)); } wy[q] += max(-r, min(r, e)); } if (!ditch) o.fell = 0; o.kt = max(0, (o.kt || 0) - h); o.ditch = ditch;
