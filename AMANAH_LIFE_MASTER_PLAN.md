@@ -111,6 +111,17 @@ Problem: six levels are finished in about two hours. The grid has 26 × 26 field
 
 ## 9. Journal
 
+- 4d167d6 follow-up · Two local warm-up trials, both removed. Chromium SwiftShader /city/ → New Life → Dushanbe, home seed 221145, 1688×780, 313 steps at 30 Hz, sequential runs. Instrumented Life.frame wall time including WebGL submissions, rasterization suppressed for timing. One fresh page and one same-scene replay per variant. Times vary with host load. No device FPS claim.
+
+| Variant | Cold p50/p95/max ms | Replay p50/p95/max ms | Cold 5.10 s frame ms | bufferData at 5.10 s |
+|---|---|---|---|---|
+| Baseline | 19.9/87.5/219.8 | 16.3/30.6/232.3 | 87.5 | 30 |
+| During flight | 23.1/98.2/367.6 | 15.9/28.1/70.3 | 74.8 | 6 |
+| First five under cover, late resident during flight | 21.4/71.9/205.6 | 26.9/63.0/280.3 | 46.9 | 6 |
+
+- Borrowed distinct SkinnedMesh geometries in a separate 1×1 scene, invisible material, one per eligible frame. 24 attribute uploads shifted, indices still bound on first draw. No early NPC visibility. Street.prime already handles initial pedestrian materials. At 5.33 and 5.37 s the six buffer uploads per frame persisted. During-flight trial at 5.30 s spent 249.9 ms in renderBufferDirect on a 55,386-vertex stone mesh, possibly driver wait. Trace that batch before expanding shader preparation. Cover trial replay peaked at 3.0 s. Neither trial consistently improved full-flight tails. Skip via tour button at 1 and 4 s in first trial cleared the queue and restored normal camera. Keyboard moved hero 2.95 / 3.12 m over 24 scripted ticks after closing startup dialog. Selected canvas frames rendered separately.
+- Cover experiment 187/187 city tests passed. Restored runtime 184/184.
+
 - 35839ed follow-up · /city/ New Life Dushanbe seed 221145, 1688×780, 313 ticks at 30 Hz, instrumented WebGL submissions without rasterization. At 5.10 s Street.people crossed distantCrowd and restored 15 pedestrians together (+127,291 triangles). Cold main pass made 30 bufferData and 22 texSubImage2D calls, zero shader compiles, 61.4 ms frame. Replay had zero bufferData and took 20.7 ms there. Separate events at 5.33 and 5.37 s each had 6 bufferData and 2 compileShader calls cold. At 5.43 s main render took 88.8 ms vs post 0.5 ms, including bindTexture 28.7 and texSubImage2D 16.1 ms. These timings include possible driver waits. The previous 208 ms replay stall at 5.30 s did not recur.
 - Rejected earlier distance-staggered visibility. Six frames of 5 uploads reduced the 5.10 s cold frame to 35.3 ms but full cold/replay p95 went 59.1/36.5 → 69.4/47.3 ms despite 184 passing tests. No runtime changes or rollback. Next isolate geometry pre-upload without earlier visibility, trace material/texture IDs on actual GPU and repeat paired trials.
 
