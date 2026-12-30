@@ -1,3 +1,4 @@
+import { panelEdges } from './panel-edges.js';
 import { rise } from './fastback.js';
 import { arcTrim, turbine } from './arc-trim.js';
 // The car one can touch: doors on their hinges, seats, a steering wheel, pedals, instruments with needles, wipers, lamps.
@@ -44,12 +45,19 @@ function fastback(root) {
       const mat = m.matrixWorld, inv = mat.clone().invert();
       const normal = new THREE.Matrix3().getNormalMatrix(mat);
       const back = new THREE.Matrix3().getNormalMatrix(inv);
+      const panel = m.material.name === 'body' && part.name !== 'body' && g.index;
+      const u = panel && new Float32Array(pos.count), w = panel && new Float32Array(pos.count);
       const xyz = new THREE.BufferAttribute(new Float32Array(pos.count*3),3);
       const ns = new THREE.BufferAttribute(new Int16Array(pos.count*3),3,true);
       for (let i=0; i<pos.count; i++) {
         v.fromBufferAttribute(pos,i).applyMatrix4(mat);
         n.fromBufferAttribute(norm,i);
         const {x,y,z} = v, dy = rise(x,y,z);
+        if (panel) {
+          const door = part.name.startsWith('d');
+          u[i] = door ? z : x;
+          w[i] = door ? y : part.name === 'trunk' ? (z+y)*.7071 : z;
+        }
         if (dy || y > .5 && (z > 1.2 || z < -.15)) {
           n.applyNormalMatrix(normal);
           const h = n.y/(step+rise(x,y+step,z)-dy);
@@ -59,6 +67,10 @@ function fastback(root) {
         v.applyMatrix4(inv);
         xyz.setXYZ(i,v.x,v.y,v.z);
         ns.setXYZ(i,n.x,n.y,n.z);
+      }
+      if (m.material.name === 'body') {
+        const edges = panel ? panelEdges(u,w,g.index.array) : new Uint16Array(4*pos.count).fill(65535);
+        g.setAttribute('panelEdge',new THREE.BufferAttribute(edges,4));
       }
       g.setAttribute('position',xyz);
       g.setAttribute('normal',ns);

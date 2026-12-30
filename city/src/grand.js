@@ -8,6 +8,34 @@ export const CABIN = /^(shell|dash|panelF|panelR|seatF|seatR|console|wheelhub|tr
 const light = (q, key, more = '', emi = '', inside = false) => { const old = q.onBeforeCompile; q.onBeforeCompile = (s, r) => { old.call(q, s, r);
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 color; varying float vAo; varying vec3 vCar; uniform mat4 uCar;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo = color.r; vCar = (uCar * modelMatrix * vec4(position, 1.)).xyz;'); shaded(s, inside ? .0044 : .0034);
   if (key === 'paint' && q.userData.fastback) {
+    // Panel distances are attached to the moving mesh. Roll the normals
+    // into the join, then occlude both diffuse and reflected light at its lip.
+    s.vertexShader = 'attribute vec4 panelEdge; varying vec4 vEdge;\n' +
+      s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvEdge = panelEdge * .00005;');
+    s.fragmentShader = 'varying vec4 vEdge;\n' + s.fragmentShader
+      .replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
+        vec2 edgePair = min(vEdge.xy,vEdge.zw);
+        float gap = min(edgePair.x,edgePair.y);
+        // Split the fixed bumper returns from wheel arch to lamp housing.
+        float front = step(0.,vCar.z);
+        float run = abs(vCar.z) - mix(1.53,1.84,front);
+        float joint = abs(vCar.y - mix(.596,.56,front) - run*mix(.16,.39,front));
+        float mask = smoothstep(.74,.82,abs(vCar.x))*smoothstep(.0,.04,run)
+                   * (1.-smoothstep(.79,.87,run)) * (1.-front*smoothstep(.31,.34,run));
+        gap = min(gap,joint+.04*(1.-mask));
+        vec2 grad = vec2(dFdx(gap),dFdy(gap));
+        float px = max(.0003,length(grad));
+        float detail = smoothstep(.00006,.0009,length(grad)) * (1.-smoothstep(.012,.035,px));
+        float recess = detail * (1.-smoothstep(.0015,.004+px*.45,gap)) * min(1.,.005/px);
+        float bevel = detail * (1.-smoothstep(.001,.008,gap));
+        vec3 delta = dFdx(vViewPosition)*grad.x + dFdy(vViewPosition)*grad.y;
+        delta -= normal*dot(delta,normal);
+        delta *= inversesqrt(max(1.e-14,dot(delta,delta)));
+        normal = normalize(normal + delta * (.62*bevel));
+        #ifdef USE_CLEARCOAT
+          clearcoatNormal = normalize(clearcoatNormal + delta * (.62*bevel));
+        #endif`)
+      .replace('#include <opaque_fragment>', 'outgoingLight *= 1. - .88*recess;\n#include <opaque_fragment>');
     // Continuous dark canopy, feathered into the upper edge of the pillars.
     s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       float canopy = smoothstep(1.315,1.333,vCar.y + .105 * smoothstep(.2,1.4,-vCar.z));
