@@ -1,5 +1,6 @@
 // The apps of the phone. a_… draws an app, w_… wires what needs more than a tap, s_… tells whether something has changed, l_… runs every frame,
-// x_… is what a button does. Everything written by people comes from templates and is escaped; there are no free text fields.
+// x_… is what a button does. Free text is local and escaped on every display.
+import { deliver, SMS_LIMIT } from "./sms.js";
 import * as L from './life.js';
 import * as D from './day.js';
 import * as R from './phone-rules.js';
@@ -33,18 +34,65 @@ export const apps = {
   owns() { const l = this.life; return L.age(l.s) >= 18 && (l.s.car > 1 || !!l.st.own); },
 
   // ——— letters
-  s_msg() { const s = this.s; return s.ph.box.map(m => m.a).join() + R.unread(s) + s.days + !!this.wait; },
+  s_msg() { const s = this.s; return s.ph.sms.length + ':' + s.ph.sms.filter(m=>m.pending).length + ':' + s.ph.box.map(m => m.a).join() + R.unread(s) + s.days + !!this.wait; },
   a_msg() {
-    const s = this.s, v = this.view; if (v?.w) return this.thread(v.w); const T = R.talks(s); return this.hd(this.t('a_msg')) + '<div class="ph-b">' + (T.length ? '<ul class="ph-l ms">' + T.map(t => { const w = this.who(t.w), m = t.l[t.l.length - 1], x = m.a >= 0 ? this.t('r_' + R.MSG[m.k][5][m.a][2]) : this.mt(m); return '<li><button type="button" data-do="talk|' + t.w + '"><span class="ph-av" style="--h:' + w.h + '" aria-hidden="true">' + w.i + '</span><span class="t"><b>' + this.esc(w.n) + '</b><small>' + this.esc(x) + '</small></span><span class="tim">' + this.esc(this.when(m.d, m.t)) + (t.n ? '<i aria-label="' + t.n + '">' + t.n + '</i>' : '') + '</span></button></li>'; }).join('') + '</ul>' : this.empty('msg', this.t('ms_none'))) + '</div>';
+    const s = this.s, v = this.view; if (v?.w) return this.thread(v.w); const T = R.talks(s);
+    for (const w of ['mom','dad','pal1']) if (!T.some(t=>t.w===w)) T.push({w,l:[],n:0});
+    return this.hd(this.t('a_msg')) + '<div class="ph-b">' + (T.length ? '<ul class="ph-l ms">' + T.map(t => { const w = this.who(t.w), m = t.l[t.l.length - 1], x = !m ? this.t('smsInput') : m.a >= 0 ? this.t('r_' + R.MSG[m.k][5][m.a][2]) : this.mt(m); return '<li><button type="button" data-do="talk|' + t.w + '"><span class="ph-av" style="--h:' + w.h + '" aria-hidden="true">' + w.i + '</span><span class="t"><b>' + this.esc(w.n) + '</b><small>' + this.esc(x) + '</small></span><span class="tim">' + (m ? this.esc(this.when(m.d, m.t)) : '') + (t.n ? '<i aria-label="' + t.n + '">' + t.n + '</i>' : '') + '</span></button></li>'; }).join('') + '</ul>' : this.empty('msg', this.t('ms_none'))) + '</div>';
   },
   x_talk(w) { this.hush(); this.to({ w }); },
   thread(w) {
-    const s = this.s, l = this.life, q = this.who(w), M = R.talks(s).find(t => t.w === w)?.l || [], z = M[M.length - 1]; let day = null; const note = ['gone', 'card', 'lost'], B = M.map(m => { m.r = 1; let h = ''; if (m.d !== day) { day = m.d; h += '<p class="dy">' + this.esc(s.days - m.d <= 0 ? this.t('td') : this.when(m.d, m.t)) + '</p>'; } h += '<p class="bb">' + this.esc(this.mt(m)) + '<time>' + D.clock(m.t) + '</time></p>'; if (m.a >= 0) { const r = R.MSG[m.k][5][m.a][2]; h += '<p class="bb mi">' + this.esc(this.mt(m, '_' + 'abc'[m.a])) + '</p>' + (this.wait?.m === m ? '<p class="bb dt" aria-hidden="true"><i></i><i></i><i></i></p>' : '<p class="bb' + (note.includes(r) ? ' nt' : '') + '">' + this.esc(this.t('r_' + r)) + '</p>'); } return h; }).join('');
+    const s = this.s, l = this.life, q = this.who(w), M = R.talks(s).find(t => t.w === w)?.l || [], z = M.filter(m=>m.k).at(-1); const unread = M.some(m=>!m.r); let day = null; const note = ['gone', 'card', 'lost'], B = M.map(m => { m.r = 1; let h = ''; if (m.d !== day) { day = m.d; h += '<p class="dy">' + this.esc(s.days - m.d <= 0 ? this.t('td') : this.when(m.d, m.t)) + '</p>'; } if (m.text) {
+      h += '<p class="bb mi"><bdi>' + this.esc(m.text) + '</bdi><time>' + D.clock(m.t) + ' · ' + this.T('smsSent') + '</time></p>';
+      return h + '<p class="bb">' + this.esc(this.mt(m)) + '</p>';
+    }
+    h += '<p class="bb">' + this.esc(this.mt(m)) + '<time>' + D.clock(m.t) + '</time></p>'; if (m.a >= 0) { const r = R.MSG[m.k][5][m.a][2]; h += '<p class="bb mi">' + this.esc(this.mt(m, '_' + 'abc'[m.a])) + '</p>' + (this.wait?.m === m ? '<p class="bb dt" aria-hidden="true"><i></i><i></i><i></i></p>' : '<p class="bb' + (note.includes(r) ? ' nt' : '') + '">' + this.esc(this.t('r_' + r)) + '</p>'); } return h; }).join('');
     let foot = ''; if (z && z.a < 0) foot = '<div class="an"><p>' + this.T('ms_pick') + '</p>' + R.MSG[z.k][5].map((_, i) => '<button type="button" data-do="say|' + i + '">' + this.esc(this.mt(z, '_' + 'abc'[i])) + '</button>').join('') + '</div>'; else if (z && !this.wait) { const go = R.placeOf(s, R.MSG[z.k][5][z.a][3]), pr = s.ph.pr?.w === w; if (go && l.pl[go] && l.open2(go) && (pr || z.d === s.days) && this.far(go) > 40) foot = '<div class="an">' + (pr ? '<p>' + this.T('ms_prom') + '</p>' : '') + '<button type="button" class="gd" data-do="route|' + go + '">' + this.sign(go) + '<span>' + this.T('go') + '<small>' + this.esc(this.place(go) + ', ' + this.metres(this.far(go))) + '</small></span></button></div>'; }
+    if (unread) l.save();
+    if (R.canText(s,w)) {
+      if (foot) foot = '<details class="sms-options"><summary>'+this.T(z.a<0?'ms_pick':'go')+'</summary>'+foot+'</details>';
+      foot += '<form class="sms"><small>'+this.T('smsLocal')+'</small><input dir="auto" type="text" enterkeyhint="send" autocomplete="off" maxlength="'+(SMS_LIMIT*2)+'" aria-label="'+this.T('smsInput')+'" placeholder="'+this.T('smsInput')+'"><button type="submit" aria-label="'+this.T('smsSend')+'">↑</button></form>';
+    }
     return this.hd(q.n, { back: 1, sub: q.r, pic: '<span class="ph-av k" style="--h:' + q.h + '" aria-hidden="true">' + q.i + '</span>' }) + '<div class="ph-b th" role="log">' + B + '</div>' + foot;
   },
-  w_msg(a, keep) { if (this.view?.w && !keep) this.down(); },
-  x_say(i) { const s = this.s, l = this.life, M = R.talks(s).find(t => t.w === this.view?.w)?.l, m = M?.[M.length - 1]; if (!m) return; const o = R.answer(s, m, +i); if (!o) return; if (m.k === 'cuz') m.v = round(l.wx?.temp ?? 18) + 100; if (o.pay) this.pay(o.pay); l.save(); l.hud?.(); this.wait = { m }; this.render(true); this.down(); setTimeout(() => { if (this.wait?.m !== m) return; this.wait = null; if (this.app === 'msg' && this.view?.w === m.w) { this.render(true); this.down(); } }, 1300); },
+  w_msg(a, keep) {
+    const form=a.querySelector('.sms'), w=this.view?.w, s=this.s;
+    if (w && !keep) this.down();
+    if (!form) return;
+    const input=form.querySelector('input'), send=form.querySelector('button');
+    send.disabled=s.ph.sms.some(m=>m.pending && m.w===w);
+    if (form.onsubmit) return;
+    // Prevent focus loss collapsing the keyboard layout between press and click.
+    send.onpointerdown=e=>{ if (document.activeElement===input) e.preventDefault(); };
+    input.oninput=()=>{
+      if (this.composing) return;
+      const chars=Array.from(input.value);
+      if (chars.length>SMS_LIMIT) input.value=chars.slice(0,SMS_LIMIT).join('');
+    };
+    input.oncompositionstart=()=>{this.composing=true;};
+    input.oncompositionend=()=>{this.composing=false;input.oninput();};
+    input.onfocus=()=>this.typing(true);
+    input.onblur=()=>this.typing(false);
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if (this.composing || !this.shown || this.moving() || this.s!==s || this.view?.w!==w) return;
+      const m=R.sendText(s,w,input.value,this.ctx());
+      if (!m) return;
+      input.value='';
+      this.life.save();
+      this.render(true);
+      this.down();
+      setTimeout(()=>{
+        if (this.s!==s || !this.life.on) return;
+        const reading=this.shown && this.app==='msg' && this.view?.w===w && !this.moving();
+        if (!deliver(s,m,reading)) return;
+        if (reading) { this.render(true); this.down(); }
+        else if (this.shown) this.fresh();
+        this.life.save();
+      },1100);
+    };
+  },
+  x_say(i) { const s = this.s, l = this.life, M = s.ph.box.filter(m=>m.w===this.view?.w), m = M?.[M.length - 1]; if (!m) return; const o = R.answer(s, m, +i); if (!o) return; if (m.k === 'cuz') m.v = round(l.wx?.temp ?? 18) + 100; if (o.pay) this.pay(o.pay); l.save(); l.hud?.(); this.wait = { m }; this.render(true); this.down(); setTimeout(() => { if (this.wait?.m !== m) return; this.wait = null; if (this.app === 'msg' && this.view?.w === m.w) { this.render(true); this.down(); } }, 1300); },
 
   // ——— AM Network: the real pages of this site and the real prayers of the one who plays
   s_am() { if (this.view?.page) return 'page'; const d = new Date(); return d.getMinutes() + (this.life.LS.get(R.prayKey(d)) || ''); },

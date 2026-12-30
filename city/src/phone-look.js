@@ -180,6 +180,19 @@ export const CSS = `
 /* at the wheel */
 .ph-rd{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:14px;padding:30px;text-align:center;background:#07120c;color:#fff}.ph-rd svg{color:#f0d48a}.ph-rd h1{font:700 32px/1.1 var(--serif,Georgia,serif)}.ph-rd p{font-size:16px;line-height:1.5;color:#c6d3ca;max-width:17em}
 /* letters */
+#phone.writing{pointer-events:auto}
+#phone.writing .ph-dev{max-height:calc(100% - 10px)}
+#phone .sms{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 8px;padding:6px 16px 48px;flex:none;border-top:1px solid var(--ln)}
+#phone .sms small{grid-column:1/-1;color:var(--mu);font-size:12px}
+#phone .sms input{min-width:0;width:100%;padding:0 12px;border:1px solid var(--ln);border-radius:22px;background:var(--cd);color:var(--ink);font:16px var(--sans,system-ui);user-select:text;-webkit-user-select:text;touch-action:auto}
+#phone .bb.mi time{color:inherit;opacity:.92}
+#phone .sms button{display:grid;place-items:center;text-align:center;font-size:24px;border-radius:50%;height:44px;background:var(--ac);color:var(--on)}
+#phone .sms button:disabled{opacity:.45}
+.sms-options{padding:0 16px;max-height:35%;overflow:auto;flex:none;touch-action:pan-y}
+.sms-options summary{padding:7px 0;color:var(--ac);cursor:pointer;font-size:14px}
+.sms-options .an{padding:4px 0;max-height:none}
+#phone.writing .sms-options{display:none}
+@media(max-height:500px){#phone.writing .ph-st,#phone.writing .ph-nv,#phone.writing .ph-hd,#phone.writing .sms small{display:none}#phone.writing .sms{padding:4px 20px 8px}}
 .ms>li>button{min-height:74px}.ms .t small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ms .tim{align-self:flex-start;padding-top:5px;font-size:12.5px;color:var(--mu);display:grid;justify-items:end;gap:7px;font-variant-numeric:tabular-nums}.ms .tim i{font-style:normal;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--ac);color:var(--on);font:700 12px/21px var(--sans,system-ui);text-align:center}
 .th{display:flex;flex-direction:column;gap:6px;padding:12px 14px 16px}.th:last-child{padding-bottom:62px}.th .dy{align-self:center;margin:10px 0 4px;font-size:12.5px;font-weight:600;color:var(--mu)}

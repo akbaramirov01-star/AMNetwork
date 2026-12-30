@@ -1,6 +1,7 @@
 // The phone of the hero: pure rules without a picture, tested by tests/city-phone.test.cjs.
 // Family, friends and neighbours write by what happens in the life; everything is chosen from templates (texts: ph_... in i18n), no live AI.
 // Money is only moved, never made: no interest, no prizes. Prayer marks belong to the real person: the game never sees or counts them.
+import { contact, compose, restoreSMS } from './sms.js';
 import { rng } from './land.js';
 import * as L from './life.js';
 import * as D from './day.js';
@@ -14,7 +15,7 @@ export const fresh = s => ({
   day: num(s.days), n: 0, up: 0, down: 0,                      // today: messages that came, what answers gave and took
   steps: 0, m: 0, week: [], o: [num(s.deeds), num(s.cnt?.read)], // steps today, metres that are not a step yet, the days before; good deeds and books at the start of the day
   money: [], mm: num(s.m), jar: null,                          // all money at the end of a month, up to 24 numbers; the saving jar: { g, n }
-  box: [], last: {}, pr: null, lend: null, at: num(s.days),    // messages, when a template was used, a promise, money lent to a friend, the last day at home
+  box: [], sms: [], last: {}, pr: null, lend: null, at: num(s.days),    // messages, when a template was used, a promise, money lent to a friend, the last day at home
   nb: { f: round(8 + num(s.trust, 50) * .28), ok: 0, id: 0, n: 0, posts: [], like: [], ad: -99, deal: null, help: -1 },
 });
 // a saved phone is checked like any foreign data; L.load() lets only known things of a life through, so the phone is put back by restore()
@@ -22,6 +23,7 @@ export function clean(a, s) {
   if (!a || typeof a !== 'object' || a.v !== 1) return fresh(s); const p = fresh(s), I = (v, lo, hi, d = lo) => cl(floor(num(v, d)), lo, hi), A = x => Array.isArray(x) ? x : [], O = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
   p.wall = I(a.wall, 0, 3); p.look = I(a.look, 0, 2); p.quiet = a.quiet === 0 ? 0 : 1; p.lock = I(a.lock, -1, 1e5, -1); p.use = cl(num(a.use), 0, 1440); p.day = I(a.day, 0, 1e5, p.day); p.n = I(a.n, 0, 9); p.up = cl(num(a.up), 0, GAIN); p.down = cl(num(a.down), 0, GAIN);
   p.steps = I(a.steps, 0, 99999); p.o = [cl(num(A(a.o)[0], p.o[0]), 0, 1e5), I(A(a.o)[1], 0, 1e5, p.o[1])]; p.week = A(a.week).slice(-6).map(v => I(v, 0, 99999)); p.money = A(a.money).slice(-MONTHS).map(v => I(v, 0, 3e7)); p.mm = I(a.mm, 0, 1100, p.mm); p.jar = GOALS.includes(O(a.jar).g) ? { g: a.jar.g, n: I(a.jar.n, 0, 1e7) } : null;
+  p.sms = restoreSMS(a.sms);
   p.box = A(a.box).filter(x => x && MSG[x.k] && /^[a-z0-9]{2,6}$/.test(x.w || '')).slice(-KEEP).map(x => ({ k: x.k, w: x.w, d: I(x.d, 0, 1e5), t: cl(num(x.t), 0, 24), a: I(x.a, -1, MSG[x.k][5].length - 1, -1), r: x.r ? 1 : 0, v: I(x.v, 0, 1e4) })); for (const k in O(a.last)) if (MSG[k]) p.last[k] = I(a.last[k], 0, 1e5);
   p.pr = PLACES.includes(O(a.pr).k) ? { k: a.pr.k, d: I(a.pr.d, 0, 1e5), w: /^[a-z0-9]{2,6}$/.test(a.pr.w || '') ? a.pr.w : 'mom' } : null; p.lend = O(a.lend).n > 0 ? { n: I(a.lend.n, 0, 500), d: I(a.lend.d, 0, 1e5), w: /^pal[12]$/.test(a.lend.w) ? a.lend.w : 'pal1' } : null; p.at = I(a.at, 0, 1e5, p.at);
   const b = O(a.nb), n = p.nb; n.f = I(b.f, 0, 1e6, n.f); n.ok = b.ok ? 1 : 0; n.id = I(b.id, 0, 1e6); n.n = I(b.n, 0, 99); n.ad = I(b.ad, -99, 1e5, -99); n.help = I(b.help, -1, 1e5, -1); n.like = A(b.like).filter(x => /^\d{1,6}[a-z]{2,8}$/.test(x)).slice(-30); n.deal = O(b.deal).n > 0 ? { n: I(b.deal.n, 1, 90), d: I(b.deal.d, 0, 1e5) } : null;
@@ -32,7 +34,7 @@ export function restore(s, txt) { if (s) { let a = null; try { a = JSON.parse(tx
 // ——— a new day: the counters start again, the steps of yesterday go into the week; days that passed unseen were ordinary days
 const usual = (s, d) => { const R = rng((num(s.seed, 1) % 99991) + d * 131); return round((3600 + (s.plan?.sport || 0) * 1700 + R() * 2600) / 10) * 10; };
 // a life that is continued begins its month again, so the calendar can go back: the past of the phone moves with it. What was today is yesterday, a loan keeps its days, a promise for "today" lapses without a reproach
-function rewind(p, by) { const f = d => max(0, d + by), n = p.nb; for (const x of [...p.box, ...n.posts, p.lend, n.deal]) if (x) x.d = f(x.d); for (const k in p.last) p.last[k] = f(p.last[k]); p.at = f(p.at); if (n.ad > 0) n.ad = f(n.ad); if (n.help > 0) n.help = f(n.help); p.pr = null; p.week = [...p.week, p.steps].slice(-6); }
+function rewind(p, by) { const f = d => max(0, d + by), n = p.nb; for (const x of [...p.box, ...p.sms, ...n.posts, p.lend, n.deal]) if (x) x.d = f(x.d); for (const k in p.last) p.last[k] = f(p.last[k]); p.at = f(p.at); if (n.ad > 0) n.ad = f(n.ad); if (n.help > 0) n.help = f(n.help); p.pr = null; p.week = [...p.week, p.steps].slice(-6); }
 export function newDay(s) {
   const p = s.ph, gone = num(s.days) - p.day; if (!gone) return false; if (gone < 0) rewind(p, gone - 1); if (gone > 0) { p.week.push(gone > 1 ? max(p.steps, usual(s, p.day)) : p.steps); for (let i = 1; i < min(gone, 7); i++) p.week.push(usual(s, p.day + i)); p.week = p.week.slice(-6); if (gone > 2) { p.at = max(p.at, s.days); if (p.pr) p.pr = null; } }
   p.day = num(s.days); p.n = 0; p.up = p.down = 0; p.steps = 0; p.m = 0; p.use = 0; p.nb.n = 0; p.o = [num(s.deeds), num(s.cnt?.read)]; return true;
@@ -148,9 +150,18 @@ export function answer(s, m, i) {
 }
 // the hero is near a place: at home the days of absence end, a promise is kept
 export function near(s, k) { const p = s.ph; if (k === 'home') p.at = s.days; if (!p.pr || p.pr.k !== k) return null; const w = p.pr.w; p.pr = null; return put(s, child(w) ? 'tall' : 'kept', w); }
-export const unread = s => s?.ph ? s.ph.box.filter(m => !m.r).length : 0;
+export function canText(s,w) {
+  if (!contact(w) || L.age(s)<FROM) return false;
+  const q=people(s)[w];
+  return !!q && !q.off;
+}
+export function sendText(s,w,value,ctx={}) {
+  return canText(s,w) ? compose(s,w,value,ctx) : null;
+}
+const history = s => [...s.ph.box,...s.ph.sms].sort((a,b)=>a.d-b.d || a.t-b.t);
+export const unread = s => s?.ph ? s.ph.box.filter(m=>!m.r).length + s.ph.sms.filter(m=>!m.r).length : 0;
 // conversations: the newest first
-export function talks(s) { const o = new Map(); for (const m of s.ph.box) { const l = o.get(m.w) || []; l.push(m); o.delete(m.w); o.set(m.w, l); } return [...o].reverse().map(([w, l]) => ({ w, l, n: l.filter(m => !m.r).length })); }
+export function talks(s) { const o = new Map(); for (const m of history(s)) { const l = o.get(m.w) || []; l.push(m); o.delete(m.w); o.set(m.w, l); } return [...o].reverse().map(([w, l]) => ({ w, l, n: l.filter(m => !m.r).length })); }
 
 // ——— money: the end of every month is remembered; the jar is a marked part of the bank account, so Zakat still counts it and nothing is lost
 export const total = s => max(0, round(s.money + s.bank + s.share));
@@ -213,7 +224,7 @@ export function lendHand(s) { const n = s.ph.nb; if (n.help === s.days) return 0
 
 // ——— the lock screen: up to three things that matter now. c.open, c.start: the hours of duty
 export function notices(s, c) {
-  const o = [], A1 = (app, k, v, w) => o.push({ app, k, v: v || {}, w }), U = s.ph.box.filter(m => !m.r); if (U.length) A1('msg', 'last', { m: U[U.length - 1], n: U.length }); if (s.zak) A1('bank', 'zak', { n: s.zak }); if (c.duty) A1('work', pupil(s) && !s.job ? 'les' : 'job', { t: c.start, on: s.t >= c.start }); if (waiting(s) && A(s) >= SOCIAL) A1('nb', 'ask', {}); if (s.hurt > .5) A1('health', 'hurt'); if (c.today && s.t < 19) A1('sky', c.snow || c.temp < 1 ? 'snow' : 'rain'); else if (c.temp > 33) A1('sky', 'hot'); if (c.off && s.t < 14) A1('cal', 'off'); return o.slice(0, 3);
+  const o = [], A1 = (app, k, v, w) => o.push({ app, k, v: v || {}, w }), U = history(s).filter(m => !m.r); if (U.length) A1('msg', 'last', { m: U[U.length - 1], n: U.length }); if (s.zak) A1('bank', 'zak', { n: s.zak }); if (c.duty) A1('work', pupil(s) && !s.job ? 'les' : 'job', { t: c.start, on: s.t >= c.start }); if (waiting(s) && A(s) >= SOCIAL) A1('nb', 'ask', {}); if (s.hurt > .5) A1('health', 'hurt'); if (c.today && s.t < 19) A1('sky', c.snow || c.temp < 1 ? 'snow' : 'rain'); else if (c.temp > 33) A1('sky', 'hot'); if (c.off && s.t < 14) A1('cal', 'off'); return o.slice(0, 3);
 }
 
 // ——— AM Network: the marks of the real prayers of the real person, the same place and form as on /today/ and /prayer-times/. The game only shows them.

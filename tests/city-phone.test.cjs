@@ -62,3 +62,47 @@ test('an old save gets a phone, a broken one is cleaned, the phone survives the 
   for (const x of ['{"v":1,"box":"no","nb":[],"jar":{"g":"__proto__"},"last":[1],"week":{},"money":"9"}', '{"v":1,"wall":"x","steps":-5,"nb":{"f":"many","posts":[{"k":"work","g":1e99}]}}', '[]', '7', '"x"', '{"v":2}']) { const p = R.clean(JSON.parse(x), s); assert.doesNotThrow(() => { const q = { ...s, ph: p }; R.unread(q); R.talks(q); R.settle(q); R.power(q); R.notices(q, { temp: 9 }); }); assert.ok(p.steps >= 0 && p.wall >= 0 && p.wall < 4); }
 });
 test('the lock screen shows three things at most, advice fits the body', async () => { const { R, s } = await life(); s.zak = 50; s.hurt = 2; s.ph.box.push({ k: 'rain', w: 'mom', d: 1, t: 8, a: -1, r: 0 }); const n = R.notices(s, { duty: true, start: 9, today: 1, temp: 12 }); assert.strictEqual(n.length, 3); assert.strictEqual(n[0].app, 'msg'); assert.strictEqual(R.advice(s, { temp: 40 })[0], 'doc'); s.hurt = 0; s.food = s.rest = s.fit = 80; s.ph.steps = 9000; assert.deepStrictEqual(R.advice(s, { temp: 20 }), ['fine']); for (const k of ['doc', 'eat', 'sleep', 'water', 'warm', 'walk', 'sport', 'fine']) assert.ok(T['ph_ad_' + k]); });
+
+test('offline SMS respects contacts, Unicode, duplicate submission and reload',async()=>{
+  const {s,L,R}=await life(), {cleanText,deliver}=await src('sms.js');
+  s.t=12;
+  assert.equal(R.sendText(s,'unk','salom'),null);
+  assert.equal(R.sendText(s,'mom','  \n\u200b '),null);
+  assert.equal(cleanText('🚗'.repeat(181)),'🚗'.repeat(180));
+  const m=R.sendText(s,'mom','  Салом! Ман ба хона меравам.  ');
+  assert.equal(m.text,'Салом! Ман ба хона меравам.');
+  assert.equal(m.reply,'smsHome');
+  assert.equal(R.sendText(s,'mom',m.text),null);
+  assert.equal(R.unread(s),0);
+  const save=JSON.stringify(s), next=R.restore(L.load(save),save);
+  assert.equal(R.unread(next),1);
+  assert.equal(R.talks(next)[0].l[0].text,m.text);
+  assert.equal(deliver(s,m,true),true);
+  assert.equal(deliver(s,m,false),false);
+  assert.equal(R.unread(s),0);
+  assert.equal(deliver(s,R.sendText(s,'dad','Danke!'),false),true);
+  assert.equal(R.unread(s),1);
+  assert.equal(R.notices(s,{}).find(n=>n.app==='msg').v.m.reply,'smsThanks');
+  assert.equal(R.sendText((await life({at:5})).s,'mom','hello'),null);
+});
+test('free typing stays independent of quick replies and cannot grant rewards',async()=>{
+  const {s,R}=await life(), {deliver,HISTORY}=await src('sms.js');
+  s.t=12; s.food=90;
+  const before=[s.money,s.fam,s.trust];
+  s.ph.box.push({w:'mom',k:'bread',a:-1,r:1,t:8,d:s.days});
+  for (const [w,text,r] of [['mom','Привет','smsMom'],['dad','Hi','smsDad'],['pal1','Spaziergang?','smsPark'],['mom','I am hungry','eat'],['dad','дарс','smsSchool']]) {
+    const m=R.sendText(s,w,text);
+    assert.equal(m.reply,r); deliver(s,m,true);
+  }
+  s.t=23;
+  for(let i=0;i<45;i++){
+    const m=R.sendText(s,'mom','<img src=x onerror=alert(1)> '+i);
+    assert.equal(m.reply,'night'); deliver(s,m,true);
+  }
+  assert.equal(s.ph.sms.length,HISTORY);
+  assert.deepEqual([s.money,s.fam,s.trust],before);
+  assert.equal(s.ph.box[0].a,-1);
+  const bad={...s.ph,sms:[{...s.ph.sms[0],reply:'__proto__'},{...s.ph.sms[0],w:'<script>'}]};
+  assert.deepEqual(R.clean(bad,s).sms,[]);
+  assert.ok(R.answer(s,s.ph.box[0],0));
+});

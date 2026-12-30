@@ -56,7 +56,9 @@ export class Phone {
     if (named) { const n = this.t((q.m === false ? 'nf' : 'nm') + (q.n || 1)); return { n, r: this.t('w_' + (role ? role[q.m === false ? 1 : 0] : named)), i: first(n), h }; } const n = w === 'half' ? l.t(s.sex === 'm' ? 'fm_wife' : 'fm_husband') : w === 'clin' ? l.t('pl_clinic') : w === 'zak' ? l.t('pl_zakat') : this.t('w_' + w); return { n, r: '', i: w === 'clin' ? l.svg('med', 21) : w === 'zak' ? l.svg('need', 21) : w === 'unk' ? '?' : first(n), h };
   }
   // the text of a letter and of an answer
-  mt(m, a = '') { const l = this.life, s = this.s; return this.t('m_' + m.k + a, { n: l.num(m.v || 0), j: this.low(s.dream ? l.t('J_' + s.dream) : ''), c: l.cityName(s.city), t: this.deg(m.v > 0 && m.k === 'cuz' ? m.v - 100 : l.wx?.temp ?? 18) }); }
+  mt(m, a = '') {
+    if (m.text) return this.t(m.pending ? 'smsTyping' : m.reply.startsWith('sms') ? m.reply : 'r_'+m.reply);
+     const l = this.life, s = this.s; return this.t('m_' + m.k + a, { n: l.num(m.v || 0), j: this.low(s.dream ? l.t('J_' + s.dream) : ''), c: l.cityName(s.city), t: this.deg(m.v > 0 && m.k === 'cuz' ? m.v - 100 : l.wx?.temp ?? 18) }); }
   // a word inside a sentence: German keeps its capitals
   low(x) { const l = this.life.lang(); return l === 'de' || !x ? x : x[0].toLocaleLowerCase(l === 'tj' ? 'ru' : l) + x.slice(1); }
   place(k) { return this.life.t('pl_' + k); }
@@ -91,7 +93,7 @@ export class Phone {
   // the life is over or left: nothing of the phone stays on the page
   drop() { if (this.shown) this.close(true); this.quit(); clearInterval(this.iv); clearTimeout(this.bt); this.e?.remove(); this.e = null; this.app = ''; this.view = null; this.last = null; this.big = this.ln = this.fd = null; this.shots = []; this.pics.clear(); }
   // what an app holds while it is open: the page of the site, the eye of the camera
-  quit() { this.eye?.(false); this.unpage?.(); }
+  quit() { this.typing(false); this.eye?.(false); this.unpage?.(); }
   watch() { const l = this.life; if (!l.on || l.s !== this.s0) return this.drop(); if (l.modal?.() || l.chatQ || !l.ready || l.ap || !!l.inside !== this.in0) return this.close(); this.road(); }
   // the Back button of the browser: the page asks life.mk and calls life.make() before it would end the life; only for that one moment they answer for the phone
   guard(on) {
@@ -99,7 +101,36 @@ export class Phone {
     // a room that was entered with the phone in the hand gives back what it found: our own answer from before; take what lies under it
     let v = l.mk; const m0 = own(l, 'make') ? l.make : null, m = m0 && 'under' in m0 ? m0.under : m0, back = () => window.event?.type === 'popstate' && this.shown, f = (...a) => { if (back()) return this.back(); if (this.shown) this.close(); return (m || Object.getPrototypeOf(l).make).apply(l, a); }; f.under = m; this.g = { f, m }; l.make = f; Object.defineProperty(l, 'mk', { configurable: true, enumerable: true, get: () => back() ? { phone: 1 } : v, set: x => { v = x; } });
   }
+  typing(on) {
+    const vv=window.visualViewport;
+    this.detachInput?.();
+    this.detachInput=null;
+    this.composing=false;
+    if (!on) return;
+    this.life.releaseInput?.();
+    const el=this.e, fit=()=>{
+      el.style.height=(vv?.height || innerHeight)+'px';
+      el.style.top=(vv?.offsetTop || 0)+'px';
+      this.down();
+    };
+    el.classList.add('writing');
+    vv?.addEventListener('resize',fit);
+    vv?.addEventListener('scroll',fit);
+    fit();
+    this.detachInput=()=>{
+      el.classList.remove('writing');
+      vv?.removeEventListener('resize',fit);
+      vv?.removeEventListener('scroll',fit);
+      el.style.height=el.style.top='';
+    };
+  }
   key(v) {
+    if (this.shown && v.target?.closest?.('.sms')) {
+      if (v.isComposing || this.composing) return;
+      if (v.key==='Escape') { v.preventDefault(); v.target.blur(); }
+      if (v.repeat && v.key==='Enter') v.preventDefault();
+      return;
+    }
     const l = this.life, typing = v.target?.closest?.('input,textarea,select'), plain = !v.ctrlKey && !v.metaKey && !v.altKey && !v.repeat; if (!this.shown) { if (v.code === 'KeyP' && plain && !typing && l.on && l.ready && !l.modal?.() && !l.inside && !l.mk && !l.ap && document.body.classList.contains('life')) { v.preventDefault(); this.open(); } return; }
     if (v.key === 'Escape') { v.preventDefault(); v.stopImmediatePropagation(); return this.back(); } if (v.code === 'KeyP' && plain && !typing) { v.preventDefault(); return this.close(); }
     if (this.e.contains(v.target)) { if (v.key === 'Tab' && small()) this.ring(v); if (/^( |Enter|Tab|Home|End|Page(Up|Down)|Arrow\w+)$/.test(v.key)) v.stopImmediatePropagation(); }
@@ -144,7 +175,17 @@ export class Phone {
   // a deeper page of an app and the way back
   to(view, back) { this.view = view; this.render(); const b = this.q('.ph-app'), d = (this.e.dir === 'rtl' ? -1 : 1) * (back ? -1 : 1); this.go0(b, [{ transform: 'translateX(' + d * 34 + 'px)', opacity: .2 }, { transform: 'none', opacity: 1 }], 240); }
   render(keep) {
-    if (!this.app) return; const a = this.q('.ph-app'), b0 = a.querySelector('.ph-b'), y = keep && b0 ? b0.scrollTop : 0, f = keep && a.contains(document.activeElement) ? document.activeElement.dataset?.do : ''; a.dataset.a = this.app; a.innerHTML = this['a_' + this.app](); const b = a.querySelector('.ph-b'); if (b) { b.scrollTop = y; if (!b.hasAttribute('tabindex')) b.tabIndex = -1; } this['w_' + this.app]?.(a, keep); if (f) [...a.querySelectorAll('[data-do]')].find(x => x.dataset.do === f)?.focus({ preventScroll: true }); this.sg = this['s_' + this.app]?.(); this.bar();
+    if (!this.app) return; const a = this.q('.ph-app'), b0 = a.querySelector('.ph-b'), y = keep && b0 ? b0.scrollTop : 0, f = keep && a.contains(document.activeElement) ? document.activeElement.dataset?.do : ''; a.dataset.a = this.app; const html=this['a_' + this.app]();
+    const form=keep && this.app==='msg' && a.querySelector('.sms');
+    if (form && html.includes('class="sms"')) {
+      // Leave the original input mounted so a reply cannot dismiss the OS keyboard or interrupt IME.
+      const tmp=document.createElement('template');
+      tmp.innerHTML=html;
+      tmp.content.querySelector('.sms').remove();
+      while (a.firstChild!==form) a.firstChild.remove();
+      a.prepend(tmp.content);
+    } else { this.typing(false); a.innerHTML=html; }
+     const b = a.querySelector('.ph-b'); if (b) { b.scrollTop = y; if (!b.hasAttribute('tabindex')) b.tabIndex = -1; } this['w_' + this.app]?.(a, keep); if (f) [...a.querySelectorAll('[data-do]')].find(x => x.dataset.do === f)?.focus({ preventScroll: true }); this.sg = this['s_' + this.app]?.(); this.bar();
   }
   // once a second: only what has changed is drawn again
   fresh() { if (!this.q('.ph-lk').hidden || this.held || performance.now() - (this.rolled || 0) < 600) return; if (!this.app) { if (this.hs !== this.sigHome()) this.paint(); else { const e = document.getElementById('phStep'); if (e) e.textContent = this.life.num(this.p.steps); } return; } const g = this['s_' + this.app]?.(); if (g !== undefined && g !== this.sg) this.render(true); }
