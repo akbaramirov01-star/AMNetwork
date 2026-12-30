@@ -201,12 +201,23 @@ ${env ? '' : '#include <tonemapping_fragment>\n#include <colorspace_fragment>'}
   // rare cars come when the city already stands
   async more() { this.xk = []; for (const k of this.st.xcars || []) { const v = await vehicle(k).catch(() => null); if (!v || this.gone) return; this.fl[k] ||= new Fleet(this.scene, v, 3, 14); this.xk.push(k); if (this.xk.length === (this.st.xcars || []).length) { const R = rng(7); for (const g of this.pk.values()) for (const p of g) if (R() < .035) { const [a, b] = [this.xk[floor(R() * this.xk.length)], 0]; p[3] = a; p[4] = this.paint(R, a); } } } }
   // ——— passers-by and traffic
-  crowd() { this.ppl = []; const n = this.high ? 24 : 13; for (let i = 0; i < n; i++) { const f = new Figure(this.pp[i % this.pp.length], .97 + this.R() * .07); this.scene.add(f.g); this.ppl.push({ f, dead: 1, v: 1.05 + this.R() * .45 }); } this.cars = Array.from({ length: this.high ? 34 : 20 }, () => ({ dead: 1 })); if (this.st.one) this.cars[0].one = this.st.one; }
+  // Street walkers have a stationary mesh root and animated bones.
+  // Convert a generous walking/sitting envelope into mesh space once,
+  // including the centimetre scale of imported skeletons.
+  boundWalker(f) {
+    f.o.updateWorldMatrix(false, true);
+    f.o.traverse(m => {
+      if (!m.isSkinnedMesh || !m.matrixWorld.determinant()) return;
+      m.boundingSphere = new THREE.Sphere(V(0, .9, 0), 3).applyMatrix4(m.matrixWorld.clone().invert());
+      m.frustumCulled = true;
+    });
+  }
+  crowd() { this.ppl = []; const n = this.high ? 24 : 13; for (let i = 0; i < n; i++) { const f = new Figure(this.pp[i % this.pp.length], .97 + this.R() * .07); this.boundWalker(f); this.scene.add(f.g); this.ppl.push({ f, dead: 1, v: 1.05 + this.R() * .45 }); } this.cars = Array.from({ length: this.high ? 34 : 20 }, () => ({ dead: 1 })); if (this.st.one) this.cars[0].one = this.st.one; }
   spot(car, r0, r1) { for (let k = 0; k < 14; k++) { const a = this.R() * 2 * PI, r = r0 + this.R() * (r1 - r0), i = this.net.near(this.p.x + cos(a) * r, this.p.z + sin(a) * r, car); if (i < 0) continue; const d = hypot(this.net.x[i] - this.p.x, this.net.z[i] - this.p.z); if (d < r0 * .7 || d > r1 * 1.3) continue; const L = this.net.to[i].filter(e => car ? this.net.car(e) && e.d : e.w >= 0 && !e.x); if (L.length) return [i, L[floor(this.R() * L.length)]]; } return null; }
   // the twelve who live here: each has one figure, made when the hero comes near, and stands at his place in his hours
   neighbours() {
     const P = this.p; for (const id of this.folk) { let q = this.ppl.find(p => p.res === id); const a = this.folkAt?.(id), n = a && hypot(a.x - P.x, a.z - P.z) < (q && !q.dead ? 85 : 62); if (!n) { if (q) { q.dead = 1; q.x = null; } continue; } if (q && q.look !== a.look) { this.scene.remove(q.f.g); this.ppl.splice(this.ppl.indexOf(q), 1); q = null; }
-      if (!q) { const k = (this.fkL ||= {}); if (k[id]) continue; k[id] = 1; person(a.look).then(p => { k[id] = 0; if (!this.ppl || this.gone || this.ppl.some(p1 => p1.res === id)) return; p.userData.who = a.look; const f = new Figure(p, a.k); f.g.visible = false; this.scene.add(f.g); this.ppl.push({ f, res: id, look: a.look, dead: 1, x: null, v: 1, o: 0, met: 1, hi: 0 }); }).catch(() => { k[id] = 0; }); continue; }
+      if (!q) { const k = (this.fkL ||= {}); if (k[id]) continue; k[id] = 1; person(a.look).then(p => { k[id] = 0; if (!this.ppl || this.gone || this.ppl.some(p1 => p1.res === id)) return; p.userData.who = a.look; const f = new Figure(p, a.k); f.g.visible = false; this.boundWalker(f); this.scene.add(f.g); this.ppl.push({ f, res: id, look: a.look, dead: 1, x: null, v: 1, o: 0, met: 1, hi: 0 }); }).catch(() => { k[id] = 0; }); continue; }
       if (q.dead) { const [x, z] = this.push(...this.so.out(a.x, a.z, .32), .3); Object.assign(q, { x, z, h: a.h, h0: a.h, dead: 0, fy: this.sole(x, z), hi: 0 }); q.f.act(''); } }
   }
   people(dt) {

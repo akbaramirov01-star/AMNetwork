@@ -1,4 +1,4 @@
-import { boundFleet } from './visibility.js';
+import { boundFleet, visiblePrefix } from './visibility.js';
 // Vehicles, people and trees of the real cities. Models: /city/m (made with Higgsfield for AM Network: no brands, no faces).
 import { weave } from './weave.js';
 import { water, NEAR } from './fountain.js';
@@ -36,10 +36,22 @@ vec3 body = vB; float zz = vO.z / uD.z, yy = vO.y / uD.y; float top = smoothstep
   m.customProgramCacheKey = () => 'veh7'; return { name, geo, lod, mat: m, w: W, size };
 }
 const NONE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+// Test each camera separately. Never shorten the shadow caster list or
+// rewrite shared glass/paint buffers between the mirror and the main view.
+const clip = new THREE.Frustum(), vp = new THREE.Matrix4(), carMatrix = new THREE.Matrix4(), carSphere = new THREE.Sphere();
+function trimTraffic(renderer, scene, camera) {
+  this.fullCount = this.count;
+  this.count = visiblePrefix(this, camera, clip, vp, carMatrix, carSphere);
+}
+function restoreTraffic() { this.count = this.fullCount; }
+function cameraCull(m) {
+  m.onBeforeRender = trimTraffic;
+  m.onAfterRender = restoreTraffic;
+}
 export class Fleet {
-  constructor(scene, v, hi, lo) { this.v = v; this.a = [this.mk(scene, v.geo, hi, v.mat), this.mk(scene, v.lod, lo, v.matF || v.mat)]; this.n = [0, 0]; this.cap = [hi, lo]; this.also = []; if (v.v !== 3) return; const h = this.a[0], twin = (geo, mat) => { const g = geo.clone(); g.setAttribute('aN', h.geometry.attributes.aN); const m = new THREE.InstancedMesh(g, mat, hi); m.instanceMatrix = h.instanceMatrix; m.frustumCulled = false; m.count = 0; m.visible = false; scene.add(m); this.also.push(m); return m; };
+  constructor(scene, v, hi, lo) { this.v = v; this.a = [this.mk(scene, v.geo, hi, v.mat), this.mk(scene, v.lod, lo, v.matF || v.mat)]; this.n = [0, 0]; this.cap = [hi, lo]; this.also = []; this.a.forEach(cameraCull); if (v.v !== 3) return; const h = this.a[0], twin = (geo, mat) => { const g = geo.clone(); g.setAttribute('aN', h.geometry.attributes.aN); const m = new THREE.InstancedMesh(g, mat, hi); m.instanceMatrix = h.instanceMatrix; m.frustumCulled = false; m.count = 0; m.visible = false; scene.add(m); this.also.push(m); return m; };
     // its windows, and a simple shape that throws the shadow for the detailed one
-    if (v.glass) twin(v.glass, glassMat()).renderOrder = 4; h.castShadow = false; twin(v.lod, NONE).castShadow = true; }
+    if (v.glass) { const glass = twin(v.glass, glassMat()); glass.renderOrder = 4; cameraCull(glass); } h.castShadow = false; twin(v.lod, NONE).castShadow = true; }
   mk(scene, geo, cap, mat) { const g = geo.clone(); for (const [k, n] of [['aB', 3], ['aR', 4], ['aL', 4], ['aC', 4], ['aN', 1]]) { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * n), n); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); } const m = new THREE.InstancedMesh(g, mat, cap); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; scene.add(m); return m; }
   begin() { this.n[0] = this.n[1] = 0; }
   add(x, y, z, yaw, near, l, c, pitch = 0, roll = 0) { const q = near && this.n[0] < this.cap[0] ? 0 : 1, m = this.a[q], i = this.n[q]; if (i >= this.cap[q]) return; this.n[q]++; const s = sin(yaw), k = cos(yaw), e = m.instanceMatrix.array, o = i * 16; e[o] = k; e[o + 1] = roll; e[o + 2] = -s; e[o + 3] = 0; e[o + 4] = -s * pitch - k * roll; e[o + 5] = 1; e[o + 6] = -k * pitch + s * roll; e[o + 7] = 0; e[o + 8] = s; e[o + 9] = pitch; e[o + 10] = k; e[o + 11] = 0; e[o + 12] = x; e[o + 13] = y; e[o + 14] = z; e[o + 15] = 1; const g = m.geometry.attributes; g.aB.array.set(l.b, i * 3); g.aR.array.set(l.r ? [l.r[0], l.r[1], l.r[2], l.r[3] || 1] : [0, 0, 0, 0], i * 4); g.aL.array.set(l.l ? [l.l[0], l.l[1], l.l[2], l.l[3] || 1] : [0, 0, 0, 0], i * 4); g.aC.array.set(c, i * 4); l.n ??= floor(Math.random() * 32); g.aN.array[i] = /^(ev|evsuv|mini)$/.test(this.v.name) ? 24 + l.n % 8 : l.one ? 23 : l.n % 23; /* green plates are for electric cars */ }

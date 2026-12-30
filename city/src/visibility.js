@@ -28,3 +28,22 @@ export function boundFleet(mesh) {
   mesh.boundingSphere.radius += 1; // steering, suspension and shader displacement
   mesh.frustumCulled = true;
 }
+
+// Instance matrices and colour/plate attributes have matching indices.
+// Only trim a contiguous invisible tail. Earlier holes must stay in the draw.
+export function visiblePrefix(mesh, camera, clip, matrix, instance, sphere) {
+  if (mesh.count < 2) return mesh.count;
+  matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  clip.setFromProjectionMatrix(matrix);
+  const g = mesh.geometry;
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  let n = mesh.count;
+  while (n) {
+    mesh.getMatrixAt(n - 1, instance);
+    sphere.copy(g.boundingSphere).applyMatrix4(instance);
+    sphere.radius += 1; // same allowance as the full batch
+    if (clip.intersectsSphere(sphere.applyMatrix4(mesh.matrixWorld))) break;
+    n--;
+  }
+  return n;
+}
