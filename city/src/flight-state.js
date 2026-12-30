@@ -31,10 +31,28 @@ export function restoreDay(s,a) {
 
 export function saveSquare(s,S) {
   if (S?.id!==s.city) return;
-  if (!S.d.port) { delete s.hub; return; }
+  // In streamed cities the airport is part of the street grid. Only retain a
+  // checkpoint within walking distance of its door, relative to that door.
+  const door=S.town0 && S.port?.door;
+  if (!S.d.port && !(door && Math.hypot(S.p.x-door.x,S.p.z-door.z)<120)) {
+    delete s.hub;
+    return;
+  }
   s.hub={city:s.city};
   const {x,z,a}=S.p;
-  if (!S.ride && [x,z,a].every(Number.isFinite) && Math.max(Math.abs(x),Math.abs(z))<S.d.r-8) s.hub.pos=[x,z,a];
+  if (!S.ride && [x,z,a].every(Number.isFinite) && Math.max(Math.abs(x),Math.abs(z))<S.d.r-8) s.hub.pos=door ? [x-door.x,z-door.z,a] : [x,z,a];
+}
+
+export function squarePosition(S,pos) {
+  if (!pos) return;
+  let [x,z,a]=pos;
+  if (S.town0) {
+    const door=S.port?.door;
+    if (!door || Math.hypot(x,z)>=120) return;
+    x+=door.x; z+=door.z;
+  } else if (!S.d.port) return;
+  if (Math.max(Math.abs(x),Math.abs(z))<S.d.r-8 && !S.wet(x,z) &&
+      !S.indoors(x,z) && !S.so.out(x,z,.32)[2]) return [x,z,a];
 }
 
 // Bound only asynchronous asset preparation, never a player's time in a terminal.

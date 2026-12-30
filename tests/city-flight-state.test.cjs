@@ -72,3 +72,30 @@ for (const kind of ['ready','stalled','rejected','continue','skip']) test('fly: 
   assert.equal(life.s.money,830);
   assert.equal(life.ap,null);
 });
+
+test('DXB taxi charges only on successful switch to the city, even after repeat input',async()=>{
+  const src=fs.readFileSync(path.join(__dirname,'../city/src/portui.js'),'utf8');
+  const method=src.slice(src.indexOf('  async fromPort(')).split('\n  },')[0]+'\n  }';
+  const fromPort=Function('return ({'+method+'}).fromPort')();
+  let allow=false;
+  const snapshots=[], noop=()=>{};
+  const l={st:{net:{near:()=>0},beam:noop},s:{money:930,city:'dubai'},on:true,
+    cityName:String,t:String,num:String,toast:noop,hud:noop,pl:{home:{x:2,z:3}},
+    veil:(_,__,job)=>job(),window1:async()=>allow,spot:noop,save(){snapshots.push(this.s.money);}};
+  await fromPort.call(l,'home',162);
+  allow=true;
+  await Promise.all([fromPort.call(l,'home',162),fromPort.call(l,'home',162)]);
+  assert.deepEqual(snapshots,[930,768]);
+});
+
+test('streamed DYU checkpoint follows the terminal origin, rejects unsafe spots and clears beyond it',async()=>{
+  const {saveSquare,squarePosition}=await rules();
+  const s={city:'dushanbe'}, S={id:s.city,town0:{},d:{r:900},p:{x:104,z:-66,a:1},
+    port:{door:{x:100,z:-70}},wet:()=>false,indoors:()=>false,so:{out:()=>[0,0,false]}};
+  saveSquare(s,S);
+  S.port.door.x-=500;
+  assert.deepEqual(squarePosition(S,s.hub.pos),[-396,-66,1]);
+  S.wet=()=>true;
+  assert.equal(squarePosition(S,s.hub.pos),undefined);
+  saveSquare(s,S);assert.equal(s.hub,undefined);
+});

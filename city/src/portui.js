@@ -16,8 +16,19 @@ export const portUI = {
     return ok;
   },
   // from the square back into the city, straight to the goal
-  async fromPort(k) {
-    const S = this.st; if (!S || this.porting) return; this.porting = 1; const g = Array.isArray(k) ? [k[0] + S.c0[0], k[1] + S.c0[1]] : null; try { await this.veil(this.cityName(this.s.city), this.t('tw_way'), async () => { if (!await this.window1(S.d0, S.real0, [0, 0])) return; if (this.lazy) { this.lazy = 0; this.places(); } else if (this.edge) Object.assign(this.pl.air, this.edge, { b: null, d: null }); const e = g ? { x: g[0], z: g[1], a: 0 } : this.pl[k], n = S.net.near(e.x, e.z), x = g ? S.net.x[n] : e.x, z = g ? S.net.z[n] : e.z; this.spot(x, z, e.a || 0); }); } catch (e) { console.warn(e); } this.porting = 0; if (this.st!==S || !this.on) return; this.save(); this.goal = null; S.beam(null); this.hud(); this.next?.();
+  async fromPort(k, fare = 0) {
+    let arrived=false;
+    const S = this.st; if (!S || this.porting) return; this.porting = 1; const g = Array.isArray(k) ? [k[0] + S.c0[0], k[1] + S.c0[1]] : null; try { await this.veil(this.cityName(this.s.city), this.t('tw_way'), async () => { if (!await this.window1(S.d0, S.real0, [0, 0])) return; if (this.lazy) { this.lazy = 0; this.places(); } else if (this.edge) Object.assign(this.pl.air, this.edge, { b: null, d: null }); const e = g ? { x: g[0], z: g[1], a: 0 } : this.pl[k], n = S.net.near(e.x, e.z), x = g ? S.net.x[n] : e.x, z = g ? S.net.z[n] : e.z; this.spot(x, z, e.a || 0);
+      arrived=true;
+    }); } catch (e) { console.warn(e); }
+    this.porting=0;
+    if (this.st!==S || !this.on) return;
+    // Save the destination and debit together. A failed transfer can be retried.
+    if (arrived && fare>0) {
+      this.s.money=Math.max(0,this.s.money-fare);
+      this.toast(this.t('tx_paid',{n:this.num(fare)}));
+    } else if (!arrived) this.toast(this.t('lf_nomap'),'bad');
+    this.save(); this.goal = null; S.beam(null); this.hud(); this.next?.();
   },
   // the city has a square of its own before a far terminal; towns made of many squares (Dushanbe) do not need one
   farCity(id) { return hasPort(id) && id !== 'dushanbe'; },
