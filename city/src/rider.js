@@ -51,11 +51,23 @@ export class Rider {
   solve(K, w = 1) {
     const f = this.f, B = f.b, A = this.a, g = f.g, M = v => A.at(v.x, v.y, v.z), car = A.b.getWorldQuaternion(Q()), dir = v => v.clone().applyQuaternion(car); A.b.updateWorldMatrix(true, false); const wp = n => B[n].getWorldPosition(V());
     g.quaternion.copy(car).multiply(qa.setFromAxisAngle(UP, K.yaw)); g.position.copy(M(V(K.hip.x, K.hip.y - this.hipH, K.hip.z))); g.updateMatrixWorld(true); const hw = M(K.hip); B.Hips.parent.worldToLocal(hw); B.Hips.position.lerp(hw, w); g.updateMatrixWorld(true);
-    const fy = V(sin(K.yaw), 0, cos(K.yaw)), sd = V(cos(K.yaw), 0, -sin(K.yaw)), br = sin(this.brt * 1.35) * .004, nk = K.hip.clone().addScaledVector(UP, this.back * cos(K.lean) * cos(K.side || 0) + br).addScaledVector(fy, this.back * sin(K.lean)).addScaledVector(sd, this.back * sin(K.side || 0)); f.aim('Spine02', 'neck', wp('neck').lerp(M(nk), w));
+    const fy = V(sin(K.yaw), 0, cos(K.yaw)), sd = V(cos(K.yaw), 0, -sin(K.yaw)), br = sin(this.brt * 1.35) * .004, nk = K.hip.clone().addScaledVector(UP, this.back * cos(K.lean) * cos(K.side || 0) + br).addScaledVector(fy, this.back * sin(K.lean)).addScaledVector(sd, this.back * sin(K.side || 0));
+    // Correct the actual upper-spine rotation, not the nominal hip angle.
+    // The short spine-to-neck lever amplifies lean differently per outfit.
+    const forward = dir(fy), up = dir(UP);
+    const pitch = () => {
+      const v = wp('neck').sub(wp('Spine02'));
+      return Math.atan2(v.dot(forward), v.dot(up));
+    };
+    const before = pitch();
+    f.aim('Spine02', 'neck', wp('neck').lerp(M(nk), w));
     // the head stays upright while the back leans
-    const right = dir(sd), counter = A.transfer ? -.48 : 1;
-    this.spin('neck', right, K.lean * .35 * w * counter);
-    this.spin('Head', right, (K.lean * .5 + (K.nod || 0)) * w * counter); if (K.look) { this.spin('neck', dir(UP), K.look * .4 * w); this.spin('Head', dir(UP), K.look * .6 * w); }
+    const right = dir(sd);
+    const correction = max(-.65, min(.85, before - pitch()));
+    const level = K.level ?? 1;
+    const counter = (1-level)*(-.41*K.lean) + level*(correction + .055);
+    this.spin('neck', right, counter * .45 * w);
+    this.spin('Head', right, (counter * .55 + (K.nod || 0)) * w); if (K.look) { this.spin('neck', dir(UP), K.look * .4 * w); this.spin('Head', dir(UP), K.look * .6 * w); }
     for (const [n, p, k] of [['Left', K.lf, K.kl], ['Right', K.rf, K.kr]]) if (p) { f.reach(n + 'UpLeg', n + 'Leg', n + 'Foot', wp(n + 'Foot').lerp(M(p), w), dir(k || V(n === 'Left' ? .1 : -.1, 1, .5))); if (B[n + 'ToeBase']) { const a = wp(n + 'Foot'); f.aim(n + 'Foot', n + 'ToeBase', a.addScaledVector(dir(K.toe || V(0, .3, 1)), .15)); } }
     [K.rh, K.lh].forEach((h, i) => { const n = i ? 'Left' : 'Right'; if (h) f.reach(n + 'Arm', n + 'ForeArm', n + 'Hand', M(h.p), dir(h.e || V(i ? .55 : -.55, -1, -.25))); if (!this.hm || !this.shown) return; const p = wp(n + 'Hand'), e = wp(n + 'ForeArm'), q = h ? car.clone().multiply(h.q) : this.rest(p, e, i); this.hm.set(i, p, q, h ? h.a : POSES.rest, this.hs, e); });
   }
@@ -68,7 +80,7 @@ export class Rider {
   seated(dt, d) {
     const S = this.a.S, s = S.seat, e = 1 - exp(-dt * 10); this.brt += dt; this.gas += ((d.gas || 0) - this.gas) * e; this.brk += ((d.brk || 0) - this.brk) * e; const onB = this.brk > .02 || !d.gas && this.brkT > 0; this.brkT = this.brk > .02 ? .6 : (this.brkT || 0) - dt; this.fb = (this.fb || 0) + ((onB ? 1 : 0) - (this.fb || 0)) * (1 - exp(-dt * 11)); const ft = S.foot || [[.255, .3, .8], [.39, .335, .83]], rf = V(...ft[0]).lerp(V(...ft[1]), this.fb); rf.y += sin(PI * this.fb) * .02; rf.z += this.gas * .025 + this.brk * .03; const g = this.grip(dt, d.sw || 0), al = max(-.12, min(.12, (d.lat || 0) * .012)); let rh = g[0], lh = g[1];
     if (this.task) { const k = this.task; k.t += dt; const u = k.t / k.T, to = k.go(u); if (to) { const b = k.i ? lh : rh, c = min(1, min(u, 1 - u) * k.T / .3); const h = this.toward(b, to, c); k.i ? lh = h : rh = h; } if (u >= 1) { k.f?.(); this.task = null; } }
-    this.show(1); this.solve({ hip: V(s[0] + .025, s[1] + .055 * this.q, s[2] + .25), yaw: 0, lean: -.36 + (d.fwd || 0), side: -al, look: (d.look || 0), lf: V(.53, .31, .76), rf, toe: V(0, .42, 1), rh, lh });
+    this.show(1); this.solve({ hip: V(s[0] + .025, s[1] + .055 * this.q, s[2] + .25), yaw: 0, lean: (S.lean ?? -.285) + (d.fwd || 0), side: -al, look: (d.look || 0), lf: S.restFoot ? V(...S.restFoot) : V(s[0]+.145, ft[0][1]+.02, ft[0][2]-.05), rf, toe: V(0, .42, 1), rh, lh });
   }
   // ——— in and out
   enter(f, fast) { this.mode = 'in'; this.t = 0; this.done = f; this.fast = fast ? 2.4 : 1; this.keep = null; this.fired = {}; this.from = null; }
@@ -122,7 +134,7 @@ export class Rider {
       start.q = wr.q;
       hr = lerpH(start, wr, part(b, 1.95, 2.4));
     }
-    A.strap(belt, bh, null); this.belt = belt; if (hl) hl.e = V(.8, -.8, -.2); if (b < 1.62) { const w = 1; const K = { hip: V(x, this.hipH, z), yaw, lean: lean, side: 0, lh: hl, rh: null }; this.arms(K, w); } else this.solve({ hip, yaw: b > 3 ? 0 : yaw, lean, side, lf, rf, toe: b > 2.6 ? V(0, .42, 1) : V(sin(yaw) * .6, .02, 1), kl: V(.25, .75, .8), kr: V(-.1, .9, .6), lh: hl, rh: hr, nod: b > 2 && b < 2.6 ? .25 * sin(PI * (b - 2) / .6) : 0 });
+    A.strap(belt, bh, null); this.belt = belt; if (hl) hl.e = V(.8, -.8, -.2); if (b < 1.62) { const w = 1; const K = { hip: V(x, this.hipH, z), yaw, lean: lean, side: 0, lh: hl, rh: null }; this.arms(K, w); } else this.solve({ hip, level:part(b,2.65,3.12), yaw: b > 3 ? 0 : yaw, lean, side, lf, rf, toe: b > 2.6 ? V(0, .42, 1) : V(sin(yaw) * .6, .02, 1), kl: V(.25, .75, .8), kr: V(-.1, .9, .6), lh: hl, rh: hr, nod: b > 2 && b < 2.6 ? .25 * sin(PI * (b - 2) / .6) : 0 });
     this.K0 = { b, d: d.a }; if (this.fired.s && this.t >= (out ? 3.75 : END)) { const k = this.mode, fn = this.done; this.mode = ''; this.shutT = 0; this.last = null; if (k === 'out') { this.show(0); A.strap(0); } else this.H = [{ psi: 8 * D2 - A.sw, m: 0 }, { psi: 172 * D2 - A.sw, m: 0 }]; fn?.(); return false; } void sit; return true;
   }
   // only the arms while the body still walks

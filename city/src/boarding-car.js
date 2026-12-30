@@ -68,3 +68,9 @@ export function boardingCar(scene, o, v) {
       liner.dispose(); metal.dispose();
     }};
 }
+
+// Transform only. Fleet continues to render the car and animated wheels.
+export function driverAnchor(S) {
+  return {S, b:new T.Group(), axis:new T.Vector3(0,.4,-.92).normalize(),
+    rimAt:0, p:{steer:{position:new T.Vector3(...S.wheel)}}, at:Auto.prototype.at};
+}
