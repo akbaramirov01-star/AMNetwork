@@ -41,12 +41,17 @@ export function room(s, o, self = o) {
 
 export function doorMessage(lang) {
   return ({
-    en:'Leave more space beside the driver’s door.', ru:'Оставьте больше места у двери водителя.',
-    tj:'Дар назди дари ронанда ҷойи бештар гузоред.', ar:'اترك مساحة أكبر بجانب باب السائق.',
-    tr:'Sürücü kapısının yanında daha fazla yer bırakın.', id:'Sisakan ruang di samping pintu pengemudi.',
-    ms:'Beri lebih ruang di sebelah pintu pemandu.', zh:'请在驾驶座车门旁留出更多空间。',
-    fr:'Laissez plus de place côté conducteur.', de:'Lass mehr Platz an der Fahrertür.'
-  })[lang] || 'Leave more space beside the driver’s door.';
+    en:'Driver’s door blocked. Wait or park elsewhere, then try again.',
+    ru:'Дверь водителя заблокирована. Подождите или переставьте машину и попробуйте снова.',
+    tj:'Роҳи дари ронанда баста аст. Интизор шавед ё мошинро ба ҷои дигар гузоред ва боз кӯшиш кунед.',
+    ar:'باب السائق محجوب. انتظر أو اركن في مكان آخر ثم حاول مجددًا.',
+    tr:'Sürücü kapısı engelli. Bekleyin veya başka yere park edip tekrar deneyin.',
+    id:'Pintu pengemudi terhalang. Tunggu atau parkir di tempat lain, lalu coba lagi.',
+    ms:'Pintu pemandu terhalang. Tunggu atau parkir di tempat lain dan cuba lagi.',
+    zh:'驾驶座车门被挡住了。请稍等或换个位置停车后重试。',
+    fr:'Porte conducteur bloquée. Attendez ou garez-vous ailleurs puis réessayez.',
+    de:'Fahrertür blockiert. Warte oder parke um und versuche es erneut.'
+  })[lang] || 'Driver’s door blocked. Wait or park elsewhere, then try again.';
 }
 
 // Only for the initial test-drive spawn. Walk backwards along the driver

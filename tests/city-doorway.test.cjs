@@ -101,3 +101,19 @@ test('rental clearance excludes only the selected parking record before charging
   cars.push({x:2,z:0,h:0,W:2,L:5,r:p.slice()});
   assert.equal(rentalRoom(s,p),false);
 });
+
+test('Dushanbe SUV exit becomes available after passing traffic clears at 30 and 60 Hz', async () => {
+  const {room,parked}=await load();
+  for (const hz of [30,60]) {
+    const own={x:-18.35,z:-110,h:Math.PI,v:0};
+    const car={x:-20.807,z:-110.16,h:Math.PI,W:1.9,L:4.8,r:{}};
+    const s={own,p:{v:0},near8:()=>[car],push:(x,z)=>[x,z,false],
+      so:{out:(x,z)=>[x,z,false]},wet:()=>false,clear:()=>1};
+    assert.ok(parked(s));
+    assert.equal(room(s,own),false);
+    for(let i=0;i<5*hz;i++) car.z-=7.488/hz;
+    assert.ok(parked(s)&&room(s,own));
+    s.clear=()=>.5;
+    assert.equal(room(s,own),false);
+  }
+});
