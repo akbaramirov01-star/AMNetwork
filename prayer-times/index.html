@@ -44,15 +44,15 @@ if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{ana
 [data-theme="dark"]{
   --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;--bg4:#2D6A4F;
   --gold:#C9A84C;--gold2:#E8C87A;--gold3:rgba(201,168,76,0.12);
-  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.38);
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.54);
   --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
   --nav-bg:rgba(10,26,17,0.92);--input-bg:rgba(255,255,255,0.06);
   --input-border:rgba(255,255,255,0.14);
 }
 [data-theme="light"]{
   --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;--bg4:#C8B896;
-  --gold:#C9A84C;--gold2:#B8941C;--gold3:rgba(201,168,76,0.12);
-  --text:#1C2E1F;--text2:rgba(28,46,31,0.68);--text3:rgba(28,46,31,0.42);
+  --gold:#8A6D1F;--gold2:#6F5715;--gold-bg:#C9A84C;--gold2-bg:#E0C173;--gold3:rgba(201,168,76,0.12);
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.80);--text3:rgba(28,46,31,0.70);
   --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
   --nav-bg:rgba(245,240,232,0.95);--input-bg:rgba(255,255,255,0.7);
   --input-border:rgba(28,69,50,0.18);
@@ -93,7 +93,7 @@ main{padding-top:64px;min-height:100vh}
 .wrap{max-width:520px;margin:0 auto;padding:0 5vw 80px}
 
 .card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:30px 26px;text-align:center;margin-bottom:18px}
-.btn-gold{padding:13px 26px;border-radius:12px;border:none;background:var(--gold);color:#1a1a1a;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s}
+.btn-gold{padding:13px 26px;border-radius:12px;border:none;background:var(--gold-bg,var(--gold));color:#1a1a1a;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s}
 .btn-gold:hover{opacity:.9}
 .btn-outline{padding:11px 22px;border-radius:12px;border:1px solid var(--input-border);background:transparent;color:var(--text2);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
@@ -124,7 +124,7 @@ main{padding-top:64px;min-height:100vh}
 .prayer-time-col{text-align:right}
 .prayer-time{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--text)}
 .prayer-row.next .prayer-time{color:var(--gold)}
-.next-badge{font-size:10px;background:var(--gold);color:#1a1a1a;padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.03em}
+.next-badge{font-size:10px;background:var(--gold-bg,var(--gold));color:#1a1a1a;padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.03em}
 .sunrise-note{font-size:11px;color:var(--text3)}
 .countdown{font-size:11px;color:var(--gold);margin-top:2px}
 .source-note{font-size:11px;color:var(--text3);text-align:center;margin-top:6px;line-height:1.6}
@@ -138,7 +138,7 @@ main{padding-top:64px;min-height:100vh}
 .tracker-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--text);text-align:left}
 .tracker-progress{font-size:12px;color:var(--gold);text-align:right;font-weight:600;white-space:nowrap}
 .tracker-bar-track{height:6px;border-radius:6px;background:var(--input-bg);border:1px solid var(--input-border);overflow:hidden;margin-bottom:16px}
-.tracker-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:left center;transform:scaleX(0);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tracker-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold2-bg,var(--gold2)),var(--gold-bg,var(--gold)));transform-origin:left center;transform:scaleX(0);transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .tracker-list{display:flex;flex-direction:column;gap:8px}
 .tracker-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--input-bg);cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;width:100%;transition:border-color .2s ease,background-color .2s ease}
 .tracker-row:hover{border-color:var(--gold)}
@@ -147,12 +147,12 @@ main{padding-top:64px;min-height:100vh}
 .tracker-icon{width:22px;height:22px;flex-shrink:0;color:var(--text3);display:flex;align-items:center;justify-content:center;transition:color .2s ease}
 .tracker-row.done .tracker-icon{color:var(--gold)}
 .tracker-check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--input-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#1a1a1a;transition:background-color .2s ease,border-color .2s ease}
-.tracker-row.done .tracker-check{background:var(--gold);border-color:var(--gold)}
+.tracker-row.done .tracker-check{background:var(--gold-bg,var(--gold));border-color:var(--gold)}
 .tracker-check svg{animation:trackerCheckPop .3s cubic-bezier(.34,1.56,.64,1)}
 .tracker-name{font-size:14px;color:var(--text2);font-weight:500;flex:1}
 .tracker-row.done .tracker-name{color:var(--text)}
 .reminder-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;margin:4px 0 10px}
-.reminder-btn:hover{background:var(--gold);color:#0A1A11}
+.reminder-btn:hover{background:var(--gold-bg,var(--gold));color:#0A1A11}
 .reminder-btn.on{background:var(--gold3);}
 .reminder-btn:disabled{opacity:.55;cursor:default}
 .bt-min{min-height:38px;border-radius:9px;border:1px solid var(--border);background:var(--card,transparent);color:var(--text);padding:0 8px;font:14px 'DM Sans',sans-serif}
@@ -219,7 +219,7 @@ button.prow:hover{border-color:var(--gold)}
 .prow.next .tracker-icon,.prow.done .tracker-icon{color:var(--gold)}
 .pname{flex:1;font-size:14.5px;font-weight:500;color:var(--text)}
 .pname small{display:block;font-size:11px;font-weight:400;color:var(--text3)}
-.pnext{font-size:10px;background:var(--gold);color:#1a1a1a;padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.03em;margin-inline-start:6px;font-weight:600;vertical-align:2px}
+.pnext{font-size:10px;background:var(--gold-bg,var(--gold));color:#1a1a1a;padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.03em;margin-inline-start:6px;font-weight:600;vertical-align:2px}
 .ptime{font-family:'DM Sans',sans-serif;font-variant-numeric:tabular-nums;font-size:17px;font-weight:600;color:var(--text);min-width:52px;text-align:end}
 .prow.sunrise .ptime{font-size:14px;font-weight:400;color:var(--text3)}
 .prow.next .ptime{color:var(--gold)}

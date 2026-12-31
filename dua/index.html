@@ -44,15 +44,15 @@ if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{ana
 [data-theme="dark"]{
   --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;--bg4:#2D6A4F;
   --gold:#C9A84C;--gold2:#E8C87A;--gold3:rgba(201,168,76,0.12);
-  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.38);
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.54);
   --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
   --nav-bg:rgba(10,26,17,0.92);--input-bg:rgba(255,255,255,0.06);
   --input-border:rgba(255,255,255,0.14);
 }
 [data-theme="light"]{
   --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;--bg4:#C8B896;
-  --gold:#C9A84C;--gold2:#B8941C;--gold3:rgba(201,168,76,0.12);
-  --text:#1C2E1F;--text2:rgba(28,46,31,0.68);--text3:rgba(28,46,31,0.42);
+  --gold:#8A6D1F;--gold2:#6F5715;--gold-bg:#C9A84C;--gold2-bg:#E0C173;--gold3:rgba(201,168,76,0.12);
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.80);--text3:rgba(28,46,31,0.70);
   --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
   --nav-bg:rgba(245,240,232,0.95);--input-bg:rgba(255,255,255,0.7);
   --input-border:rgba(28,69,50,0.18);
@@ -124,10 +124,10 @@ main{padding-top:64px;min-height:100vh}
 .cat-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;min-height:92px;border-radius:16px;font-size:14px;text-align:start;color:var(--text)}
 .cat-tab svg{color:var(--gold)}
 .cat-tab:last-child:nth-child(odd){grid-column:1/-1}
-.cat-tab .rec{display:none;position:absolute;top:12px;inset-inline-end:12px;font-style:normal;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--gold);color:#1a1a1a}
+.cat-tab .rec{display:none;position:absolute;top:12px;inset-inline-end:12px;font-style:normal;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--gold-bg,var(--gold));color:#1a1a1a}
 .cat-tab.recommended .rec{display:inline-block}
 .cat-tab.recommended{border-color:rgba(201,168,76,.5);background:radial-gradient(120% 120% at 0 0,var(--gold3),transparent 70%),var(--card)}
-.cat-tab.active{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.cat-tab.active{background:var(--gold-bg,var(--gold));border-color:var(--gold);color:#1a1a1a}
 .cat-tab.active svg{color:#1a1a1a}
 .cat-tabs.compact{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -5vw 18px;padding:2px 5vw}
 .cat-tabs.compact::-webkit-scrollbar{display:none}
@@ -138,7 +138,7 @@ main{padding-top:64px;min-height:100vh}
 .dprog-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text2);margin-bottom:6px}
 .dprog-row b{color:var(--gold)}
 .dprog-bar{height:6px;border-radius:6px;background:var(--input-bg);overflow:hidden}
-.dprog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:6px;transition:width .35s}
+.dprog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-bg,var(--gold)),var(--gold2-bg,var(--gold2)));border-radius:6px;transition:width .35s}
 .dua-card{position:relative;transition:border-color .25s,opacity .25s}
 .dua-card.done{border-color:rgba(201,168,76,.55)}
 .dua-card.done .dua-arabic,.dua-card.done .dua-translation,.dua-card.done .dua-latin{opacity:.6}
@@ -148,7 +148,7 @@ main{padding-top:64px;min-height:100vh}
 .dua-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
 .dua-count{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:64px;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .1s,background .2s}
 .dua-count:active{transform:scale(.95)}
-.dua-card.done .dua-count{background:var(--gold);color:#1a1a1a}
+.dua-card.done .dua-count{background:var(--gold-bg,var(--gold));color:#1a1a1a}
 .dall{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--gold);padding:12px 14px;border-radius:12px;background:var(--gold3);border:1px solid rgba(201,168,76,.35);margin-bottom:14px}
 
 
@@ -180,7 +180,7 @@ main{padding-top:64px;min-height:100vh}
 .sit-tile:hover .sit-medal,.sit-tile:focus-visible .sit-medal{transform:translateY(-2px);background:var(--gold3)}
 .sit-tile:active .sit-medal{transform:scale(.95)}
 .sit-label{font-size:12.5px;font-weight:600;line-height:1.3;text-align:center}
-.sit-n{position:absolute;top:0;inset-inline-end:calc(50% - 40px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:#1a1a1a;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sit-n{position:absolute;top:0;inset-inline-end:calc(50% - 40px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold-bg,var(--gold));color:#1a1a1a;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .sit-title{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--text);margin:4px 0 14px}
 .sit-medal.sm{width:44px;height:44px;flex-shrink:0}
 .sit-medal.sm svg{width:20px;height:20px}

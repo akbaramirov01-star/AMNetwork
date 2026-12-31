@@ -141,13 +141,13 @@ if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{ana
 [data-theme="dark"]{
   --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;
   --gold:#C9A84C;--gold2:#E8C87A;
-  --text:#FFFFFF;--text2:rgba(255,255,255,0.68);--text3:rgba(255,255,255,0.46);
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.68);--text3:rgba(255,255,255,0.56);
   --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
 }
 [data-theme="light"]{
   --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;
   --gold:#8A6D1F;--gold2:#6F5715;
-  --text:#1C2E1F;--text2:rgba(28,46,31,0.72);--text3:rgba(28,46,31,0.55);
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.80);--text3:rgba(28,46,31,0.70);
   --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -194,6 +194,7 @@ footer.foot{border-top:1px solid var(--border);padding:32px 5vw;text-align:cente
 footer.foot a{color:var(--gold);text-decoration:none}
 @media (max-width:440px){nav{padding:12px 16px}.nav-logo-text{display:none}.nav-right{gap:8px}.back-link{padding:8px 10px}.lang-sel{padding:7px 9px}#langName{display:none}.wrap{padding:0 16px 80px}th,td{padding:8px 6px}}
 .stages{list-style:none;margin:14px 0;padding:0;counter-reset:s}.stages li{position:relative;padding:0 0 14px 40px;counter-increment:s}.stages li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}.stages li::after{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--border)}.stages li:last-child::after{display:none}[dir="rtl"] .stages li{padding:0 40px 14px 0}[dir="rtl"] .stages li::before{left:auto;right:0}[dir="rtl"] .stages li::after{left:auto;right:13px}.yes{border-left-color:#5FD39A}.no{border-left-color:#E07A5F}[dir="rtl"] .yes{border-right-color:#5FD39A}[dir="rtl"] .no{border-right-color:#E07A5F}td b{color:var(--text)}
+[data-theme="light"] .tc-day .tag{color:#7A5E14}
 </style>
 </head>
 <body>
@@ -678,16 +679,17 @@ function renderQd() {
 
 /* Zakat year (hawl): the same Hijri date one lunar year later, via AlAdhan's conversions */
 async function hawlDue(startISO) {
-  const c = J.get('amn_hawl_due', null); if (c && c.from === startISO) return new Date(c.due);
+  const c = J.get('amn_hawl_due', null); if (c && c.from === startISO && c.v === 2) return new Date(c.due);
   const [y, m, d] = startISO.split('-').map(Number);
   const g = await fetch('https://api.aladhan.com/v1/gToH/' + pad2(d) + '-' + pad2(m) + '-' + y).then(r => r.json());
   const hj = g.data.hijri; let hy = parseInt(hj.year, 10) + 1, due = null;
+  const hd = parseInt(hj.day, 10);   // AlAdhan answers any 30th one day late, so ask for the 29th and add a day
   for (let i = 0; i < 5; i++) {   // the next due date that is still ahead
-    const r = await fetch('https://api.aladhan.com/v1/hToG/' + pad2(hj.day) + '-' + pad2(hj.month.number) + '-' + hy).then(x => x.json());
-    const [dd, mm, yy] = r.data.gregorian.date.split('-').map(Number); due = new Date(yy, mm - 1, dd);
+    const r = await fetch('https://api.aladhan.com/v1/hToG/' + pad2(Math.min(hd, 29)) + '-' + pad2(hj.month.number) + '-' + hy).then(x => x.json());
+    const [dd, mm, yy] = r.data.gregorian.date.split('-').map(Number); due = new Date(yy, mm - 1, dd + (hd === 30 ? 1 : 0));
     if (due >= new Date(new Date().setHours(0, 0, 0, 0))) break; hy++;
   }
-  J.set('amn_hawl_due', { from: startISO, due: +due }); return due;
+  J.set('amn_hawl_due', { from: startISO, due: +due, v: 2 }); return due;
 }
 async function renderHw() {
   const el = document.getElementById('cHw'), start = J.get('amn_hawl_start', '');

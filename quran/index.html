@@ -44,15 +44,15 @@ if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{ana
 [data-theme="dark"]{
   --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;--bg4:#2D6A4F;
   --gold:#C9A84C;--gold2:#E8C87A;--gold3:rgba(201,168,76,0.12);
-  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.38);
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.54);
   --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
   --nav-bg:rgba(10,26,17,0.92);--input-bg:rgba(255,255,255,0.06);
   --input-border:rgba(255,255,255,0.14);
 }
 [data-theme="light"]{
   --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;--bg4:#C8B896;
-  --gold:#C9A84C;--gold2:#B8941C;--gold3:rgba(201,168,76,0.12);
-  --text:#1C2E1F;--text2:rgba(28,46,31,0.68);--text3:rgba(28,46,31,0.42);
+  --gold:#8A6D1F;--gold2:#6F5715;--gold-bg:#C9A84C;--gold2-bg:#E0C173;--gold3:rgba(201,168,76,0.12);
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.80);--text3:rgba(28,46,31,0.70);
   --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
   --nav-bg:rgba(245,240,232,0.95);--input-bg:rgba(255,255,255,0.7);
   --input-border:rgba(28,69,50,0.18);
@@ -136,12 +136,12 @@ main{padding-top:64px;min-height:100vh}
 .mode-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:none;border-radius:9px;background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
 .mode-btn svg{flex-shrink:0;opacity:.75;transition:opacity .2s ease}
 .mode-btn:hover:not(.active){background:rgba(201,168,76,.12);color:var(--text)}
-.mode-btn.active{background:var(--gold);color:#1a1a1a;box-shadow:0 2px 10px rgba(201,168,76,.35)}
+.mode-btn.active{background:var(--gold-bg,var(--gold));color:#1a1a1a;box-shadow:0 2px 10px rgba(201,168,76,.35)}
 .mode-btn.active svg{opacity:1}
 .resume-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--gold3);border:1px solid rgba(201,168,76,.3);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:14px;color:var(--text)}
 .resume-banner .rb-actions{display:flex;gap:8px;flex-wrap:wrap}
 .resume-banner button{border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;background:transparent;color:var(--text)}
-.resume-banner button.rb-continue{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:600}
+.resume-banner button.rb-continue{background:var(--gold-bg,var(--gold));color:#1a1a1a;border-color:var(--gold);font-weight:600}
 .audio-status{font-size:12px;color:var(--text3);flex-basis:100%}
 .audio-status a{color:var(--gold);text-decoration:none}
 .offline-btn{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:8px;
@@ -182,7 +182,7 @@ main{padding-top:64px;min-height:100vh}
 .mword-end{cursor:pointer;color:var(--gold);transition:color .15s ease}
 .mword-end:hover,.mword-end:focus-visible{color:var(--gold2);outline:none}
 .mword.verse-playing{background:var(--gold3);border-radius:4px}
-.mword.qword-active{background:var(--gold);color:#1a1a1a;border-radius:4px}
+.mword.qword-active{background:var(--gold-bg,var(--gold));color:#1a1a1a;border-radius:4px}
 .mushaf-page-num{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--text3)}
 @media(max-width:480px){.mushaf-line{font-size:21px;line-height:2.4}.mushaf-page{padding:16px 12px 28px}}
 
@@ -200,7 +200,7 @@ main{padding-top:64px;min-height:100vh}
 .qword{cursor:pointer;border-radius:5px;padding:1px 2px;transition:background-color .15s ease}
 .qword:hover,.qword:focus-visible{background:var(--gold3);outline:none}
 .qword-plain{padding:1px 2px}
-.qword-active{background:var(--gold);color:#1a1a1a;border-radius:5px}
+.qword-active{background:var(--gold-bg,var(--gold));color:#1a1a1a;border-radius:5px}
 .word-popup{position:fixed;display:none;z-index:300;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.4;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:min(240px,80vw);text-align:center;pointer-events:none}
 .verse-tr{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.85;color:var(--text)}
 /* TAJWEED COLOURS — palette as used by Quran.com / alquran.cloud; class names come from the API */
@@ -334,7 +334,7 @@ footer a{color:var(--gold);text-decoration:none}
 [dir="rtl"] .as-bar{right:auto;left:12px}
 .as-bar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;border-radius:999px;border:0;background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;padding:0 10px}
 .as-bar button:hover,.as-bar button:focus-visible{background:var(--gold3);color:var(--gold)}
-.as-bar .as-main.on{background:var(--gold);color:#1a1a1a}
+.as-bar .as-main.on{background:var(--gold-bg,var(--gold));color:#1a1a1a}
 .as-bar .as-step{display:none;width:36px;padding:0;font-size:18px}
 .as-bar.on .as-step{display:inline-flex}
 .as-bar .as-speed{display:none;font-size:12px;color:var(--gold);min-width:22px;text-align:center}
@@ -949,8 +949,7 @@ function renderGrid(){
   const filtered = chapters.filter(c => {
     if (!q) return true;
     return String(c.id).includes(q) ||
-      (c.name_simple || '').toLowerCase().includes(q) ||
-      (c.translated_name && c.translated_name.name || '').toLowerCase().includes(q) ||
+      chapterMatches(c, q) ||
       (c.name_arabic || '').includes(q);
   });
   if (!filtered.length) {
@@ -1080,7 +1079,29 @@ const LOCAL_CHAPTER_NAMES_TJ = {
   109:['Ал-Кофирун','Кофирун'],110:['Ан-Наср','Наср'],111:['Ал-Масад','Масад'],
   112:['Ал-Ихлос','Ихлос'],113:['Ал-Фалақ','Фалақ'],114:['Ан-Нос','Мардум'],
 };
+// Names of the surahs in Cyrillic, the way Russian readers know them ("Аль-Бакара", "Йа Син").
+// The meaning still comes from the Quran.com list.
+const CHAPTER_NAMES_RU = 'Аль-Фатиха|Аль-Бакара|Аль Имран|Ан-Ниса|Аль-Маида|Аль-Анам|Аль-Араф|Аль-Анфаль|Ат-Тауба|Юнус|Худ|Юсуф|Ар-Раад|Ибрахим|Аль-Хиджр|Ан-Нахль|Аль-Исра|Аль-Кахф|Марьям|Та Ха|Аль-Анбия|Аль-Хадж|Аль-Муминун|Ан-Нур|Аль-Фуркан|Аш-Шуара|Ан-Намль|Аль-Касас|Аль-Анкабут|Ар-Рум|Лукман|Ас-Саджда|Аль-Ахзаб|Саба|Фатыр|Йа Син|Ас-Саффат|Сад|Аз-Зумар|Гафир|Фуссылят|Аш-Шура|Аз-Зухруф|Ад-Духан|Аль-Джасия|Аль-Ахкаф|Мухаммад|Аль-Фатх|Аль-Худжурат|Каф|Аз-Зарият|Ат-Тур|Ан-Наджм|Аль-Камар|Ар-Рахман|Аль-Вакиа|Аль-Хадид|Аль-Муджадала|Аль-Хашр|Аль-Мумтахана|Ас-Сафф|Аль-Джумуа|Аль-Мунафикун|Ат-Тагабун|Ат-Талак|Ат-Тахрим|Аль-Мульк|Аль-Калам|Аль-Хакка|Аль-Мааридж|Нух|Аль-Джинн|Аль-Муззаммиль|Аль-Муддассир|Аль-Кияма|Аль-Инсан|Аль-Мурсалят|Ан-Наба|Ан-Назиат|Абаса|Ат-Таквир|Аль-Инфитар|Аль-Мутаффифин|Аль-Иншикак|Аль-Бурудж|Ат-Тарик|Аль-Аля|Аль-Гашия|Аль-Фаджр|Аль-Балад|Аш-Шамс|Аль-Лейль|Ад-Духа|Аш-Шарх|Ат-Тин|Аль-Алак|Аль-Кадр|Аль-Баййина|Аз-Зальзаля|Аль-Адият|Аль-Кариа|Ат-Такасур|Аль-Аср|Аль-Хумаза|Аль-Филь|Курайш|Аль-Маун|Аль-Каусар|Аль-Кафирун|Ан-Наср|Аль-Масад|Аль-Ихляс|Аль-Фаляк|Ан-Нас'.split('|');
+// Search in any script: "Ясин", "аль бакара", "бақара", "Al-Baqarah", "yasin" all find their surah.
+function foldName(s){
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/қ/g,'к').replace(/ғ/g,'г').replace(/ҳ/g,'х').replace(/ҷ/g,'дж').replace(/ӣ/g,'и').replace(/ӯ/g,'у')
+    .replace(/[йи]?я|[йи]а/g,'а').replace(/ё/g,'е').replace(/э/g,'е')
+    .replace(/^(сура|surah|surat|سورة)\s+/,'').replace(/[\s\-–'’‘ʼ`ъь]/g, '');
+}
+const ARTICLE = /^(аль|ан|ат|ар|ас|аш|аз|ад|al|an|at|ar|as|ash|az|ad)[\s-]+/;
+function chapterMatches(c, raw){
+  const q = foldName(raw), short = foldName(raw.replace(ARTICLE, ''));
+  if (!q) return true;
+  const tj = LOCAL_CHAPTER_NAMES_TJ[c.id] || [];
+  const names = [c.name_simple, (c.translated_name && c.translated_name.name), CHAPTER_NAMES_RU[c.id - 1], tj[0], tj[1]].map(foldName);
+  return names.some(n => n && (n.includes(q) || (short.length > 2 && n.includes(short))));
+}
 function localChapterName(chapterId){
+  if (lang === 'ru') {
+    const c = chapters.find(x => x.id === chapterId);
+    return { name: CHAPTER_NAMES_RU[chapterId - 1], meaning: (c && c.translated_name && c.translated_name.name) || '' };
+  }
   if (lang !== 'tj') return null;
   const entry = LOCAL_CHAPTER_NAMES_TJ[chapterId];
   return entry ? { name: entry[0], meaning: entry[1] } : null;
