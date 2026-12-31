@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_prayer">Вақти намоз</string>
+    <string name="w_hijri">Санаи ҳиҷрӣ</string>
+    <string name="w_dhikr">Ҳисобкунаки зикр</string>
+    <string name="w_ayah">Ояти рӯз</string>
+    <string name="w_open">AM Network-ро як бор кушоед</string>
+</resources>

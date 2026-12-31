@@ -14,6 +14,19 @@ for f in (SRC / 'java').glob('*.java'):
     shutil.copy(f, java / f.name)
 shutil.copytree(SRC / 'res', MAIN / 'res', dirs_exist_ok=True)
 
+# ── tests of the widgets on the computer (Robolectric): cd android && ./gradlew :app:testDebugUnitTest; pictures in app/build/widget-shots ──
+T = APP / 'android/app/src/test'
+(T / 'java/io/amnetwork/app').mkdir(parents=True, exist_ok=True); (T / 'resources').mkdir(parents=True, exist_ok=True)
+shutil.copy(SRC / 'test/WidgetTest.java', T / 'java/io/amnetwork/app/WidgetTest.java')
+for f in (SRC / 'test').glob('set_*.json'):
+    shutil.copy(f, T / 'resources' / f.name)
+g = APP / 'android/app/build.gradle'
+t = g.read_text()
+if 'robolectric' not in t:
+    t = t.replace('    testImplementation "junit:junit:$junitVersion"', '    testImplementation "junit:junit:$junitVersion"\n    testImplementation "org.robolectric:robolectric:4.16"')
+    t = t.replace('    buildTypes {', '    testOptions { unitTests { includeAndroidResources = true; all { systemProperty "amn.shots", "$buildDir/widget-shots"; maxHeapSize = "3g" } } }\n    buildTypes {', 1)
+    g.write_text(t)
+
 # ── manifest ──
 RECEIVERS = ''.join(f'''
         <receiver android:name=".AmnWidgets${cls}" android:exported="false" android:label="@string/w_{res}">
@@ -50,6 +63,7 @@ m.write_text(t)
 # ── launcher icon: our full green square; the launcher shows the middle 72 of 108 units ──
 full = Image.open(APP / 'assets/icon-only.png').convert('RGB')
 mask = Image.open(APP.parent / 'icons/app-maskable-512.png').convert('RGB')
+mask = mask.crop((33, 33, 479, 479))                               # the sign 15% larger: it still fits a round launcher icon
 white = Image.open(APP / 'assets/icon-foreground-white.png').convert('RGBA')
 for name, k in (('mdpi', 1), ('hdpi', 1.5), ('xhdpi', 2), ('xxhdpi', 3), ('xxxhdpi', 4)):
     d = MAIN / f'res/mipmap-{name}'
