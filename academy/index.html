@@ -210,6 +210,7 @@ nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg1) 90%
 footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;font-size:13px;color:var(--text3)}
 footer a{color:var(--gold)}
 .err{color:var(--bad);font-size:13.5px}
+@media (max-width:760px){body:has(#vQuran.on) #bttBtn,body:has(#vQuran.on) #assistantPanel{display:none!important}}
 /* ── AI ASSISTANT WIDGET ── */
 #assistantPanel{position:fixed;bottom:90px;right:20px;width:min(360px,calc(100vw - 32px));max-height:min(500px,calc(100vh - 140px));background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4);z-index:9998;display:none;flex-direction:column;overflow:hidden;direction:ltr}
 #assistantPanel.open{display:flex}
@@ -402,7 +403,8 @@ details.keep .progress-transfer{border:0;margin:0;padding:0 18px 18px;background
 .lwrap{max-width:700px;margin:0 auto;padding:0 16px 30px}
 .lstep{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text3);margin-top:4px}
 .sdots{display:flex;gap:5px}
-.sdots i{width:20px;height:5px;border-radius:3px;background:var(--bg3)}
+.sdots{min-width:0;max-width:100%}
+.sdots i{flex:0 1 20px;min-width:3px;height:5px;border-radius:3px;background:var(--bg3)}
 .sdots i.d{background:var(--gold)}
 .sdots i.c{background:var(--gold2);transform:scaleY(1.5)}
 .lwrap h1{font-size:clamp(30px,7.6vw,44px);margin:12px 0 4px}
@@ -839,7 +841,7 @@ const MODS = {
   'halal-income':      {min:24, ls:['halal-basics','screening','savings-takaful','crypto']},
   'contracts':         {min:26, ls:['why-contract','murabaha','ijara','mudaraba-musharaka','salam-istisna']},
   // Quran reading course (quran-course/qc.js): no curriculum.js entry, no test.
-  'quran-reading':     {min:90, noExam:true, ls:['letters','similar','forms','joined','fatha','kasra','damma','short','tanwin','sukun','shadda','madd','long','hamza','lam','waqf','fatiha','surahs']},
+  'quran-reading':     {min:95, noExam:true, ls:['letters','inwords','similar','forms','joined','fatha','kasra','damma','short','tanwin','sukun','shadda','madd','long','hamza','lam','waqf','fatiha','surahs']},
 };
 // Courses group the curriculum modules. Exams and certificates stay per module.
 // The Quran reading course (quran-course/) teaches only from authentic sources:
@@ -1387,7 +1389,7 @@ function ensureQC(){
   if (qcP) return qcP;
   qcP = new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = 'quran-course/qc.js?v=20261201';
+    s.src = 'quran-course/qc.js?v=20270101';
     s.onload = () => {
       const q = window.AMQuranCourse;
       if (q && q.LESSONS.join(',') !== MODS['quran-reading'].ls.join(',')) console.warn('[academy] MODS manifest out of sync with quran-course/qc.js');
