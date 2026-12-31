@@ -44,15 +44,15 @@ if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{ana
 [data-theme="dark"]{
   --bg1:#0A1A11;--bg2:#0F2117;--bg3:#1C4532;--bg4:#2D6A4F;--step-bg:#0A1A11;
   --gold:#C9A84C;--gold2:#E8C87A;--gold3:rgba(201,168,76,0.12);
-  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.38);
+  --text:#FFFFFF;--text2:rgba(255,255,255,0.60);--text3:rgba(255,255,255,0.54);
   --border:rgba(255,255,255,0.09);--card:rgba(255,255,255,0.04);
   --nav-bg:rgba(10,26,17,0.92);--input-bg:rgba(255,255,255,0.06);
   --input-border:rgba(255,255,255,0.14);
 }
 [data-theme="light"]{
   --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;--bg4:#C8B896;--step-bg:rgba(255,255,255,0.65);
-  --gold:#C9A84C;--gold2:#B8941C;--gold3:rgba(201,168,76,0.12);
-  --text:#1C2E1F;--text2:rgba(28,46,31,0.68);--text3:rgba(28,46,31,0.42);
+  --gold:#8A6D1F;--gold2:#6F5715;--gold-bg:#C9A84C;--gold2-bg:#E0C173;--gold3:rgba(201,168,76,0.12);
+  --text:#1C2E1F;--text2:rgba(28,46,31,0.80);--text3:rgba(28,46,31,0.70);
   --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
   --nav-bg:rgba(245,240,232,0.95);--input-bg:rgba(255,255,255,0.7);
   --input-border:rgba(28,69,50,0.18);
@@ -92,8 +92,8 @@ main{padding-top:64px;min-height:100vh}
 .hadith-body{font-size:17px;color:var(--text);line-height:1.8;font-family:'Cormorant Garamond',serif;font-style:italic;margin-bottom:12px}
 .hadith-src{font-size:12px;color:var(--gold);letter-spacing:.04em;text-align:left}
 .wz-cta{text-align:center;margin:8px 0 0}
-.wz-cta a{display:inline-flex;align-items:center;min-height:46px;padding:12px 26px;background:var(--gold);border-radius:10px;color:#0A1A11;font-weight:700;text-decoration:none}
-.wz-cta a:hover{background:var(--gold2)}
+.wz-cta a{display:inline-flex;align-items:center;min-height:46px;padding:12px 26px;background:var(--gold-bg,var(--gold));border-radius:10px;color:#0A1A11;font-weight:700;text-decoration:none}
+.wz-cta a:hover{background:var(--gold2-bg,var(--gold2))}
 @media(max-width:640px){.date-card{min-height:300px;padding:28px 24px!important;background-position:75% 40%!important}.date-card > div[style*="max-width:380px"]{max-width:100%!important}.hadith-card{padding:20px 18px}}
 @media (max-width:440px){#langName{display:none}.nav-back{white-space:nowrap;padding:7px 12px;font-size:0!important}.nav-back::before{content:"←";font-size:16px}} /* amn-narrow */
 </style>
@@ -164,7 +164,7 @@ main{padding-top:64px;min-height:100vh}
     <!-- Sadaqah highlight - half a date -->
     <div class="date-card" style="border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:40px;margin-bottom:32px;position:relative;overflow:hidden;min-height:360px;display:flex;align-items:flex-end;background:url('/date-palm.webp') 68% 48%/cover">
       <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,20,14,.90) 0%,rgba(10,20,14,.60) 42%,rgba(10,20,14,.18) 72%)"></div>
-      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:2"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-bg,var(--gold)),transparent);z-index:2"></div>
       <div style="position:relative;z-index:2;text-align:left;max-width:380px">
         <p style="font-family:'Cormorant Garamond',serif;font-size:18px;color:rgba(255,255,255,.96);line-height:1.8;margin-bottom:16px;font-style:italic;text-shadow:0 1px 8px rgba(0,0,0,.5)" data-t="dv_sadaqah_p">"Save yourself from the Fire even by giving half a date in charity. And if he cannot find even that, then (let him save himself) by saying a good word." — Bukhari 6023</p>
         <p style="font-size:13px;color:rgba(255,255,255,.78);text-shadow:0 1px 8px rgba(0,0,0,.45)" data-t="dv_sadaqah_sub">Sadaqah has no minimum. Every cent counts. Every act protects.</p>
