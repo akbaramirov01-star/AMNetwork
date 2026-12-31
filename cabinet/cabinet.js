@@ -572,7 +572,10 @@ async function loadMe(){
   S.me=await q(sb.from('profiles').select('*').eq('id',S.session.user.id).maybeSingle());
   if(!S.me)S.me={id:S.session.user.id,role:'applicant',email:S.session.user.email,full_name:''};
   if(['admin','verifier','donor'].includes(S.me.role)||S.me.giver_approved){try{localStorage.setItem('amn_nostats','1')}catch(_){}}
-  S.staff=isAdmin()?await q(sb.rpc('list_staff')):[];
+  // Two-step login: with it on, the database refuses every admin call until the code is entered, so ask for the code first.
+  S.mfaNeeded=false;
+  if(isAdmin()){try{const sec=(await q(sb.rpc('admin_security')))[0]||{};S.mfaNeeded=!!(sec.has_factor&&sec.aal!=='aal2')}catch(_){}}
+  S.staff=isAdmin()&&!S.mfaNeeded?await q(sb.rpc('list_staff')):[];
 }
 const staffName=id=>{const p=S.staff.find(x=>x.id===id);return p?(p.full_name||p.email):(id===S.me.id?(S.me.full_name||S.me.email):'—')};
 
@@ -1440,7 +1443,7 @@ async function mfaVerify(code){
 }
 document.addEventListener('submit',async e=>{
   const f=e.target.closest('#fMfa');if(!f)return;e.preventDefault();busy($('#mfaGo'),true);
-  try{await mfaVerify(f.code.value.trim());S.mfaNeeded=false;S.mfaChecked=null;S.me=null;S.flash={kind:'ok',text:t('mfa_done')}}catch(_){S.flash={kind:'err',text:t('mfa_bad')}}
+  try{await mfaVerify(f.code.value.trim());S.mfaNeeded=false;S.me=null;S.flash={kind:'ok',text:t('mfa_done')}}catch(_){S.flash={kind:'err',text:t('mfa_bad')}}
   render();
 });
 async function mfaProfileHTML(){
@@ -1698,8 +1701,7 @@ async function viewStats(){
 async function render(){
   chrome();const app=$('#app');const my=++renderSeq;
   if(!S.session||S.recovery){app.innerHTML=viewAuth();S.flash=null;bindForms();return}
-  if(!S.me){app.innerHTML=`<div class="spin">${esc(t('loading'))}</div>`;try{await loadMe()}catch(err){app.innerHTML=`<div class="msg err">${esc(errText(err))}</div>`;return}}
-  if(role()==='admin'&&S.mfaChecked!==S.me.id){S.mfaChecked=S.me.id;try{const sec=(await q(sb.rpc('admin_security')))[0]||{};S.mfaNeeded=!!(sec.has_factor&&sec.aal!=='aal2')}catch(_){S.mfaNeeded=false}}
+  if(!S.me){app.innerHTML=`<div class="spin">${esc(t('loading'))}</div>`;try{await loadMe()}catch(err){S.me=null;app.innerHTML=`<div class="msg err">${esc(errText(err))}</div><p style="margin-top:14px"><button class="btn" id="signOut">${esc(t('signout'))}</button></p>`;bindForms();return}}
   if(role()==='admin'&&S.mfaNeeded){app.innerHTML=header()+flashHTML()+mfaPrompt();S.flash=null;bindForms();return}
   const r=route();const allowed=tabsFor().map(x=>x[0]);
   let body;S.afterRender=null;
