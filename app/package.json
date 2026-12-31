@@ -14,7 +14,9 @@
     "sync": "cap sync",
     "open:android": "cap open android",
     "open:ios": "cap open ios",
-    "doctor": "cap doctor"
+    "doctor": "cap doctor",
+    "native:android": "python3 scripts/setup-android.py",
+    "build:android": "npm run sounds && npm run native:android && cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "8.3.7",

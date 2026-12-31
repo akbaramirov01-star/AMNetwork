@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v161-hifz';
+const CACHE = 'amnetwork-v162-app';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -22,13 +22,13 @@ const GAME_CACHE = 'amn-game-v1';
 const STATIC = [
   '/',
   '/index.html',
-  '/amn-lang.js?v=20261224',
+  '/amn-lang.js?v=20270101',
   '/i18n-data.js',
   '/faq-assistant.js?v=20261130b',
   '/voice-assistant.js?v=20261224',
   '/assistant-ui.js?v=20261124',
   '/site-motion.js?v=20261124',
-  '/amn-site.js?v=20261225',
+  '/amn-site.js?v=20270101',
   '/i18n-data.js?v=cb0637b911',
   '/i18n-data.js?v=7f8a280e16',
   '/logo.webp',
@@ -113,6 +113,7 @@ const STATIC = [
   '/quran/',
   '/quran/index.html',
   '/quran/hifz.js',
+  '/app/bridge/amn-native.js', '/app/bridge/amn-app.js', '/app/bridge/capacitor-core.js',
   '/offline/',
   '/stats/',
   '/masjids/',

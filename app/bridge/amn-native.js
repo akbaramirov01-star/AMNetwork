@@ -101,6 +101,7 @@
     prayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
     adhan: true,                                 // adhan sound for Dhuhr–Isha (never Fajr, see above)
     ask: false,                                  // "Have you prayed X?" 20 min before the time runs out
+    bed: false,                                  // 'time to sleep' after Isha (minutes: amn_bedtime_min, as on /prayer-times/)
     friday: true,                                // Friday 09:00 (same time as the /today/ .ics)
     monthu: true                                 // Monday & Thursday 08:00 (same as the /today/ .ics)
   };
@@ -169,6 +170,7 @@
   /* ── building the notification list ───────────────────────────────────── */
   function buildPrayerNotifications(p, strings, maxCount) {
     var s = merge(S[lang()], strings), now = Date.now(), list = [];
+    var bedMin = 20; try { bedMin = Math.min(120, Math.max(0, parseInt(localStorage.getItem('amn_bedtime_min'), 10) || 20)); } catch (e) {}
     var label = (jget(TODAY_KEY, {}) || {}).label || '';
     var days = timetable();
     for (var i = 0; i < days.length; i++) {
@@ -191,6 +193,16 @@
             iconColor: '#C9A84C',
             interruptionLevel: 'timeSensitive',
             extra: { kind: 'prayer', prayer: pr, day: d.day, url: '/today/?source=notification' }
+          });
+        }
+        if (p.bed && s.bed && pr === 'isha' && when) {
+          var bedAt = new Date(+when + bedMin * 60000);
+          if (+bedAt > now + 30000) list.push({
+            id: idFor(d.day, 9),                       // slot 9: Isha has no "have you prayed" of its own
+            title: s.bed, body: 'AM Network',
+            schedule: { at: bedAt, allowWhileIdle: true },
+            channelId: CH_REMIND, smallIcon: 'ic_stat_amn', iconColor: '#C9A84C',
+            extra: { kind: 'bed', day: d.day, url: '/today/?source=notification' }
           });
         }
         // "Have you prayed X?" — 20 min before the time of X runs out (Fajr → sunrise,
@@ -251,7 +263,7 @@
     return plugin('LocalNotifications').then(function (LN) {
       return ensureChannels(LN).then(function () { return LN.getPending(); }).then(function (res) {
         var ours = (res && res.notifications || []).filter(function (n) {
-          var k = n.extra && n.extra.kind; return k === 'prayer' || k === 'ask' || k === 'weekly' ||
+          var k = n.extra && n.extra.kind; return k === 'prayer' || k === 'ask' || k === 'bed' || k === 'weekly' ||
             n.id === ID_WEEKLY.fri || n.id === ID_WEEKLY.mon || n.id === ID_WEEKLY.thu;
         }).map(function (n) { return { id: n.id }; });
         return ours.length ? LN.cancel({ notifications: ours }) : null;
@@ -279,7 +291,7 @@
       return LN.requestPermissions().then(function (perm) {
         if (!perm || perm.display !== 'granted') return { ok: false, reason: 'denied' };
         var p = prefs(); p.on = true;
-        ['adhan', 'ask', 'friday', 'monthu'].forEach(function (k) { if (k in opts) p[k] = !!opts[k]; });
+        ['adhan', 'ask', 'bed', 'friday', 'monthu'].forEach(function (k) { if (k in opts) p[k] = !!opts[k]; });
         if (opts.prayers) p.prayers = merge(p.prayers, opts.prayers);
         jset(PREF_KEY, p);
         return reschedule(opts.strings).then(function (r) { r.ok = true; return r; });
@@ -290,6 +302,23 @@
   function disablePrayerNotifications() {
     var p = prefs(); p.on = false; jset(PREF_KEY, p);
     return isApp ? reschedule() : Promise.resolve({ ok: false, reason: 'not-in-app' });
+  }
+
+  /** One notification in ten seconds, with the adhan sound if it is on: shows the visitor that it works on this phone. */
+  function testNotification(title) {
+    return plugin('LocalNotifications').then(function (LN) {
+      return ensureChannels(LN).then(function () {
+        var adhan = prefs().adhan;
+        return LN.schedule({ notifications: [{ id: 9009, title: title, body: 'AM Network', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true },
+          channelId: adhan ? CH_ADHAN : CH_PRAYER, sound: platform === 'ios' ? (adhan ? SOUND_ADHAN_IOS : SOUND_DEFAULT_IOS) : (adhan ? SOUND_ADHAN_ANDROID : undefined),
+          smallIcon: 'ic_stat_amn', iconColor: '#C9A84C', extra: { kind: 'test', url: '/today/' } }] });
+      });
+    });
+  }
+  /** 'granted' when alarms may ring on the minute (iOS and Android 11 or older: always). */
+  function exactState() {
+    if (platform !== 'android') return Promise.resolve('granted');
+    return plugin('LocalNotifications').then(function (LN) { return LN.checkExactNotificationSetting(); }).then(function (s) { return s && s.exact_alarm || 'granted'; }).catch(function () { return 'granted'; });
   }
 
   /** Android 12+: open "Alarms & reminders" so prayer notifications arrive on the minute. */
@@ -329,6 +358,9 @@
     plugin('App').then(function (App) {
       // Universal Links / App Links: https://amnetwork.io/quran/?s=18 opens that page in the app.
       App.addListener('appUrlOpen', function (e) { if (e && e.url) goTo(e.url); });
+      // Opened cold by a link or a widget: the same page, once per start.
+      var seen = null; try { seen = sessionStorage.getItem('amn_launch'); sessionStorage.setItem('amn_launch', '1'); } catch (e) {}
+      if (!seen && App.getLaunchUrl) App.getLaunchUrl().then(function (r) { if (r && r.url) goTo(r.url); }).catch(function () {});
       // Every time the app comes back, top up the notification window (iOS: 64 max).
       App.addListener('resume', function () { if (prefs().on) reschedule().catch(function () {}); });
     }).catch(function () {});
@@ -347,10 +379,13 @@
     version: 1,                         // bump when the bridge API changes
     prefs: prefs,
     timetable: timetable,
+    names: function () { return S[lang()]; },   // prayer names in the site language
     enablePrayerNotifications: enablePrayerNotifications,
     disablePrayerNotifications: disablePrayerNotifications,
     reschedule: reschedule,
     askExactAlarms: askExactAlarms,
+    exactState: exactState,
+    testNotification: testNotification,
     share: share,
     plugin: plugin                      // escape hatch: AMN_NATIVE.plugin('StatusBar').then(...)
   };
