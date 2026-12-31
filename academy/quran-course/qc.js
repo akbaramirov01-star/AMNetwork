@@ -1,4 +1,4 @@
-/* AM Academy — "Learn to read the Quran" (Qaida-style primer, 18 lessons).
+/* AM Academy — "Learn to read the Quran" (Qaida-style primer, 19 lessons).
  *
  * Founder's rule: nothing about the Quran is invented here.
  *  - Every Quran word, its Uthmani text and its audio come from
@@ -6,6 +6,8 @@
  *    API (text_uthmani + word-by-word audio) and checks mechanically for the
  *    letter or mark each lesson teaches. Whole ayat play the Husary teaching
  *    recitation from everyayah.com. No audio is synthesised or recorded by us.
+ *  - The names of the letters (abc/01.mp3 … 28.mp3) are a human recording of
+ *    The Open University (CC BY-NC-SA 4.0, see abc/LICENSE.txt); no Quran there.
  *  - Lesson texts only describe what a sign looks like and how it changes the
  *    sound (what every standard primer says). Anything with tajweed detail
  *    stops at the basic definition and sends the learner to a teacher.
@@ -17,12 +19,12 @@
 (function () {
 'use strict';
 const BASE = '/academy/quran-course/';
-const VER = '20261201';
+const VER = '20270101';
 const MOD = 'quran-reading';
-const LESSONS = ['letters','similar','forms','joined','fatha','kasra','damma','short','tanwin','sukun','shadda','madd','long','hamza','lam','waqf','fatiha','surahs'];
-const CHAPS = [['letters',0,4],['vowels',4,8],['marks',8,11],['long',11,14],['reading',14,18]];
+const LESSONS = ['letters','inwords','similar','forms','joined','fatha','kasra','damma','short','tanwin','sukun','shadda','madd','long','hamza','lam','waqf','fatiha','surahs'];
+const CHAPS = [['letters',0,5],['vowels',5,9],['marks',9,12],['long',12,15],['reading',15,19]];
 // Preview chips on the course path: bare letters / letter+mark only.
-const DEMO = {letters:'ا ب ت ث', similar:'ب ت ث', forms:'ع ـعـ ـع', joined:'ب + س + م', fatha:'بَ تَ ثَ', kasra:'بِ تِ ثِ', damma:'بُ تُ ثُ', short:'بَ بِ بُ',
+const DEMO = {letters:'ا ب ت ث', inwords:'ب ← بـ', similar:'ب ت ث', forms:'ع ـعـ ـع', joined:'ب + س + م', fatha:'بَ تَ ثَ', kasra:'بِ تِ ثِ', damma:'بُ تُ ثُ', short:'بَ بِ بُ',
   tanwin:'بً بٍ بٌ', sukun:'بْ', shadda:'بّ', madd:'بَا بُو بِي', long:'ا و ي', hamza:'ء أ إ ؤ ئ', lam:'ٱلْ ٱل', waqf:'مـ · لا · ج · صلى · قلى', fatiha:'1', surahs:'112 · 113 · 114'};
 
 // The 28 letters: letter, standard transliterated name, Arabic name.
@@ -95,6 +97,7 @@ const AR_RUN = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\u200D]+(?:[ +]+[\u0600-
 const escMix = s => lang === 'ar' ? esc(s) : esc(s).replace(AR_RUN, m => '<bdi class="qc-inl" lang="ar" dir="rtl">' + m + '</bdi>');
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ''));
 const lessonText = id => (S.lessons && S.lessons[id]) || {};
+const withN = s => String(s).replace(/\{n:(\w+)\}/g, (_, id) => LESSONS.indexOf(id) + 1);   // "lesson {n:hamza}"
 function letterName(L){
   const i = LETTERS.findIndex(x => x[0] === L);
   const row = LETTERS[i], loc = LOCAL[lang];
@@ -207,7 +210,7 @@ async function renderPath(pathEl, l){
         </div></div></div></div>`;
     }
   });
-  html += `<p class="qc-attr">${esc(S.ui.attr)}</p>`;
+  html += `<p class="qc-attr">${esc(S.ui.attr)}<br>${esc(S.ui.attrAbc)}</p>`;
   pathEl.classList.remove('in'); pathEl.classList.add('rise');
   pathEl.innerHTML = html;
   pathEl.querySelectorAll('.nbtn').forEach(b => b.onclick = () => H.toggleNode(b.closest('.node')));
@@ -223,6 +226,13 @@ const sec = (title, body, sub) => `<section class="qc-sec">${title ? `<h2>${escM
 const grid = (inner, cls) => `<div class="qc-grid${cls ? ' ' + cls : ''}">${inner}</div>`;
 const demo = s => `<div class="qc-demo" lang="ar" dir="rtl" aria-hidden="true">${esc(s)}</div>`;
 const letterEx = L => (EX.letters.find(x => x.l === L) || {}).ex;
+const nameUrl = L => BASE + 'abc/' + String(LETTERS.findIndex(x => x[0] === L) + 1).padStart(2, '0') + '.mp3';
+// The bare letter with the recording of its name.
+function abcTile(L){
+  return `<button type="button" class="qc-tile qc-letter qc-abc" data-a="${nameUrl(L)}" data-l="${esc(L)}">
+    <span class="qc-big" lang="ar" dir="rtl">${esc(L)}</span><small class="qc-lbl" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(nameLine(L))}</small></button>`;
+}
+// The letter with a Quran word that has it.
 function letterTile(L){
   const e = letterEx(L);
   return `<button type="button" class="qc-tile qc-letter" data-a="${esc(e.a)}" data-l="${esc(L)}">
@@ -235,21 +245,24 @@ function formsOf(L){
 }
 const B = {
   letters(){
+    return sec('', `<div dir="rtl">${grid(LETTERS.map(x => abcTile(x[0])).join(''), 'qc-letters')}</div>`);
+  },
+  inwords(){
     const muq = EX.muqattaat.map(m => `<button type="button" class="qc-tile" data-a="${esc(m.a)}">
       <span class="qc-ar" lang="ar" dir="rtl">${esc(m.t)}</span><small class="qc-lbl">${esc(m.letters.map(nameShort).join(' · '))}</small>${ref(m.k)}</button>`).join('');
-    return sec('', grid(LETTERS.map(x => letterTile(x[0])).join(''), 'qc-letters'))
+    return sec('', `<div dir="rtl">${grid(LETTERS.map(x => letterTile(x[0])).join(''), 'qc-letters')}</div>`)
       + sec(S.ui.muqH, grid(muq), S.ui.muqP);
   },
   similar(){
-    return GROUPS.map(g => `<div class="qc-group">${grid(g.map(letterTile).join(''), 'qc-letters')}</div>`).join('');
+    return GROUPS.map(g => `<div class="qc-group" dir="rtl">${grid(g.map(abcTile).join(''), 'qc-letters')}</div>`).join('');
   },
   forms(){
     const f = S.ui.forms;
     const head = `<div class="qc-frow qc-fhead"><span>${esc(f.iso)}</span><span>${esc(f.ini)}</span><span>${esc(f.med)}</span><span>${esc(f.fin)}</span></div>`;
     const rows = LETTERS.map(([L]) => {
-      const o = formsOf(L), e = letterEx(L);
+      const o = formsOf(L);
       const cell = k => `<span lang="ar" dir="rtl">${o[k] ? esc(o[k]) : '<i class="qc-none">—</i>'}</span>`;
-      return `<button type="button" class="qc-frow" data-a="${esc(e.a)}" title="${esc(nameLine(L))}">${cell('iso')}${cell('ini')}${cell('med')}${cell('fin')}<small dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(nameLine(L))}</small></button>`;
+      return `<button type="button" class="qc-frow" data-a="${nameUrl(L)}" title="${esc(nameLine(L))}">${cell('iso')}${cell('ini')}${cell('med')}${cell('fin')}<small dir="${lang === 'ar' ? 'rtl' : 'ltr'}">${esc(nameLine(L))}</small></button>`;
     }).join('');
     return sec('', `<div class="qc-forms" dir="rtl">${head}${rows}</div>`, S.ui.formsHint);
   },
@@ -332,6 +345,10 @@ function letterQ(pool, n){
   });
   return qs;
 }
+// "Which letter do you hear?": the recording is the question.
+function hearQ(sets){
+  return sets.map(([L, others]) => ({q: S.ui.q.hear, a: nameUrl(L), opts: shuffle([L].concat(others)).map(x => ({ar: x, ok: x === L}))}));
+}
 function wordQ(qText, right, wrongPool, n){
   const qs = [];
   shuffle(right).slice(0, n).forEach(r => {
@@ -346,11 +363,16 @@ function questions(id){
   const L = LETTERS.map(x => x[0]);
   const v = S.ui.vowel, q = S.ui.q;
   switch (id) {
-    case 'letters': return letterQ(L, 3);
+    case 'letters': {
+      const T = shuffle(L);
+      return hearQ([0, 1].map(i => [T[i], shuffle(L.filter(x => x !== T[i])).slice(0, 3)])).concat(letterQ(L, 1));
+    }
+    case 'inwords': return shuffle(EX.letters).slice(0, 2).map(r => ({q: fmt(q.has, {x: nameLine(r.l)}),
+      opts: shuffle([r.ex].concat(shuffle(EX.letters.filter(e => !e.ex.t.includes(r.l) && !(r.l === 'ا' && /[أإآٱ]/.test(e.ex.t)))).slice(0, 2).map(e => e.ex))).map(e => ({ar: e.t, ok: e === r.ex}))}));
     case 'similar': {
       return shuffle(GROUPS.filter(g => g.length === 3).concat(shuffle(GROUPS.filter(g => g.length === 2)).slice(0, 1))).slice(0, 3).map(g => {
         const T = pickOne(g);
-        return {q: fmt(q.letter, {x: nameLine(T)}), opts: shuffle(g).map(x => ({ar: x, ok: x === T}))};
+        return hearQ([[T, g.filter(x => x !== T)]])[0];
       });
     }
     case 'forms': {
@@ -415,11 +437,12 @@ function renderQuiz(box, id){
   const qs = questions(id);
   if (!qs.length) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="qh">${esc(S.ui.check)}</div>` + qs.map((x, i) => `<div class="q qc-q" data-i="${i}">
-    <p>${escMix(x.q)}</p>${x.show ? `<p class="qc-show" lang="ar" dir="rtl">${esc(x.show)}</p>` : ''}
+    <p>${escMix(x.q)}</p>${x.a ? `<button type="button" class="btn qc-hear" data-a="${esc(x.a)}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>${esc(S.ui.listen)}</span></button>` : ''}${x.show ? `<p class="qc-show" lang="ar" dir="rtl">${esc(x.show)}</p>` : ''}
     <div class="opts qc-opts">${x.opts.map((o, j) => `<button type="button" class="opt${o.ar ? ' qc-optar' : ''}" data-j="${j}"${o.ar ? ' lang="ar" dir="rtl"' : ''}>${esc(o.ar || o.tx)}</button>`).join('')}</div>
     <p class="why qc-fb" aria-live="polite"></p></div>`).join('');
   box.querySelectorAll('.qc-q').forEach(qe => {
-    const x = qs[+qe.dataset.i];
+    const x = qs[+qe.dataset.i], hb = qe.querySelector('.qc-hear');
+    if (hb) hb.onclick = () => { stopAudio(); play(hb); };
     qe.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       const o = x.opts[+b.dataset.j], fb = qe.querySelector('.qc-fb');
       if (o.ok) {
@@ -442,7 +465,7 @@ async function openLesson(idx, l, root){
   if (my !== token) return;
   const t = H.T(), id = LESSONS[idx], lt = lessonText(id), d = H.store.done[MOD] || [];
   H.store.last = MOD + '__' + id;
-  const body = (lt.body || []).map(p => `<p>${escMix(p)}</p>`).join('');
+  const body = (lt.body || []).map(p => `<p>${escMix(withN(p))}</p>`).join('');
   const tip = lt.tip ? `<p class="qc-tip">${H.SVG(H.icons.book, 18)}<span>${escMix(lt.tip)}${lt.teacher === false ? '' : ' ' + esc(S.ui.teacher)}</span></p>` : '';
   const isReader = id === 'fatiha' || id === 'surahs';
   const bar = isReader ? '' : `<div class="qc-bar qc-top">${seqBtn(S.ui.repeat, 'repeat')}${seqBtn(S.ui.playAll, 'all')}<span class="qc-hint">${esc(S.ui.tapHint)}</span></div>`;
@@ -456,7 +479,7 @@ async function openLesson(idx, l, root){
     <div class="qc-practice" id="qcPractice">${B[id]()}</div>
     <section class="lquiz" id="qcQuiz"></section>
     <div class="lactions" id="qcActions"></div>
-    <p class="qc-attr">${esc(S.ui.attr)}</p>`;
+    <p class="qc-attr">${esc(['letters','similar','forms'].includes(id) ? S.ui.attrAbc : S.ui.attr)}</p>`;
   root.querySelector('#qcBack').onclick = () => H.go('#c/quran');
   wire(root, id);
   renderQuiz(root.querySelector('#qcQuiz'), id);
