@@ -2043,7 +2043,7 @@ document.getElementById('asstCloseBtn').addEventListener('click', toggleAssistan
 document.getElementById('asstSendBtn').addEventListener('click', sendAssistantMessage);
 document.getElementById('asstInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendAssistantMessage(); });
 </script>
-<script src="/academy/progress-transfer.js?v=20260905"></script>
+<script src="/academy/progress-transfer.js?v=20270101"></script>
 <script>progressTransfer=AMProgressTransfer.init({document,storage:localStorage,curriculum:Object.entries(MODS).map(([id,m])=>({id,lessons:m.ls.map(l=>({id:l}))})),getLanguage:()=>store.lang,onImport:()=>{if($('vHome').classList.contains('on'))renderHome();}});</script>
 <script>
 // Registered on every page, not just the homepage: someone who lands

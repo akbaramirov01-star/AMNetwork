@@ -336,6 +336,8 @@ let currentCity = 'makkah';
 // one we fall back to the channel-redirect form.
 const YOUTUBE_API_KEY = 'AIzaSyBhHXLML-_9kvLhVzbPIRw4fuS_7hseLcQ';
 const resolvedVideoCache = {};
+// Broadcasts seen live on 1 Jan 2027.
+const KNOWN_LIVE = { UCqDUJp6Z4wyFkDJGqd0EP4Q: ['J7ReArhTd-0'], 'UCROKYPep-UuODNwyipe6JMw': ['lsOqkXH9reI'] };
 // Looks up the channel's actual current state via the YouTube Data API:
 // 1) a genuinely live broadcast (eventType=live) if one is airing right now;
 // 2) otherwise its single most recent upload — Makkah's own channel doesn't
@@ -359,10 +361,21 @@ async function resolveLiveVideo(channelId){
     } finally { clearTimeout(timer); }
   };
   let result = null;
+  // A search costs 100 quota units, a look at one video costs 1. Both channels stream for months under the same
+  // video, so the last known broadcasts are asked about first and the search runs only when they have ended.
+  let last = ''; try { last = localStorage.getItem('amn_live_' + channelId) || ''; } catch (e) {}
+  const known = [...new Set([last, ...(KNOWN_LIVE[channelId] || [])])].filter(v => /^[\w-]{11}$/.test(v));
+  if (known.length) {
+    try {
+      const v = await fetchJSON('https://www.googleapis.com/youtube/v3/videos?part=snippet&fields=items(id,snippet(channelId,liveBroadcastContent))&id=' + known.join(',') + '&key=' + YOUTUBE_API_KEY);
+      const on = (v.items || []).find(i => i.snippet.channelId === channelId && i.snippet.liveBroadcastContent === 'live');
+      if (on) return (resolvedVideoCache[channelId] = { videoId: on.id, isLive: true });
+    } catch (e) { console.warn('[Live] known broadcast check failed:', e); }
+  }
   try {
     const live = await fetchJSON(base + '&eventType=live');
     const liveItem = live.items && live.items[0];
-    if (liveItem) result = { videoId: liveItem.id.videoId, isLive: true };
+    if (liveItem) { result = { videoId: liveItem.id.videoId, isLive: true }; try { localStorage.setItem('amn_live_' + channelId, liveItem.id.videoId); } catch (e) {} }
   } catch (e) { console.error('[Live] live-search failed:', e); }
   if (!result) {
     try {

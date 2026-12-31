@@ -461,7 +461,7 @@ async function packPrayer(){
   const tjFiles = [];
   if (P.auto && cc === 'TJ') {
     const years = new Set([now.getFullYear(), new Date(Date.now() + 31 * 864e5).getFullYear()]);
-    years.forEach(y => tjFiles.push('/prayer-times/data/tj-dushanbe-' + y + '.json'));
+    years.forEach(y => { const f = AMN_PRAYER.officialFile('TJ', y); if (f && !tjFiles.includes(f)) tjFiles.push(f); });
   }
   const res = await grab(id, PACK, urls.concat(tjFiles), 2);
   const calFailed = urls.filter(u => res.failed.includes(u));
@@ -853,7 +853,7 @@ function setLang(l){
     if (v) el.textContent = v;
   });
   document.title = tx(lang, 'doc_title');
-  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'tj' ? 'tg' : lang);
   document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
   try { localStorage.setItem('amn_lang', lang); } catch (e) {}
   renderAll();

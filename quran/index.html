@@ -573,7 +573,7 @@ let chaptersLang = null;
 let lang = 'en';
 async function setLang(l){
   lang = T[l] ? l : 'en';
-  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'tj' ? 'tg' : lang);
   document.documentElement.setAttribute('data-lang', lang);
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
   const t = T[lang];
