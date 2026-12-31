@@ -47,7 +47,7 @@ if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',{ana
 }
 [data-theme="light"]{
   --bg1:#F5F0E8;--bg2:#EDE8DE;--bg3:#DDD0BB;
-  --gold:#8A6D1F;--gold2:#6F5715;
+  --gold:#8A6D1F;--gold-bg:#C9A84C;--gold2-bg:#E0C173;--gold2:#6F5715;
   --text:#1C2E1F;--text2:rgba(28,46,31,0.80);--text3:rgba(28,46,31,0.70);
   --border:rgba(28,69,50,0.12);--card:rgba(255,255,255,0.80);
 }
@@ -103,7 +103,7 @@ footer.foot a{color:var(--gold);text-decoration:none}
 .since{font-size:12.5px;color:var(--text3)}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:11px;padding:3px;background:var(--card)}
 .seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text2);transition:background .2s,color .2s}
-.seg button[aria-pressed="true"]{background:var(--gold);color:#14110a}
+.seg button[aria-pressed="true"]{background:var(--gold-bg,var(--gold));color:#14110a}
 .seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 16px 14px;position:relative;overflow:hidden}
