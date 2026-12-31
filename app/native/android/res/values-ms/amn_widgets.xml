@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_prayer">Waktu solat</string>
+    <string name="w_hijri">Tarikh Hijrah</string>
+    <string name="w_dhikr">Pengira zikir</string>
+    <string name="w_ayah">Ayat hari ini</string>
+    <string name="w_open">Buka AM Network sekali</string>
+</resources>

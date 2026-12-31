@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_prayer">Gebetszeiten</string>
+    <string name="w_hijri">Hidschri-Datum</string>
+    <string name="w_dhikr">Dhikr-Zähler</string>
+    <string name="w_ayah">Vers des Tages</string>
+    <string name="w_open">AM Network einmal öffnen</string>
+</resources>
