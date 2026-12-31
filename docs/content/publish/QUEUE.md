@@ -18,15 +18,13 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | by 12 Dec 2026 | Long #1 — Stories of the Prophets 9–13 (16:9, 13:13) | founder (asked for the second long one on 12 Dec) |
 | 12 Dec 2026 (planned 20:00 Berlin) | Long #2 — Stories of the Prophets 14–18, finale (16:9, 13:56), covers long-2-cover.jpg + long-2-cover-vertical.jpg | texts handed over 12 Dec |
 | 17 Dec 2026 (planned 20:00 Berlin) | Heart Stories #4 — Replaced by AI v2 (9:16, 1:54), cover replaced-ai-cover.jpg | texts handed over 17 Dec (replaced-ai.md) |
-| 24 Dec 2026 | Long #3 — Every Prophet Warned About Him, the Dajjal (16:9, 11:38), cover long-3-dajjal-cover.jpg | YouTube only (founder), https://youtu.be/mqhB5dCDSuQ |
+| 24 Dec 2026 | Long #3 — Every Prophet Warned About Him, the Dajjal (16:9, 11:38), cover long-3-dajjal-cover.jpg | YouTube only (founder), https://youtu.be/mqhB5dCDSuQ, 2 views on 31 Dec |
+| 28–31 Dec 2026 | Short dajjal-1-fire — His Garden Is Fire (0:37), cover short-dajjal-1-cover.jpg | YouTube (10 views on 31 Dec); TikTok and Instagram not checked |
 
-## NEW FILMS — publish these next (updated 28 Dec 2026: first Short handed over 28 Dec, everything moved three days)
+## NEW FILMS — publish these next (updated 31 Dec 2026: Dajjal Shorts 2 and 3 were skipped on 29–30 Dec, moved to 8–9 Jan)
 **Handover rule (founder, 24 Dec): one video at a time, only when he says so.** Send the video itself (or its link) for the phone gallery, then the texts for each network in the chat, ready to copy. Never send the whole pack at once.
 | Planned | Video | Length | Link | Texts and cover |
 |---|---|---|---|---|
-| 28 Dec | Short dajjal-1-fire | 0:37 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/732a3388-6a4e-43b8-9020-4c0e6ac40e98.mp4 | shorts-films-3-5.md #1 |
-| 29 Dec | Short dajjal-2-day | 0:45 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/4152cce0-5e43-434e-a376-ca1a12ddfb1f.mp4 | shorts-films-3-5.md #2 |
-| 30 Dec | Short dajjal-3-check | 0:44 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/efd13887-cbef-4c92-a16f-dff342162ddc.mp4 | shorts-films-3-5.md #3 |
 | 31 Dec 20:00 | L4 There Was No Work | 8:50 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/3460f00f-4ce2-474d-af31-861c5a564445.mp4 | long-4-family.md, long-4-family-cover.jpg |
 | 1 Jan | Short family-1-window | 0:33 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/7947337a-0f20-4b78-9326-a1a392668a09.mp4 | shorts-films-3-5.md |
 | 2 Jan | Short family-2-button | 0:52 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/bd920ef8-239b-4152-a12b-875823d380fb.mp4 | shorts-films-3-5.md |
@@ -35,6 +33,8 @@ Texts for each video: the file in the "Texts" column (all in `docs/content/publi
 | 5 Jan | Short wall-1-dig | 0:42 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/e1b1f02c-6f97-42fa-93a8-7c9e206baaee.mp4 | shorts-films-3-5.md |
 | 6 Jan | Short wall-2-hole | 0:41 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/fd3edd86-de18-4161-89e5-2fb60d27629e.mp4 | shorts-films-3-5.md |
 | 7 Jan | Short wall-3-today | 0:28 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/bbff44ee-cb75-44bd-b2e1-e730b90f0cd9.mp4 | shorts-films-3-5.md |
+| 8 Jan | Short dajjal-2-day | 0:45 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/4152cce0-5e43-434e-a376-ca1a12ddfb1f.mp4 | shorts-films-3-5.md #2 |
+| 9 Jan | Short dajjal-3-check | 0:44 | https://d2ol7oe51mr4n9.cloudfront.net/user_3EkfyAdwC1v8WM8AwCLFBGF9HDQ/efd13887-cbef-4c92-a16f-dff342162ddc.mp4 | shorts-films-3-5.md #3 |
 
 ## LONG-FORM FIRST (founder 9 Dec: long videos are the main format)
 | # | Planned | Video | Length | Link | Texts |
