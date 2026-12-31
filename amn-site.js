@@ -327,6 +327,12 @@ html,body{overflow-x:clip}
   const later = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 4000 }) : setTimeout(cb, 1500));
   if (document.readyState === 'complete') later(countView); else window.addEventListener('load', () => later(countView), { once: true });
 
+  // Inside the phone app only: the bridge to the native side, prayer notifications and widgets.
+  if (/AMNetworkApp\//.test(navigator.userAgent)) {
+    const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next || null; document.head.appendChild(s); };
+    add('/app/bridge/amn-native.js?v=20270101', () => add('/app/bridge/amn-app.js?v=20270101'));
+  }
+
   window.AMN_SITE = { openSheet, closeSheet, countryGuess, visitSource };
   window.AMN_TOOL_NAMES = L;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();

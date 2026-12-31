@@ -48,7 +48,7 @@
 
   /* The next 30 days of prayer timings for the saved location:
      [{ base: Date (local midnight), timings: {Fajr, Isha, …} }], sorted. */
-  async function days30() {
+  async function days30(raw) {   // raw = without the visitor's own mosque correction
     const lc = J.get(LOC_KEY, null); if (!lc || !window.AMN_PRAYER) return [];
     const st = AMN_PRAYER.settings(), mid = AMN_PRAYER.resolve(st).id, now = new Date();
     const months = [[now.getFullYear(), now.getMonth() + 1]]; const nx = new Date(now.getFullYear(), now.getMonth() + 1, 1); months.push([nx.getFullYear(), nx.getMonth() + 1]);
@@ -79,7 +79,7 @@
       const [dd, mm, yy] = x.key.split('-').map(Number), base = new Date(yy, mm - 1, dd);
       if (base < new Date(now.toDateString()) || base > end) return;
       if (seen[dayKey(base)]) return; seen[dayKey(base)] = 1;
-      out.push({ base, timings: AMN_PRAYER.tune(offDays[dayKey(base)] || x.timings) });
+      out.push({ base, timings: raw === true ? offDays[dayKey(base)] || x.timings : AMN_PRAYER.tune(offDays[dayKey(base)] || x.timings) });
     });
     return out.sort((a, b) => a.base - b.base);
   }

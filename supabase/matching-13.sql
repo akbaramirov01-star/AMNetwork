@@ -272,6 +272,69 @@ end $$;
 revoke execute on function public.intake_request(text, jsonb) from public, authenticated;
 grant  execute on function public.intake_request(text, jsonb) to anon;   -- the secret is the lock
 
+-- ───────────── a person deletes their own account (required by the app stores) ─────────────
+-- Removes the login, the profile, offers, chats, notes and the requests this account entered itself.
+-- A request that already has a payout stays in the open report, without name, contacts, address and story.
+-- (the author of a request may never change, except to "nobody" while the author's own account is being deleted)
+create or replace function public.amn_app_before()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if tg_op = 'INSERT' then
+    if not public.is_admin() then
+      new.created_by := auth.uid(); new.status := 'new'; new.assigned_to := null;
+      new.need_score := null; new.admin_note := null;
+    end if;
+    return new;
+  end if;
+  new.updated_at := now();
+  new.ref := old.ref; new.created_by := case when current_setting('amn.del', true) = old.created_by::text then null else old.created_by end; new.created_at := old.created_at;
+  if new.assigned_to is distinct from old.assigned_to and new.assigned_to is not null then
+    if not exists (select 1 from public.profiles where id = new.assigned_to and role in ('verifier','admin')) then
+      raise exception 'assignee must be a verifier';
+    end if;
+    if new.assigned_to = old.created_by and not exists (select 1 from public.profiles where id = new.assigned_to and role = 'admin') then
+      raise exception 'the person who brought the family cannot verify it';
+    end if;
+    if new.status = 'new' then new.status := 'assigned'; end if;
+  end if;
+  -- 24 Nov 2026: givers verify requests themselves, so approval needs either a check recommending
+  -- help or a giver who has been connected with the applicant.
+  if new.status = 'approved' and old.status <> 'approved'
+     and not exists (select 1 from public.verifications v where v.application_id = new.id and v.recommendation = 'approve')
+     and not exists (select 1 from public.offers o where o.application_id = new.id and o.status in ('connected','helped')) then
+    raise exception 'approval needs a check recommending help or a connected giver';
+  end if;
+  if new.status = 'paid' and old.status <> 'paid' and coalesce(current_setting('amn.internal', true), '') <> '1' then
+    raise exception 'status "paid" is set only by recording a payout';
+  end if;
+  return new;
+end $function$;
+
+create or replace function public.delete_my_account() returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare u uuid := auth.uid();
+begin
+  if u is null then raise exception 'sign in first'; end if;
+  if exists (select 1 from public.profiles p where p.id = u and p.role = 'admin') then raise exception 'admin_account'; end if;
+  if exists (select 1 from public.verifications v where v.verifier_id = u) then raise exception 'has_checks'; end if;
+  perform set_config('amn.del', u::text, true);
+  delete from public.applications a where a.created_by = u
+     and not exists (select 1 from public.payouts p where p.application_id = a.id);
+  update public.applications a set created_by = null, full_name = '——', phone = null, email = null, address = null, situation = null,
+         answers = null, helper_name = null, admin_note = null, ai_review = null, story_tr = '{}'::jsonb, public_text = '{}'::jsonb,
+         show_first_name = false, contact_consent = false, listed = false
+   where a.created_by = u;
+  delete from auth.users where id = u;
+  perform set_config('amn.del', '', true);   -- the profile and everything that hangs on it goes with it
+  return true;
+end $$;
+revoke execute on function public.delete_my_account() from public, anon;
+grant  execute on function public.delete_my_account() to authenticated;
+
 commit;
 notify pgrst, 'reload schema';
 select 'part 15 ok' as result;

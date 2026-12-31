@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
-<script src="/amn-lang.js?v=20261224"></script>
+<script src="/amn-lang.js?v=20270101"></script>
 <script>try{var th=localStorage.getItem('amn_theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>
 [data-theme="dark"]{--bg1:#0A1A11;--gold:#C9A84C;--gold2:#E8C87A;--gold3:rgba(201,168,76,.12);--text:#fff;--text2:rgba(255,255,255,.68);--text3:rgba(255,255,255,.56);--border:rgba(255,255,255,.1);--card:rgba(255,255,255,.04);--nav-bg:rgba(10,26,17,.92);--ok:#5FD39A;--ok-bg:rgba(95,211,154,.12);--bad:#FF8A8A;--bad-bg:rgba(255,138,138,.12)}
@@ -243,6 +243,6 @@ Promise.all([sb.rpc('public_payouts'),sb.rpc('public_stats')]).then(([a,b])=>{
   if(a.error||b.error)throw a.error||b.error;ROWS=a.data||[];STATS=(b.data&&b.data[0])||{};render();
 }).catch(()=>{ERR=true;render()});
 </script>
-<script src="/amn-site.js?v=20261225" defer></script>
+<script src="/amn-site.js?v=20270101" defer></script>
 </body>
 </html>

@@ -3,6 +3,8 @@
 // phone set to Arabic, French or Turkish still opened an English form. This runs before the page's own
 // scripts and picks the phone's language ONCE; after that only the language menu changes it.
 // 'en' without our mark was written by the old default, not chosen by the person, so it is re-checked once.
+// The phone app has no Google Analytics at all (its user agent ends with AMNetworkApp/1).
+if (/AMNetworkApp\//.test(navigator.userAgent)) window['ga-disable-G-G4GSRVJB5M'] = true;
 (function () {
   try {
     var ls = window.localStorage, KEY = 'amn_lang', MARK = 'amn_lang_auto';

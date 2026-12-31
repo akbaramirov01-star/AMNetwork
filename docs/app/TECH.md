@@ -1,6 +1,6 @@
 # AM Network app — technical design (Android + iOS, Q1 2027)
 
-Status: prepared 1 Dec 2026, not built yet. Plain-language version for the founder: `docs/app/README.md`.
+Status: Android project builds since 1 Jan 2027 (widgets, notifications, icon: `app/native/`, `npm run build:android`); iOS not built yet. Plain-language version for the founder: `docs/app/README.md`.
 This supersedes the TWA-only plan in `docs/store-release.md` (that file still has the old
 `io.amnetwork.twa` id and store copy written for the 20 Nov in-person-volunteer model; use it only
 for the Data-safety notes and the Apple donation note).
