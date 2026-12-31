@@ -209,6 +209,11 @@ alter sequence public.app_ref_seq restart with 1;</textarea>
 <p>После части 13. Заявки не меняет, писем сама не отправляет. Внизу должно быть <b>part 14 ok</b>. Письма уходят только по вашей кнопке в кабинете.</p>
 <button id="cm14">Скопировать скрипт части 14</button><div class="ok" id="om14"></div>
 <textarea id="m14sql" readonly>Загрузка…</textarea>
+
+<h2 id="part15">Часть 15. Кнопка «Заблокировать» (1 января 2027)</h2>
+<p>После части 14. Заявки не удаляет. Скопируйте, вставьте в Supabase → SQL Editor → Run. Внизу должно быть <b>part 15 ok</b>. После этого в карточке заявки, под «⋯», появится кнопка «Заблокировать»: новые заявки с той же почтой или телефоном больше не сохраняются.</p>
+<button id="cm15">Скопировать скрипт части 15</button><div class="ok" id="om15"></div>
+<textarea id="m15sql" readonly>Загрузка…</textarea>
 <h2>Уведомления (пятница и перед сном)</h2>
 <p>Нужны три секрета. Они создаются здесь, на телефоне, и никуда не отправляются. Нажми кнопку и скопируй каждое значение по очереди.</p>
 <button id="gv">Создать ключи уведомлений</button><div class="ok" id="ov"></div>
@@ -261,6 +266,8 @@ fetch('/supabase/matching-11.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>
 $('#cm13').onclick=()=>copy($('#m13sql').value,'#om13');
 fetch('/supabase/matching-12.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m14sql').value=t}).catch(()=>{});
 $('#cm14').onclick=()=>copy($('#m14sql').value,'#om14');
+fetch('/supabase/matching-13.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#m15sql').value=t}).catch(()=>{});
+$('#cm15').onclick=()=>copy($('#m15sql').value,'#om15');
 $('#gfs').onclick=()=>{const a=new Uint8Array(32);crypto.getRandomValues(a);$('#fsalt').value=[...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 fetch('/supabase/repair-2026-12.sql',{cache:'no-store'}).then(r=>r.text()).then(t=>{$('#fixsql').value=t}).catch(()=>{});
 $('#cfix').onclick=()=>copy($('#fixsql').value,'#ofix');

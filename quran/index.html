@@ -21,7 +21,7 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/app-180.png">
 <meta name="theme-color" content="#0A1A11">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' https://everyayah.com; connect-src 'self' https://amnetwork.onrender.com https://api.quran.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -204,6 +204,35 @@ main{padding-top:64px;min-height:100vh}
 .word-popup{position:fixed;display:none;z-index:300;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.4;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:min(240px,80vw);text-align:center;pointer-events:none}
 .verse-tr{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.85;color:var(--text)}
 /* TAJWEED COLOURS — palette as used by Quran.com / alquran.cloud; class names come from the API */
+.hifz-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 16px;margin:-6px 0 18px;color:var(--text2);font-size:13.5px;line-height:1.55}
+.hifz-panel h3{font-size:16px;font-weight:600;color:var(--text);margin:0 0 14px}
+.hz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hz-grid label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0}
+.hz-grid label>span,.hz-lab{font-size:12px;color:var(--text3)}
+.hz-grid select{width:100%;min-height:44px;border-radius:11px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font:500 15px 'DM Sans',sans-serif;padding:0 10px}
+.hz-chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0 6px;cursor:pointer;color:var(--text)}
+.hz-chk input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
+.hz-lab{margin:4px 0 6px}
+.hifz-panel .mode-btn{min-height:42px;padding-inline:6px}
+.hz-tip{margin:8px 0 0;font-size:12.5px;color:var(--text3)}
+.hz-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hz-go,.hz-next{min-height:48px;border-radius:13px;padding:0 22px;font:600 15px 'DM Sans',sans-serif;cursor:pointer}
+.hz-go{flex:1;min-width:130px;border:0;background:var(--gold-bg,var(--gold));color:#1a1a1a}
+.hz-go.on{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}
+.hz-next{border:1px solid var(--input-border);background:transparent;color:var(--text)}
+.hz-st{margin:12px 0 0;min-height:21px;color:var(--gold);font-weight:500}
+.hz-bar{height:6px;border-radius:6px;background:var(--input-bg);overflow:hidden;margin-top:10px}
+.hz-bar i{display:block;height:100%;width:0;background:var(--gold-bg,var(--gold));border-radius:6px;transition:width .3s ease}
+.hz-known{margin:7px 0 0;color:var(--text)}
+.hz-note{margin:4px 0 0;font-size:12px;color:var(--text3)}
+.hz-acts{display:none}
+.hz-on .hz-acts{display:flex;gap:10px;margin-top:12px}
+.hz-on .hz-out{display:none}
+.hz-eye,.hz-know{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--input-border);background:transparent;color:var(--text2);font:500 13.5px 'DM Sans',sans-serif;padding:0 13px;cursor:pointer}
+.hz-know.on{border-color:var(--gold);color:var(--gold)}
+.hz-know:not(.on) svg{opacity:.35}
+.verse-ar .hz-c:not(.hz-s){color:transparent;background:var(--gold3);border-radius:6px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.verse-ar .hz-c.qword-active:not(.hz-s){color:transparent;box-shadow:inset 0 -3px 0 var(--gold)}
 .tajweed-panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin:-8px 0 18px;font-size:12.5px;color:var(--text2);line-height:1.6}
 .tajweed-panel.show{display:block}
 .tajweed-panel p{margin:0 0 8px}
@@ -473,8 +502,19 @@ footer a{color:var(--gold);text-decoration:none}
               </button>
             </div>
           </div>
+          <div class="mode-group">
+            <span class="mode-group-label" id="hzGroup">Memorising</span>
+            <div class="mode-toggle" role="group" aria-labelledby="hzGroup">
+              <button type="button" id="hzOff" class="mode-btn"><span>Reading</span></button>
+              <button type="button" id="hzOn" class="mode-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <span>Memorise</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+      <section id="hifzPanel" class="hifz-panel" hidden></section>
       <div id="tajweedPanel" class="tajweed-panel">
         <p id="tajweedMsg" class="tj-msg" style="display:none"></p>
         <p id="tajweedHint" data-t="tajweed_hint">With colours on, each ayah is shown as one line and tapping a word for its translation is off. Switch to plain text to use it again.</p>
@@ -595,6 +635,7 @@ async function setLang(l){
     if (t[k] != null) el.title = t[k];
   });
   localStorage.setItem('amn_lang', lang);
+  if (window.HIFZ) HIFZ.buttons();
   if (chapters.length) {
     const qLang = SITE_LANG_TO_QURAN_SHORT[lang] || 'en';
     if (chaptersLang !== qLang) await loadChapters();
@@ -1285,7 +1326,7 @@ async function loadSurahText(chapterId){
   // Tajweed: all-or-nothing per surah — if the fetch fails or any shown
   // ayah can't be rebuilt, the whole surah stays in the normal rendering.
   let tajweedNodes = null;
-  if (tajweedMode) {
+  if (tajweedMode && !(window.HIFZ && HIFZ.isOn())) {   // memorising covers single words, so it needs the plain text
     try {
       const map = await fetchTajweed(chapterId);
       const built = {};
@@ -1342,6 +1383,7 @@ async function loadSurahText(chapterId){
     });
   }
   updateRepeatButtons();
+  if (window.HIFZ) { versesList.classList.toggle('hz-on', HIFZ.isOn()); HIFZ.rendered(); }
   reapplyVersePlaying();
 }
 
@@ -1386,6 +1428,7 @@ function buildTajweedFragment(src){
   return frag;
 }
 function setTajweedMode(on){
+  if (on && window.HIFZ) HIFZ.leave();   // colours are drawn per ayah, covering needs single words
   tajweedMode = on;
   try { localStorage.setItem('amn_quran_tajweed', on ? '1' : '0'); } catch (e) {}
   hideWordPopup();
@@ -1473,6 +1516,7 @@ function renderArabicWords(v){
    straight from that dataset.
 ═══════════════════════════════════════════════════════ */
 function setMushafMode(on){
+  if (on && window.HIFZ) HIFZ.leave();
   mushafMode = on;
   try { localStorage.setItem('amn_quran_mushaf', on ? '1' : '0'); } catch (e) {}
   updateViewButtons();
@@ -1730,6 +1774,7 @@ async function refreshOpenSurahLang(){
 }
 
 function closeSurah(){
+  if (window.HIFZ) HIFZ.close();
   document.getElementById('readerView').classList.remove('visible');
   document.getElementById('listView').style.display = 'block';
   document.getElementById('audioPlayer').pause();
@@ -2046,6 +2091,7 @@ function loadQueuedVerse(){
 }
 
 function onAudioEnded(){
+  if (window.HIFZ && HIFZ.ended()) return;
   const player = document.getElementById('audioPlayer');
   if (repeatMode === 'infinite') {
     player.currentTime = 0;
@@ -2101,6 +2147,7 @@ function advanceQueue(){
 }
 
 function onAudioError(){
+  if (window.HIFZ && HIFZ.error()) return;
   const player = document.getElementById('audioPlayer');
   console.error('[Quran audio] Failed to load ayah audio file:', player.src, player.error);
   // A single missing/broken ayah file shouldn't break the whole recitation
@@ -2124,6 +2171,7 @@ function playVerse(chapterId, verseNumber){
     if (player.paused) player.play().catch(() => {}); else player.pause();
     return;
   }
+  if (window.HIFZ) HIFZ.drop();
   showAudioStatus(null);
   // Tapping any ayah plays on through the rest of the surah (and into the
   // next surah in Khatm mode), the same as opening a surah fresh — not
@@ -2617,6 +2665,7 @@ function setupAutoScrollStops(){
   setupAutoScrollStops();
 })();
 </script>
+<script src="/quran/hifz.js?v=20270101"></script>
 <script>
 // Registered on every page, not just the homepage: someone who lands
 // directly on /prayer-times/ should get offline support and be able to

@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v160-masjids';
+const CACHE = 'amnetwork-v161-hifz';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -36,6 +36,8 @@ const STATIC = [
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
+  '/icons/app-180.png',
+  '/icons/app-192.png',
   '/zakat/currency.js?v=20270101',
   '/apply/review.js?v=20261214',
   '/academy/progress-transfer.js?v=20270101',
@@ -102,14 +104,15 @@ const STATIC = [
   '/dua/',
   '/dua/index.html',
   '/offline.html',
-  '/icons/maskable-192.png',
-  '/icons/maskable-512.png',
+  '/icons/app-maskable-192.png',
+  '/icons/app-maskable-512.png',
   '/live/',
   '/live/index.html',
   '/names/',
   '/names/index.html',
   '/quran/',
   '/quran/index.html',
+  '/quran/hifz.js',
   '/offline/',
   '/stats/',
   '/masjids/',
@@ -317,8 +320,8 @@ self.addEventListener('push', e => {
   const title = data.title || 'AM Network';
   e.waitUntil(self.registration.showNotification(title, {
     body: data.body || '',
-    icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    icon: '/icons/app-192.png',
+    badge: '/icons/monochrome-192.png',
     tag: data.tag || 'amnetwork',
     // The bedtime reminder (after Isha) always opens /today/, where the dua is shown.
     data: { url: data.url || (data.tag === 'bedtime' ? '/today/' : '/') },
