@@ -26,7 +26,7 @@
 <script>try{var th=localStorage.getItem('amn_theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>
 [data-theme="dark"]{--bg1:#0A1A11;--gold:#C9A84C;--gold2:#E8C87A;--gold3:rgba(201,168,76,.12);--text:#fff;--text2:rgba(255,255,255,.68);--text3:rgba(255,255,255,.56);--border:rgba(255,255,255,.1);--card:rgba(255,255,255,.04);--nav-bg:rgba(10,26,17,.92);--ok:#5FD39A;--ok-bg:rgba(95,211,154,.12);--bad:#FF8A8A;--bad-bg:rgba(255,138,138,.12)}
-[data-theme="light"]{--bg1:#F5F0E8;--gold:#A88528;--gold2:#8A6A12;--gold3:rgba(201,168,76,.14);--text:#1C2E1F;--text2:rgba(28,46,31,.75);--text3:rgba(28,46,31,.70);--border:rgba(28,69,50,.14);--card:rgba(255,255,255,.85);--nav-bg:rgba(245,240,232,.95);--ok:#1E7A4C;--ok-bg:rgba(30,122,76,.1);--bad:#B42318;--bad-bg:rgba(180,35,24,.08)}
+[data-theme="light"]{--bg1:#F5F0E8;--gold:#A88528;--gold-bg:#C9A84C;--gold2-bg:#E0C173;--gold2:#8A6A12;--gold3:rgba(201,168,76,.14);--text:#1C2E1F;--text2:rgba(28,46,31,.75);--text3:rgba(28,46,31,.70);--border:rgba(28,69,50,.14);--card:rgba(255,255,255,.85);--nav-bg:rgba(245,240,232,.95);--ok:#1E7A4C;--ok-bg:rgba(30,122,76,.1);--bad:#B42318;--bad-bg:rgba(180,35,24,.08)}
 :root{--ff:'DM Sans','Noto Naskh Arabic','Noto Sans SC',system-ui,sans-serif;--fh:'Cormorant Garamond','Noto Naskh Arabic','Noto Sans SC',serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg1);color:var(--text);font:15px/1.6 var(--ff);min-height:100vh}
@@ -52,7 +52,7 @@ th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:start;ve
 th{font-size:12px;color:var(--text3);font-weight:600;white-space:nowrap}
 td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hash{font:11.5px ui-monospace,Menlo,monospace;color:var(--text3);overflow-wrap:anywhere}
-.btn{min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--gold);background:var(--gold);color:#16130a;font:600 14px var(--ff);cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:11px;border:1px solid var(--gold);background:var(--gold-bg,var(--gold));color:#16130a;font:600 14px var(--ff);cursor:pointer}
 .msg{padding:12px 14px;border-radius:12px;font-size:14px;margin-top:12px}
 .msg.ok{background:var(--ok-bg);color:var(--ok)}.msg.err{background:var(--bad-bg);color:var(--bad)}
 ol.how{padding-inline-start:20px;display:grid;gap:6px;color:var(--text2);max-width:720px}
