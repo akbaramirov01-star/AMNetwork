@@ -1009,7 +1009,7 @@ function renderGrid(){
       <div class="surah-num"><span>${c.id}</span></div>
       <div class="surah-meta">
         <div class="surah-name-en">${nameLine}</div>
-        <div class="surah-mean">${meaning}</div>
+        ${meaning ? `<div class="surah-mean">${meaning}</div>` : ''}
         <div class="surah-tag">${c.revelation_place === 'makkah' ? (t.meccan||'') : (t.medinan||'')} · ${c.verses_count} ${t.verses_word||''}</div>
       </div>
       <div class="surah-name-ar">${escapeHtml(c.name_arabic || '')}</div>
@@ -1135,13 +1135,20 @@ function chapterMatches(c, raw){
   const q = foldName(raw), short = foldName(raw.replace(ARTICLE, ''));
   if (!q) return true;
   const tj = LOCAL_CHAPTER_NAMES_TJ[c.id] || [];
-  const names = [c.name_simple, (c.translated_name && c.translated_name.name), CHAPTER_NAMES_RU[c.id - 1], tj[0], tj[1]].map(foldName);
+  const names = [c.name_simple, (c.translated_name && c.translated_name.name), CHAPTER_NAMES_RU[c.id - 1], CHAPTER_MEANINGS_DE[c.id - 1], c.name_arabic, tj[0], tj[1]].map(foldName);
   return names.some(n => n && (n.includes(q) || (short.length > 2 && n.includes(short))));
 }
+// Quran.com has no German chapter meanings and only two Arabic ones; without this both languages showed English.
+const CHAPTER_MEANINGS_DE = 'Die Eröffnende|Die Kuh|Die Sippe Imrans|Die Frauen|Der Tisch|Das Vieh|Die Höhen|Die Beute|Die Reue|Jonas|Hud|Josef|Der Donner|Abraham|Al-Hidschr|Die Bienen|Die Nachtreise|Die Höhle|Maria|Ta-Ha|Die Propheten|Die Pilgerfahrt|Die Gläubigen|Das Licht|Die Unterscheidung|Die Dichter|Die Ameisen|Die Geschichten|Die Spinne|Die Römer|Luqman|Die Niederwerfung|Die Verbündeten|Saba|Der Erschaffer|Ya-Sin|Die sich Reihenden|Sad|Die Scharen|Der Vergebende|Ausführlich dargelegt|Die Beratung|Der Prunk|Der Rauch|Die Kniende|Die Sanddünen|Muhammad|Der Sieg|Die Gemächer|Qaf|Die Zerstreuenden|Der Berg|Der Stern|Der Mond|Der Allerbarmer|Das unvermeidliche Ereignis|Das Eisen|Die Streitende|Die Versammlung|Die Geprüfte|Die Reihe|Der Freitag|Die Heuchler|Die Übervorteilung|Die Scheidung|Das Verbot|Die Herrschaft|Das Schreibrohr|Die Wahrheit|Die Aufstiegswege|Noah|Die Dschinn|Der Eingehüllte|Der Zugedeckte|Die Auferstehung|Der Mensch|Die Entsandten|Die Kunde|Die Entreißenden|Er runzelte die Stirn|Das Einrollen|Das Zerbrechen|Die das Maß Verkürzenden|Das Spalten|Die Türme|Der Nachtstern|Der Höchste|Die Überdeckende|Die Morgendämmerung|Die Ortschaft|Die Sonne|Die Nacht|Der Vormittag|Das Auftun|Die Feige|Das Anhängsel|Die Bestimmung|Der klare Beweis|Das Beben|Die Rennenden|Das Pochen|Die Vermehrung|Der Nachmittag|Der Stichler|Der Elefant|Quraisch|Die Hilfeleistung|Die Fülle|Die Ungläubigen|Die Hilfe|Die Palmfasern|Die Aufrichtigkeit|Der Tagesanbruch|Die Menschen'.split('|');
 function localChapterName(chapterId){
   if (lang === 'ru') {
     const c = chapters.find(x => x.id === chapterId);
     return { name: CHAPTER_NAMES_RU[chapterId - 1], meaning: (c && c.translated_name && c.translated_name.name) || '' };
+  }
+  if (lang === 'de' || lang === 'ar') {
+    const c = chapters.find(x => x.id === chapterId) || {};
+    return lang === 'de' ? { name: c.name_simple || '', meaning: CHAPTER_MEANINGS_DE[chapterId - 1] }
+      : { name: 'سورة ' + (c.name_arabic || ''), meaning: '' };
   }
   if (lang !== 'tj') return null;
   const entry = LOCAL_CHAPTER_NAMES_TJ[chapterId];
@@ -1274,7 +1281,7 @@ function renderSurahHeader(){
   const t = T[lang];
   const localName = localChapterName(currentChapter.id);
   const headerNameLine = localName
-    ? `${escapeHtml(localName.name)} · ${escapeHtml(localName.meaning)}`
+    ? [localName.name, localName.meaning].filter(Boolean).map(escapeHtml).join(' · ')
     : `${escapeHtml(currentChapter.name_simple || '')} · ${escapeHtml((currentChapter.translated_name && currentChapter.translated_name.name) || '')}`;
   document.getElementById('surahHeader').innerHTML = `
     <div class="ar-name">${escapeHtml(currentChapter.name_arabic || '')}</div>
@@ -2674,6 +2681,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
-<script src="/amn-site.js?v=20270101" defer></script>
+<script src="/amn-site.js?v=20270102" defer></script>
 </body>
 </html>
