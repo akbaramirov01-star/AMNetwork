@@ -21,7 +21,7 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/app-180.png">
 <meta name="theme-color" content="#0A1A11">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://api.quran.com https://everyayah.com https://api.aladhan.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -36,7 +36,7 @@ try{if(localStorage.getItem('amn_cookie')==='accepted'){gtag('consent','update',
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="/amn-prayer-method.js"></script>
+<script src="/amn-prayer-method.js?v=20270101"></script>
 <style>
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
 [data-theme="dark"]{
@@ -496,7 +496,7 @@ async function packPrayer(){
     }
     if (day) days[key] = day;
   }
-  writeJSON(TIMES_KEY, { made: Date.now(), lat: P.loc.lat, lng: P.loc.lng, cc: P.loc.cc || '', method: P.method, school: P.school, days, official });
+  writeJSON(TIMES_KEY, { made: Date.now(), lat: P.loc.lat, lng: P.loc.lng, cc: P.loc.cc || '', method: P.method, school: P.school, days: AMN_PRAYER.tuneDays(days), raw: days, official });
   return { urls: res.ok, failed: calFailed.length, bytes: res.bytes };
 }
 

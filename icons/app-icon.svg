@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8247"/><stop offset="1" stop-color="#14512A"/></linearGradient>
+<radialGradient id="l" cx=".5" cy=".32" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="150" y1="83.0" x2="350" y2="388.5"><stop offset="0" stop-color="#F6E3A1"/><stop offset=".45" stop-color="#E0BE62"/><stop offset="1" stop-color="#C39A3C"/></linearGradient>
+<filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3.2" stdDeviation="3.4" flood-color="#04140A" flood-opacity=".42"/></filter></defs>
+<rect width="1024" height="1024" fill="url(#b)"/><rect width="1024" height="1024" fill="url(#l)"/>
+<g transform="translate(-146.79 -112.46) scale(2.5809)" fill="url(#g)" fill-rule="evenodd" stroke="url(#g)" stroke-width="2.2" stroke-linejoin="round" filter="url(#s)"><path d="M253.00 83.00L345.75 214.75L255.75 296.50L186.75 235.75L158.50 277.50L204.50 388.50L173.00 388.00L126.50 272.00ZM255.75 134.75L306.75 208.50L254.75 258.50L204.00 211.00Z"/><path d="M186.50 266.50L255.50 328.00L355.50 232.75L384.00 274.25L340.25 388.25L307.50 388.25L349.25 278.25L257.00 364.75L207.00 319.75Z"/></g></svg>

@@ -118,5 +118,35 @@
       cityNames: { en: city.name, ru: city.name_ru || city.name, tj: city.name_tj || city.name },
     };
   }
-  window.AMN_PRAYER = { METHODS, BY_COUNTRY, settings, resolve, name, official, officialFile: (cc, y) => { const o = OFFICIAL[cc]; return o ? o.url(o.years.includes(y) ? y : o.years[o.years.length - 1]) : null; }, save: s => set(SET_KEY, Object.assign({ v: 2 }, s)) };
+  /* "My mosque's times" (1 Jan 2027): the visitor's own correction in whole minutes per prayer, stored as
+   * settings.tune = {Fajr: 3, …} together with the place it was made for. It is used only within 50 km of that
+   * place. Every page passes the times it loads through tune(); sunrise is astronomy and is never moved. */
+  const TUNABLE = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], TUNE_MAX = 30;
+  function tuneOf() {
+    const s = settings(), out = {};
+    TUNABLE.forEach(k => { const n = Math.round(Number(s.tune && s.tune[k])) || 0; if (n) out[k] = Math.max(-TUNE_MAX, Math.min(TUNE_MAX, n)); });
+    if (!Object.keys(out).length) return { on: false, far: false, m: {} };
+    const l = get(LOC_KEY) || {}, p = s.tunePos;
+    const far = !!(p && isFinite(p.lat) && isFinite(l.lat) && _km(p.lat, p.lng, +l.lat, +l.lng) > 50);
+    return { on: !far, far, m: far ? {} : out };
+  }
+  function tune(timings) {
+    if (!timings) return timings;
+    const m = tuneOf().m, out = Object.assign({}, timings);
+    Object.keys(m).forEach(k => { if (/^\d\d:\d\d/.test(out[k] || '')) out[k] = _shift(out[k], m[k]); });
+    return out;
+  }
+  function saveTune(m) {
+    const s = settings(), l = get(LOC_KEY) || {}, clean = {};
+    TUNABLE.forEach(k => { const n = Math.max(-TUNE_MAX, Math.min(TUNE_MAX, Math.round(Number(m && m[k])) || 0)); if (n) clean[k] = n; });
+    if (Object.keys(clean).length) { s.tune = clean; s.tunePos = { lat: +l.lat, lng: +l.lng }; } else { delete s.tune; delete s.tunePos; }
+    set(SET_KEY, s);
+    // The saved copies other pages and the app read are kept with the correction; `raw` is what was loaded.
+    const c = get('amn_today_tim');
+    if (c && c.raw) { c.t = tune(c.raw); c.tom = tune(c.rawTom); set('amn_today_tim', c); }
+    const o = get('amn_offline_times');
+    if (o && o.raw) { o.days = tuneDays(o.raw); set('amn_offline_times', o); }
+  }
+  function tuneDays(days) { const out = {}; Object.keys(days || {}).forEach(k => { out[k] = tune(days[k]); }); return out; }
+  window.AMN_PRAYER = { TUNABLE, TUNE_MAX, tune, tuneOf, tuneDays, saveTune, METHODS, BY_COUNTRY, settings, resolve, name, official, officialFile: (cc, y) => { const o = OFFICIAL[cc]; return o ? o.url(o.years.includes(y) ? y : o.years[o.years.length - 1]) : null; }, save: s => set(SET_KEY, Object.assign({}, settings(), s, { v: 2 })) };
 })();

@@ -79,7 +79,7 @@
       const [dd, mm, yy] = x.key.split('-').map(Number), base = new Date(yy, mm - 1, dd);
       if (base < new Date(now.toDateString()) || base > end) return;
       if (seen[dayKey(base)]) return; seen[dayKey(base)] = 1;
-      out.push({ base, timings: offDays[dayKey(base)] || x.timings });
+      out.push({ base, timings: AMN_PRAYER.tune(offDays[dayKey(base)] || x.timings) });
     });
     return out.sort((a, b) => a.base - b.base);
   }
@@ -108,7 +108,7 @@
 
   function syncSig(lang) {
     const lc = J.get(LOC_KEY, {}) || {}, st = window.AMN_PRAYER ? AMN_PRAYER.settings() : {};
-    return [lc.lat, lc.lng, st.method, st.school, bedtimeMin(), lang, -new Date().getTimezoneOffset()].join('|');
+    return [lc.lat, lc.lng, st.method, st.school, JSON.stringify(window.AMN_PRAYER ? AMN_PRAYER.tuneOf().m : {}), bedtimeMin(), lang, -new Date().getTimezoneOffset()].join('|');
   }
 
   /* Turn one kind on or off; returns the new list of kinds. Throws on failure
