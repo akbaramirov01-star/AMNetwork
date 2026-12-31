@@ -27,16 +27,15 @@ function harness(reply, {captcha=true, status=200}={}) {
   const calls = [], alerts=[];
   const context = {
     document:{getElementById:get,querySelector:s=>s==='.btn-submit'?get('submit-button'):token,
-      querySelectorAll:()=>[],createElement:()=>element()},
+      querySelectorAll:()=>[],createElement:()=>element(),addEventListener(){}},
     FormData:class{append(){}},URLSearchParams,AbortController,setTimeout,clearTimeout,
-    currentLang:'en',lang:'en',T:{en:{}},t:key=>key,setLang:()=>{},alert:s=>alerts.push(s),
+    currentLang:'en',lang:'en',storyMeter(){},updateProgress(){},formMsg:s=>{if(s)alerts.push(s);},T:{en:{}},t:key=>key,setLang:()=>{},alert:s=>alerts.push(s),
     fetch:async url=>{calls.push(url);return {ok:status>=200&&status<300,text:async()=>reply};}
   };
   vm.createContext(context);
   return {context,get,calls,alerts,handlers};
 }
-const applyHtml=fs.readFileSync(path.join(root,'apply/index.html'),'utf8');
-const applyCode=applyHtml.slice(applyHtml.indexOf('async function submitApp(){'),applyHtml.indexOf("document.addEventListener('click',e=>"));
+// The application form (steps, e-mail code, backend) is covered by tests/intake.test.cjs and review.test.cjs.
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const waitlistCode=home.match(/\/\/ ── Waitlist form ──\s*(\(function\(\)\{[\s\S]*?\}\)\(\);)/)[1];
 
@@ -47,13 +46,6 @@ for(const [label,body,status] of [
   ['non-boolean success','{"success":"true"}',200],
   ['null response','null',200]
 ]) {
-  test('application rejects '+label,async()=>{
-    const h=harness(body,{status});vm.runInContext(applyCode,h.context);
-    await h.context.submitApp();
-    assert.equal(h.get('thankyou').classList.contains('show'),false);
-    assert.equal(h.get('submit-button').disabled,false);
-    assert.equal(h.alerts.length,1);
-  });
   test('waitlist rejects '+label,async()=>{
     const h=harness(body,{status});vm.runInContext(waitlistCode,h.context);
     await h.handlers.submit({preventDefault(){}});
@@ -62,20 +54,10 @@ for(const [label,body,status] of [
     assert.equal(h.get('wl-err-banner').classList.contains('show'),true);
   });
 }
-test('application accepts an explicit successful response',async()=>{
-  const h=harness('{"success":true}');vm.runInContext(applyCode,h.context);
-  await h.context.submitApp();assert.equal(h.get('thankyou').classList.contains('show'),true);
-  assert.deepEqual(h.calls,['https://api.web3forms.com/submit']);
-});
 test('waitlist accepts an explicit successful response',async()=>{
   const h=harness('{"success":true}');vm.runInContext(waitlistCode,h.context);
   await h.handlers.submit({preventDefault(){}});assert.equal(h.get('wl-success').classList.contains('show'),true);
   assert.deepEqual(h.calls,['https://api.web3forms.com/submit']);
-});
-test('missing captcha blocks both submission destinations',async()=>{
-  const h=harness('{"success":true}',{captcha:false});vm.runInContext(applyCode,h.context);
-  await h.context.submitApp();assert.equal(h.calls.length,0);
-  assert.equal(h.get('submit-button').disabled,false);
 });
 test('provider error text is never shown to the visitor',async()=>{
   const payload='<img src=x onerror="alert(1)">';
@@ -87,8 +69,7 @@ test('provider error text is never shown to the visitor',async()=>{
   assert.equal(h.get('wl-err-banner').classList.contains('show'),true);
 });
 test('duplicate submissions are ignored while pending',async()=>{
-  const h=harness('{"success":true}');vm.runInContext(applyCode,h.context);
-  h.get('submit-button').disabled=true;await h.context.submitApp();assert.equal(h.calls.length,0);
+  const h=harness('{"success":true}');
   vm.runInContext(waitlistCode,h.context);h.get('wl-btn').disabled=true;
   await h.handlers.submit({preventDefault(){}});assert.equal(h.calls.length,0);
 });

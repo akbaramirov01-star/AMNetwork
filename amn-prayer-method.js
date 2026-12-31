@@ -61,8 +61,11 @@
   // Official published timetables (1 Dec 2026). Tajikistan: the Islamic Centre of the Republic of
   // Tajikistan (shuroiulamo.tj) publishes a monthly table for Dushanbe plus minute offsets for other
   // cities; scraped into /prayer-times/data/tj-dushanbe-<year>.json. Returns null when we have no table.
+  // The Centre publishes a new year late (2027 was still empty on 1 Jan 2027). Until then the same date of the
+  // last published year is used and the pages say so (`oldYear`): the sun shifts by one minute at most, while the
+  // general calculation is up to 99 minutes off for Asr and 12 for Maghrib. New year: add the file and `years`.
   const OFFICIAL = {
-    TJ: { box: [36.6, 41.1, 67.3, 75.2], url: y => '/prayer-times/data/tj-dushanbe-' + y + '.json' },
+    TJ: { box: [36.6, 41.1, 67.3, 75.2], years: [2026], url: y => '/prayer-times/data/tj-dushanbe-' + y + '.json' },
   };
   const _tables = {};
   function _table(url) {
@@ -94,8 +97,10 @@
     }
     if (!key) return null;
     const d = date instanceof Date ? date : (date ? new Date(date) : new Date());
-    const data = await _table(OFFICIAL[key].url(d.getFullYear()));
-    const day = data && data.days && data.days[_ymd(d)];
+    const Y = d.getFullYear(), ys = OFFICIAL[key].years, y = ys.includes(Y) ? Y : ys[ys.length - 1];
+    if (Y < ys[0] || Y > y + 1) return null;   // never older than one year
+    const data = await _table(OFFICIAL[key].url(y));
+    const md = _ymd(d).slice(4), day = data && data.days && (data.days[y + md] || (md === '-02-29' && data.days[y + '-02-28']));
     if (!day) return null;
     let city = (data.cities || [])[0] || { name: data.city, offset: 0 };
     if (hasPos && data.cities && data.cities.length) {
@@ -109,9 +114,9 @@
         Asr: _shift(day.asr, off), Maghrib: _shift(day.maghrib, off), Isha: _shift(day.isha, off),
       },
       makruhFrom: day.makruh_from ? _shift(day.makruh_from, off) : null,
-      source: data.source, city: city.name, offset: off,
+      source: data.source, city: city.name, offset: off, oldYear: y === Y ? 0 : y,
       cityNames: { en: city.name, ru: city.name_ru || city.name, tj: city.name_tj || city.name },
     };
   }
-  window.AMN_PRAYER = { METHODS, BY_COUNTRY, settings, resolve, name, official, save: s => set(SET_KEY, Object.assign({ v: 2 }, s)) };
+  window.AMN_PRAYER = { METHODS, BY_COUNTRY, settings, resolve, name, official, officialFile: (cc, y) => { const o = OFFICIAL[cc]; return o ? o.url(o.years.includes(y) ? y : o.years[o.years.length - 1]) : null; }, save: s => set(SET_KEY, Object.assign({ v: 2 }, s)) };
 })();

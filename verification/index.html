@@ -177,7 +177,7 @@ function setLang(l){
     else el.textContent = v;
   });
   document.title = tx(l, 'doc_title');
-  document.documentElement.setAttribute('lang', l);
+  document.documentElement.setAttribute('lang', l === 'tj' ? 'tg' : l);
   document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
   localStorage.setItem('amn_lang', l);
 }

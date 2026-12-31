@@ -402,7 +402,7 @@ function setLang(l){
   });
   document.querySelectorAll('.arr').forEach(a => { a.textContent = LANG === 'ar' ? '←' : '→'; });
   document.title = tx(LANG, 'doc_title');
-  document.documentElement.setAttribute('lang', LANG);
+  document.documentElement.setAttribute('lang', LANG === 'tj' ? 'tg' : LANG);
   document.documentElement.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
   try { localStorage.setItem('amn_lang', LANG); } catch(e) {}
   renderStories();
