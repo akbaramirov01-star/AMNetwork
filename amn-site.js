@@ -60,6 +60,12 @@
 [data-theme="light"] .amn-logo .wm{color:#1C2E1F}[data-theme="light"] .amn-logo .wm b{color:#A88528}
 @keyframes amnGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(201,168,76,0))}50%{filter:drop-shadow(0 0 7px rgba(201,168,76,.55))}}
 @media (max-width:480px){.amn-logo{gap:7px}.amn-logo .ring,.amn-logo .ring img{width:34px;height:34px}.amn-logo .wm{font-size:13px;letter-spacing:.05em}}
+/* phones: the header must fit into 360px in every language — the flag is enough, "back" is an arrow */
+nav{column-gap:12px}
+@media (max-width:480px){nav #langName{display:none!important}nav .lang-sel,nav .lang-btn,nav #langBtn{min-width:0!important;min-height:38px}
+nav .back-link,nav .nav-back{font-size:0!important;min-height:38px;display:inline-flex!important;align-items:center;padding:0 12px!important}
+nav .back-link::before,nav .nav-back::before{content:'\\2190';font-size:17px;line-height:1}[dir="rtl"] nav .back-link::before,[dir="rtl"] nav .nav-back::before{content:'\\2192'}
+nav .nav-cta,nav .nav-cta-link{display:none!important}}
 @media (max-width:340px){.amn-logo .wm{display:none}}
 html,body{overflow-x:clip}
 /* Home-screen app (standalone): drop endless animations and live blur — they made iPhones stutter. */

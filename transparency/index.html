@@ -2,7 +2,8 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}</style>
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}@media (max-width:480px){.nav-right{gap:6px;min-width:0}.nav-right .nbtn{flex:none}.nav-right #langSel{width:58px!important;flex:none;text-overflow:clip}}
+</style>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Открытый отчёт — AM Network</title>
 <meta name="description" content="A public log of help that givers reported and AM Network recorded — amount, date and region, without names or addresses. Each entry is linked by SHA-256, so it cannot be quietly changed.">
@@ -243,6 +244,6 @@ Promise.all([sb.rpc('public_payouts'),sb.rpc('public_stats')]).then(([a,b])=>{
   if(a.error||b.error)throw a.error||b.error;ROWS=a.data||[];STATS=(b.data&&b.data[0])||{};render();
 }).catch(()=>{ERR=true;render()});
 </script>
-<script src="/amn-site.js?v=20270101" defer></script>
+<script src="/amn-site.js?v=20270102" defer></script>
 </body>
 </html>

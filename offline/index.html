@@ -92,7 +92,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,46px);font-we
 .btn.primary:hover:not(:disabled){background:var(--gold2-bg,var(--gold2));color:#10200F}
 .btn.small{font-size:13px;padding:8px 12px}
 .total{font-size:13px;color:var(--text2)}
-.packs{list-style:none;display:grid;gap:14px}
+.packs{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .pack{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px}
 .pack.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--border))}
 .pack-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
@@ -909,6 +909,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 </script>
-<script src="/amn-site.js?v=20270101" defer></script>
+<script src="/amn-site.js?v=20270102" defer></script>
 </body>
 </html>
