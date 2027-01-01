@@ -162,6 +162,7 @@ nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg1) 90%
   border:1.5px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;transition:.15s;line-height:1.45}
 .opt:hover:not(:disabled){border-color:var(--gold2)}
 .opt:disabled{cursor:default}
+.opt.sel{border-color:var(--gold);background:var(--gold3);font-weight:600}
 .opt.right{border-color:var(--ok);background:rgba(30,138,76,.1);color:var(--ok);font-weight:600}
 .opt.wrong{border-color:var(--bad);background:rgba(192,57,43,.09);color:var(--bad)}
 .why{margin-top:9px;font-size:13.5px;color:var(--text3);line-height:1.6;padding-inline-start:13px;
@@ -205,7 +206,7 @@ nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg1) 90%
 .certcard input{width:100%;max-width:340px;padding:12px 15px;border-radius:10px;border:1px solid var(--border);
   background:var(--bg2);color:var(--text);font-family:inherit;font-size:15px;text-align:center;outline:none;margin:8px 0 18px}
 .certcard input:focus{border-color:var(--gold)}
-#certPrev{max-width:100%;border-radius:12px;border:1px solid var(--border);margin:6px 0 18px;display:none}
+#certPrev.certprev{width:100%;height:auto;border-radius:12px;border:1px solid var(--border);margin:6px 0 18px;display:none}
 
 footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;font-size:13px;color:var(--text3)}
 footer a{color:var(--gold)}
@@ -597,12 +598,12 @@ details.srcbox .in{padding:0 16px 16px}
 <section class="view" id="vCert">
   <div class="wrap examwrap" style="padding-top:18px">
     <div class="certcard">
-      <img src="/icons/icon-192.png" alt="">
+      <img src="/icons/icon-192.png" alt="" style="display:block;margin-left:auto;margin-right:auto">
       <span class="eyebrow" id="tCertEy">Модуль пройден</span>
       <h2 id="certMod"></h2>
       <p style="color:var(--text3);font-size:14px;margin:12px 0 0" id="tCertName">Впишите имя — оно появится в сертификате</p>
       <input id="certName" maxlength="52" placeholder="Ваше имя">
-      <img id="certPrev" alt="">
+      <img id="certPrev" class="certprev" alt="">
       <div class="btnrow" style="justify-content:center">
         <button class="btn btn-p" id="certDl">Скачать сертификат</button>
         <button class="btn" id="certBack">К программе</button>
@@ -1175,12 +1176,19 @@ function renderVisual(v){
   return '';
 }
 // ── quiz rendering (shared by lesson checks and the exam) ──
+// The options are shown in a new order every time: in the curriculum the right answer is almost always the
+// second one. data-o keeps the original number, so the answer key and the translations stay untouched.
+function mixed(n){
+  const a = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
 function renderQuestions(list, container, opts){
   const state = list.map(()=>null);
   container.innerHTML = list.map((q,qi) =>
     `<div class="q"><p>${qi+1}. ${esc(q.q)}</p>
-      <div class="opts" data-q="${qi}">${q.options.map((o,oi)=>
-        `<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div>
+      <div class="opts" data-q="${qi}">${mixed(q.options.length).map(oi=>
+        `<button class="opt" data-q="${qi}" data-o="${oi}">${esc(q.options[oi])}</button>`).join('')}</div>
       <div class="why" data-why="${qi}" style="display:none"></div></div>`).join('');
 
   container.querySelectorAll('.opt').forEach(b => b.onclick = () => {
@@ -1198,8 +1206,8 @@ function renderQuestions(list, container, opts){
       w.textContent = q.why; w.style.display = 'block';
     } else {
       state[qi] = oi;
-      container.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x => x.classList.remove('right'));
-      b.classList.add('right');
+      container.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('sel'); b.setAttribute('aria-pressed', 'true');
     }
     if (opts.onChange) opts.onChange(state);
   });
@@ -1686,7 +1694,7 @@ function gradeExam(){
 
   $('eQ').querySelectorAll('.opt').forEach(b => {
     const qi = +b.dataset.q, oi = +b.dataset.o;
-    b.disabled = true; b.classList.remove('right');
+    b.disabled = true; b.classList.remove('sel');
     if (oi === examQs[qi].correct) b.classList.add('right');
     else if (oi === examState[qi]) b.classList.add('wrong');
   });
@@ -1760,9 +1768,14 @@ function route(){
 addEventListener('hashchange', route);
 $('cBack').onclick = () => go('');
 
+// the day the test was passed: opening the certificate again must not change its date or number
+function certDay(){
+  const p = cur.mod && store.passed[cur.mod.id], d = new Date(p && p.date || Date.now());
+  return isNaN(d) ? new Date() : d;
+}
 function certId(){
   const m = cur.mod ? cur.mod.id : 'x';
-  const seed = (m + '|' + ($('certName').value.trim()||'-') + '|' + new Date().toDateString());
+  const seed = (m + '|' + ($('certName').value.trim()||'-') + '|' + certDay().toDateString());
   let h = 0; for (let i=0;i<seed.length;i++){ h = (h*31 + seed.charCodeAt(i)) >>> 0; }
   return 'AMA-' + m.slice(0,4).toUpperCase() + '-' + h.toString(36).toUpperCase().slice(0,6);
 }
@@ -1774,14 +1787,33 @@ let certScore = 0;
 // Measured: the coin occupies the centre 79% of the file, so crop to it.
 const LOGO_INSET = 0.104;
 
+// The certificate is printed in the reader's language: [title, "certifies that", "completed the module", lessons, result, pass mark, founder, role, footer]
+const CERT_T = {
+  en:['CERTIFICATE','this certifies that','has completed the study module','lessons','test result','pass mark','Akbar Amirzoda','Founder, AM Network','A learning certificate. Not a religious qualification or a fatwa.'],
+  ru:['СЕРТИФИКАТ','настоящим подтверждается, что','завершил(а) учебный модуль','уроков','результат теста','порог сдачи','Акбар Амирзода','основатель AM Network','Учебный сертификат. Не является религиозной квалификацией или фетвой.'],
+  tj:['СЕРТИФИКАТ','тасдиқ карда мешавад, ки','модули таълимиро хатм намуд','дарс','натиҷаи имтиҳон','ҳадди қабул','Акбар Амирзода','муассиси AM Network','Сертификати таълимӣ. Тахассуси динӣ ё фатво нест.'],
+  ar:['شهادة إتمام','تشهد بأن','أتمّ الوحدة التعليمية','دروس','نتيجة الاختبار','الحد الأدنى للنجاح','أكبر أميرزودا','مؤسس AM Network','شهادة تعليمية — ليست مؤهلاً شرعياً ولا فتوى.'],
+  id:['SERTIFIKAT','dengan ini menyatakan bahwa','telah menyelesaikan modul pembelajaran','pelajaran','hasil tes','batas lulus','Akbar Amirzoda','Pendiri AM Network','Sertifikat pembelajaran. Bukan kualifikasi keagamaan atau fatwa.'],
+  tr:['SERTİFİKA','bu belge ile onaylanır ki','eğitim modülünü tamamlamıştır','ders','test sonucu','geçme sınırı','Akbar Amirzoda','AM Network kurucusu','Eğitim sertifikasıdır. Dinî bir yeterlilik veya fetva değildir.'],
+  zh:['结业证书','兹证明','已完成学习模块','课时','测试成绩','及格线','Akbar Amirzoda','AM Network 创始人','学习证书，不代表宗教资格，也不是教法裁决。'],
+  ms:['SIJIL','dengan ini disahkan bahawa','telah menamatkan modul pembelajaran','pelajaran','keputusan ujian','markah lulus','Akbar Amirzoda','Pengasas AM Network','Sijil pembelajaran. Bukan kelayakan agama atau fatwa.'],
+  fr:['CERTIFICAT','il est certifié que','a terminé le module d\'étude','leçons','résultat du test','seuil de réussite','Akbar Amirzoda','Fondateur d\'AM Network','Certificat d\'étude. Ni qualification religieuse, ni fatwa.'],
+  de:['ZERTIFIKAT','hiermit wird bestätigt, dass','das Lernmodul abgeschlossen hat','Lektionen','Testergebnis','Bestehensgrenze','Akbar Amirzoda','Gründer von AM Network','Lernzertifikat. Keine religiöse Qualifikation und keine Fatwa.'],
+};
+// writes one centred line, smaller if it would not fit
+function certLine(x, text, cx, y, weight, size, family, max){
+  do { x.font = weight + ' ' + size + 'px ' + family; size -= 2; } while (x.measureText(text).width > max && size > 20);
+  x.fillText(text, cx, y);
+}
 function drawCert(name, score){
   certScore = score != null ? score : certScore;
   const W=2000, H=1414, c=document.createElement('canvas');
   c.width=W; c.height=H;
   const x=c.getContext('2d');
-  const ar = store.lang === 'ar';
+  const C = CERT_T[store.lang] || CERT_T.en;
+  x.direction = store.lang === 'ar' ? 'rtl' : 'ltr';
   const mod = cur.mod ? modTitle(cur.mod) : '';
-  const date = new Date().toLocaleDateString(ar?'ar':'ru-RU',{year:'numeric',month:'long',day:'numeric'});
+  const date = certDay().toLocaleDateString(store.lang==='tj'?'tg':store.lang,{year:'numeric',month:'long',day:'numeric'});
   const lessons = cur.mod ? cur.mod.lessons.length : 0;
   const GOLD='#A8862F', GOLD2='#C9A84C', INK='#16281C', MUTED='#5A6B60', FAINT='#8A9A90';
 
@@ -1841,26 +1873,24 @@ function drawCert(name, score){
   x.fillStyle=GOLD2; x.fillRect(-8,-8,16,16); x.restore();
 
   x.fillStyle=INK; x.font='700 88px "Cormorant Garamond", Georgia, serif';
-  x.fillText(ar?'شهادة إتمام':'СЕРТИФИКАТ', W/2, 542);
+  x.fillText(C[0], W/2, 542);
   x.fillStyle=MUTED; x.font='400 29px "DM Sans", sans-serif';
-  x.fillText(ar?'تشهد بأن':'настоящим подтверждается, что', W/2, 604);
+  x.fillText(C[1], W/2, 604);
 
   // name
-  x.fillStyle=GOLD; x.font='700 104px "Cormorant Garamond", Georgia, serif';
-  x.fillText(name || '—', W/2, 736);
+  x.fillStyle=GOLD; certLine(x, name || '—', W/2, 736, '700', 104, '"Cormorant Garamond", Georgia, serif', 1500);
   x.strokeStyle='rgba(168,134,47,.5)'; x.lineWidth=3;
   x.beginPath(); x.moveTo(W/2-470,778); x.lineTo(W/2+470,778); x.stroke();
 
   x.fillStyle=MUTED; x.font='400 29px "DM Sans", sans-serif';
-  x.fillText(ar?'أتمّ الوحدة التعليمية':'успешно завершил учебный модуль', W/2, 842);
-  x.fillStyle=INK; x.font='700 60px "Cormorant Garamond", Georgia, serif';
-  x.fillText(mod, W/2, 922);
+  x.fillText(C[2], W/2, 842);
+  x.fillStyle=INK; certLine(x, mod, W/2, 922, '700', 60, '"Cormorant Garamond", Georgia, serif', 1600);
 
   // three fact panels — this band used to be empty
   const cells = [
-    [String(lessons), ar?'دروس':'уроков'],
-    [certScore + '%', ar?'النتيجة':'результат теста'],
-    ['85%', ar?'الحد الأدنى للنجاح':'порог сдачи'],
+    [String(lessons), C[3]],
+    [certScore + '%', C[4]],
+    ['85%', C[5]],
   ];
   const cw=372, gap=34, totalW=cw*3+gap*2, y0=980, ch=150;
   cells.forEach(([big,lbl],i)=>{
@@ -1884,9 +1914,9 @@ function drawCert(name, score){
   x.beginPath(); x.moveTo(190,base); x.lineTo(650,base); x.stroke();
   x.textAlign='center';
   x.fillStyle=INK; x.font='600 30px "Cormorant Garamond", Georgia, serif';
-  x.fillText(ar?'أكبر أميرزودا':'Акбар Амирзода', 420, base+42);
+  x.fillText(C[6], 420, base+42);
   x.fillStyle=FAINT; x.font='400 21px "DM Sans", sans-serif';
-  x.fillText(ar?'مؤسس AM Network':'основатель AM Network', 420, base+76);
+  x.fillText(C[7], 420, base+76);
 
   x.beginPath(); x.moveTo(W-650,base); x.lineTo(W-190,base); x.stroke();
   x.fillStyle=INK; x.font='600 27px "DM Sans", sans-serif';
@@ -1895,9 +1925,7 @@ function drawCert(name, score){
   x.fillText(date, W-420, base+76);
 
   x.fillStyle=FAINT; x.font='400 19px "DM Sans", sans-serif';
-  x.fillText(ar
-    ? 'شهادة تعليمية — ليست مؤهلاً شرعياً ولا فتوى. كل معلومة منشورة مع مصدرها.'
-    : 'Учебный сертификат. Не является религиозной квалификацией или фетвой.', W/2, 1352);
+  x.fillText(C[8], W/2, 1318);
 
   $('certPrev').src = c.toDataURL('image/png');
   $('certPrev').style.display = 'block';
