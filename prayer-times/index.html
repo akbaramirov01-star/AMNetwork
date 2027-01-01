@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/app-180.png">
 <meta name="theme-color" content="#0A1A11">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://amnetwork.onrender.com https://api.quran.com https://api.aladhan.com https://api.bigdatacloud.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://amnetwork.onrender.com https://api.quran.com https://api.aladhan.com https://api.bigdatacloud.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pziakammdazyytxubtrj.supabase.co https://nominatim.openstreetmap.org; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="/amn-lang.js?v=20270101"></script>
 <script>
@@ -585,13 +585,27 @@ async function reverseGeocode(lat, lng, lang){
     const url = GEOCODE_API + '?latitude=' + lat + '&longitude=' + lng + '&localityLanguage=' + localityLanguage;
     const res = await fetch(url, { signal: ctrl.signal });
     clearTimeout(timer);
-    if (!res.ok) return '';
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     lastCC = (data.countryCode || '').toUpperCase();
     const place = data.city || data.locality || '';
     const region = data.principalSubdivision || '';
     if (place && region && place !== region) return place + ', ' + region;
     return place || region || data.countryName || '';
+  } catch (e) {
+    return reverseGeocode2(lat, lng, lang);
+  }
+}
+// Second service (the one /today/ uses): without a country "Automatic" cannot pick the official timetable.
+async function reverseGeocode2(lat, lng, lang){
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language=' + (lang === 'tj' ? 'tg' : lang) + '&lat=' + lat + '&lon=' + lng, { signal: ctrl.signal });
+    clearTimeout(timer);
+    const a = (await r.json()).address || {};
+    lastCC = (a.country_code || '').toUpperCase();
+    return [a.city || a.town || a.village || a.county || a.state, a.country].filter(Boolean).join(', ');
   } catch (e) {
     return '';
   }

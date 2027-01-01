@@ -1,4 +1,4 @@
-const CACHE = 'amnetwork-v165-tools';
+const CACHE = 'amnetwork-v166-audit';
 // Must match QURAN_OFFLINE_CACHE in quran/index.html byte-for-byte — that
 // page is the only writer of this bucket (a per-surah "save for offline"
 // button). It is user data (surahs someone explicitly chose to keep) and
@@ -103,6 +103,7 @@ const STATIC = [
   '/sunnah/data/labels.json?v=20261224',
   '/names/data/plus.json?v=20261224',
   '/dua/',
+  '/dua/sources.js?v=20270102',
   '/dua/index.html',
   '/offline.html',
   '/icons/app-maskable-192.png',

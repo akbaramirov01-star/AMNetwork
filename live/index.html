@@ -457,7 +457,7 @@ async function renderCity(){
   // The video id comes back from the YouTube API and is pasted straight into
   // an iframe src, so hold it to YouTube's own id alphabet rather than
   // trusting the response — anything else falls back to the channel embed.
-  const safeVideoId = resolved && /^[A-Za-z0-9_-]{6,20}$/.test(resolved.videoId || '') ? resolved.videoId : null;
+  const safeVideoId = resolved && /^[A-Za-z0-9_-]{6,20}$/.test(resolved.videoId || '') ? resolved.videoId : (KNOWN_LIVE[ch.id] || [])[0] || null;   // no answer from the API: the long-running broadcast, not the channel redirect (often "unavailable")
   const src = safeVideoId
     ? `https://www.youtube-nocookie.com/embed/${safeVideoId}?${params}`
     : `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(ch.id)}&${params}`;
